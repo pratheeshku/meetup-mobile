@@ -65,6 +65,29 @@ export function texts(root: Instance): string[] {
     );
 }
 
+/**
+ * Like `texts`, without the off-screen Share status picture (priority-changes-nov30 AD-4), which is rendered for
+ * capture only and never shown.
+ */
+export function onScreenTexts(root: Instance): string[] {
+  const insidePicture = (node: Instance): boolean => {
+    for (let at: Instance | null = node; at; at = at.parent) {
+      if (at.props?.testID === 'status-share-picture') {
+        return true;
+      }
+    }
+    return false;
+  };
+  return root
+    .findAll(node => (node.type as unknown) === 'Text' && !insidePicture(node))
+    .map(node =>
+      ([] as unknown[])
+        .concat(node.props.children)
+        .filter(child => typeof child === 'string' || typeof child === 'number')
+        .join(''),
+    );
+}
+
 /** Every pressable: the nodes that carry both a button role and an onPress. */
 export function pressables(root: Instance): Instance[] {
   return root.findAll(

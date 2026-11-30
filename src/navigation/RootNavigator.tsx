@@ -78,6 +78,7 @@ import type {
   AuthStackParamList,
   AppTabParamList,
   GroupsStackParamList,
+  BookCourtStackParamList,
   HomeStackParamList,
   ProfileStackParamList,
   TournamentsStackParamList,
@@ -144,6 +145,8 @@ import EditSkillLevelsScreen from '../screens/EditSkillLevelsScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import NotificationPreferencesScreen from '../screens/NotificationPreferencesScreen';
 import StatGamesScreen from '../screens/StatGamesScreen';
+import HomeGamesListScreen from '../screens/HomeGamesListScreen';
+import BookCourtScreen from '../screens/BookCourtScreen';
 import NotificationHistoryScreen from '../screens/NotificationHistoryScreen';
 import EditGroupScreen from '../screens/EditGroupScreen';
 import AccountDeletionBlockedScreen from '../screens/AccountDeletionBlockedScreen';
@@ -168,6 +171,7 @@ const AuthStackNav = createNativeStackNavigator<AuthStackParamList>();
 const AppRootNav = createNativeStackNavigator<AppRootParamList>();
 const HomeStackNav = createNativeStackNavigator<HomeStackParamList>();
 const GroupsStackNav = createNativeStackNavigator<GroupsStackParamList>();
+const BookCourtStackNav = createNativeStackNavigator<BookCourtStackParamList>();
 const TournamentsStackNav = createNativeStackNavigator<TournamentsStackParamList>();
 const ProfileStackNav = createNativeStackNavigator<ProfileStackParamList>();
 const AppTabsNav = createBottomTabNavigator<AppTabParamList>();
@@ -300,9 +304,35 @@ function HomeStack(): React.JSX.Element {
         component={StatGamesScreen}
         options={{ title: t('mob.nav.title_stats') }}
       />
+      <HomeStackNav.Screen
+        name="HomeGamesList"
+        component={HomeGamesListScreen}
+        options={{ title: t('mob.games_list.title_upcoming') }}
+      />
     </HomeStackNav.Navigator>
   );
 }
+
+/** priority-changes-nov30 AD-5: the Book court tab. */
+function BookCourtStack(): React.JSX.Element {
+  const t = useT();
+  return (
+    <BookCourtStackNav.Navigator screenOptions={stackScreenOptions}>
+      <BookCourtStackNav.Screen
+        name="BookCourtHome"
+        component={BookCourtScreen}
+        options={{ title: t('mob.nav.title_book_court') }}
+      />
+    </BookCourtStackNav.Navigator>
+  );
+}
+
+/** Groups has no bottom-bar button since priority-changes-nov30 AD-5; its route and screens stay. */
+const hiddenTabOptions: BottomTabNavigationOptions = {
+  headerShown: false,
+  tabBarButton: () => null,
+  tabBarItemStyle: { display: 'none' },
+};
 
 function GroupsStack(): React.JSX.Element {
   const t = useT();
@@ -443,7 +473,7 @@ function AppStack(): React.JSX.Element {
         options={{ headerShown: false }}
         listeners={homeTabListeners}
       />
-      <AppTabsNav.Screen name="Groups" component={GroupsStack} options={{ headerShown: false }} />
+      <AppTabsNav.Screen name="BookCourt" component={BookCourtStack} options={{ headerShown: false }} />
       {/*
         Center action button, not a destination: it opens the Create menu
         (Game / Group / Tournament) and never selects this route.
@@ -463,6 +493,8 @@ function AppStack(): React.JSX.Element {
         component={ProfileStack}
         options={{ headerShown: false }}
       />
+      {/* Groups: no bottom-bar button (priority-changes-nov30 AD-5); reached from Home, the menu, notifications and links. */}
+      <AppTabsNav.Screen name="Groups" component={GroupsStack} options={hiddenTabOptions} />
     </AppTabsNav.Navigator>
   );
 }

@@ -280,21 +280,84 @@ export interface HomeUpcomingResponse {
   items: Event[];
 }
 
-/**
- * Fetch upcoming games (DES-MEETUP-ADDENDUM-closure-report AD-8, DES-MEETUP-ADDENDUM-dashboard AD-20).
- * Server-computed rolling window. No sport filtering.
- */
-export async function getUpcoming(options?: RequestOptions): Promise<HomeUpcomingResponse> {
-  const { data } = await apiClient.get<{ total: number; window_days: number; items: EventApiItem[] }>(
-    '/home/upcoming',
-    {
-      correlationId: options?.correlationId,
-    },
-  );
+/** Optional paging and search of `GET /home/upcoming` and `GET /home/public` (priority-changes-nov30 AD-8). */
+export interface HomeListPageParams {
+  /** Title search, 1-100 characters; blank is not sent. */
+  q?: string;
+  /** 1-50. */
+  limit?: number;
+  cursor?: string | null;
+}
+
+export interface HomeListPage extends HomeUpcomingResponse {
+  /** Null at the end of the list. */
+  next_cursor: string | null;
+}
+
+export type HomeGamesKind = 'upcoming' | 'public';
+
+const HOME_LIST_PATH: Record<HomeGamesKind, string> = {
+  upcoming: '/home/upcoming',
+  public: '/home/public',
+};
+
+type HomeListWire = { total: number; window_days: number; items: EventApiItem[]; next_cursor?: string | null };
+
+function mapHomeList(data: HomeListWire): HomeUpcomingResponse {
   return {
     total: data.total,
     window_days: data.window_days,
     items: Array.isArray(data.items) ? data.items.map(mapEventApiItem) : [],
+  };
+}
+
+/**
+ * Fetch upcoming games (DES-MEETUP-ADDENDUM-closure-report AD-8, DES-MEETUP-ADDENDUM-dashboard AD-20).
+ * Server-computed rolling window. No sport filtering. Since priority-changes-nov30 AD-1 the set also holds games the
+ * caller is invited to and has not answered (`is_invited`).
+ */
+export async function getUpcoming(options?: RequestOptions): Promise<HomeUpcomingResponse> {
+  const { data } = await apiClient.get<HomeListWire>('/home/upcoming', {
+    correlationId: options?.correlationId,
+  });
+  return mapHomeList(data);
+}
+
+/**
+ * `GET /home/public` (priority-changes-nov30 AD-6): open public games in the Upcoming window that the caller has no
+ * part in and is not invited to. Same shape as `GET /home/upcoming`; the server decides the set and the count.
+ */
+export async function getPublicGames(options?: RequestOptions): Promise<HomeUpcomingResponse> {
+  const { data } = await apiClient.get<HomeListWire>('/home/public', {
+    correlationId: options?.correlationId,
+  });
+  return mapHomeList(data);
+}
+
+/**
+ * One page of the Upcoming or Public View all list (priority-changes-nov30 AD-7, AD-8). Always sends `limit`, so the
+ * server answers with a page and `next_cursor`; `total` counts every row matching `q`.
+ */
+export async function getHomeGamesPage(
+  kind: HomeGamesKind,
+  params: HomeListPageParams,
+  options?: RequestOptions,
+): Promise<HomeListPage> {
+  const query: Record<string, string | number> = { limit: params.limit ?? 20 };
+  const q = params.q?.trim();
+  if (q) {
+    query.q = q;
+  }
+  if (params.cursor) {
+    query.cursor = params.cursor;
+  }
+  const { data } = await apiClient.get<HomeListWire>(HOME_LIST_PATH[kind], {
+    params: query,
+    correlationId: options?.correlationId,
+  });
+  return {
+    ...mapHomeList(data),
+    next_cursor: typeof data.next_cursor === 'string' && data.next_cursor ? data.next_cursor : null,
   };
 }
 
@@ -309,5 +372,7 @@ export async function getCourtBooking(options?: RequestOptions): Promise<CourtPr
     correlationId: options?.correlationId,
   });
   const items = Array.isArray(data?.items) ? data.items : [];
-  return items.filter(item => item && typeof item.booking_url === 'string' && /^https:\/\/\S+$/.test(item.booking_url));
+  return items
+    .filter(item => item && typeof item.booking_url === 'string' && /^https:\/\/\S+$/.test(item.booking_url))
+    .map((item): CourtProvider => ({ ...item, logo_display: item.logo_display === 'full' ? 'full' : 'cropped' }));
 }

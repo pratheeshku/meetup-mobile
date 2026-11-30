@@ -59,9 +59,6 @@ export default function HomeTopBar({
 
   const trimmed = name.trim();
   const greetingPrefix = t('mob.home.greeting_prefix');
-  const greetingLine = trimmed
-    ? t('mob.home.greeting_line', { name: trimmed })
-    : t('mob.dashboard.headline');
 
   const badgeText = formatBadgeCount(unreadCount);
   const hasUnread = badgeText !== null;
@@ -140,10 +137,8 @@ export default function HomeTopBar({
       {/* Row 2: Greeting on the left; Sport selector at top right BELOW profile photo */}
       <View style={styles.subRow}>
         <View style={styles.greetingBlock}>
+          {/* priority-changes-nov30 AD-10: the "Ready to play" line is gone, with no replacement; its space collapses. */}
           <Text style={styles.greetingPrefix}>{greetingPrefix}</Text>
-          <Text style={styles.greetingLine} numberOfLines={1}>
-            {greetingLine}
-          </Text>
         </View>
 
         {/* Sport selector (icon-only chips) */}
@@ -296,13 +291,6 @@ const styles = StyleSheet.create({
     ...typography.caption,
     color: colors.textSecondary,
     fontSize: 12,
-  },
-  greetingLine: {
-    ...typography.h3,
-    color: colors.textPrimary,
-    fontSize: 16,
-    fontWeight: '700',
-    marginTop: 1,
   },
   sportSelectorContainer: {
     alignItems: 'flex-end',

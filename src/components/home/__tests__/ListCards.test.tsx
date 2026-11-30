@@ -122,7 +122,7 @@ describe('tournament card (Main board)', () => {
 
   it('a public tournament reads Public and has no invite tap target', () => {
     const { root } = mount({ visibility: 'public', audience_groups: [] });
-    expect(texts(byId(root, 'list-invite-type')[0])).toEqual(['Public']);
+    expect(texts(byId(root, 'list-invite-type')[0])).toEqual(['Open']);
     expect(root.findAll(n => n.props.testID === 'list-invite-type' && typeof n.props.onPress === 'function')).toHaveLength(0);
   });
 

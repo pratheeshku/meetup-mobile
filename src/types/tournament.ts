@@ -254,6 +254,8 @@ export interface CourtProvider {
   description: string | null;
   booking_url: string;
   logo_url: string | null;
+  /** priority-changes-nov30 AD-5: `full` shows the whole logo fitted in the tile; `cropped` (default, or absent) fills it. */
+  logo_display?: 'cropped' | 'full';
 }
 
 export interface TournamentFixture {

@@ -1,5 +1,6 @@
 /**
- * Home folder-style tabs (Shuttlr Home v2): "Upcoming games" and "My groups".
+ * Home folder-style tabs (Shuttlr Home v2): "Upcoming games" and "Open Games" (priority-changes-nov30 AD-6, AD-12;
+ * was "My groups").
  * The two icon tiles ARE the tabs. Tapping one switches the list below in
  * place (state only; no navigation, no refetch). The active tab is taller,
  * takes the panel's tint and border, has no bottom border and overlaps the
@@ -10,13 +11,13 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { GroupsIcon } from '../icons/DashboardIcons';
+import { GamesIcon } from '../icons/DashboardIcons';
 import { CalendarIcon } from '../icons/HomeV2Icons';
 import { useT } from '../../labels/LabelsContext';
 import { dash } from '../../theme/dashboardTheme';
 import { borderWidth, colors, radius } from '../../theme/tokens';
 
-export type HomeTab = 'upcoming' | 'groups';
+export type HomeTab = 'upcoming' | 'public';
 
 export const TAB_ACTIVE_HEIGHT = 104;
 export const TAB_IDLE_HEIGHT = 92;
@@ -28,7 +29,12 @@ interface HomeTabTilesProps {
   selectedTab: HomeTab;
   onSelectTab: (tab: HomeTab) => void;
   upcomingCount: number | null;
-  groupsCount: number | null;
+  /** The server's Upcoming window, for the Upcoming subtitle. */
+  upcomingWindowDays: number;
+  /** `GET /home/public` total. */
+  publicCount: number | null;
+  /** The server's window, for the Open Games subtitle. */
+  publicWindowDays: number;
 }
 
 interface TabProps {
@@ -72,7 +78,9 @@ export default function HomeTabTiles({
   selectedTab,
   onSelectTab,
   upcomingCount,
-  groupsCount,
+  upcomingWindowDays,
+  publicCount,
+  publicWindowDays,
 }: HomeTabTilesProps): React.JSX.Element {
   const t = useT();
 
@@ -86,17 +94,17 @@ export default function HomeTabTiles({
         iconBg={colors.primaryLight}
         count={upcomingCount}
         title={t('mob.home.tab_upcoming')}
-        subtitle={t('mob.home.tile_upcoming_sub')}
+        subtitle={t('mob.home.tile_upcoming_sub', { days: upcomingWindowDays })}
       />
       <Tab
-        testID="tab-tile-groups"
-        selected={selectedTab === 'groups'}
-        onPress={() => onSelectTab('groups')}
-        icon={<GroupsIcon size={28} />}
+        testID="tab-tile-public"
+        selected={selectedTab === 'public'}
+        onPress={() => onSelectTab('public')}
+        icon={<GamesIcon size={28} />}
         iconBg={colors.successLight}
-        count={groupsCount}
-        title={t('mob.home.tab_groups')}
-        subtitle={t('mob.home.tile_groups_sub')}
+        count={publicCount}
+        title={t('mob.home.tab_public')}
+        subtitle={t('mob.home.tile_public_sub', { days: publicWindowDays })}
       />
     </View>
   );

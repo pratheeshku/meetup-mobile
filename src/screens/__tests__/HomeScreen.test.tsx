@@ -1,6 +1,7 @@
 /**
  * Home dashboard, as shipped: GameOn SG top bar, banner, profile stats and the
- * "Upcoming games" / "My groups" folder tabs (board design-refs/home-v2;
+ * "Upcoming games" / "Open Games" folder tabs (board design-refs/home-v2;
+ * priority-changes-nov30 AD-1, AD-6, AD-7, AD-10, AD-12: Open Games replaced My groups, no "Ready to play" line;
  * DES-MEETUP-ADDENDUM-dashboard.md v1.9 AD-9, AD-12, AD-13, AD-20;
  * DES-MEETUP-ADDENDUM-closure-report.md AD-8). Integration test:
  * the REAL screen, hooks, selectors and child components are rendered and
@@ -15,8 +16,7 @@ import { RefreshControl } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { getEvents } from '../../api/events';
-import { getGroups } from '../../api/groups';
-import { getUpcoming } from '../../api/home';
+import { getPublicGames, getUpcoming } from '../../api/home';
 import { getProfile } from '../../api/profile';
 import { getSports } from '../../api/sports';
 import { makeEvent } from '../../test-utils/makeEvent';
@@ -41,9 +41,6 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 jest.mock('../../api/events', () => ({ getEvents: jest.fn() }));
-jest.mock('../../api/groups', () => ({
-  getGroups: jest.fn(),
-}));
 jest.mock('../../api/profile', () => ({ getProfile: jest.fn(), getProfileSummary: jest.fn() }));
 jest.mock('../../api/sports', () => ({ getSports: jest.fn() }));
 jest.mock('../../api/home', () => ({
@@ -54,6 +51,7 @@ jest.mock('../../api/home', () => ({
   getHomeMenu: jest.fn().mockResolvedValue(null),
   getHomeSummary: jest.fn().mockRejectedValue(new Error('offline')),
   getUpcoming: jest.fn(),
+  getPublicGames: jest.fn(),
 }));
 const mockUnread = { count: 0 };
 const mockRefreshUnread = jest.fn();
@@ -65,7 +63,7 @@ const mockUser: { current: Record<string, unknown> } = { current: {} };
 jest.mock('../../auth/AuthContext', () => ({ useAuth: () => ({ user: mockUser.current }) }));
 
 const mockGetEvents = getEvents as jest.MockedFunction<typeof getEvents>;
-const mockGetGroups = getGroups as jest.MockedFunction<typeof getGroups>;
+const mockGetPublicGames = getPublicGames as jest.MockedFunction<typeof getPublicGames>;
 const mockGetUpcoming = getUpcoming as jest.MockedFunction<typeof getUpcoming>;
 const mockGetProfile = getProfile as jest.MockedFunction<typeof getProfile>;
 const mockGetSports = getSports as jest.MockedFunction<typeof getSports>;
@@ -101,14 +99,11 @@ const SPORTS = [
   { name: 'tennis', display_name: 'Tennis', slug: 'tennis' },
 ];
 
-const GROUPS = ['g1', 'g2', 'g3'].map(id => ({
-  id,
-  name: `Group ${id}`,
-  description: '',
-  owner_id: 'x',
-  created_at: '2026-01-01T00:00:00Z',
-  current_user_role: 'member' as const,
-}));
+/** What GET /home/public returns (priority-changes-nov30 AD-6): open public games the user has no part in. */
+const PUBLIC_GAMES: Event[] = ['g1', 'g2', 'g3'].map((id, index) =>
+  makeEvent({ id: `pub-${id}`, title: `Open ${id}`, visibility: 'public', starts_at: hours(40 + index) }),
+);
+const publicOf = (items: Event[], total: number = items.length) => ({ items, total, window_days: 30 });
 
 const eventsOf = (items: Event[]) => ({ items, total: items.length, page: 1, page_size: items.length });
 const profileOf = (overrides: Partial<UserProfile> = {}): UserProfile => ({
@@ -144,7 +139,7 @@ const mount = (): Promise<Instance> => renderAsync(element());
 const tap = (root: Instance, label: string) => act(async () => pressableLabelled(root, label).props.onPress());
 
 /** The two folder tabs have role "tab" (not "button"), so they are located by testID. */
-const tapTab = (root: Instance, testID: 'tab-tile-upcoming' | 'tab-tile-groups') =>
+const tapTab = (root: Instance, testID: 'tab-tile-upcoming' | 'tab-tile-public') =>
   act(async () => {
     root
       .findAll(node => node.props.testID === testID && typeof node.props.onPress === 'function')[0]
@@ -152,7 +147,7 @@ const tapTab = (root: Instance, testID: 'tab-tile-upcoming' | 'tab-tile-groups')
   });
 
 const UPCOMING_PANEL = 'upcoming-games-tab-content';
-const GROUPS_PANEL = 'your-groups-tab-content';
+const GROUPS_PANEL = 'public-games-tab-content';
 
 /** testIDs of the Home blocks, in document order. */
 const sectionOrder = (root: Instance): string[] =>
@@ -199,7 +194,7 @@ beforeEach(() => {
   mockUseScrollToTop.mockReset();
   mockGetEvents.mockReset().mockResolvedValue(eventsOf(FEED));
   mockGetUpcoming.mockReset().mockResolvedValue(upcomingOf(UPCOMING_ITEMS));
-  mockGetGroups.mockReset().mockResolvedValue({ items: GROUPS, total: 3, page: 1, page_size: 3 });
+  mockGetPublicGames.mockReset().mockResolvedValue(publicOf(PUBLIC_GAMES));
   mockGetSports.mockReset().mockResolvedValue(SPORTS);
   mockGetProfile.mockReset().mockResolvedValue(profileOf());
 });
@@ -216,10 +211,10 @@ describe('layout and order (AD-1)', () => {
     const root = await mount();
     const all = texts(root);
     expect(all).toContain('Upcoming games');
-    expect(all).toContain('My groups');
-    await tapTab(root, 'tab-tile-groups');
+    expect(all).toContain('Open Games');
+    await tapTab(root, 'tab-tile-public');
     // NV-02: the panel under a tab does not repeat the tab's name; View all stays.
-    expect(rowTitles(root, GROUPS_PANEL)).not.toContain('My groups');
+    expect(rowTitles(root, GROUPS_PANEL)).not.toContain('Open Games');
     expect(rowTitles(root, GROUPS_PANEL)).toContain('View all');
     const afterSwitch = texts(root);
     for (const legacy of ['My Games & Groups', 'Recent Results', 'Your Upcoming Games', 'Recommended for You']) {
@@ -230,10 +225,10 @@ describe('layout and order (AD-1)', () => {
 
   it('every heading has content under it in every state (rows, empty text, skeleton or error)', async () => {
     mockGetUpcoming.mockResolvedValue(upcomingOf([]));
-    mockGetGroups.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 0 });
+    mockGetPublicGames.mockResolvedValue(publicOf([]));
     const root = await mount();
     expect(rowTitles(root, UPCOMING_PANEL).length).toBeGreaterThanOrEqual(2); // heading + body text
-    await tapTab(root, 'tab-tile-groups');
+    await tapTab(root, 'tab-tile-public');
     expect(rowTitles(root, GROUPS_PANEL).length).toBeGreaterThanOrEqual(2);
   });
 });
@@ -242,13 +237,16 @@ describe('banner (AD-12, AD-13)', () => {
   it('greets with plain "Good to see you" and the same display name as before (not the nickname)', async () => {
     const all = texts(await mount());
     expect(all).toContain('Good to see you');
-    expect(all).toContain('Ready to play, Sam Smith!');
+    // priority-changes-nov30 AD-10: no "Ready to play" line, and no replacement text.
+    expect(all.some(text => /ready to play/i.test(text))).toBe(false);
     expect(all.some(text => text.includes('sam99'))).toBe(false);
   });
 
-  it('falls back to the nickname only when the display name is empty', async () => {
+  it('shows no "Ready to play" line with an empty display name either (AD-10)', async () => {
     mockUser.current = { ...mockUser.current, display_name: ' ' };
-    expect(texts(await mount())).toContain('Ready to play, sam99!');
+    const all = texts(await mount());
+    expect(all).toContain('Good to see you');
+    expect(all.some(text => /ready to play/i.test(text))).toBe(false);
   });
 
   it('shows the uploaded photo when the profile has one', async () => {
@@ -270,7 +268,7 @@ describe('banner (AD-12, AD-13)', () => {
     expect(
       pressableLabelled(failed, 'Profile').findAll(node => node.props.testID === 'user-avatar-placeholder'),
     ).not.toHaveLength(0);
-    expect(texts(failed)).toContain('Ready to play, Sam Smith!');
+    expect(texts(failed)).toContain('Good to see you');
   });
 
   it('shows the unread count badge on the bell, opens notifications and Profile', async () => {
@@ -367,16 +365,16 @@ describe('states: loading, empty, error — each section on its own (P7)', () =>
   it('shows skeletons while loading, never a blank page', async () => {
     let resolveUpcoming!: (value: ReturnType<typeof upcomingOf>) => void;
     mockGetUpcoming.mockReturnValue(new Promise(resolve => (resolveUpcoming = resolve)));
-    mockGetGroups.mockReturnValue(new Promise(() => {}));
+    mockGetPublicGames.mockReturnValue(new Promise(() => {}));
     const root = await mount();
     expect(
       root.find(node => node.props.testID === UPCOMING_PANEL).findAll(node => node.props.accessibilityRole === 'progressbar'),
     ).not.toHaveLength(0);
-    expect(texts(root)).toContain('Ready to play, Sam Smith!');
+    expect(texts(root)).toContain('Good to see you');
     await act(async () => resolveUpcoming(upcomingOf(UPCOMING_ITEMS)));
     expect(rowTitles(root, UPCOMING_PANEL)).toContain('Going badminton');
-    // Groups still loading: its own skeleton, others unaffected.
-    await tapTab(root, 'tab-tile-groups');
+    // Open Games still loading: its own skeleton, others unaffected.
+    await tapTab(root, 'tab-tile-public');
     expect(
       root.find(node => node.props.testID === GROUPS_PANEL).findAll(node => node.props.accessibilityRole === 'progressbar'),
     ).not.toHaveLength(0);
@@ -384,35 +382,35 @@ describe('states: loading, empty, error — each section on its own (P7)', () =>
 
   it('shows the empty copy for each tab', async () => {
     mockGetUpcoming.mockResolvedValue(upcomingOf([]));
-    mockGetGroups.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 0 });
+    mockGetPublicGames.mockResolvedValue(publicOf([]));
     const root = await mount();
     expect(texts(root).filter(t => t === 'No games in the next 7 days')).toHaveLength(1);
-    await tapTab(root, 'tab-tile-groups');
-    expect(texts(root)).toContain("You haven't joined any groups yet.");
+    await tapTab(root, 'tab-tile-public');
+    expect(texts(root)).toContain('No open games in the next 30 days');
   });
 
-  it('upcoming failing shows the games error (with Retry) and leaves groups, chips and top bar working', async () => {
+  it('upcoming failing shows the games error (with Retry) and leaves Open Games, chips and top bar working', async () => {
     mockGetUpcoming.mockRejectedValue(new Error('500'));
     mockGetEvents.mockRejectedValue(new Error('500'));
     const root = await mount();
     const all = texts(root);
     expect(all.filter(t => t === "Couldn't load your games")).toHaveLength(1);
     expect(chipLabels(root)).toContain('Tennis');
-    expect(all).toContain('Ready to play, Sam Smith!');
-    // Tile: games count dropped (not a wrong 0); groups count still shown.
+    expect(all).toContain('Good to see you');
+    // Tile: games count dropped (not a wrong 0); the Open Games count still shown.
     expect(texts(root.find(node => node.props.testID === 'tab-tile-upcoming'))).toContain('—');
-    expect(texts(root.find(node => node.props.testID === 'tab-tile-groups'))).toContain('3');
-    await tapTab(root, 'tab-tile-groups');
-    expect(rowTitles(root, GROUPS_PANEL)).toContain('Group g1');
+    expect(texts(root.find(node => node.props.testID === 'tab-tile-public'))).toContain('3');
+    await tapTab(root, 'tab-tile-public');
+    expect(rowTitles(root, GROUPS_PANEL)).toContain('Open g1');
   });
 
-  it('groups failing shows only the groups error; the Upcoming tab is unaffected', async () => {
-    mockGetGroups.mockRejectedValue(new Error('500'));
+  it('Open Games failing shows only its own error; the Upcoming tab is unaffected', async () => {
+    mockGetPublicGames.mockRejectedValue(new Error('500'));
     const root = await mount();
     expect(rowTitles(root, UPCOMING_PANEL)).toContain('Going badminton');
     expect(texts(root.find(node => node.props.testID === 'tab-tile-upcoming'))).toContain('3');
-    await tapTab(root, 'tab-tile-groups');
-    expect(rowTitles(root, GROUPS_PANEL)).toContain("Couldn't load your groups");
+    await tapTab(root, 'tab-tile-public');
+    expect(rowTitles(root, GROUPS_PANEL)).toContain('Could not load open games.');
   });
 
   it('sports failing leaves only the All chip; every section still loads', async () => {
@@ -426,14 +424,14 @@ describe('states: loading, empty, error — each section on its own (P7)', () =>
     mockGetUpcoming.mockRejectedValueOnce(new Error('500')).mockResolvedValue(upcomingOf(UPCOMING_ITEMS));
     mockGetEvents.mockRejectedValueOnce(new Error('500'));
     const root = await mount();
-    const groupsCalls = mockGetGroups.mock.calls.length;
+    const groupsCalls = mockGetPublicGames.mock.calls.length;
     const retries = root.findAll(
       node => node.props.accessibilityRole === 'button' && node.props.accessibilityLabel === 'Retry',
     );
     expect(retries.length).toBeGreaterThan(0);
     await act(async () => retries[0].props.onPress());
     expect(mockGetUpcoming).toHaveBeenCalledTimes(2);
-    expect(mockGetGroups).toHaveBeenCalledTimes(groupsCalls);
+    expect(mockGetPublicGames).toHaveBeenCalledTimes(groupsCalls);
     expect(rowTitles(root, UPCOMING_PANEL)).toContain('Going badminton');
   });
 });
@@ -522,56 +520,66 @@ describe('sport chips (AD-9)', () => {
     expect(chipSelected(root, 'All')).toBe(false);
   });
 
-  it('never filters My groups or the tile counts', async () => {
+  it('never filters Open Games or the tile counts', async () => {
     const root = await mount();
     const tileTexts = () => texts(root.find(node => node.props.testID === 'home-tab-tiles'));
     const unfilteredTiles = tileTexts();
     await tap(root, 'Basketball');
     expect(tileTexts()).toEqual(unfilteredTiles);
-    expect(unfilteredTiles).toEqual(['3', 'Upcoming games', 'This week', '3', 'My groups', 'Active groups']);
-    await tapTab(root, 'tab-tile-groups');
-    expect(rowTitles(root, GROUPS_PANEL)).toEqual(expect.arrayContaining(['Group g1', 'Group g2']));
+    expect(unfilteredTiles).toEqual(['3', 'Upcoming games', 'Next 7 days', '3', 'Open Games', 'Next 30 days']);
+    await tapTab(root, 'tab-tile-public');
+    expect(rowTitles(root, GROUPS_PANEL)).toEqual(expect.arrayContaining(['Open g1', 'Open g2']));
   });
 });
 
 describe('entry points and navigation', () => {
-  it('Upcoming games View all opens Games', async () => {
+  it('Upcoming games View all opens the Upcoming list screen (AD-7)', async () => {
     const root = await mount();
     await tap(root, 'View all Upcoming games');
-    expect(navigate).toHaveBeenCalledWith('Tournaments', {
-      screen: 'TournamentsList',
-      params: expect.objectContaining({ scope: 'all', entryKey: expect.any(Number), segment: 'games' }),
-    });
+    expect(navigate).toHaveBeenCalledWith('HomeGamesList', { kind: 'upcoming' });
   });
 
-  it('the My groups tile switches to the groups panel and the Upcoming tile switches back', async () => {
+  it('the Open Games tile switches to its panel and the Upcoming tile switches back', async () => {
     const root = await mount();
     expect(root.findAll(node => node.props.testID === GROUPS_PANEL)).toHaveLength(0);
-    await tapTab(root, 'tab-tile-groups');
+    await tapTab(root, 'tab-tile-public');
     expect(root.findAll(node => node.props.testID === UPCOMING_PANEL)).toHaveLength(0);
-    expect(rowTitles(root, GROUPS_PANEL)).toContain('Group g1');
+    expect(rowTitles(root, GROUPS_PANEL)).toContain('Open g1');
     await tapTab(root, 'tab-tile-upcoming');
     expect(rowTitles(root, UPCOMING_PANEL)).toContain('Going badminton');
     expect(navigate).not.toHaveBeenCalled();
   });
 
-  it('opens game detail from a row, and a group from a group row', async () => {
+  it('opens game detail from an Upcoming row and from an Open Games row; Open Games rows have no Join', async () => {
     const root = await mount();
     await pressRowStartingWith(root, 'Going badminton');
     expect(navigate).toHaveBeenCalledWith('EventDetail', { eventId: 'going-b' });
-    await tapTab(root, 'tab-tile-groups');
-    await pressRowStartingWith(root, 'Group g1');
-    expect(navigate).toHaveBeenCalledWith('Groups', {
-      screen: 'GroupDetail',
-      params: { groupId: 'g1' },
-      initial: false,
-    });
+    await tapTab(root, 'tab-tile-public');
+    expect(
+      root.find(node => node.props.testID === GROUPS_PANEL).findAll(node => node.props.testID === 'card-join-button'),
+    ).toHaveLength(0);
+    await pressRowStartingWith(root, 'Open g1');
+    expect(navigate).toHaveBeenCalledWith('EventDetail', { eventId: 'pub-g1' });
   });
 
-  it('My groups View all opens the existing Groups screen', async () => {
+  it('Open Games View all opens the Open Games list screen (AD-7)', async () => {
     const root = await mount();
-    await tapTab(root, 'tab-tile-groups');
-    await tap(root, 'View all My groups');
-    expect(navigate).toHaveBeenCalledWith('Groups', { screen: 'GroupsList' });
+    await tapTab(root, 'tab-tile-public');
+    await tap(root, 'View all Open Games');
+    expect(navigate).toHaveBeenCalledWith('HomeGamesList', { kind: 'public' });
+  });
+
+  it('an unanswered invitation in Upcoming carries the Invited chip and no Join button (AD-1)', async () => {
+    const invited = makeEvent({ id: 'inv', title: 'Invited doubles', visibility: 'group', starts_at: hours(8), is_invited: true });
+    mockGetUpcoming.mockResolvedValue(upcomingOf([invited, FEED[0]]));
+    const root = await mount();
+    const panel = root.find(node => node.props.testID === UPCOMING_PANEL);
+    expect(texts(panel)).toEqual(expect.arrayContaining(['Invited doubles', 'Invited']));
+    expect(panel.findAll(node => node.props.testID === 'card-join-button')).toHaveLength(0);
+  });
+
+  it('the Book a court block is no longer on Home (AD-2)', async () => {
+    const root = await mount();
+    expect(root.findAll(node => node.props.testID === 'court-booking-block')).toHaveLength(0);
   });
 });

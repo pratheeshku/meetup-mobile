@@ -2,12 +2,18 @@
  * Games tab screen (DES-MEETUP-ADDENDUM-dashboard.md AD-5, AD-15). The REAL
  * screen, shared list module, hooks and child components are rendered and
  * driven; only API/auth boundaries are mocked. All cases EXECUTE the code.
+ *
+ * Since priority-changes-nov30 AD-8 the Games list reads `GET /events/paged`, which applies scope, view and sports
+ * on the server. The mock below stands in for that server: it takes a feed (`mockGetEvents`, so a test can still
+ * make the read fail or hang) and applies the existing list rules to it, which the addendum says the server's
+ * scope definitions match. The app's job, checked here, is to send the right parameters and show the rows.
  */
 import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { getEvents } from '../../api/events';
+import { getEventsPaged } from '../../api/events';
+import type { GetEventsPagedParams } from '../../api/events';
 import { getProfile } from '../../api/profile';
 import { getSports } from '../../api/sports';
 import { getTournaments } from '../../api/tournaments';
@@ -18,16 +24,22 @@ import type { Event } from '../../types/event';
 import type { Tournament } from '../../types/tournament';
 import type { UserProfile } from '../../types/user';
 import { __resetSportDisplayNamesCacheForTests } from '../../utils/labels';
+import { selectGames, selectMyGamesWithHistory } from '../../utils/gameLists';
 import GamesScreen from '../GamesScreen';
 
-jest.mock('../../api/events', () => ({ getEvents: jest.fn() }));
+jest.mock('../../api/events', () => ({ getEventsPaged: jest.fn() }));
 jest.mock('../../api/profile', () => ({ getProfile: jest.fn() }));
 jest.mock('../../api/sports', () => ({ getSports: jest.fn() }));
 jest.mock('../../api/tournaments', () => ({ getTournaments: jest.fn() }));
 const mockUser: { current: Record<string, unknown> } = { current: {} };
 jest.mock('../../auth/AuthContext', () => ({ useAuth: () => ({ user: mockUser.current }) }));
 
-const mockGetEvents = getEvents as jest.MockedFunction<typeof getEvents>;
+const mockGetEventsPaged = getEventsPaged as jest.MockedFunction<typeof getEventsPaged>;
+/** The server's data source: what the stand-in server filters. */
+const mockGetEvents = jest.fn<Promise<{ items: Event[] }>, []>();
+/** The `GET /events/paged` parameters of the last request. */
+const lastPagedParams = (): GetEventsPagedParams =>
+  mockGetEventsPaged.mock.calls[mockGetEventsPaged.mock.calls.length - 1][0];
 const mockGetProfile = getProfile as jest.MockedFunction<typeof getProfile>;
 const mockGetSports = getSports as jest.MockedFunction<typeof getSports>;
 const mockGetTournaments = getTournaments as jest.MockedFunction<typeof getTournaments>;
@@ -127,6 +139,15 @@ beforeEach(() => {
   navigate.mockReset();
   parentNavigate.mockReset();
   mockGetEvents.mockReset().mockResolvedValue(eventsOf(FEED));
+  mockGetEventsPaged.mockReset().mockImplementation(async params => {
+    const { items } = await mockGetEvents();
+    const options = { userId: ME, sportKeys: params.sports ?? [], now: Date.now() };
+    const rows =
+      params.scope === 'mine'
+        ? selectMyGamesWithHistory(items, options)
+        : selectGames(items, params.scope === 'public' ? 'open' : 'all', options, params.view);
+    return { items: rows, next_cursor: null };
+  });
   mockGetProfile.mockReset().mockResolvedValue(profileOf());
   mockGetSports.mockReset().mockResolvedValue(SPORTS);
   mockGetTournaments.mockReset().mockResolvedValue({ items: [TOURNAMENT], total: 1, page: 1, page_size: 1 });
@@ -179,9 +200,11 @@ describe('switch', () => {
     expect(selected(root, 'Mine games')).toBe(true);
     expect(selected(root, 'Tennis')).toBe(true);
     expect(listTitles(root)).toEqual(['Waitlisted tennis']);
-    // One load on mount, one when My games asked for history; segment switches add none.
-    expect(mockGetEvents).toHaveBeenCalledTimes(2);
-    expect(mockGetEvents).toHaveBeenLastCalledWith({ history: true }, expect.anything());
+    // One load on mount, one per scope or sport change (each starts again from the first page); segment switches add none.
+    expect(mockGetEventsPaged).toHaveBeenCalledTimes(3);
+    expect(lastPagedParams()).toEqual(
+      expect.objectContaining({ scope: 'mine', view: 'active', sports: ['tennis'], limit: 20, cursor: null }),
+    );
     expect(mockGetTournaments).toHaveBeenCalledTimes(1);
   });
 
@@ -249,9 +272,9 @@ describe('Games list (AD-15)', () => {
       )
       .map(node => node.props.accessibilityLabel);
     expect(chipOrder).toEqual(['Mine games', 'Open games', 'All games']);
-    expect(texts(root).filter(text => ['Mine', 'Public', 'All'].includes(text)).slice(0, 3)).toEqual([
+    expect(texts(root).filter(text => ['Mine', 'Open', 'All'].includes(text)).slice(0, 3)).toEqual([
       'Mine',
-      'Public',
+      'Open',
       'All',
     ]);
     // My games also lists past games (after the upcoming ones).
@@ -283,10 +306,10 @@ describe('Games list (AD-15)', () => {
     expect(row!.findAll(n => n.props.accessibilityLabel === 'Tennis')).toHaveLength(0);
     expect(segment(root, 'Active games').props.accessibilityState).toEqual({ selected: true });
     expect(texts(root)).toEqual(expect.arrayContaining(['Active', 'All']));
-    mockGetEvents.mockClear();
+    mockGetEventsPaged.mockClear();
     await tapSegment(root, 'All games');
     expect(segment(root, 'All games').props.accessibilityState).toEqual({ selected: true });
-    expect(mockGetEvents).toHaveBeenLastCalledWith({ view: 'all', history: true }, expect.anything());
+    expect(lastPagedParams()).toEqual(expect.objectContaining({ scope: 'mine', view: 'all' }));
   });
 
   it('scope chips combine with the sport chips (multi-select, All exclusive)', async () => {
@@ -323,7 +346,7 @@ describe('Games list (AD-15)', () => {
     const empty = await mount();
     expect(texts(empty)).toContain('No upcoming games yet — join one below or create your own.');
     await tap(empty, 'Open games');
-    expect(texts(empty)).toContain('No public games to recommend right now.');
+    expect(texts(empty)).toContain('No open games to recommend right now.');
   });
 
   it('opens game detail from a row', async () => {
@@ -415,14 +438,48 @@ describe('Display status on My games', () => {
     expect(texts(list)).toEqual(expect.arrayContaining(['Active', 'Cancelled', 'Completed', 'Hosting', 'Going']));
   });
 
-  it('requests history for My games only; other scopes do not show pills or past games', async () => {
+  it('asks the server for the Mine scope, then the public scope; other scopes do not show pills or past games', async () => {
     const root = await mount({ scope: 'mine', entryKey: 1 });
-    expect(mockGetEvents).toHaveBeenLastCalledWith({ history: true }, expect.anything());
+    expect(lastPagedParams()).toEqual(expect.objectContaining({ scope: 'mine', view: 'active' }));
     await tap(root, 'Open games');
-    expect(mockGetEvents).toHaveBeenLastCalledWith(undefined, expect.anything());
+    expect(lastPagedParams()).toEqual(expect.objectContaining({ scope: 'public', view: 'active' }));
     expect(listTitles(root)).not.toContain('Cancelled open');
     expect(listTitles(root)).not.toContain('Past going');
     expect(listTitles(root)).not.toContain('Open tennis');
     expect(pills(root)).toEqual([]);
+  });
+});
+
+describe('paging (priority-changes-nov30 AD-8)', () => {
+  const page = (ids: string[]): Event[] => ids.map(id => makeEvent({ id, title: `Game ${id}`, organiser_id: ME, starts_at: hours(5) }));
+  const listOf = (root: Instance): Instance =>
+    root.find(node => node.props.testID === 'games-list' && typeof node.type !== 'string');
+
+  it('loads the next page with the cursor near the end of the list, and appends it', async () => {
+    mockGetEventsPaged.mockReset();
+    mockGetEventsPaged.mockResolvedValueOnce({ items: page(['a', 'b']), next_cursor: 'c1' });
+    mockGetEventsPaged.mockResolvedValueOnce({ items: page(['c']), next_cursor: null });
+    const root = await mount();
+    expect(lastPagedParams()).toEqual(expect.objectContaining({ cursor: null }));
+    await act(async () => listOf(root).props.onEndReached());
+    expect(lastPagedParams()).toEqual(expect.objectContaining({ cursor: 'c1', scope: 'mine' }));
+    expect(texts(listOf(root)).filter(text => text.startsWith('Game '))).toEqual(['Game a', 'Game b', 'Game c']);
+    // At the end of the list nothing more is asked for.
+    await act(async () => listOf(root).props.onEndReached());
+    expect(mockGetEventsPaged).toHaveBeenCalledTimes(2);
+  });
+
+  it('a failed next page keeps the rows and offers Retry in the footer', async () => {
+    mockGetEventsPaged.mockReset();
+    mockGetEventsPaged.mockResolvedValueOnce({ items: page(['a']), next_cursor: 'c1' });
+    mockGetEventsPaged.mockRejectedValueOnce(new Error('500'));
+    mockGetEventsPaged.mockResolvedValueOnce({ items: page(['b']), next_cursor: null });
+    const root = await mount();
+    await act(async () => listOf(root).props.onEndReached());
+    expect(root.findAll(node => node.props.testID === 'paged-footer-error' && typeof node.type === 'string')).toHaveLength(1);
+    expect(texts(listOf(root))).toContain('Game a');
+    await tap(root, 'Retry');
+    expect(lastPagedParams()).toEqual(expect.objectContaining({ cursor: 'c1' }));
+    expect(texts(listOf(root)).filter(text => text.startsWith('Game '))).toEqual(['Game a', 'Game b']);
   });
 });

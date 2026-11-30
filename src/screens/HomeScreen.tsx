@@ -26,6 +26,14 @@
  *      Show member and player photos when photo_url exists, otherwise initials.
  *      Group with no logo shows default group icon. Group owner line: "Owner: <display_name>".
  *      Description max 2 lines.
+ *
+ * DES-MEETUP-ADDENDUM-priority-changes-nov30 (supersedes the items above where they differ):
+ *    - AD-1: Upcoming is the server's 30-day set (admin window) plus unanswered invitations; an invited row carries the
+ *      Invited chip and no Join button. View all opens the Upcoming list screen (search, paging).
+ *    - AD-6 / AD-12: the second tile is Open Games (`GET /home/public`): open public games in the same window that the
+ *      person has no part in and is not invited to; rows like Upcoming without Join. My groups and its random four are
+ *      retired. View all opens the Open Games list screen.
+ *    - AD-2: the Book a court block is no longer on Home (it is the Book court tab). AD-10: no "Ready to play" text.
  * 2. MENU (hamburger drawer):
  *    - Drawer with Home, Groups, Tournament teams, Games, Tournaments, About links.
  */
@@ -38,8 +46,6 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { withCorrelationId } from '../api/correlationId';
 import { getEvents, rsvpEvent } from '../api/events';
-import { getGroups } from '../api/groups';
-import { pickRandom } from '../utils/shuffle';
 import {
   BUNDLED_FALLBACK_BANNER,
   getCachedBanners,
@@ -47,6 +53,7 @@ import {
   getHomeBanners,
   getHomeMenu,
   getHomeSummary,
+  getPublicGames,
   getUpcoming,
   type HomeBannersResponse,
   type HomeMenuResponse,
@@ -56,7 +63,6 @@ import { getProfile, getProfileSummary, type ProfileSummary } from '../api/profi
 import { getSports } from '../api/sports';
 import { useAuth } from '../auth/AuthContext';
 import BannerCarousel from '../components/home/BannerCarousel';
-import CourtBookingBlock, { useCourtProviders } from '../components/court/CourtBookingBlock';
 import DrawerMenu from '../components/home/DrawerMenu';
 import ProfileStatsStrip from '../components/ProfileStatsStrip';
 import HomeTabTiles, { panelStyle, type HomeTab } from '../components/home/HomeTabTiles';
@@ -67,7 +73,7 @@ import {
   SectionHeader,
   SkeletonRows,
 } from '../components/home/SectionParts';
-import { UnifiedGameCard, UnifiedGroupCard } from '../components/home/UnifiedCard';
+import { UnifiedGameCard } from '../components/home/UnifiedCard';
 import Toast from '../components/Toast';
 import { useRefetchOnFocus } from '../hooks/useRefetchOnFocus';
 import { useResource } from '../hooks/useResource';
@@ -77,7 +83,6 @@ import { useT } from '../labels/LabelsContext';
 import type { AppTabParamList, HomeStackParamList } from '../navigation/types';
 import { colors, spacing, typography } from '../theme/tokens';
 import type { Event } from '../types/event';
-import type { Group } from '../types/group';
 import { getDisplayName } from '../utils/displayName';
 import { getApiErrorMessage } from '../utils/apiError';
 import {
@@ -94,14 +99,9 @@ type Props = CompositeScreenProps<
   BottomTabScreenProps<AppTabParamList, 'Home'>
 >;
 
-/** priority1-nov23 P1-02: the panel shows 4 groups, picked at random from up to the server's cap. */
-const HOME_GROUPS_SHOWN = 4;
-const HOME_GROUPS_FETCH_LIMIT = 100;
-
 export default function HomeScreen({ navigation, route }: Props): React.JSX.Element {
   const { user } = useAuth();
   const t = useT();
-  const courtProviders = useCourtProviders();
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [selectedTab, setSelectedTab] = useState<HomeTab>('upcoming');
@@ -118,12 +118,13 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
     fromUpcomingEndpoint: boolean;
   }>({ items: null, total: null, window_days: 7, status: 'loading', fromUpcomingEndpoint: true });
 
-  const [liveGroups, setLiveGroups] = useState<{
-    items: Group[] | null;
-    /** How many groups the read returned (the tile count when the summary is missing); `items` holds the random 4. */
-    fetched?: number;
+  // priority-changes-nov30 AD-6: Open Games panel (`GET /home/public`); the server decides the rows and the count.
+  const [livePublic, setLivePublic] = useState<{
+    items: Event[] | null;
+    total: number | null;
+    window_days: number | null;
     status: 'idle' | 'loading' | 'success' | 'error';
-  }>({ items: null, status: 'loading' });
+  }>({ items: null, total: null, window_days: null, status: 'loading' });
 
   const scrollRef = useRef<ScrollView>(null);
   useScrollToTop(scrollRef);
@@ -135,7 +136,7 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
   const homeIsLoading =
     selectedTab === 'upcoming'
       ? liveUpcoming.items === null && liveUpcoming.status !== 'error'
-      : liveGroups.items === null && liveGroups.status !== 'error';
+      : livePublic.items === null && livePublic.status !== 'error';
   usePerfRender('HomeScreen');
   usePerfScreen('HomeScreen', homeIsLoading);
 
@@ -210,7 +211,7 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
   // until the server answers; a failure shows the error state, never the old rows (AC-10).
   // The request counters keep a slow, older response from overwriting a newer one.
   const upcomingSeqRef = useRef(0);
-  const groupsSeqRef = useRef(0);
+  const publicSeqRef = useRef(0);
 
   const loadLiveUpcoming = useCallback(
     async (correlationId?: string, fresh: boolean = false) => {
@@ -277,20 +278,23 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
     [],
   );
 
-  // Live groups (priority1-nov23 P1-02): GET /groups?mine=true&limit=100 (the server cap), then 4 picked at random on
-  // every load, so the panel changes on each refresh. The tile count still comes from the summary.
-  const loadLiveGroups = useCallback(async (correlationId?: string, fresh: boolean = false) => {
-    const seq = ++groupsSeqRef.current;
-    setLiveGroups(prev => (fresh ? { items: null, status: 'loading' } : { ...prev, status: 'loading' }));
+  // Open Games (priority-changes-nov30 AD-6): GET /home/public. `fresh` behaves as for Upcoming.
+  const loadLivePublic = useCallback(async (correlationId?: string, fresh: boolean = false) => {
+    const seq = ++publicSeqRef.current;
+    setLivePublic(prev =>
+      fresh
+        ? { items: null, total: null, window_days: prev.window_days, status: 'loading' }
+        : { ...prev, status: 'loading' },
+    );
     try {
-      const res = await getGroups({ mine: true, limit: HOME_GROUPS_FETCH_LIMIT }, { correlationId });
-      if (seq === groupsSeqRef.current) {
-        setLiveGroups({ items: pickRandom(res.items, HOME_GROUPS_SHOWN), fetched: res.items.length, status: 'success' });
+      const res = await getPublicGames({ correlationId });
+      if (seq === publicSeqRef.current) {
+        setLivePublic({ items: res.items, total: res.total, window_days: res.window_days, status: 'success' });
       }
     } catch {
-      if (seq === groupsSeqRef.current) {
-        setLiveGroups(prev => ({
-          items: prev.items,
+      if (seq === publicSeqRef.current) {
+        setLivePublic(prev => ({
+          ...prev,
           status: prev.items !== null ? 'success' : 'error',
         }));
       }
@@ -328,18 +332,18 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
   const selectedSportsRef = useRef(filter.selected);
   selectedSportsRef.current = filter.selected;
 
-  // Dynamic Home endpoints loader (banners, menu, live upcoming, live groups, summary)
+  // Dynamic Home endpoints loader (banners, menu, live upcoming, Open Games, summary)
   const loadDynamicHomeData = useCallback(
     (selectedSports: string[], correlationId: string, fresh: boolean) =>
       Promise.all([
         loadBanners(correlationId),
         loadMenu(correlationId),
         loadLiveUpcoming(correlationId, fresh),
-        loadLiveGroups(correlationId, fresh),
+        loadLivePublic(correlationId, fresh),
         loadSummary(selectedSports, correlationId),
         loadStats(correlationId),
       ]).then(() => undefined),
-    [loadBanners, loadMenu, loadLiveUpcoming, loadLiveGroups, loadSummary, loadStats],
+    [loadBanners, loadMenu, loadLiveUpcoming, loadLivePublic, loadSummary, loadStats],
   );
 
   // Bootstrap shared endpoints loader (sports, profile)
@@ -454,9 +458,7 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
       (displayedUpcoming ? displayedUpcoming.length : null)
     : summaryData?.upcoming_games_this_week ??
       (displayedUpcoming ? displayedUpcoming.length : null);
-  const groupsCount =
-    summaryData?.active_groups ??
-    (liveGroups.items ? liveGroups.fetched ?? liveGroups.items.length : null);
+  const publicCount = livePublic.total;
 
   const isUpcomingLoading =
     liveUpcoming.status === 'loading' && displayedUpcoming === null;
@@ -464,14 +466,9 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
   const upcomingError =
     liveUpcoming.status === 'error' && displayedUpcoming === null;
 
-  // Resolved list items: live endpoints preferred, cached fallback of same shape on failure
-  const displayedGroups = liveGroups.items;
-
-  const isGroupsLoading =
-    liveGroups.status === 'loading' && displayedGroups === null;
-
-  const groupsError =
-    liveGroups.status === 'error' && displayedGroups === null;
+  const displayedPublic = livePublic.items;
+  const isPublicLoading = livePublic.status === 'loading' && displayedPublic === null;
+  const publicError = livePublic.status === 'error' && displayedPublic === null;
 
   // Join straight from a Home card: the existing RSVP call, then refresh the list so the card
   // becomes a "Going" card (the order is by start time, so it does not move).
@@ -507,26 +504,24 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
     );
   }, [loadLiveUpcoming]);
 
-  const retryGroupsAction = useCallback(() => {
+  const retryPublic = useCallback(() => {
     withCorrelationId(correlationId =>
-      loadLiveGroups(correlationId),
+      loadLivePublic(correlationId),
     );
-  }, [loadLiveGroups]);
+  }, [loadLivePublic]);
 
   const openEvent = useCallback(
     (event: Event) => navigation.navigate('EventDetail', { eventId: event.id }),
     [navigation],
   );
 
-  const openAllGames = useCallback(() => {
-    navigation.navigate('Tournaments', {
-      screen: 'TournamentsList',
-      params: { scope: 'all', entryKey: Date.now(), segment: 'games' },
-    });
+  // priority-changes-nov30 AD-7: View all opens the full list of the panel's own definition.
+  const openAllUpcoming = useCallback(() => {
+    navigation.navigate('HomeGamesList', { kind: 'upcoming' });
   }, [navigation]);
 
-  const openAllGroups = useCallback(() => {
-    navigation.navigate('Groups', { screen: 'GroupsList' });
+  const openAllPublic = useCallback(() => {
+    navigation.navigate('HomeGamesList', { kind: 'public' });
   }, [navigation]);
 
   // Banner data: preferred from persisted/cached, fallback to resource data
@@ -588,12 +583,14 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
           </View>
         ) : null}
 
-        {/* Folder tabs: Upcoming games & My groups (the tiles are the tabs) */}
+        {/* Folder tabs: Upcoming games & Open Games (the tiles are the tabs) */}
         <HomeTabTiles
           selectedTab={selectedTab}
           onSelectTab={setSelectedTab}
           upcomingCount={upcomingCount}
-          groupsCount={groupsCount}
+          upcomingWindowDays={liveUpcoming.window_days}
+          publicCount={publicCount}
+          publicWindowDays={livePublic.window_days ?? liveUpcoming.window_days}
         />
 
         {/* Tab Content (cached per tab) */}
@@ -602,7 +599,7 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
             <SectionHeader
               title={t('mob.home.tab_upcoming')}
               hideTitle
-              onViewAll={openAllGames}
+              onViewAll={openAllUpcoming}
               variant="panel"
             />
 
@@ -618,8 +615,11 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
               </EmptyText>
             ) : (
               displayedUpcoming.map(event => {
+                // An unanswered invitation (AD-1) has no Join: the game page carries Accept and Decline.
                 const canJoin =
-                  event.current_user_rsvp_status === 'none' && !isOrganiserOf(event, user?.id);
+                  event.current_user_rsvp_status === 'none' &&
+                  !event.is_invited &&
+                  !isOrganiserOf(event, user?.id);
                 return (
                   <View key={event.id}>
                     <UnifiedGameCard
@@ -641,43 +641,35 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
             )}
           </View>
         ) : (
-          <View style={panelStyle('groups')} testID="your-groups-tab-content">
+          <View style={panelStyle('public')} testID="public-games-tab-content">
             <SectionHeader
-              title={t('mob.home.tab_groups')}
+              title={t('mob.home.tab_public')}
               hideTitle
-              onViewAll={openAllGroups}
+              onViewAll={openAllPublic}
               variant="panel"
             />
 
-            {groupsError ? (
-              <InlineError message={t('mob.dashboard.groups_error')} onRetry={retryGroupsAction} />
-            ) : isGroupsLoading || !displayedGroups ? (
-              <SkeletonRows count={3} />
-            ) : displayedGroups.length === 0 ? (
-              <EmptyText>{t('mob.home.groups_empty')}</EmptyText>
+            {publicError ? (
+              <InlineError message={t('mob.home.public_error')} onRetry={retryPublic} />
+            ) : isPublicLoading || !displayedPublic ? (
+              <SkeletonRows count={2} />
+            ) : displayedPublic.length === 0 ? (
+              <EmptyText>
+                {t('mob.home.public_empty', { days: livePublic.window_days ?? liveUpcoming.window_days })}
+              </EmptyText>
             ) : (
-              displayedGroups.map(group => (
-                <UnifiedGroupCard
-                  key={group.id}
-                  group={group}
+              displayedPublic.map(event => (
+                <UnifiedGameCard
+                  key={event.id}
+                  event={event}
+                  badge={getGameBadge(event, user?.id)}
                   perfScreen="HomeScreen"
-                  currentUserId={user?.id}
-                  onPress={() =>
-                    navigation.navigate('Groups', {
-                      screen: 'GroupDetail',
-                      params: { groupId: group.id },
-                      initial: false,
-                    })
-                  }
+                  onPress={() => openEvent(event)}
                 />
               ))
             )}
           </View>
-        )}
-
-        {/* Book a court (AD-T2): hidden when the admin list is empty. Create game stays on the centre + of the bottom bar. */}
-        <CourtBookingBlock providers={courtProviders} />
-      </ScrollView>
+        )}      </ScrollView>
 
       {/* Hamburger Drawer Menu */}
       <DrawerMenu

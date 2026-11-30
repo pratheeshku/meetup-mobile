@@ -40,7 +40,7 @@ export const HOME_SECTION_ROWS = 2;
  */
 export const HOME_UPCOMING_DEFAULT_ROWS = 4;
 
-export type GameBadge = 'Hosting' | 'Going' | 'Waitlisted' | 'Open' | 'Declined';
+export type GameBadge = 'Hosting' | 'Going' | 'Waitlisted' | 'Open' | 'Declined' | 'Invited';
 export type GamesScope = 'all' | 'mine' | 'open';
 
 /** `is_organiser` is a stub (always false) — also compare ids. */
@@ -102,16 +102,23 @@ export function isMyGame(event: Event, userId: string | undefined): boolean {
 export function isOpenGame(event: Event, userId: string | undefined): boolean {
   return (
     !event.my_declined &&
+    !event.is_invited &&
     (event.visibility === 'public' || event.visibility === 'group') &&
     !isOrganiserOf(event, userId) &&
     event.current_user_rsvp_status === 'none'
   );
 }
 
-/** One badge per row: Declined > Hosting > Going > Waitlisted > Open; `null` otherwise. */
+/**
+ * One badge per row: Declined > Invited > Hosting > Going > Waitlisted > Open; `null` otherwise. `Invited` is the
+ * server's `is_invited` on a Home Upcoming row (priority-changes-nov30 AD-1); the app never derives it.
+ */
 export function getGameBadge(event: Event, userId: string | undefined): GameBadge | null {
   if (event.my_declined) {
     return 'Declined';
+  }
+  if (event.is_invited) {
+    return 'Invited';
   }
   if (isOrganiserOf(event, userId)) {
     return 'Hosting';

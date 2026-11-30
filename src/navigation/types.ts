@@ -53,6 +53,13 @@ export type HomeStackParamList = {
   NotificationHistory: undefined;
   /** priority1-nov23 P1-03: the games and tournaments behind a Home stats count. */
   StatGames: { stat: 'played' | 'hosted' | 'won' };
+  /** priority-changes-nov30 AD-7: View all of the Home Upcoming games (`upcoming`) or Open Games (`public`) panel. */
+  HomeGamesList: { kind: 'upcoming' | 'public' };
+};
+
+/** priority-changes-nov30 AD-5: the Book court tab (the court booking cards, full page). */
+export type BookCourtStackParamList = {
+  BookCourtHome: undefined;
 };
 
 /**
@@ -142,6 +149,12 @@ export type ProfileStackParamList = {
  */
 export type AppTabParamList = {
   Home: NavigatorScreenParams<HomeStackParamList>;
+  /** priority-changes-nov30 AD-5: the second bottom-bar item. */
+  BookCourt: NavigatorScreenParams<BookCourtStackParamList>;
+  /**
+   * Groups keeps its route and screens but has no bottom-bar button since priority-changes-nov30 AD-5; it is reached
+   * from the Home stats strip, the menu, notifications and group links.
+   */
   Groups: NavigatorScreenParams<GroupsStackParamList>;
   Create: undefined;
   Tournaments: NavigatorScreenParams<TournamentsStackParamList>;

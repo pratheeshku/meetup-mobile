@@ -87,6 +87,9 @@ const BARE_TEXT_INPUT_FILES = [
   // priority1-nov23 P1-03: one search box at the top of a list (header of the FlatList); the keyboard never covers it.
   'src/screens/GroupsScreen.tsx',
   'src/screens/StatGamesScreen.tsx',
+  // priority-changes-nov30 AD-5 / AD-7: the same one search box at the top of a list (Book court, Home View all lists).
+  'src/screens/BookCourtScreen.tsx',
+  'src/screens/HomeGamesListScreen.tsx',
 ];
 
 const files = sourceFiles('src');

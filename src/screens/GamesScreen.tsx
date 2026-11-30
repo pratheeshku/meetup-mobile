@@ -13,6 +13,10 @@
  *   the same row, right-aligned (DES-MEETUP-ADDENDUM-game-view-redesign GV-1, AD-8).
  *   Rows reuse Home's `GameRow` and add one status badge.
  *
+ * Games list paging (DES-MEETUP-ADDENDUM-priority-changes-nov30 AD-8): the rows come a page at a time from
+ * `GET /events/paged`, which applies scope, view and sports on the server; the next page loads as the list nears its
+ * end, with a loading or Retry footer. Changing scope, view or sport starts again from the first page.
+ *
  * Each segment keeps its own state when you switch (both stay mounted once
  * visited, the hidden one is just not displayed) and loads, empties and
  * fails independently.
@@ -21,11 +25,11 @@
  * -> scope Open; My games tile -> scope All. They arrive as the `scope` +
  * `entryKey` route params and always land on the Games segment.
  */
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { getEvents } from '../api/events';
+import { getEventsPaged, type PagedEvents, type PagedEventsScope } from '../api/events';
 import { withCorrelationId } from '../api/correlationId';
 import { getProfile } from '../api/profile';
 import { getSports } from '../api/sports';
@@ -41,6 +45,8 @@ import SportChipsRow from '../components/home/SportChipsRow';
 import SegmentedSwitch from '../components/SegmentedSwitch';
 import TournamentsListContent from '../components/TournamentsListContent';
 import WipStrip from '../components/WipStrip';
+import PagedListFooter from '../components/paging/PagedListFooter';
+import { usePagedList } from '../hooks/usePagedList';
 import { useRefetchOnFocus } from '../hooks/useRefetchOnFocus';
 import { useResource } from '../hooks/useResource';
 import { useSportFilter } from '../hooks/useSportFilter';
@@ -48,12 +54,7 @@ import type { GamesScope, TournamentsStackParamList } from '../navigation/types'
 import { dash, dashRadius, dashSize } from '../theme/dashboardTheme';
 import { spacing, typography } from '../theme/tokens';
 import type { Event } from '../types/event';
-import {
-  filteredEmptyMessage,
-  getGameBadge,
-  selectGames,
-  selectMyGamesWithHistory,
-} from '../utils/gameLists';
+import { filteredEmptyMessage, getGameBadge } from '../utils/gameLists';
 import { useT } from '../labels/LabelsContext';
 import type { LabelKey } from '../labels/fallbackLabels';
 import { usePerfRender, usePerfScreen } from '../hooks/usePerfScreen';
@@ -61,6 +62,9 @@ import { usePerfRender, usePerfScreen } from '../hooks/usePerfScreen';
 type Props = NativeStackScreenProps<TournamentsStackParamList, 'TournamentsList'>;
 
 type Segment = 'games' | 'tournaments';
+
+/** Rows per page of the Games list (priority-changes-nov30 AD-8: 1-50, server default 20). */
+export const GAMES_PAGE_SIZE = 20;
 
 const SEGMENTS: ReadonlyArray<{ value: Segment; labelKey: LabelKey }> = [
   { value: 'games', labelKey: 'mob.games.segment_games' },
@@ -120,6 +124,9 @@ function ScopeChips({
   );
 }
 
+/** App scope chip -> `GET /events/paged` scope (priority-changes-nov30 AD-8). */
+const PAGED_SCOPE: Record<GamesScope, PagedEventsScope> = { mine: 'mine', open: 'public', all: 'all' };
+
 function GamesSegment({
   scope,
   onScopeChange,
@@ -139,90 +146,63 @@ function GamesSegment({
   const userId = user?.id;
 
   const [viewFilter, setViewFilter] = useState<'active' | 'all'>('active');
-  const withHistory = scope === 'mine' || viewFilter === 'all';
-  const events = useResource(
-    options =>
-      getEvents(
-        viewFilter === 'all'
-          ? { view: 'all', history: true }
-          : withHistory
-          ? { history: true }
-          : undefined,
-        options,
-      ),
-    'getEvents',
-  );
   const sports = useResource(options => getSports(options), 'getSports');
   const profile = useResource(options => getProfile(options), 'getProfile');
-  const { load: loadEvents } = events;
   const { load: loadSports } = sports;
   const { load: loadProfile } = profile;
-  const [isRefreshing, setIsRefreshing] = useState(false);
-
-  // `fresh` (focus / foreground) drops the rows held and shows the loading state until the
-  // server answers; pull-to-refresh keeps the rows loaded in this open (AC-10).
-  const loadAll = useCallback(
-    (fresh: boolean = false) =>
-      withCorrelationId(correlationId =>
-        Promise.all([
-          loadEvents(correlationId, { fresh }),
-          loadSports(correlationId),
-          loadProfile(correlationId),
-        ]).then(() => undefined),
-      ),
-    [loadEvents, loadSports, loadProfile],
-  );
-
-  useEffect(() => {
-    if (openTick > 0) {
-      loadAll(true);
-    }
-  }, [loadAll, openTick]);
-
-  // Switching to or from My games or view filter changes the request; reload (not on first mount).
-  const lastWithHistory = useRef(withHistory);
-  useEffect(() => {
-    if (lastWithHistory.current === withHistory) {
-      return;
-    }
-    lastWithHistory.current = withHistory;
-    withCorrelationId(correlationId => loadEvents(correlationId, { fresh: true }));
-  }, [withHistory, loadEvents]);
-
-  const lastViewFilter = useRef(viewFilter);
-  useEffect(() => {
-    if (lastViewFilter.current === viewFilter) {
-      return;
-    }
-    lastViewFilter.current = viewFilter;
-    withCorrelationId(correlationId => loadEvents(correlationId, { fresh: true }));
-  }, [viewFilter, loadEvents]);
-
-  useEffect(() => {
-    onListLoadingChange(events.status === 'loading');
-  }, [events.status, onListLoadingChange]);
-
-  const onRefresh = useCallback(async () => {
-    setIsRefreshing(true);
-    try {
-      await loadAll(false);
-    } finally {
-      setIsRefreshing(false);
-    }
-  }, [loadAll]);
 
   const filter = useSportFilter(sports, profile.data?.skill_levels, profile.status !== 'loading');
+  const selectedSports = filter.selected;
+  const sportsKey = selectedSports.slice().sort().join(',');
 
-  const games = useMemo(() => {
-    const feed = events.data?.items;
-    if (!feed) {
-      return undefined;
+  // priority-changes-nov30 AD-8: the server applies scope, view and sports, one page at a time; the app shows the
+  // rows as they come and never filters them again.
+  const fetchPage = useCallback(
+    (cursor: string | null, correlationId: string) =>
+      getEventsPaged(
+        {
+          scope: PAGED_SCOPE[scope],
+          view: viewFilter,
+          sports: sportsKey ? sportsKey.split(',') : [],
+          limit: GAMES_PAGE_SIZE,
+          cursor,
+        },
+        { correlationId },
+      ),
+    [scope, viewFilter, sportsKey],
+  );
+  const list = usePagedList<Event, PagedEvents>(fetchPage);
+  const { reload, refresh, loadMore } = list;
+
+  // Focus / foreground (AC-10): refetch sports and profile, and start the list again from the first page.
+  useEffect(() => {
+    if (openTick > 0) {
+      withCorrelationId(correlationId =>
+        Promise.all([loadSports(correlationId), loadProfile(correlationId)]).then(() => undefined),
+      );
     }
-    const options = { userId, sportKeys: filter.selected, now: Date.now() };
-    return scope === 'mine'
-      ? selectMyGamesWithHistory(feed, options)
-      : selectGames(feed, scope, options, viewFilter);
-  }, [events.data, scope, userId, filter.selected, viewFilter]);
+  }, [openTick, loadSports, loadProfile]);
+
+  // A new scope, view or sport selection (or an open) starts again from the first page.
+  useEffect(() => {
+    if (openTick > 0) {
+      reload(true);
+    }
+  }, [openTick, fetchPage, reload]);
+
+  const listLoading = list.items === null && !list.error;
+  useEffect(() => {
+    onListLoadingChange(listLoading);
+  }, [listLoading, onListLoadingChange]);
+
+  const onRefresh = useCallback(async () => {
+    await Promise.all([
+      refresh(),
+      withCorrelationId(correlationId =>
+        Promise.all([loadSports(correlationId), loadProfile(correlationId)]).then(() => undefined),
+      ),
+    ]);
+  }, [refresh, loadSports, loadProfile]);
 
   const emptyCopy =
     filter.selected.length > 0
@@ -230,17 +210,17 @@ function GamesSegment({
       : t(SCOPE_EMPTY[scope]);
 
   const retry = useCallback(() => {
-    withCorrelationId(correlationId => loadEvents(correlationId, { fresh: true }));
-  }, [loadEvents]);
+    reload(true);
+  }, [reload]);
 
   let body: React.JSX.Element;
-  if (events.status === 'error') {
+  if (list.error) {
     body = (
       <View style={styles.pad}>
         <InlineError message={t(COPY.gamesError)} onRetry={retry} />
       </View>
     );
-  } else if (!games) {
+  } else if (!list.items) {
     body = (
       <View style={styles.pad}>
         <SkeletonRows count={3} testID="games-skeleton" />
@@ -250,18 +230,27 @@ function GamesSegment({
     body = (
       <FlatList
         testID="games-list"
-        data={games}
+        data={list.items}
         keyExtractor={event => event.id}
         contentContainerStyle={styles.listContent}
         refreshControl={
           <RefreshControl
-            refreshing={isRefreshing}
+            refreshing={list.refreshing}
             onRefresh={onRefresh}
             colors={[dash.brand]}
             progressBackgroundColor={dash.card}
           />
         }
+        onEndReached={() => {
+          if (!list.moreError) {
+            loadMore();
+          }
+        }}
+        onEndReachedThreshold={0.5}
         ListEmptyComponent={<EmptyText>{emptyCopy}</EmptyText>}
+        ListFooterComponent={
+          <PagedListFooter loadingMore={list.loadingMore} moreError={list.moreError} onRetry={loadMore} />
+        }
         renderItem={({ item }) => (
           <UnifiedGameCard
             event={item}

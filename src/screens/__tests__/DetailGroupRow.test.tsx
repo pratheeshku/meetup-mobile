@@ -5,7 +5,7 @@
 import React from 'react';
 
 import { apiClient } from '../../api/client';
-import { act, renderAsync, texts } from '../../test-utils/render';
+import { act, onScreenTexts, renderAsync, texts } from '../../test-utils/render';
 import type { Instance } from '../../test-utils/render';
 import { mountTournament } from '../../test-utils/tournamentDetailHarness';
 import { __resetSportDisplayNamesCacheForTests } from '../../utils/labels';
@@ -44,7 +44,7 @@ describe('Game detail', () => {
   it('group game: the Invite type row counts the group and the Invited sheet names it', async () => {
     const root = await mountGame({ visibility: 'group', group_name: 'Sunday Footballers' });
     expect(texts(root)).toContain('Groups (1)');
-    expect(texts(root)).not.toContain('Sunday Footballers');
+    expect(onScreenTexts(root)).not.toContain('Sunday Footballers');
     await openRow(root);
     expect(texts(root)).toContain('Sunday Footballers');
   });
@@ -52,12 +52,12 @@ describe('Game detail', () => {
   it.each([['public'], ['invite_only']])('%s game: no group count, even if a name came back', async visibility => {
     const root = await mountGame({ visibility, group_name: 'Sunday Footballers' });
     expect(texts(root)).not.toContain('Groups (1)');
-    expect(texts(root)).not.toContain('Sunday Footballers');
+    expect(onScreenTexts(root)).not.toContain('Sunday Footballers');
   });
 
   it('a public game reads "Public" and the row is not tappable', async () => {
     const root = await mountGame({ visibility: 'public' });
-    expect(texts(root)).toEqual(expect.arrayContaining(['Invite type', 'Public']));
+    expect(texts(root)).toEqual(expect.arrayContaining(['Invite type', 'Open']));
     expect(root.findAll(n => n.props.testID === 'invite-type-row' && typeof n.props.onPress === 'function')).toHaveLength(0);
   });
 
@@ -78,7 +78,7 @@ describe('Tournament detail', () => {
   it.each([['public'], ['invite']])('%s tournament: no group count', async visibility => {
     const root = await mountTournament({ visibility, group_name: 'Sunday Footballers' });
     expect(texts(root)).not.toContain('Groups (1)');
-    expect(texts(root)).not.toContain('Sunday Footballers');
+    expect(onScreenTexts(root)).not.toContain('Sunday Footballers');
   });
 
   it('group tournament without a name renders no empty row', async () => {

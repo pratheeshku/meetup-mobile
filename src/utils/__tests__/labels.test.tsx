@@ -92,7 +92,7 @@ describe('getEventVisibilityLabel', () => {
   };
 
   it('formats public visibility with stripped emoji label', () => {
-    expect(getEventVisibilityLabel('public', {})).toBe('Public');
+    expect(getEventVisibilityLabel('public', {})).toBe('Open');
     expect(getEventVisibilityLabel('public', customLabels)).toBe('Everyone');
   });
 
@@ -107,7 +107,7 @@ describe('getEventVisibilityLabel', () => {
   });
 
   it('defaults to public with stripped emoji for undefined or unknown values', () => {
-    expect(getEventVisibilityLabel(undefined, {})).toBe('Public');
-    expect(getEventVisibilityLabel('unknown' as any, {})).toBe('Public');
+    expect(getEventVisibilityLabel(undefined, {})).toBe('Open');
+    expect(getEventVisibilityLabel('unknown' as any, {})).toBe('Open');
   });
 });

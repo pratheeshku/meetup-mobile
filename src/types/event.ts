@@ -118,6 +118,11 @@ export interface Event {
   /** DES-MEETUP-ADDENDUM-decline-response AD-4: true when caller has a current decline row */
   my_declined?: boolean;
   /**
+   * priority-changes-nov30 AD-1: true on a Home Upcoming row the caller holds a pending invitation to (Invited chip, no Join).
+   * Absent everywhere else.
+   */
+  is_invited?: boolean;
+  /**
    * teams-payments AD-8: the game fee per player in whole cents and its currency; both null while the game fee switch is off and for a free game
    * (a stored fee is ignored while the switch is off). A separate field from `estimated_cost_cents`.
    */

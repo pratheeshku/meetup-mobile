@@ -824,7 +824,7 @@ describe('Game view layout (game-view-redesign: banner, details card, Remarks, P
     it('a public game shows the Invite type row as "Public", then Remarks, Players and the action, in that order', async () => {
       const root = await mount(rawEvent({ visibility: 'public', skill_level_requirement: 'beginner' }));
       expect(has(root, 'Invite type')).toBe(true);
-      expect(has(root, 'Public')).toBe(true);
+      expect(has(root, 'Open')).toBe(true);
       expect(has(root, 'Event Details')).toBe(false);
       expect(has(root, 'Visibility')).toBe(false);
       expect(has(root, 'Waitlist')).toBe(false);

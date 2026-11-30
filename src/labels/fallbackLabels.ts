@@ -50,11 +50,11 @@ const BASE_LABELS = {
   mob_my_sports_title: 'My sports',
   mob_add_sport: 'Add sport',
 
-  'event_visibility.public': 'Public',
+  'event_visibility.public': 'Open',
   'event_visibility.invite_only': 'Invite Only',
   'event_visibility.group': 'Group',
 
-  'tournament_visibility.public': 'Public',
+  'tournament_visibility.public': 'Open',
   'tournament_visibility.invite': 'Invite',
   'tournament_visibility.group': 'Group',
 

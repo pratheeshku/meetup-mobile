@@ -388,6 +388,7 @@ const GAME_BADGE_LABEL_KEY: Record<GameBadge, LabelKey> = {
   Waitlisted: 'mob.game_badge.waitlisted',
   Open: 'mob.game_badge.open',
   Declined: 'mob.respond.declined',
+  Invited: 'mob.game_badge.invited',
 };
 
 export function GameStatusBadge({ badge }: { badge: GameBadge }): React.JSX.Element {

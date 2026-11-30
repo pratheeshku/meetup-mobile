@@ -1,0 +1,110 @@
+/**
+ * View all of the Home Upcoming games and Open Games panels (DES-MEETUP-ADDENDUM-priority-changes-nov30 AD-6, AD-7,
+ * AD-8, AD-12): the Games list card, a server search (300 ms pause), paging with a footer, and empty and error states.
+ * The REAL screen, hook and cards are rendered; only the API and auth boundaries are mocked.
+ */
+import React from 'react';
+
+import { getHomeGamesPage } from '../../api/home';
+import { makeEvent } from '../../test-utils/makeEvent';
+import { act, renderAsync, texts } from '../../test-utils/render';
+import type { Instance } from '../../test-utils/render';
+import HomeGamesListScreen from '../HomeGamesListScreen';
+
+jest.mock('../../api/home', () => ({ getHomeGamesPage: jest.fn() }));
+jest.mock('../../auth/AuthContext', () => ({ useAuth: () => ({ user: { id: 'me' } }) }));
+
+const mockPage = getHomeGamesPage as jest.Mock;
+const navigate = jest.fn();
+const setOptions = jest.fn();
+const soon = (hours: number): string => new Date(Date.now() + hours * 3_600_000).toISOString();
+const game = (id: string, extra: Record<string, unknown> = {}) =>
+  makeEvent({ id, title: `Game ${id}`, visibility: 'public', starts_at: soon(5), ...extra });
+const pageOf = (ids: string[], next: string | null = null, total = ids.length) => ({
+  items: ids.map(id => game(id)),
+  total,
+  window_days: 30,
+  next_cursor: next,
+});
+
+function mount(kind: 'upcoming' | 'public'): Promise<Instance> {
+  const props = {
+    navigation: { navigate, setOptions },
+    route: { key: 'k', name: 'HomeGamesList', params: { kind } },
+  } as unknown as React.ComponentProps<typeof HomeGamesListScreen>;
+  return renderAsync(<HomeGamesListScreen {...props} />);
+}
+const list = (root: Instance): Instance =>
+  root.find(node => node.props.testID === 'home-games-list' && typeof node.type !== 'string');
+const titles = (root: Instance): string[] => texts(list(root)).filter(text => text.startsWith('Game '));
+const searchBox = (root: Instance): Instance =>
+  root.find(node => node.props.testID === 'home-games-search' && typeof node.props.onChangeText === 'function');
+
+beforeEach(() => {
+  jest.useRealTimers();
+  navigate.mockReset();
+  setOptions.mockReset();
+  mockPage.mockReset().mockResolvedValue(pageOf(['a', 'b']));
+});
+
+it('titles the Open Games list "Open Games" and reads its first page from GET /home/public', async () => {
+  const root = await mount('public');
+  expect(setOptions).toHaveBeenCalledWith({ title: 'Open Games' });
+  expect(mockPage).toHaveBeenCalledWith('public', { q: '', limit: 20, cursor: null }, expect.anything());
+  expect(titles(root)).toEqual(['Game a', 'Game b']);
+});
+
+it('titles the Upcoming list and shows an unanswered invitation with the Invited chip and no Join', async () => {
+  mockPage.mockResolvedValue({ ...pageOf([]), items: [game('inv', { is_invited: true })] });
+  const root = await mount('upcoming');
+  expect(setOptions).toHaveBeenCalledWith({ title: 'Upcoming games' });
+  expect(texts(list(root))).toEqual(expect.arrayContaining(['Game inv', 'Invited']));
+  expect(root.findAll(node => node.props.testID === 'card-join-button')).toHaveLength(0);
+});
+
+it('a row opens the game page', async () => {
+  const root = await mount('public');
+  const row = root.findAll(
+    node => node.props.accessibilityRole === 'button' && String(node.props.accessibilityLabel).startsWith('Game a'),
+  )[0];
+  await act(async () => row.props.onPress());
+  expect(navigate).toHaveBeenCalledWith('EventDetail', { eventId: 'a' });
+});
+
+it('loads the next page with the cursor near the end and appends it; no request after the last page', async () => {
+  mockPage.mockReset().mockResolvedValueOnce(pageOf(['a', 'b'], 'c1', 3)).mockResolvedValueOnce(pageOf(['c']));
+  const root = await mount('upcoming');
+  await act(async () => list(root).props.onEndReached());
+  expect(mockPage).toHaveBeenLastCalledWith('upcoming', { q: '', limit: 20, cursor: 'c1' }, expect.anything());
+  expect(titles(root)).toEqual(['Game a', 'Game b', 'Game c']);
+  await act(async () => list(root).props.onEndReached());
+  expect(mockPage).toHaveBeenCalledTimes(2);
+});
+
+it('searches on the server after a pause and starts again from the first page; no match has its own empty text', async () => {
+  jest.useFakeTimers();
+  const root = await mount('public');
+  mockPage.mockResolvedValue(pageOf([]));
+  await act(async () => searchBox(root).props.onChangeText('zzz'));
+  expect(mockPage).toHaveBeenCalledTimes(1); // nothing until the pause
+  await act(async () => {
+    jest.advanceTimersByTime(300);
+  });
+  jest.useRealTimers();
+  await act(async () => {});
+  expect(mockPage).toHaveBeenLastCalledWith('public', { q: 'zzz', limit: 20, cursor: null }, expect.anything());
+  expect(texts(root)).toContain('No games match "zzz"');
+  expect(searchBox(root).props.maxLength).toBe(100);
+});
+
+it('shows the window empty text, and the error with Retry when the first page fails', async () => {
+  mockPage.mockResolvedValue(pageOf([]));
+  expect(texts(await mount('public'))).toContain('No open games in the next 30 days');
+  mockPage.mockReset().mockRejectedValueOnce(new Error('500')).mockResolvedValue(pageOf(['a']));
+  const failed = await mount('upcoming');
+  expect(texts(failed)).toContain('Could not load games.');
+  const retry = failed.findAll(n => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === 'Retry')[0]
+    ?? failed.findAll(n => typeof n.props.onPress === 'function' && texts(n).includes('Retry'))[0];
+  await act(async () => retry.props.onPress());
+  expect(titles(failed)).toEqual(['Game a']);
+});

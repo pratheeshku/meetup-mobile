@@ -89,7 +89,7 @@ describe('Invite type line', () => {
   it('a public tournament reads Public and is not tappable', () => {
     const root = card({ visibility: 'public' });
     const line = byId(root, 'list-invite-type')[0];
-    expect(texts(line)).toEqual(['Public']);
+    expect(texts(line)).toEqual(['Open']);
     expect(root.findAll(n => n.props.testID === 'list-invite-type' && typeof n.props.onPress === 'function')).toHaveLength(0);
   });
 
