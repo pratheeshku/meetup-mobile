@@ -526,7 +526,7 @@ describe('sport chips (AD-9)', () => {
     const unfilteredTiles = tileTexts();
     await tap(root, 'Basketball');
     expect(tileTexts()).toEqual(unfilteredTiles);
-    expect(unfilteredTiles).toEqual(['3', 'Upcoming games', 'This week', '3', 'Open Games', 'Next 30 days']);
+    expect(unfilteredTiles).toEqual(['3', 'Upcoming games', 'Next 7 days', '3', 'Open Games', 'Next 30 days']);
     await tapTab(root, 'tab-tile-public');
     expect(rowTitles(root, GROUPS_PANEL)).toEqual(expect.arrayContaining(['Open g1', 'Open g2']));
   });

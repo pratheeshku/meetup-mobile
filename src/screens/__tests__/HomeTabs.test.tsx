@@ -134,7 +134,7 @@ describe('folder tabs', () => {
   it('keeps each tab\'s title, count and subtitle', async () => {
     const root = await mount();
     const upcoming = texts(tab(root, 'tab-tile-upcoming'));
-    expect(upcoming).toEqual(expect.arrayContaining(['Upcoming games', 'This week']));
+    expect(upcoming).toEqual(expect.arrayContaining(['Upcoming games', 'Next 7 days']));
     const open = texts(tab(root, 'tab-tile-public'));
     expect(open).toEqual(expect.arrayContaining(['Open Games', 'Next 30 days', '1']));
   });

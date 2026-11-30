@@ -29,6 +29,8 @@ interface HomeTabTilesProps {
   selectedTab: HomeTab;
   onSelectTab: (tab: HomeTab) => void;
   upcomingCount: number | null;
+  /** The server's Upcoming window, for the Upcoming subtitle. */
+  upcomingWindowDays: number;
   /** `GET /home/public` total. */
   publicCount: number | null;
   /** The server's window, for the Open Games subtitle. */
@@ -76,6 +78,7 @@ export default function HomeTabTiles({
   selectedTab,
   onSelectTab,
   upcomingCount,
+  upcomingWindowDays,
   publicCount,
   publicWindowDays,
 }: HomeTabTilesProps): React.JSX.Element {
@@ -91,7 +94,7 @@ export default function HomeTabTiles({
         iconBg={colors.primaryLight}
         count={upcomingCount}
         title={t('mob.home.tab_upcoming')}
-        subtitle={t('mob.home.tile_upcoming_sub')}
+        subtitle={t('mob.home.tile_upcoming_sub', { days: upcomingWindowDays })}
       />
       <Tab
         testID="tab-tile-public"

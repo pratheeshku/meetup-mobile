@@ -685,7 +685,8 @@ export const DEFAULT_LABELS = {
   'mob.home.greeting_line': 'Ready to play, {name}!',
   'mob.home.tab_upcoming': 'Upcoming games',
   'mob.home.tab_groups': 'My groups',
-  'mob.home.tile_upcoming_sub': 'This week',
+  // priority-changes-nov30 v1.2: the Upcoming window is the server's (30 days by default), as on the Open Games tile.
+  'mob.home.tile_upcoming_sub': 'Next {days} days',
   'mob.home.tile_groups_sub': 'Active groups',
   'mob.home.upcoming_empty': 'No upcoming games yet. Join one or create your own.',
   'mob.home.groups_empty': 'You haven\'t joined any groups yet.',

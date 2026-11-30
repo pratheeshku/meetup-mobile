@@ -588,6 +588,7 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
           selectedTab={selectedTab}
           onSelectTab={setSelectedTab}
           upcomingCount={upcomingCount}
+          upcomingWindowDays={liveUpcoming.window_days}
           publicCount={publicCount}
           publicWindowDays={livePublic.window_days ?? liveUpcoming.window_days}
         />
