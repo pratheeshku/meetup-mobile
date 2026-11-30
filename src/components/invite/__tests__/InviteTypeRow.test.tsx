@@ -69,7 +69,7 @@ describe('T3 invite type row', () => {
 
   it('a public game reads "Public" and the row is not tappable', () => {
     const root = mount({ isPublic: true, groups: [], responses: null });
-    expect(texts(root)).toEqual(expect.arrayContaining(['Invite type', 'Public']));
+    expect(texts(root)).toEqual(expect.arrayContaining(['Invite type', 'Open']));
     expect(row(root).length).toBeGreaterThan(0);
     expect(root.findAll(n => n.props.testID === 'invite-type-row' && typeof n.props.onPress === 'function')).toHaveLength(0);
   });

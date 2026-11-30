@@ -67,7 +67,7 @@ describe('ResponsesSection', () => {
     // Tags
     expect(content).toContain('Waitlisted');
     expect(content).toContain('Invited');
-    expect(content).toContain('Public');
+    expect(content).toContain('Open');
     expect(content).toContain('Joined');
   });
 

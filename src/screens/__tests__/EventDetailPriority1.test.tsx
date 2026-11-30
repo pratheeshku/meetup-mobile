@@ -2,7 +2,8 @@
  * DES-MEETUP-ADDENDUM-priority1-nov23 on the game page:
  * - P1-04/P1-05: Decline on a joined game records the decline (POST /decline, not a plain withdraw), and a declined
  *   player's button reads Accept on every game;
- * - P1-06: Share status captures the page and opens the share sheet;
+ * - P1-06 (amended by priority-changes-nov30 AD-4): Share status captures the Status picture (name and schedule over
+ *   the Invited content) and opens the share sheet with the image and the game link;
  * - P1-07: Add to calendar opens the calendar entry (iOS: the .ics preview).
  */
 import React from 'react';
@@ -86,11 +87,19 @@ describe('P1-04 / P1-05: decline on a joined game', () => {
 });
 
 describe('P1-06: share status', () => {
-  it('captures the whole page and opens the share sheet with the image', async () => {
+  it('captures the Status picture (not the page) and opens the share sheet with the image', async () => {
     const root = await mount();
+    const picture = root.findByProps({ testID: 'status-share-picture' });
+    expect(texts(picture)).toEqual(expect.arrayContaining(['Friday doubles']));
+    expect(texts(picture).length).toBeGreaterThan(1); // the schedule line under the name
     await press(root, 'Share a screenshot of who accepted, declined and is pending');
-    expect(viewShot.captureRef).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ snapshotContentContainer: true, result: 'tmpfile' }));
-    expect(share.open).toHaveBeenCalledWith(expect.objectContaining({ url: 'file:///tmp/status.png', type: 'image/png' }));
+    const [target, options] = viewShot.captureRef.mock.calls[viewShot.captureRef.mock.calls.length - 1];
+    expect(options).toEqual(expect.objectContaining({ result: 'tmpfile' }));
+    expect(options).not.toHaveProperty('snapshotContentContainer');
+    expect(target.current).toBeTruthy();
+    expect(share.open).toHaveBeenCalledWith(
+      expect.objectContaining({ url: 'file:///tmp/status.png', type: 'image/png', message: expect.stringContaining('Friday doubles') }),
+    );
   });
 
   it('shows the error text when the capture fails, and nothing when the person cancels', async () => {

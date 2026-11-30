@@ -1,10 +1,14 @@
 /**
- * Share the game or tournament status as a screenshot (DES-MEETUP-ADDENDUM-priority1-nov23 P1-06).
+ * Share the game or tournament status (DES-MEETUP-ADDENDUM-priority1-nov23 P1-06, amended by
+ * DES-MEETUP-ADDENDUM-priority-changes-nov30 AD-4).
  *
- * Captures the detail page (react-native-view-shot). When the target is a ScrollView, pass `{ scrollView: true }`
- * so the whole scrolled length is captured (`snapshotContentContainer`); a plain View target is captured as laid
- * out (iOS fails a full-scroll capture on a non-ScrollView). The picture holds what this viewer sees: the Accepted, Declined and Pending lists the server sent them. Then:
- * - Android: straight to WhatsApp (or WhatsApp Business) when installed, else the system share sheet;
+ * Captures the Share status picture (`components/invite/StatusSharePicture`: name and schedule on top of the Invited
+ * sheet's content for this viewer, full length; a plain View, never a ScrollView) with react-native-view-shot. The
+ * message is the item's link from the existing share-link builder (`links/shareLinks`, `link_base_url` and
+ * `app_links_enabled` from `GET /config/client`) in the label `mob.share_status.message_link`
+ * ("{title}: tap to respond {link}"). No base link: the title alone. Then:
+ * - Android: straight to WhatsApp (or WhatsApp Business) when installed, image and text together, else the system
+ *   share sheet;
  * - iOS: the system share sheet, where WhatsApp is one of the targets.
  * A person who closes the sheet is not an error. The temporary file is left to the OS cache cleanup.
  * Nothing is logged except that a share failed.
@@ -15,7 +19,11 @@ import { Platform } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import Share from 'react-native-share';
 
+import { getClientConfig } from '../api/config';
+import { useAuth } from '../auth/AuthContext';
 import { useT } from '../labels/LabelsContext';
+import { countLinkGenerated } from '../links/linkCounters';
+import { buildShareLink, type ShareTarget } from '../links/shareLinks';
 
 type Capturable = Parameters<typeof captureRef>[0];
 
@@ -49,37 +57,57 @@ async function installedWhatsApp(): Promise<string | null> {
   return null;
 }
 
-export interface StatusShareOptions {
-  /** True only when `target` is a ScrollView: capture its full content, not just the visible part. */
-  scrollView?: boolean;
+/** The signed-in user's id for the link's `ref`; blank without an auth provider. */
+function useSharerId(): string {
+  try {
+    // Called unconditionally on every render; the try only absorbs the missing-provider throw.
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const { user } = useAuth();
+    return user?.id ?? '';
+  } catch {
+    return '';
+  }
 }
 
-export function useStatusShare(
-  target: RefObject<unknown>,
-  title: string,
-  options: StatusShareOptions = {},
-): StatusShare {
-  const scrollView = options.scrollView === true;
+export function useStatusShare(target: RefObject<unknown>, title: string, linkTarget: ShareTarget | null): StatusShare {
   const t = useT();
+  const userId = useSharerId();
   const [sharing, setSharing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const linkKind = linkTarget?.kind ?? null;
+  const linkId = linkTarget ? (linkTarget.kind === 'game' ? linkTarget.eventId : linkTarget.tournamentId) : null;
 
   const share = useCallback(async () => {
     setError(null);
     setSharing(true);
     try {
-      const uri = await captureRef(target as Capturable, {
-        format: 'png',
-        result: 'tmpfile',
-        ...(scrollView ? { snapshotContentContainer: true } : {}),
-      });
+      let config: Awaited<ReturnType<typeof getClientConfig>> | null = null;
+      try {
+        config = await getClientConfig();
+      } catch {
+        config = null;
+      }
+      const built =
+        linkKind && linkId
+          ? buildShareLink(
+              config,
+              linkKind === 'game' ? { kind: 'game', eventId: linkId } : { kind: 'tournament', tournamentId: linkId },
+              userId,
+            )
+          : null;
+      const uri = await captureRef(target as Capturable, { format: 'png', result: 'tmpfile' });
       const url = uri.startsWith('file://') ? uri : `file://${uri}`;
-      const message = t('mob.share_status.message', { title });
+      const message = built
+        ? t('mob.share_status.message_link', { title, link: built.url }).trim()
+        : title;
       const social = Platform.OS === 'android' ? await installedWhatsApp() : null;
       if (social) {
         await Share.shareSingle({ social: social as never, url, type: 'image/png', message });
       } else {
         await Share.open({ url, type: 'image/png', message, title, failOnCancel: false });
+      }
+      if (built && linkKind) {
+        countLinkGenerated(linkKind, built.form);
       }
     } catch (e) {
       if (!isDismissal(e)) {
@@ -89,7 +117,7 @@ export function useStatusShare(
     } finally {
       setSharing(false);
     }
-  }, [target, title, t, scrollView]);
+  }, [target, title, t, linkKind, linkId, userId]);
 
   return { sharing, error, share };
 }

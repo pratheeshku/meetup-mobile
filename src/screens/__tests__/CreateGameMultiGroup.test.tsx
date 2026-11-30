@@ -124,7 +124,7 @@ describe('payload and summary', () => {
 
   it('omits group_ids for a public game', async () => {
     const root = await toGroupStep(many(2));
-    await press(root.findAll(n => typeof n.props.onPress === 'function' && texts(n).some(x => x.startsWith('Public')))[0]);
+    await press(root.findAll(n => typeof n.props.onPress === 'function' && texts(n).some(x => x.startsWith('Open')))[0]);
     const payload = await createGame(root);
     expect(payload.visibility).toBe('public');
     expect(payload).not.toHaveProperty('group_ids');

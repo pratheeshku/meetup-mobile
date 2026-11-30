@@ -35,6 +35,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useStatusShare } from '../hooks/useStatusShare';
+import StatusSharePicture from '../components/invite/StatusSharePicture';
+import { invitedPeople } from '../utils/responseGroups';
+import { formatDateRange } from '../utils/tournamentExperience';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { useAuth } from '../auth/AuthContext';
@@ -689,9 +692,10 @@ export default function TournamentDetailScreen({ navigation, route }: Props): Re
     }
   };
 
-  // priority1-nov23 P1-06: the page as this viewer sees it, shared to WhatsApp from the Participants tab.
+  // priority1-nov23 P1-06, amended by priority-changes-nov30 AD-4: the Status picture (name and dates over the Invited
+  // content for this viewer) with the tournament link, shared to WhatsApp from the Participants tab.
   const shareTargetRef = useRef<View>(null);
-  const statusShare = useStatusShare(shareTargetRef, tournament?.name ?? '');
+  const statusShare = useStatusShare(shareTargetRef, tournament?.name ?? '', { kind: 'tournament', tournamentId });
 
   if (isLoading) {
     return <LoadingView />;
@@ -820,6 +824,7 @@ export default function TournamentDetailScreen({ navigation, route }: Props): Re
       ? { label: t('mob.respond.decline'), loading: isWithdrawing, onPress: handleDecline }
       : null;
     return (
+      <>
       <TournamentDetailV2
         tournament={tournament}
         scoring={scoring}
@@ -865,7 +870,6 @@ export default function TournamentDetailScreen({ navigation, route }: Props): Re
             onSent={() => loadAll(true)}
           />
         }
-        captureRef={shareTargetRef}
         responses={
           responses ? (
             <View style={styles.block}>
@@ -899,6 +903,21 @@ export default function TournamentDetailScreen({ navigation, route }: Props): Re
         }
         onChanged={() => loadAll(true)}
       />
+      {responses ? (
+        <StatusSharePicture
+          ref={shareTargetRef}
+          title={tournament.name}
+          schedule={formatDateRange(tournament.starts_at, tournament.ends_at)}
+          groups={
+            tournament.visibility === 'group' && tournament.group_name
+              ? [{ key: 'group', name: tournament.group_name }]
+              : []
+          }
+          people={invitedPeople(responses, tournament.organiser_id)}
+          invitations={canReadResponses ? invitations : null}
+        />
+      ) : null}
+      </>
     );
   }
 

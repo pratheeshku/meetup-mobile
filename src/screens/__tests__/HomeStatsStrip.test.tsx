@@ -34,6 +34,7 @@ jest.mock('../../api/home', () => ({
   getHomeBanners: jest.fn().mockRejectedValue(new Error('offline')),
   getHomeMenu: jest.fn().mockResolvedValue(null),
   getHomeSummary: jest.fn().mockRejectedValue(new Error('offline')),
+  getPublicGames: jest.fn().mockResolvedValue({ items: [], total: 0, window_days: 30 }),
 }));
 jest.mock('../../hooks/useUnreadCount', () => ({
   refreshUnreadCount: jest.fn(),
@@ -221,10 +222,10 @@ describe('Home stats strip taps (priority1-nov23 P1-03)', () => {
     expect(navigate).toHaveBeenLastCalledWith('Groups', { screen: 'GroupsList' });
   });
 
-  it('reads up to 100 of the user\'s groups for the random 4 (P1-02)', async () => {
+  it('no longer reads the user\'s groups for Home: the random groups panel is retired (priority-changes-nov30 AD-6)', async () => {
     const { getGroups } = jest.requireMock('../../api/groups') as { getGroups: jest.Mock };
     getGroups.mockClear();
     await mount();
-    expect(getGroups).toHaveBeenCalledWith({ mine: true, limit: 100 }, expect.anything());
+    expect(getGroups).not.toHaveBeenCalled();
   });
 });

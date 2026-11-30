@@ -31,6 +31,7 @@ const BADGE_LABEL_KEY: Record<GameBadge, LabelKey> = {
   Waitlisted: 'mob.game_badge.waitlisted',
   Open: 'mob.game_badge.open',
   Declined: 'mob.respond.declined',
+  Invited: 'mob.game_badge.invited',
 };
 
 export default function GameRow({ event, onPress, badge }: GameRowProps): React.JSX.Element {

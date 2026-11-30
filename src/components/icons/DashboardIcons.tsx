@@ -172,6 +172,22 @@ export function GamesIcon({ size }: IconProps): React.JSX.Element {
   );
 }
 
+/**
+ * Book court tab icon (DES-MEETUP-ADDENDUM-priority-changes-nov30 AD-5). No board (D-1): a court seen from above with
+ * its net and a ball, drawn on the same 48 grid with colours already used by this set.
+ */
+export function CourtIcon({ size }: IconProps): React.JSX.Element {
+  return (
+    <Frame size={size}>
+      <Rect x={6} y={8} width={36} height={32} rx={4} fill="#4ADE80" />
+      <Rect x={10} y={12} width={28} height={24} rx={1} stroke="#FFFFFF" strokeWidth={2} fill="none" />
+      <Path d="M24 12v24" stroke="#FFFFFF" strokeWidth={2} />
+      <Path d="M4 24h40" stroke="#334155" strokeWidth={3} strokeLinecap="round" />
+      <Circle cx={33} cy={17} r={3.5} fill="#F59E0B" />
+    </Frame>
+  );
+}
+
 export function ProfileIcon({ size }: IconProps): React.JSX.Element {
   return (
     <Frame size={size}>

@@ -7,7 +7,7 @@ import React from 'react';
 import { Linking } from 'react-native';
 
 import { apiClient } from '../../api/client';
-import { act, pressableLabelled, renderAsync, texts } from '../../test-utils/render';
+import { act, onScreenTexts, pressableLabelled, renderAsync, texts } from '../../test-utils/render';
 import type { Instance } from '../../test-utils/render';
 import { __resetSportDisplayNamesCacheForTests } from '../../utils/labels';
 import EventDetailScreen from '../EventDetailScreen';
@@ -180,7 +180,7 @@ describe('non-organizer view (T7/T8, AD-3 v1.1)', () => {
       .findAll(n => typeof n.type === 'string' && String(n.props.testID ?? '').startsWith('responses-section-'))
       .map(n => String(n.props.testID).replace('responses-section-', ''));
     expect(sections).toEqual(['accepted', 'pending']);
-    expect(texts(root)).not.toContain('Declined');
+    expect(onScreenTexts(root)).not.toContain('Declined');
     expect(byId(root, 'invite-card')).toHaveLength(0);
     expect(byId(root, 'player-avatar')).toHaveLength(0);
   });
@@ -212,7 +212,7 @@ describe('non-organizer view (T7/T8, AD-3 v1.1)', () => {
 describe('Invite type row (GV-3, T3)', () => {
   it('a public game: "Public", not tappable', async () => {
     const root = await mount({ responses: 'refused' });
-    expect(texts(root)).toEqual(expect.arrayContaining(['Invite type', 'Public']));
+    expect(texts(root)).toEqual(expect.arrayContaining(['Invite type', 'Open']));
     expect(root.findAll(n => n.props.testID === 'invite-type-row' && typeof n.props.onPress === 'function')).toHaveLength(0);
   });
 

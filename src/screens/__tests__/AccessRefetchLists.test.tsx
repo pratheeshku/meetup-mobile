@@ -6,7 +6,7 @@
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { getEvents } from '../../api/events';
+import { getEvents, getEventsPaged } from '../../api/events';
 import { getGroups } from '../../api/groups';
 import { getNotificationHistory, getUnreadCount } from '../../api/notifications';
 import { getProfile, getProfileSummary } from '../../api/profile';
@@ -28,7 +28,7 @@ jest.mock('@react-navigation/native', () => ({
   useScrollToTop: jest.fn(),
   useFocusEffect: jest.fn(),
 }));
-jest.mock('../../api/events', () => ({ getEvents: jest.fn() }));
+jest.mock('../../api/events', () => ({ getEvents: jest.fn(), getEventsPaged: jest.fn() }));
 jest.mock('../../api/groups', () => ({ getGroups: jest.fn(), getMyGroups: jest.fn() }));
 jest.mock('../../api/notifications', () => ({
   getNotificationHistory: jest.fn(),
@@ -47,6 +47,7 @@ jest.mock('../../api/home', () => ({
   getHomeBanners: jest.fn().mockRejectedValue(new Error('offline')),
   getHomeMenu: jest.fn().mockResolvedValue(null),
   getHomeSummary: jest.fn().mockRejectedValue(new Error('offline')),
+  getPublicGames: jest.fn().mockResolvedValue({ items: [], total: 0, window_days: 30 }),
 }));
 jest.mock('../../auth/AuthContext', () => ({
   useAuth: () => ({ user: { id: 'me', nickname: 'sam', display_name: 'Sam' } }),
@@ -75,6 +76,8 @@ const eventsOf = (...titles: string[]) => ({
   page: 1,
   page_size: titles.length,
 });
+/** One `GET /events/paged` page (priority-changes-nov30 AD-8): the All Games list. */
+const pagedOf = (...titles: string[]) => ({ items: eventsOf(...titles).items, next_cursor: null });
 const groupOf = (name: string) => ({
   id: `g-${name}`, name, description: '', owner_id: 'x', created_at: '2026-01-01T00:00:00Z',
   current_user_role: 'member', member_count: 3,
@@ -112,6 +115,7 @@ beforeEach(() => {
   nav = createFocusNavigation();
   __resetSportDisplayNamesCacheForTests();
   (getEvents as jest.Mock).mockReset().mockResolvedValue(eventsOf('Alpha game', 'Beta game'));
+  (getEventsPaged as jest.Mock).mockReset().mockResolvedValue(pagedOf('Alpha game', 'Beta game'));
   (getGroups as jest.Mock).mockReset().mockResolvedValue(groupsOf('Alpha group', 'Beta group'));
   (getTournaments as jest.Mock).mockReset().mockResolvedValue(tournamentsOf('Alpha cup', 'Beta cup'));
   (getSports as jest.Mock).mockReset().mockResolvedValue([]);
@@ -157,10 +161,10 @@ const CASES: ListCase[] = [
           />,
         ),
       ),
-    api: getEvents as jest.Mock,
+    api: getEventsPaged as jest.Mock,
     gone: 'Alpha game',
     kept: 'Beta game',
-    fewer: () => eventsOf('Beta game'),
+    fewer: () => pagedOf('Beta game'),
   },
   {
     name: 'All Tournaments',

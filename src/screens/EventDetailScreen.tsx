@@ -134,6 +134,8 @@ import type { Group } from '../types/group';
 import { getApiErrorMessage, isNotFoundError } from '../utils/apiError';
 import { useRefetchOnFocus } from '../hooks/useRefetchOnFocus';
 import { useStatusShare } from '../hooks/useStatusShare';
+import StatusSharePicture from '../components/invite/StatusSharePicture';
+import { invitedPeople } from '../utils/responseGroups';
 import { addToCalendar } from '../utils/calendar';
 import { useUnavailableScreen } from '../hooks/useUnavailableScreen';
 import { useUserMenu } from '../hooks/useUserMenu';
@@ -1113,8 +1115,9 @@ export default function EventDetailScreen({ navigation, route }: Props): React.J
   };
 
   // priority1-nov23 P1-06: screenshot of the whole page (what this viewer sees) shared to WhatsApp.
-  const detailScrollRef = useRef<ScrollView>(null);
-  const statusShare = useStatusShare(detailScrollRef, event?.title ?? '', { scrollView: true });
+  // priority-changes-nov30 AD-4: the share captures the Status picture (name and schedule over the Invited content).
+  const sharePictureRef = useRef<View>(null);
+  const statusShare = useStatusShare(sharePictureRef, event?.title ?? '', { kind: 'game', eventId });
   // priority1-nov23 P1-07: the calendar app's own add screen, filled with this game.
   const [calendarError, setCalendarError] = useState<string | null>(null);
   const handleAddToCalendar = useCallback(async () => {
@@ -1655,7 +1658,7 @@ export default function EventDetailScreen({ navigation, route }: Props): React.J
 
   return (
     <View style={styles.screen}>
-      <ScrollView ref={detailScrollRef} contentContainerStyle={styles.detailScroll} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.detailScroll} keyboardShouldPersistTaps="handled">
         {/* Blue Header Banner */}
         <View style={styles.detailHeaderBanner}>
           <View style={styles.bannerTopNav}>
@@ -2191,6 +2194,17 @@ export default function EventDetailScreen({ navigation, route }: Props): React.J
         onSubmit={handleSaveClosure}
         isSubmitting={isClosureSubmitting}
         error={closureError}
+      />
+
+      {/* priority-changes-nov30 AD-4: rendered for capture only, outside the visible area; the sheet is unchanged. */}
+      <StatusSharePicture
+        ref={sharePictureRef}
+        title={event.title}
+        schedule={`${formattedDate}, ${formattedTime}`}
+        groups={event.visibility === 'group' ? inviteGroups : []}
+        people={responses ? invitedPeople(responses, event.organiser_id) : null}
+        invitations={isOrganiser ? invitations : null}
+        nicknames={nicknames}
       />
     </View>
   );

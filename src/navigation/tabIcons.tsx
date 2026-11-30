@@ -8,13 +8,16 @@
  * route name itself is unchanged because notification deep links and the
  * create flow navigate to it.
  *
+ * Since priority-changes-nov30 AD-5 the second item is Book court (court icon). Groups keeps an entry here because
+ * its route stays (reached from Home, the menu, notifications and links), but it has no bottom-bar button.
+ *
  * Icons are decorative and hidden from screen readers; the label carries the
  * meaning.
  */
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 
-import { GamesIcon, GroupsIcon, HomeIcon, ProfileIcon } from '../components/icons/DashboardIcons';
+import { CourtIcon, GamesIcon, GroupsIcon, HomeIcon, ProfileIcon } from '../components/icons/DashboardIcons';
 import type { IconProps } from '../components/icons/DashboardIcons';
 import { dash, dashSize } from '../theme/dashboardTheme';
 import type { AppTabParamList } from './types';
@@ -26,6 +29,7 @@ export type IconTabName = Exclude<keyof AppTabParamList, 'Create'>;
 
 export const TAB_ICONS: Record<IconTabName, (props: IconProps) => React.JSX.Element> = {
   Home: HomeIcon,
+  BookCourt: CourtIcon,
   Groups: GroupsIcon,
   Tournaments: GamesIcon,
   Profile: ProfileIcon,
@@ -34,6 +38,7 @@ export const TAB_ICONS: Record<IconTabName, (props: IconProps) => React.JSX.Elem
 /** Label key per tab ("Tournaments" route is the "Games" tab). */
 export const TAB_LABEL_KEYS: Record<IconTabName, LabelKey> = {
   Home: 'mob.tabs.home',
+  BookCourt: 'mob.tabs.book_court',
   Groups: 'mob.tabs.groups',
   Tournaments: 'mob.tabs.games',
   Profile: 'mob.tabs.profile',

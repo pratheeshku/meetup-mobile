@@ -211,7 +211,7 @@ describe('CreateGameScreen — Game form contract', () => {
     }
     await next(root);
     expect(on(root, H.step4)).toBe(true);
-    expect(texts(root)).toContain('Public');
+    expect(texts(root)).toContain('Open');
     expect(texts(root)).toContain('Invite only');
     await next(root);
     expect(on(root, H.step5)).toBe(true);
@@ -225,22 +225,22 @@ describe('CreateGameScreen — Game form contract', () => {
     const root = await mount();
     await advance(root, 3);
     expect(on(root, H.step4)).toBe(true);
-    expect(isSelected(byLabel(root, 'Public'))).toBe(true);
+    expect(isSelected(byLabel(root, 'Open'))).toBe(true);
   });
 
   it('lists the groups on the audience step; choosing one shares with it and Public clears it', async () => {
     const root = await mount();
     await advance(root, 3);
     // The most recently active group is pre-selected (Game4Who board), so the audience is the group, not Public.
-    expect(isSelected(byLabel(root, 'Public'))).toBe(false);
+    expect(isSelected(byLabel(root, 'Open'))).toBe(false);
     expect(byLabel(root, 'Sunday Footballers').props.accessibilityState.checked).toBe(true);
 
-    await press(byLabel(root, 'Public'));
-    expect(isSelected(byLabel(root, 'Public'))).toBe(true);
+    await press(byLabel(root, 'Open'));
+    expect(isSelected(byLabel(root, 'Open'))).toBe(true);
     expect(byLabel(root, 'Sunday Footballers').props.accessibilityState.checked).toBe(false);
 
     await press(byLabel(root, 'Sunday Footballers'));
-    expect(isSelected(byLabel(root, 'Public'))).toBe(false);
+    expect(isSelected(byLabel(root, 'Open'))).toBe(false);
     expect(byLabel(root, 'Sunday Footballers').props.accessibilityState.checked).toBe(true);
   });
 
@@ -602,9 +602,9 @@ describe('CreateGameScreen — sports loading (shared by both modes)', () => {
     const root = await mount();
     await advance(root, 3);
     expect(on(root, H.step4)).toBe(true);
-    expect(isSelected(byLabel(root, 'Public'))).toBe(false); // visibility stays Group until a group loads
-    await press(byLabel(root, 'Public'));
-    expect(isSelected(byLabel(root, 'Public'))).toBe(true);
+    expect(isSelected(byLabel(root, 'Open'))).toBe(false); // visibility stays Group until a group loads
+    await press(byLabel(root, 'Open'));
+    expect(isSelected(byLabel(root, 'Open'))).toBe(true);
     expect(byLabel(root, 'Next').props.disabled).toBeFalsy();
     await next(root);
     expect(on(root, H.step5)).toBe(true);

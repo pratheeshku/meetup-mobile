@@ -39,7 +39,7 @@ const rowValue = (label: string): string | undefined =>
   (((showCompletion as jest.Mock).mock.calls[0][0].rows) as { label: string; value: string }[]).find(r => r.label === label)?.value;
 
 const CASES = [
-  { name: 'Public', option: 'Public', review: (n: number) => (n ? `4 players · Public · ${n} invited` : '4 players · Public'), group: false },
+  { name: 'Open', option: 'Open', review: (n: number) => (n ? `4 players · Open · ${n} invited` : '4 players · Open'), group: false },
   { name: 'Group', option: 'Sunday Footballers', review: (n: number) => (n ? `4 players · Sunday Footballers · ${n} invited` : '4 players · Sunday Footballers'), group: true },
   { name: 'Invite-only', option: 'Invite only', review: (n: number) => `4 players · Invite only · ${n} invited`, group: false },
 ] as const;
@@ -53,8 +53,8 @@ async function toStep6(root: Instance, option: string): Promise<void> {
   await press(byLabel(root, 'Next')); // 3 -> 4
   // A group is pre-selected by default when the user has one, so move away first;
   // the explicit click below is then what selects the option.
-  expect(pick('Public')).toBeDefined();
-  await press(pick('Public'));
+  expect(pick('Open')).toBeDefined();
+  await press(pick('Open'));
   expect(pick(option)).toBeDefined();
   await press(pick(option));
   await press(byLabel(root, 'Next')); // 4 -> 5
@@ -133,7 +133,7 @@ describe.each(CASES)('$name game', ({ option, review, group }) => {
 
 it('a removed person is not sent, in any visibility', async () => {
   const root = await mountCreateGame([ALEX], [GROUP]);
-  await toStep6(root, 'Public');
+  await toStep6(root, 'Open');
   await pickRow(root, 'Alex Chen');
   await press(byLabel(root, 'Remove Alex Chen'));
   await press(byLabel(root, 'Create Game'));

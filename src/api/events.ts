@@ -120,6 +120,8 @@ export interface EventApiItem {
   group_ids?: string[] | null;
   group_names?: string[] | null;
   my_declined?: boolean | null;
+  /** priority-changes-nov30 AD-1: a pending-invitation row of `GET /home/upcoming`. */
+  is_invited?: boolean | null;
   /** teams-payments AD-8, AD-7, AD-9. */
   registration_fee_cents?: number | null;
   registration_fee_currency?: string | null;
@@ -253,6 +255,7 @@ export function mapEventApiItem(raw: EventApiItem): Event {
     lifecycle_status: resolveLifecycleStatus(raw),
     closure_outcome: raw.closure_outcome ?? null,
     my_declined: Boolean(raw.my_declined),
+    ...(raw.is_invited === true ? { is_invited: true } : {}),
     registration_fee_cents: typeof raw.registration_fee_cents === 'number' ? raw.registration_fee_cents : null,
     registration_fee_currency:
       typeof raw.registration_fee_currency === 'string' && raw.registration_fee_currency ? raw.registration_fee_currency : null,
@@ -276,6 +279,51 @@ export async function getEvents(
     total: items.length,
     page: params?.page ?? 1,
     page_size: params?.page_size ?? items.length,
+  };
+}
+
+/** Games list scope of `GET /events/paged` (priority-changes-nov30 AD-8); the server owns each definition. */
+export type PagedEventsScope = 'mine' | 'public' | 'all';
+
+export interface GetEventsPagedParams {
+  scope: PagedEventsScope;
+  view: 'active' | 'all';
+  /** Selected sport keys; empty = all sports. Sent comma-separated, as `GET /events`. */
+  sports?: readonly string[];
+  /** 1-50; the server default is 20. */
+  limit?: number;
+  /** The previous page's `next_cursor`; absent for the first page. */
+  cursor?: string | null;
+}
+
+export interface PagedEvents {
+  items: Event[];
+  /** Null at the end of the list. */
+  next_cursor: string | null;
+}
+
+/**
+ * `GET /events/paged` (priority-changes-nov30 AD-8): one page of the Games list. The server applies scope, view and
+ * sports and re-applies the caller's view rule on every page; the app never filters the rows again.
+ */
+export async function getEventsPaged(params: GetEventsPagedParams, options?: RequestOptions): Promise<PagedEvents> {
+  const query: Record<string, string | number> = { scope: params.scope, view: params.view };
+  if (params.sports && params.sports.length > 0) {
+    query.sports = params.sports.join(',');
+  }
+  if (params.limit !== undefined) {
+    query.limit = params.limit;
+  }
+  if (params.cursor) {
+    query.cursor = params.cursor;
+  }
+  const { data } = await apiClient.get<{ items?: EventApiItem[]; next_cursor?: string | null }>('/events/paged', {
+    params: query,
+    correlationId: options?.correlationId,
+  });
+  return {
+    items: Array.isArray(data?.items) ? data.items.map(mapEventApiItem) : [],
+    next_cursor: typeof data?.next_cursor === 'string' && data.next_cursor ? data.next_cursor : null,
   };
 }
 
