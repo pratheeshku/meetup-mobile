@@ -90,7 +90,7 @@ export default function HomeGamesListScreen({ navigation, route }: Props): React
   // The tournament page lives on the Games tab (as from the Home stats lists).
   const openTournament = useCallback((tournamentId: string) => {
     if (navigationRef.isReady()) {
-      navigationRef.navigate('Tournaments', { screen: 'TournamentDetail', params: { tournamentId } });
+      navigationRef.navigate('Tournaments', { screen: 'TournamentDetail', params: { tournamentId }, initial: false });
     }
   }, []);
 

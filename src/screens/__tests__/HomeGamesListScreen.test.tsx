@@ -162,7 +162,11 @@ it('v1.3 AD-16: a tournament row opens the tournament page', async () => {
     node => node.props.accessibilityRole === 'button' && String(node.props.accessibilityLabel).startsWith('Cup t1'),
   )[0];
   await act(async () => card.props.onPress());
-  expect(mockNavigateRef).toHaveBeenCalledWith('Tournaments', { screen: 'TournamentDetail', params: { tournamentId: 't1' } });
+  expect(mockNavigateRef).toHaveBeenCalledWith('Tournaments', {
+    screen: 'TournamentDetail',
+    params: { tournamentId: 't1' },
+    initial: false,
+  });
   expect(navigate).not.toHaveBeenCalled();
 });
 

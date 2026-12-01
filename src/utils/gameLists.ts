@@ -80,14 +80,11 @@ export function compareGames(a: Event, b: Event): number {
   if (aKey !== bKey) {
     return aKey < bKey ? -1 : 1;
   }
-  const aCreated = parseMs(a.created_at);
-  const bCreated = parseMs(b.created_at);
-  const aCreatedKey = Number.isNaN(aCreated) ? Number.POSITIVE_INFINITY : aCreated;
-  const bCreatedKey = Number.isNaN(bCreated) ? Number.POSITIVE_INFINITY : bCreated;
-  if (aCreatedKey === bCreatedKey) {
+  // priority-changes-nov30 v1.3 AD-8: ties on start time break on id.
+  if (a.id === b.id) {
     return 0;
   }
-  return aCreatedKey < bCreatedKey ? -1 : 1;
+  return a.id < b.id ? -1 : 1;
 }
 
 export function isMyGame(event: Event, userId: string | undefined): boolean {
@@ -255,7 +252,7 @@ export interface SportOption {
   color: string | null;
 }
 
-/** One option per active admin sport, sorted by label for a stable chip order. */
+/** One option per active admin sport, in the order the API returns them (the admin sports order, AD-17). */
 export function getSportOptions(sports: readonly Sport[]): SportOption[] {
   return sports
     .map(sport => ({
@@ -264,8 +261,7 @@ export function getSportOptions(sports: readonly Sport[]): SportOption[] {
       slug: sportKey(sport.slug ?? sport.name),
       icon_key: sport.icon_key ?? null,
       color: sport.color ?? null,
-    }))
-    .sort((a, b) => a.label.localeCompare(b.label));
+    }));
 }
 
 /**

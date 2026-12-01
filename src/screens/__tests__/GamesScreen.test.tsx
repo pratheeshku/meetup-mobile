@@ -64,11 +64,12 @@ const HOSTED = makeEvent({ id: 'host', title: 'Hosted football', sport: 'footbal
 const OPEN = makeEvent({ id: 'open1', title: 'Open tennis', sport: 'tennis', starts_at: hours(5) });
 const ROWS: ListItem[] = [gameRow(OPEN), tournamentRow(), gameRow(HOSTED)];
 
+/** The admin sports order as the API returns it: deliberately not alphabetical. */
 const SPORTS = [
-  { name: 'badminton', display_name: 'Badminton', slug: 'badminton' },
-  { name: 'football', display_name: 'Football', slug: 'football' },
-  { name: 'pickleball', display_name: 'Pickleball', slug: 'pickleball' },
   { name: 'tennis', display_name: 'Tennis', slug: 'tennis' },
+  { name: 'badminton', display_name: 'Badminton', slug: 'badminton' },
+  { name: 'pickleball', display_name: 'Pickleball', slug: 'pickleball' },
+  { name: 'football', display_name: 'Football', slug: 'football' },
 ];
 
 const pageOf = (
@@ -245,13 +246,13 @@ describe('layout and defaults (AD-13, AD-14)', () => {
 
 describe('sport chips (AD-17)', () => {
   it('shows only the sports in sports_available, in the admin order, and sends a chosen sport to the server', async () => {
-    mockBrowse.mockResolvedValue(pageOf(ROWS, null, ['tennis', 'football']));
+    mockBrowse.mockResolvedValue(pageOf(ROWS, null, ['football', 'tennis']));
     const root = await mount();
-    expect(sportChipLabels(root)).toEqual(['All', 'Football', 'Tennis']);
+    expect(sportChipLabels(root)).toEqual(['All', 'Tennis', 'Football']);
     await tap(root, 'Tennis');
     expect(lastParams()).toEqual(expect.objectContaining({ sports: ['tennis'], cursor: null }));
     // The chosen sport does not hide the others.
-    expect(sportChipLabels(root)).toEqual(['All', 'Football', 'Tennis']);
+    expect(sportChipLabels(root)).toEqual(['All', 'Tennis', 'Football']);
   });
 
   it('a change that leaves the chosen sport without rows clears it and asks for the first page again', async () => {
@@ -284,7 +285,7 @@ describe('sport chips (AD-17)', () => {
     expect(sportChipLabels(empty)).toEqual([]);
     mockBrowse.mockResolvedValue(pageOf(ROWS, null, null));
     const legacy = await mount();
-    expect(sportChipLabels(legacy)).toEqual(['All', 'Badminton', 'Football', 'Pickleball', 'Tennis']);
+    expect(sportChipLabels(legacy)).toEqual(['All', 'Tennis', 'Badminton', 'Pickleball', 'Football']);
   });
 
   it('later pages (without sports_available) leave the chips as they are', async () => {
