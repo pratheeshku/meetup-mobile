@@ -416,6 +416,21 @@ export function GameStatusBadge({ badge }: { badge: GameBadge }): React.JSX.Elem
   );
 }
 
+const ITEM_KIND_LABEL_KEY: Record<'game' | 'tournament', LabelKey> = {
+  game: 'mob.browse.badge_game',
+  tournament: 'mob.browse.badge_tournament',
+};
+
+/** Game / Tournament badge on rows of a list that holds both kinds (priority-changes-nov30 v1.3 AD-13, AD-16). */
+export function ItemKindBadge({ kind }: { kind: 'game' | 'tournament' }): React.JSX.Element {
+  const t = useT();
+  return (
+    <View style={styles.statusPill} testID={`kind-badge-${kind}`}>
+      <Text style={styles.statusText}>{t(ITEM_KIND_LABEL_KEY[kind])}</Text>
+    </View>
+  );
+}
+
 /** Game Card implementation using UnifiedCard */
 export function UnifiedGameCard({
   event,
@@ -571,9 +586,12 @@ export function TournamentRegistrationBadge({
 export function UnifiedTournamentCard({
   tournament,
   onPress,
+  leadingBadges,
 }: {
   tournament: Tournament;
   onPress: () => void;
+  /** Shown before the registration badge (the Tournament badge and the Invited chip on mixed lists, v1.3). */
+  leadingBadges?: React.ReactNode;
 }): React.JSX.Element {
   const t = useT();
   const sportLabel = useSportDisplayName(tournament.sport);
@@ -598,6 +616,7 @@ export function UnifiedTournamentCard({
   const statusLabel = getLifecycleStatusText(tournament.lifecycle_status, tournament.closure_outcome, t);
   const combinedBadge = (
     <>
+      {leadingBadges}
       {badgeNode}
       <LifecycleStatusChip
         status={tournament.lifecycle_status}

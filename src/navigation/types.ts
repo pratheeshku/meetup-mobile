@@ -88,12 +88,13 @@ export type GroupsStackParamList = {
  * Tournament Detail; DES-MEETUP-ADDENDUM-dashboard.md AD-15). The tab's
  * route name stays `Tournaments` (notification deep links and the create
  * flow navigate to it) but it is labelled "Games" and its first screen,
- * `TournamentsList`, is the Games screen: a "Games | Tournaments" switch.
+ * `TournamentsList`, is the Games screen: one list over games and tournaments
+ * with an "All | Games | Tournaments" type switch (priority-changes-nov30 v1.3 AD-13).
  *
- * `scope` + `entryKey`: Home's View all / tile entry points open the Games
- * segment with that scope; `entryKey` makes a repeat entry with the same
- * scope still register as a new navigation. `refreshKey` works as on
- * Groups: it selects the Tournaments segment and refetches it.
+ * `scope` + `type` / `segment` + `entryKey`: entry points open the list on that
+ * scope and type (unnamed ones fall back to type All, scope Open, AD-14);
+ * `entryKey` makes a repeat entry still register as a new navigation.
+ * `refreshKey` selects type Tournaments and refetches it.
  *
  * `CreateTournament` removed (Create Flow Amendment, §4.3/§4.5,
  * architect-approved 2026-09-22): tournament creation moved into the
@@ -103,7 +104,17 @@ export type GroupsStackParamList = {
  * stack).
  */
 export type TournamentsStackParamList = {
-  TournamentsList: { refreshKey?: number; scope?: GamesScope; entryKey?: number; segment?: 'games' | 'tournaments' } | undefined;
+  TournamentsList:
+    | {
+        refreshKey?: number;
+        scope?: GamesScope;
+        entryKey?: number;
+        /** Names the Games or Tournaments type (kept for existing entry points). */
+        segment?: 'games' | 'tournaments';
+        /** priority-changes-nov30 v1.3 AD-13: the type switch value to open on. */
+        type?: 'all' | 'games' | 'tournaments';
+      }
+    | undefined;
   /** `openRegistration`: opened from a tournament invitation push whose Register button needs the app (fee or team mode). */
   TournamentDetail: { tournamentId: string; openRegistration?: boolean };
   /** Edit tournament (AD-3): the organizer of a version 2 tournament, until it starts. */

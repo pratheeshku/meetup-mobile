@@ -6,6 +6,7 @@ import React from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { useT } from '../../labels/LabelsContext';
+import type { LabelKey } from '../../labels/fallbackLabels';
 import { colors, spacing } from '../../theme/tokens';
 import { InlineError } from '../home/SectionParts';
 
@@ -13,16 +14,19 @@ export default function PagedListFooter({
   loadingMore,
   moreError,
   onRetry,
+  errorKey = 'mob.paging.more_error',
 }: {
   loadingMore: boolean;
   moreError: boolean;
   onRetry: () => void;
+  /** The error text (lists over games and tournaments use `mob.browse.more_error`, v1.3 AD-13). */
+  errorKey?: LabelKey;
 }): React.JSX.Element | null {
   const t = useT();
   if (moreError) {
     return (
       <View style={styles.wrap} testID="paged-footer-error">
-        <InlineError message={t('mob.paging.more_error')} onRetry={onRetry} />
+        <InlineError message={t(errorKey)} onRetry={onRetry} />
       </View>
     );
   }

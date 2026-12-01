@@ -34,18 +34,21 @@
  *      person has no part in and is not invited to; rows like Upcoming without Join. My groups and its random four are
  *      retired. View all opens the Open Games list screen.
  *    - AD-2: the Book a court block is no longer on Home (it is the Book court tab). AD-10: no "Ready to play" text.
+ *    - v1.3 AD-16: Upcoming (tile count, preview rows and View all) also holds the person's upcoming tournaments, in one
+ *      order with the games (`include=tournaments`); each row carries its Game or Tournament badge and a tap opens the
+ *      game or tournament page. No Join or Register button on Home. The tile count is the server's total of that set.
  * 2. MENU (hamburger drawer):
  *    - Drawer with Home, Groups, Tournament teams, Games, Tournaments, About links.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { useScrollToTop } from '@react-navigation/native';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { withCorrelationId } from '../api/correlationId';
-import { getEvents, rsvpEvent } from '../api/events';
+import { getEvents } from '../api/events';
 import {
   BUNDLED_FALLBACK_BANNER,
   getCachedBanners,
@@ -54,10 +57,13 @@ import {
   getHomeMenu,
   getHomeSummary,
   getPublicGames,
+  gameItem,
   getUpcoming,
+  listItemKey,
   type HomeBannersResponse,
   type HomeMenuResponse,
   type HomeSummaryResponse,
+  type ListItem,
 } from '../api/home';
 import { getProfile, getProfileSummary, type ProfileSummary } from '../api/profile';
 import { getSports } from '../api/sports';
@@ -73,6 +79,7 @@ import {
   SectionHeader,
   SkeletonRows,
 } from '../components/home/SectionParts';
+import ListItemCard from '../components/home/ListItemCard';
 import { UnifiedGameCard } from '../components/home/UnifiedCard';
 import Toast from '../components/Toast';
 import { useRefetchOnFocus } from '../hooks/useRefetchOnFocus';
@@ -81,15 +88,13 @@ import { useSportFilter } from '../hooks/useSportFilter';
 import { refreshUnreadCount, useUnreadBadgeCount } from '../hooks/useUnreadCount';
 import { useT } from '../labels/LabelsContext';
 import type { AppTabParamList, HomeStackParamList } from '../navigation/types';
-import { colors, spacing, typography } from '../theme/tokens';
+import { colors, spacing } from '../theme/tokens';
 import type { Event } from '../types/event';
 import { getDisplayName } from '../utils/displayName';
-import { getApiErrorMessage } from '../utils/apiError';
 import {
   filteredEmptyMessage,
   getGameBadge,
   HOME_UPCOMING_DEFAULT_ROWS,
-  isOrganiserOf,
   selectGames,
 } from '../utils/gameLists';
 import { usePerfRender, usePerfScreen } from '../hooks/usePerfScreen';
@@ -111,7 +116,7 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
   const [persistedBanners, setPersistedBanners] = useState<HomeBannersResponse | null>(null);
 
   const [liveUpcoming, setLiveUpcoming] = useState<{
-    items: Event[] | null;
+    items: ListItem[] | null;
     total: number | null;
     window_days: number;
     status: 'idle' | 'loading' | 'success' | 'error';
@@ -212,6 +217,8 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
   // The request counters keep a slow, older response from overwriting a newer one.
   const upcomingSeqRef = useRef(0);
   const publicSeqRef = useRef(0);
+  const userIdRef = useRef(user?.id);
+  userIdRef.current = user?.id;
 
   const loadLiveUpcoming = useCallback(
     async (correlationId?: string, fresh: boolean = false) => {
@@ -228,11 +235,11 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
           : { ...prev, status: 'loading' },
       );
       try {
-        let res: { items: Event[]; total: number; window_days: number };
+        let res: { items: ListItem[]; total: number; window_days: number };
         let fromEndpoint = true;
         if (typeof getUpcoming === 'function') {
           try {
-            res = await getUpcoming({ correlationId });
+            res = await getUpcoming({ correlationId, currentUserId: userIdRef.current });
           } catch {
             fromEndpoint = false;
             const eventsRes = await getEvents(
@@ -240,7 +247,7 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
               { correlationId },
             );
             res = {
-              items: eventsRes.items,
+              items: eventsRes.items.map(gameItem),
               total: eventsRes.total,
               window_days: 7,
             };
@@ -252,7 +259,7 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
             { correlationId },
           );
           res = {
-            items: eventsRes.items,
+            items: eventsRes.items.map(gameItem),
             total: eventsRes.total,
             window_days: 7,
           };
@@ -446,14 +453,19 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
       // sizes the list on the server, so the app no longer cuts it.
       return liveUpcoming.items;
     }
-    return selectGames(liveUpcoming.items, 'all', {
+    const events = liveUpcoming.items.flatMap(item => (item.kind === 'game' ? [item.event] : []));
+    return selectGames(events, 'all', {
       userId: user?.id,
       sportKeys: filter.selected,
-    }).slice(0, HOME_UPCOMING_DEFAULT_ROWS);
+    })
+      .slice(0, HOME_UPCOMING_DEFAULT_ROWS)
+      .map(gameItem);
   }, [liveUpcoming.items, liveUpcoming.fromUpcomingEndpoint, user?.id, filter.selected]);
 
+  // v1.3 AD-16: the summary's `upcoming_total` (games and tournaments) when the Upcoming read has no total yet.
   const upcomingCount = liveUpcoming.fromUpcomingEndpoint
     ? liveUpcoming.total ??
+      summaryData?.upcoming_total ??
       summaryData?.upcoming_games_this_week ??
       (displayedUpcoming ? displayedUpcoming.length : null)
     : summaryData?.upcoming_games_this_week ??
@@ -470,34 +482,6 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
   const isPublicLoading = livePublic.status === 'loading' && displayedPublic === null;
   const publicError = livePublic.status === 'error' && displayedPublic === null;
 
-  // Join straight from a Home card: the existing RSVP call, then refresh the list so the card
-  // becomes a "Going" card (the order is by start time, so it does not move).
-  const [joiningId, setJoiningId] = useState<string | null>(null);
-  const [joinError, setJoinError] = useState<{ id: string; message: string } | null>(null);
-  const handleJoin = useCallback(
-    async (eventId: string): Promise<void> => {
-      if (joiningId) {
-        return;
-      }
-      setJoinError(null);
-      setJoiningId(eventId);
-      try {
-        await withCorrelationId(async correlationId => {
-          await rsvpEvent(eventId, { correlationId });
-          await Promise.all([
-            loadLiveUpcoming(correlationId),
-            loadSummary(selectedSportsRef.current, correlationId),
-          ]);
-        });
-      } catch (e) {
-        setJoinError({ id: eventId, message: getApiErrorMessage(e, t('mob.game_detail.join_error')) });
-      } finally {
-        setJoiningId(null);
-      }
-    },
-    [joiningId, loadLiveUpcoming, loadSummary, t],
-  );
-
   const retryUpcoming = useCallback(() => {
     withCorrelationId(correlationId =>
       loadLiveUpcoming(correlationId),
@@ -512,6 +496,20 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
 
   const openEvent = useCallback(
     (event: Event) => navigation.navigate('EventDetail', { eventId: event.id }),
+    [navigation],
+  );
+  const openGameId = useCallback(
+    (eventId: string) => navigation.navigate('EventDetail', { eventId }),
+    [navigation],
+  );
+  // The tournament page lives on the Games tab.
+  const openTournament = useCallback(
+    (tournamentId: string) =>
+      navigation.navigate('Tournaments', {
+        screen: 'TournamentDetail',
+        params: { tournamentId },
+        initial: false,
+      }),
     [navigation],
   );
 
@@ -614,30 +612,17 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
                   : filteredEmpty ?? t('mob.home.upcoming_empty')}
               </EmptyText>
             ) : (
-              displayedUpcoming.map(event => {
-                // An unanswered invitation (AD-1) has no Join: the game page carries Accept and Decline.
-                const canJoin =
-                  event.current_user_rsvp_status === 'none' &&
-                  !event.is_invited &&
-                  !isOrganiserOf(event, user?.id);
-                return (
-                  <View key={event.id}>
-                    <UnifiedGameCard
-                      event={event}
-                      badge={getGameBadge(event, user?.id)}
-                      perfScreen="HomeScreen"
-                      onPress={() => openEvent(event)}
-                      onJoin={canJoin ? () => handleJoin(event.id) : undefined}
-                      joining={joiningId === event.id}
-                    />
-                    {joinError?.id === event.id ? (
-                      <Text style={styles.joinErrorText} testID="home-join-error">
-                        {joinError.message}
-                      </Text>
-                    ) : null}
-                  </View>
-                );
-              })
+              displayedUpcoming.map(item => (
+                <ListItemCard
+                  key={listItemKey(item)}
+                  item={item}
+                  userId={user?.id}
+                  showKind
+                  perfScreen="HomeScreen"
+                  onOpenGame={openGameId}
+                  onOpenTournament={openTournament}
+                />
+              ))
             )}
           </View>
         ) : (
@@ -728,12 +713,6 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingBottom: spacing.lg,
-  },
-  joinErrorText: {
-    ...typography.caption,
-    color: colors.error,
-    marginBottom: spacing.sm,
-    paddingHorizontal: spacing.xs,
   },
   statsSection: {
     paddingHorizontal: spacing.md,

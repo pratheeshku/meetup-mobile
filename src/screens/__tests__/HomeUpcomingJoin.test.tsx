@@ -1,12 +1,16 @@
-/** Home "Upcoming games": my games and open games together (earliest first), with Join on unjoined cards. */
+/**
+ * Home "Upcoming games" when `GET /home/upcoming` is unavailable (the `GET /events` fallback): my games and open games
+ * together (earliest first). Since priority-changes-nov30 v1.3 AD-16 no Upcoming card carries a Join button; a tap
+ * opens the game page, where Join is.
+ */
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { getEvents, rsvpEvent } from '../../api/events';
+import { getEvents } from '../../api/events';
 import { getProfile, getProfileSummary } from '../../api/profile';
 import { getSports } from '../../api/sports';
 import { makeEvent } from '../../test-utils/makeEvent';
-import { act, renderAsync, texts } from '../../test-utils/render';
+import { renderAsync, texts } from '../../test-utils/render';
 import type { Instance } from '../../test-utils/render';
 import type { Event } from '../../types/event';
 import HomeScreen from '../HomeScreen';
@@ -16,11 +20,13 @@ jest.mock('@react-navigation/native', () => ({
   useScrollToTop: jest.fn(),
   useFocusEffect: jest.fn(),
 }));
-jest.mock('../../api/events', () => ({ getEvents: jest.fn(), rsvpEvent: jest.fn() }));
+jest.mock('../../api/events', () => ({ getEvents: jest.fn() }));
 jest.mock('../../api/groups', () => ({ getMyGroups: jest.fn(), getGroups: jest.fn().mockResolvedValue({ items: [] }) }));
 jest.mock('../../api/profile', () => ({ getProfile: jest.fn(), getProfileSummary: jest.fn() }));
 jest.mock('../../api/sports', () => ({ getSports: jest.fn() }));
 jest.mock('../../api/home', () => ({
+  gameItem: (event: { id: string }) => ({ kind: 'game', id: event.id, event }),
+  listItemKey: (item: { kind: string; id: string }) => `${item.kind}-${item.id}`,
   BUNDLED_FALLBACK_BANNER: { fallback: { id: 'fb', alt_text: 'fallback' }, banners: [], interval_seconds: 5 },
   getCachedBanners: jest.fn().mockResolvedValue(null),
   getCachedMenu: jest.fn().mockResolvedValue(null),
@@ -68,7 +74,6 @@ const joinButtons = (root: Instance): Instance[] =>
 beforeEach(() => {
   server = feed();
   (getEvents as jest.Mock).mockReset().mockImplementation(async () => ({ items: server, total: server.length, page: 1, page_size: server.length }));
-  (rsvpEvent as jest.Mock).mockReset().mockResolvedValue(undefined);
   (getSports as jest.Mock).mockReset().mockResolvedValue([]);
   (getProfile as jest.Mock).mockReset().mockResolvedValue({ id: 'me', email: 'a@b.c', nickname: 'sam', display_name: 'Sam', avatar_url: null, skill_levels: [] });
   (getProfileSummary as jest.Mock).mockReset().mockResolvedValue({ games_played: 0, games_hosted: 0, groups_count: 0, recent_games: [] });
@@ -113,61 +118,12 @@ describe('the list', () => {
   });
 });
 
-describe('Join on cards', () => {
-  it('only on games the user has not joined (rsvp none, not organiser)', async () => {
+describe('no Join on Home (v1.3 AD-16)', () => {
+  it('no Upcoming card carries a Join button, joined or not', async () => {
     const root = await mount();
-    // rows: Open early and Open late (unjoined), Going game (joined), Hosted four (organiser)
-    expect(joinButtons(root).map(n => n.props.accessibilityLabel)).toEqual(['Join, Open early', 'Join, Open late']);
-    expect(panelTexts(root)).toContain('Going');
-  });
-
-  it('success: calls the RSVP, refreshes the list, the card becomes a Going card and the order is unchanged', async () => {
-    const root = await mount();
-    const before = (getEvents as jest.Mock).mock.calls.length;
-    server = server.map(e => (e.id === 'open-early' ? { ...e, current_user_rsvp_status: 'going' as const } : e));
-    await act(async () => {
-      joinButtons(root)[0].props.onPress();
-    });
-    expect(rsvpEvent).toHaveBeenCalledWith('open-early', expect.objectContaining({ correlationId: expect.any(String) }));
-    expect((getEvents as jest.Mock).mock.calls.length).toBeGreaterThan(before);
     expect(titlesInOrder(root)).toEqual(['Open early', 'Going game', 'Open late', 'Hosted four']);
-    expect(joinButtons(root).map(n => n.props.accessibilityLabel)).toEqual(['Join, Open late']);
-    expect(panelTexts(root).filter(x => x === 'Going')).toHaveLength(2);
-    expect(root.findAll(n => n.props.testID === 'home-join-error')).toHaveLength(0);
-  });
-
-  it('failure: shows the backend error text under the card and keeps the Join button', async () => {
-    (rsvpEvent as jest.Mock).mockRejectedValueOnce({ response: { status: 400, data: { detail: "Your skill level doesn't meet this game's requirement" } } });
-    const root = await mount();
-    const before = (getEvents as jest.Mock).mock.calls.length;
-    await act(async () => {
-      joinButtons(root)[0].props.onPress();
-    });
-    expect(panelTexts(root)).toContain("Your skill level doesn't meet this game's requirement");
-    expect(joinButtons(root)).toHaveLength(2);
-    expect((getEvents as jest.Mock).mock.calls.length).toBe(before); // no refresh on failure
-  });
-
-  it('failure without a detail: the generic message', async () => {
-    (rsvpEvent as jest.Mock).mockRejectedValueOnce(new Error('network'));
-    const root = await mount();
-    await act(async () => {
-      joinButtons(root)[0].props.onPress();
-    });
-    expect(panelTexts(root)).toContain('Could not join this game. Please try again.');
-  });
-
-  it('a new attempt clears the previous error', async () => {
-    (rsvpEvent as jest.Mock).mockRejectedValueOnce({ response: { status: 403, data: { detail: 'Not a member' } } });
-    const root = await mount();
-    await act(async () => {
-      joinButtons(root)[0].props.onPress();
-    });
-    expect(panelTexts(root)).toContain('Not a member');
-    await act(async () => {
-      joinButtons(root)[0].props.onPress();
-    });
-    expect(panelTexts(root)).not.toContain('Not a member');
+    expect(joinButtons(root)).toHaveLength(0);
+    expect(panelTexts(root)).toContain('Going');
   });
 });
 
