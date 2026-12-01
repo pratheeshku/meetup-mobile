@@ -8,18 +8,24 @@
  *   shown and sets `moreError`, so the footer can offer Retry (which calls `loadMore` again).
  * - The cursor is opaque: it is passed back exactly as the server sent it and never read.
  * - A request counter drops an answer that arrives after a newer reload, so an old page never lands in a new list.
+ * - v1.3 AD-8: the first page asks for 8 rows and each later page for 6 (`limit` is passed to `fetchPage`).
+ *   `usePagedListLookAhead` asks for the next page once 3 or fewer loaded rows remain below the visible part of the
+ *   list, and at once while the rows do not fill the screen. One page request is in flight per list at a time, and a
+ *   failed page is not retried on its own (the footer's Retry does that).
  * Each page is its own user action and gets its own correlation id.
  */
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ViewToken } from 'react-native';
 
 import { withCorrelationId } from '../api/correlationId';
+import { pageLimit, shouldLookAhead } from '../utils/paging';
 
 export interface Page<T> {
   items: T[];
   next_cursor: string | null;
 }
 
-export type FetchPage<T, P extends Page<T>> = (cursor: string | null, correlationId: string) => Promise<P>;
+export type FetchPage<T, P extends Page<T>> = (cursor: string | null, correlationId: string, limit: number) => Promise<P>;
 
 export interface PagedList<T, P extends Page<T>> {
   /** Null until the first page arrives (or after a fresh reload). */
@@ -73,7 +79,7 @@ export function usePagedList<T, P extends Page<T> = Page<T>>(fetchPage: FetchPag
     }
     setLoadingFirst(true);
     try {
-      const page = await withCorrelationId(correlationId => fetchRef.current(null, correlationId));
+      const page = await withCorrelationId(correlationId => fetchRef.current(null, correlationId, pageLimit(null)));
       if (mine === seq.current) {
         setItems(page.items);
         setLastPage(page);
@@ -107,7 +113,7 @@ export function usePagedList<T, P extends Page<T> = Page<T>>(fetchPage: FetchPag
     setLoadingMore(true);
     setMoreError(false);
     try {
-      const page = await withCorrelationId(correlationId => fetchRef.current(next, correlationId));
+      const page = await withCorrelationId(correlationId => fetchRef.current(next, correlationId, pageLimit(next)));
       if (mine === seq.current) {
         setItems(prev => [...(prev ?? []), ...page.items]);
         setLastPage(page);
@@ -137,5 +143,65 @@ export function usePagedList<T, P extends Page<T> = Page<T>>(fetchPage: FetchPag
     reload,
     refresh,
     loadMore,
+  };
+}
+
+const VIEWABILITY_CONFIG = { itemVisiblePercentThreshold: 1 };
+
+export interface LookAheadProps {
+  onViewableItemsChanged: (info: { viewableItems: ViewToken[] }) => void;
+  viewabilityConfig: typeof VIEWABILITY_CONFIG;
+  onEndReached: () => void;
+  onEndReachedThreshold: number;
+}
+
+/**
+ * FlatList props for the v1.3 look-ahead (AD-8): spread them on the list that shows `list.items`. The end-reached
+ * call stays as a backstop for the last rows.
+ */
+export function usePagedListLookAhead<T, P extends Page<T>>(list: PagedList<T, P>): LookAheadProps {
+  const lastVisible = useRef(-1);
+  const state = useRef(list);
+  state.current = list;
+
+  const check = useCallback(() => {
+    const current = state.current;
+    if (!current.items || !current.hasMore || current.moreError || current.loadingMore) {
+      return;
+    }
+    if (shouldLookAhead(current.items.length, lastVisible.current)) {
+      current.loadMore();
+    }
+  }, []);
+
+  // FlatList does not accept a new viewability callback after mount, so this one stays the same and reads refs.
+  const onViewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
+    lastVisible.current = viewableItems.reduce(
+      (max, token) => (typeof token.index === 'number' && token.index > max ? token.index : max),
+      -1,
+    );
+    check();
+  }).current;
+
+  const rows = list.items?.length ?? -1;
+  if (list.items === null) {
+    lastVisible.current = -1;
+  }
+  // A page that arrives while the screen is not yet filled asks for the next one straight away.
+  useEffect(() => {
+    check();
+  }, [rows, list.loadingMore, list.hasMore, check]);
+
+  const onEndReached = useCallback(() => {
+    if (!state.current.moreError) {
+      state.current.loadMore();
+    }
+  }, []);
+
+  return {
+    onViewableItemsChanged,
+    viewabilityConfig: VIEWABILITY_CONFIG,
+    onEndReached,
+    onEndReachedThreshold: 0.5,
   };
 }

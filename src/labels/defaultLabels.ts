@@ -2214,5 +2214,16 @@ export const DEFAULT_LABELS = {
   'mob.court_page.empty_search': 'No booking partners match "{query}"',
   'mob.court_page.error': 'Could not load booking partners.',
   'mob.share_status.message_link': '{title}: tap to respond {link}',
+
+  // priority-changes-nov30 v1.3 (AD-13, AD-16): one Games list over games and tournaments; the backend seeds matching ui_labels rows.
+  'mob.browse.type_all': 'All',
+  'mob.browse.badge_game': 'Game',
+  'mob.browse.badge_tournament': 'Tournament',
+  'mob.browse.search_placeholder': 'Search games and tournaments',
+  'mob.browse.search_a11y': 'Search games and tournaments by name',
+  'mob.browse.empty_all': 'No games or tournaments here right now.',
+  'mob.browse.empty_games': 'No games here right now.',
+  'mob.browse.empty_tournaments': 'No tournaments here right now.',
+  'mob.browse.more_error': 'Could not load more.',
 } as const;
 

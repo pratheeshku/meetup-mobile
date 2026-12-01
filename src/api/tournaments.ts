@@ -82,7 +82,7 @@ interface RequestOptions {
  * live backend's OpenAPI schema — the real `TournamentResponse` wire
  * shape (subset needed to populate `Tournament`).
  */
-interface TournamentApiItem {
+export interface TournamentApiItem {
   id: string;
   organizer_id: string;
   sport: string;
@@ -180,7 +180,7 @@ function normaliseInvitationStatus(
 
 /** See the `Tournament` type's own header comment for the numbered,
  * per-field Proposed Assumptions and flagged gaps this mapper carries. */
-function mapTournamentApiItem(raw: TournamentApiItem, currentUserId?: string): Tournament {
+export function mapTournamentApiItem(raw: TournamentApiItem, currentUserId?: string): Tournament {
   return {
     id: raw.id,
     name: raw.title,

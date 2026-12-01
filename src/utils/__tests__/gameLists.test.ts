@@ -219,11 +219,11 @@ describe('sport chip selection (AD-9)', () => {
   ];
   const options = getSportOptions(sports);
 
-  it('builds one option per admin sport, sorted by label, keyed case-insensitively', () => {
+  it('builds one option per admin sport, in the admin order the API returns (priority-changes-nov30 v1.3 AD-17), keyed case-insensitively', () => {
     expect(options.map(option => [option.key, option.label, option.slug])).toEqual([
+      ['tennis', 'Tennis', 'tennis'],
       ['badminton', 'Badminton', 'badminton'],
       ['football', 'Football', 'football'],
-      ['tennis', 'Tennis', 'tennis'],
     ]);
   });
 

@@ -14,7 +14,9 @@ import appConfig from '../../config/appConfig.json';
 import { apiClient } from './client';
 import type { Event } from '../types/event';
 import { type EventApiItem, mapEventApiItem } from './events';
-import type { CourtProvider } from '../types/tournament';
+import { mapTournamentApiItem, type TournamentApiItem } from './tournaments';
+import type { CourtProvider, Tournament } from '../types/tournament';
+import { FIRST_PAGE_SIZE } from '../utils/paging';
 
 export interface BannerItem {
   id: string;
@@ -40,6 +42,8 @@ export interface HomeBannersResponse {
 export interface HomeSummaryResponse {
   upcoming_games_this_week: number;
   active_groups: number;
+  /** priority-changes-nov30 v1.3 AD-16: games and tournaments in the Upcoming set; absent on older servers. */
+  upcoming_total?: number;
 }
 
 export interface HomeMenuLinks {
@@ -274,7 +278,49 @@ export async function getTermsVersion(options?: RequestOptions): Promise<string>
   return (appConfig as { terms_version?: string }).terms_version || '';
 }
 
+/**
+ * One row of a list that holds games and tournaments (priority-changes-nov30 v1.3 AD-13, AD-16): the server sends
+ * flat rows with a top-level `kind` and the row shape of that kind. A row without `kind` is a game (servers and
+ * calls from before v1.3).
+ */
+export type ListItem =
+  | { kind: 'game'; id: string; event: Event }
+  | { kind: 'tournament'; id: string; tournament: Tournament; isInvited: boolean };
+
+type ListItemWire = EventApiItem & { kind?: string };
+
+export function mapListItem(raw: ListItemWire, currentUserId?: string): ListItem {
+  if (raw?.kind === 'tournament') {
+    const tournamentRaw = raw as unknown as TournamentApiItem & { is_invited?: boolean | null };
+    return {
+      kind: 'tournament',
+      id: tournamentRaw.id,
+      tournament: mapTournamentApiItem(tournamentRaw, currentUserId),
+      isInvited: tournamentRaw.is_invited === true,
+    };
+  }
+  const event = mapEventApiItem(raw);
+  return { kind: 'game', id: event.id, event };
+}
+
+/** A game row as a list row (lists that hold games only). */
+export function gameItem(event: Event): ListItem {
+  return { kind: 'game', id: event.id, event };
+}
+
+/** Stable key for a mixed list: a game and a tournament may share an id. */
+export function listItemKey(item: ListItem): string {
+  return `${item.kind}-${item.id}`;
+}
+
 export interface HomeUpcomingResponse {
+  total: number;
+  window_days: number;
+  items: ListItem[];
+}
+
+/** `GET /home/public` (games only). */
+export interface HomeGamesResponse {
   total: number;
   window_days: number;
   items: Event[];
@@ -301,9 +347,40 @@ const HOME_LIST_PATH: Record<HomeGamesKind, string> = {
   public: '/home/public',
 };
 
-type HomeListWire = { total: number; window_days: number; items: EventApiItem[]; next_cursor?: string | null };
+type HomeListWire = { total: number; window_days: number; items: ListItemWire[]; next_cursor?: string | null };
 
-function mapHomeList(data: HomeListWire): HomeUpcomingResponse {
+function mapHomeList(data: HomeListWire, currentUserId?: string): HomeUpcomingResponse {
+  return {
+    total: data.total,
+    window_days: data.window_days,
+    items: Array.isArray(data.items) ? data.items.map(raw => mapListItem(raw, currentUserId)) : [],
+  };
+}
+
+/**
+ * Upcoming (DES-MEETUP-ADDENDUM-closure-report AD-8, DES-MEETUP-ADDENDUM-dashboard AD-20). Server-computed rolling
+ * window. No sport filtering. Since priority-changes-nov30 AD-1 the set also holds games the caller is invited to and
+ * has not answered (`is_invited`); since v1.3 AD-16 the app sends `include=tournaments`, so `total` and `items` cover
+ * the caller's upcoming tournaments too, in one order with the games.
+ */
+export async function getUpcoming(
+  options?: RequestOptions & { currentUserId?: string },
+): Promise<HomeUpcomingResponse> {
+  const { data } = await apiClient.get<HomeListWire>('/home/upcoming', {
+    params: { include: 'tournaments' },
+    correlationId: options?.correlationId,
+  });
+  return mapHomeList(data, options?.currentUserId);
+}
+
+/**
+ * `GET /home/public` (priority-changes-nov30 AD-6): open public games in the Upcoming window that the caller has no
+ * part in and is not invited to. Games only (AD-16). The server decides the set and the count.
+ */
+export async function getPublicGames(options?: RequestOptions): Promise<HomeGamesResponse> {
+  const { data } = await apiClient.get<{ total: number; window_days: number; items: EventApiItem[] }>('/home/public', {
+    correlationId: options?.correlationId,
+  });
   return {
     total: data.total,
     window_days: data.window_days,
@@ -312,38 +389,19 @@ function mapHomeList(data: HomeListWire): HomeUpcomingResponse {
 }
 
 /**
- * Fetch upcoming games (DES-MEETUP-ADDENDUM-closure-report AD-8, DES-MEETUP-ADDENDUM-dashboard AD-20).
- * Server-computed rolling window. No sport filtering. Since priority-changes-nov30 AD-1 the set also holds games the
- * caller is invited to and has not answered (`is_invited`).
- */
-export async function getUpcoming(options?: RequestOptions): Promise<HomeUpcomingResponse> {
-  const { data } = await apiClient.get<HomeListWire>('/home/upcoming', {
-    correlationId: options?.correlationId,
-  });
-  return mapHomeList(data);
-}
-
-/**
- * `GET /home/public` (priority-changes-nov30 AD-6): open public games in the Upcoming window that the caller has no
- * part in and is not invited to. Same shape as `GET /home/upcoming`; the server decides the set and the count.
- */
-export async function getPublicGames(options?: RequestOptions): Promise<HomeUpcomingResponse> {
-  const { data } = await apiClient.get<HomeListWire>('/home/public', {
-    correlationId: options?.correlationId,
-  });
-  return mapHomeList(data);
-}
-
-/**
- * One page of the Upcoming or Public View all list (priority-changes-nov30 AD-7, AD-8). Always sends `limit`, so the
- * server answers with a page and `next_cursor`; `total` counts every row matching `q`.
+ * One page of the Upcoming or Open Games View all list (priority-changes-nov30 AD-7, AD-8). Always sends `limit`, so
+ * the server answers with a page and `next_cursor`; `total` counts every row matching `q`. Upcoming sends
+ * `include=tournaments` (v1.3 AD-16); Open Games stays games only.
  */
 export async function getHomeGamesPage(
   kind: HomeGamesKind,
   params: HomeListPageParams,
-  options?: RequestOptions,
+  options?: RequestOptions & { currentUserId?: string },
 ): Promise<HomeListPage> {
-  const query: Record<string, string | number> = { limit: params.limit ?? 20 };
+  const query: Record<string, string | number> = { limit: params.limit ?? FIRST_PAGE_SIZE };
+  if (kind === 'upcoming') {
+    query.include = 'tournaments';
+  }
   const q = params.q?.trim();
   if (q) {
     query.q = q;
@@ -356,11 +414,80 @@ export async function getHomeGamesPage(
     correlationId: options?.correlationId,
   });
   return {
-    ...mapHomeList(data),
+    ...mapHomeList(data, options?.currentUserId),
     next_cursor: typeof data.next_cursor === 'string' && data.next_cursor ? data.next_cursor : null,
   };
 }
 
+/** `GET /home/browse` type switch (priority-changes-nov30 v1.3 AD-13). */
+export type BrowseType = 'all' | 'games' | 'tournaments';
+export type BrowseScope = 'mine' | 'public' | 'all';
+
+export interface BrowseParams {
+  type: BrowseType;
+  scope: BrowseScope;
+  view: 'active' | 'all';
+  sports?: string[];
+  /** Title search, 1-100 characters; blank is not sent. */
+  q?: string;
+  /** 1-50. */
+  limit: number;
+  cursor?: string | null;
+}
+
+export interface BrowsePage {
+  items: ListItem[];
+  /** Null at the end of the list. */
+  next_cursor: string | null;
+  /**
+   * AD-17: the sport keys with at least one row for this type, scope and view. Sent on a first page only; null when
+   * the answer does not carry it (a later page, or a server without the field).
+   */
+  sports_available: string[] | null;
+}
+
+/**
+ * `GET /home/browse` (priority-changes-nov30 v1.3 AD-13, AD-17): one page of the Games list over games and
+ * tournaments. The server applies type, scope, view, sports and search to both kinds and orders the rows; the app
+ * shows them as they come and never filters or merges them.
+ */
+export async function getBrowsePage(
+  params: BrowseParams,
+  options?: RequestOptions & { currentUserId?: string },
+): Promise<BrowsePage> {
+  const query: Record<string, string | number> = {
+    type: params.type,
+    scope: params.scope,
+    view: params.view,
+    limit: params.limit,
+  };
+  if (params.sports && params.sports.length > 0) {
+    query.sports = params.sports.join(',');
+  }
+  const q = params.q?.trim();
+  if (q) {
+    query.q = q;
+  }
+  if (params.cursor) {
+    query.cursor = params.cursor;
+  }
+  const { data } = await apiClient.get<{
+    items?: ListItemWire[];
+    next_cursor?: string | null;
+    sports_available?: unknown;
+  }>('/home/browse', {
+    params: query,
+    correlationId: options?.correlationId,
+  });
+  const available = data?.sports_available;
+  return {
+    items: Array.isArray(data?.items) ? data.items.map(raw => mapListItem(raw, options?.currentUserId)) : [],
+    next_cursor: typeof data?.next_cursor === 'string' && data.next_cursor ? data.next_cursor : null,
+    sports_available: Array.isArray(available)
+      ? available.filter((key): key is string => typeof key === 'string')
+      : null,
+  };
+}
 
 /**
  * `GET /home/court-booking` (tournament-experience AD-T2, te-b1): the active booking providers in order. An empty list

@@ -25,6 +25,8 @@ jest.mock('../../api/groups', () => ({ getMyGroups: jest.fn(), getGroups: jest.f
 jest.mock('../../api/profile', () => ({ getProfile: jest.fn(), getProfileSummary: jest.fn() }));
 jest.mock('../../api/sports', () => ({ getSports: jest.fn() }));
 jest.mock('../../api/home', () => ({
+  gameItem: (event: { id: string }) => ({ kind: 'game', id: event.id, event }),
+  listItemKey: (item: { kind: string; id: string }) => `${item.kind}-${item.id}`,
   BUNDLED_FALLBACK_BANNER: { fallback: { id: 'fb', alt_text: 'fallback' }, banners: [], interval_seconds: 5 },
   getCachedBanners: jest.fn().mockResolvedValue(null),
   getCachedMenu: jest.fn().mockResolvedValue(null),

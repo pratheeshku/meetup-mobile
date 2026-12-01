@@ -8,27 +8,29 @@
  *   from the first page. The server decides every row and the count; the app never recomputes them.
  * - Rows: the same card as the Games list with its role badge (an unanswered invitation reads "Invited"); a row opens
  *   the game page, where the existing actions are. No Join button here.
+ * - v1.3 AD-16: Upcoming also holds the person's tournaments, in one order with the games; every Upcoming row carries
+ *   its Game or Tournament badge and a tournament row opens the tournament page. Open Games stays games only.
+ * - v1.3 AD-8: 8 rows, then 6, the next page requested ahead of the end of the list.
  * - Pull to refresh, loading and error states, an empty state, and a footer while the next page loads.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, TextInput, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { getHomeGamesPage, type HomeGamesKind, type HomeListPage } from '../api/home';
+import { getHomeGamesPage, listItemKey, type HomeGamesKind, type HomeListPage, type ListItem } from '../api/home';
 import { useAuth } from '../auth/AuthContext';
 import EmptyState from '../components/EmptyState';
 import ErrorView from '../components/ErrorView';
+import ListItemCard from '../components/home/ListItemCard';
 import { SkeletonRows } from '../components/home/SectionParts';
-import { UnifiedGameCard } from '../components/home/UnifiedCard';
 import PagedListFooter from '../components/paging/PagedListFooter';
-import { usePagedList } from '../hooks/usePagedList';
+import { usePagedList, usePagedListLookAhead } from '../hooks/usePagedList';
+import { navigationRef } from '../notifications/notificationRouting';
 import { useT } from '../labels/LabelsContext';
 import type { LabelKey } from '../labels/fallbackLabels';
 import type { HomeStackParamList } from '../navigation/types';
 import { dashSize } from '../theme/dashboardTheme';
 import { borderWidth, colors, radius, spacing, typography } from '../theme/tokens';
-import type { Event } from '../types/event';
-import { getGameBadge } from '../utils/gameLists';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeGamesList'>;
 
@@ -42,7 +44,6 @@ const EMPTY_KEYS: Record<HomeGamesKind, LabelKey> = {
   public: 'mob.home.public_empty',
 };
 
-export const HOME_LIST_PAGE_SIZE = 20;
 const SEARCH_DEBOUNCE_MS = 300;
 const SEARCH_MAX = 100;
 
@@ -69,22 +70,29 @@ export default function HomeGamesListScreen({ navigation, route }: Props): React
   }, [query]);
 
   const fetchPage = useCallback(
-    (cursor: string | null, correlationId: string) =>
-      getHomeGamesPage(kind, { q: search, limit: HOME_LIST_PAGE_SIZE, cursor }, { correlationId }),
-    [kind, search],
+    (cursor: string | null, correlationId: string, limit: number) =>
+      getHomeGamesPage(kind, { q: search, limit, cursor }, { correlationId, currentUserId: user?.id }),
+    [kind, search, user?.id],
   );
-  const list = usePagedList<Event, HomeListPage>(fetchPage);
+  const list = usePagedList<ListItem, HomeListPage>(fetchPage);
   const { reload, refresh, loadMore } = list;
+  const lookAhead = usePagedListLookAhead(list);
 
   // First open, and every new search, starts from the first page.
   useEffect(() => {
     reload(true);
   }, [fetchPage, reload]);
 
-  const openEvent = useCallback(
-    (event: Event) => navigation.navigate('EventDetail', { eventId: event.id }),
+  const openGame = useCallback(
+    (eventId: string) => navigation.navigate('EventDetail', { eventId }),
     [navigation],
   );
+  // The tournament page lives on the Games tab (as from the Home stats lists).
+  const openTournament = useCallback((tournamentId: string) => {
+    if (navigationRef.isReady()) {
+      navigationRef.navigate('Tournaments', { screen: 'TournamentDetail', params: { tournamentId }, initial: false });
+    }
+  }, []);
 
   const searchBox = (
     <TextInput
@@ -123,7 +131,7 @@ export default function HomeGamesListScreen({ navigation, route }: Props): React
         <FlatList
           testID="home-games-list"
           data={list.items}
-          keyExtractor={event => event.id}
+          keyExtractor={listItemKey}
           contentContainerStyle={list.items.length === 0 ? styles.emptyContainer : styles.listContainer}
           keyboardShouldPersistTaps="handled"
           refreshControl={
@@ -134,12 +142,7 @@ export default function HomeGamesListScreen({ navigation, route }: Props): React
               progressBackgroundColor={colors.surface}
             />
           }
-          onEndReached={() => {
-            if (!list.moreError) {
-              loadMore();
-            }
-          }}
-          onEndReachedThreshold={0.5}
+          {...lookAhead}
           ListEmptyComponent={
             <EmptyState
               title={
@@ -150,14 +153,21 @@ export default function HomeGamesListScreen({ navigation, route }: Props): React
             />
           }
           ListFooterComponent={
-            <PagedListFooter loadingMore={list.loadingMore} moreError={list.moreError} onRetry={loadMore} />
+            <PagedListFooter
+              loadingMore={list.loadingMore}
+              moreError={list.moreError}
+              onRetry={loadMore}
+              errorKey={kind === 'upcoming' ? 'mob.browse.more_error' : 'mob.paging.more_error'}
+            />
           }
           renderItem={({ item }) => (
-            <UnifiedGameCard
-              event={item}
-              badge={getGameBadge(item, user?.id)}
+            <ListItemCard
+              item={item}
+              userId={user?.id}
+              showKind={kind === 'upcoming'}
               perfScreen="HomeGamesListScreen"
-              onPress={() => openEvent(item)}
+              onOpenGame={openGame}
+              onOpenTournament={openTournament}
             />
           )}
         />

@@ -44,6 +44,8 @@ jest.mock('../../api/events', () => ({ getEvents: jest.fn() }));
 jest.mock('../../api/profile', () => ({ getProfile: jest.fn(), getProfileSummary: jest.fn() }));
 jest.mock('../../api/sports', () => ({ getSports: jest.fn() }));
 jest.mock('../../api/home', () => ({
+  gameItem: (event: { id: string }) => ({ kind: 'game', id: event.id, event }),
+  listItemKey: (item: { kind: string; id: string }) => `${item.kind}-${item.id}`,
   BUNDLED_FALLBACK_BANNER: { fallback: { id: 'fb', alt_text: 'fallback' }, banners: [], interval_seconds: 5 },
   getCachedBanners: jest.fn().mockResolvedValue(null),
   getCachedMenu: jest.fn().mockResolvedValue(null),
@@ -90,7 +92,11 @@ const FEED: Event[] = [
  * the window, earliest first. The server decides; the client renders `items`.
  */
 const UPCOMING_ITEMS: Event[] = [FEED[0], FEED[1], FEED[2]];
-const upcomingOf = (items: Event[], total: number = items.length) => ({ items, total, window_days: 7 });
+const upcomingOf = (items: Event[], total: number = items.length) => ({
+  items: items.map(event => ({ kind: 'game' as const, id: event.id, event })),
+  total,
+  window_days: 7,
+});
 
 const SPORTS = [
   { name: 'badminton', display_name: 'Badminton', slug: 'badminton' },
@@ -576,6 +582,40 @@ describe('entry points and navigation', () => {
     const panel = root.find(node => node.props.testID === UPCOMING_PANEL);
     expect(texts(panel)).toEqual(expect.arrayContaining(['Invited doubles', 'Invited']));
     expect(panel.findAll(node => node.props.testID === 'card-join-button')).toHaveLength(0);
+  });
+
+  it('v1.3 AD-16: Upcoming asks for tournaments too and shows them in the server order with Game / Tournament badges; no Join or Register', async () => {
+    const cup = {
+      kind: 'tournament' as const,
+      id: 't-cup',
+      isInvited: true,
+      tournament: {
+        id: 't-cup', name: 'Winter Cup', description: '', sport: 'tennis', organiser_id: 'o', organiser_nickname: '',
+        format: 'knockout', status: 'upcoming' as const, registration_open: true, participant_count: 2, max_participants: 8,
+        starts_at: hours(9), created_at: hours(-50), current_user_registration_status: 'none' as const, is_organiser: false,
+        lifecycle_status: 'active' as const,
+      },
+    };
+    const base = upcomingOf([FEED[0], FEED[1]], 9);
+    mockGetUpcoming.mockResolvedValue({ ...base, items: [base.items[0], cup, base.items[1]] });
+    const root = await mount();
+    expect(mockGetUpcoming).toHaveBeenCalledWith(expect.objectContaining({ currentUserId: ME }));
+    const panel = root.find(node => node.props.testID === UPCOMING_PANEL && typeof node.type === 'string');
+    const order = texts(panel).filter(text => [FEED[0].title, 'Winter Cup', FEED[1].title].includes(text));
+    expect(order).toEqual([FEED[0].title, 'Winter Cup', FEED[1].title]);
+    expect(panel.findAll(node => node.props.testID === 'kind-badge-tournament' && typeof node.type === 'string')).toHaveLength(1);
+    expect(panel.findAll(node => node.props.testID === 'kind-badge-game' && typeof node.type === 'string')).toHaveLength(2);
+    expect(texts(panel)).toContain('Invited');
+    expect(panel.findAll(node => node.props.testID === 'card-join-button')).toHaveLength(0);
+    // The tile count is the server's total over both kinds.
+    const tile = root.find(node => node.props.testID === 'tab-tile-upcoming' && typeof node.type === 'string');
+    expect(texts(tile)).toContain('9');
+    await pressRowStartingWith(root, 'Winter Cup');
+    expect(navigate).toHaveBeenCalledWith('Tournaments', {
+      screen: 'TournamentDetail',
+      params: { tournamentId: 't-cup' },
+      initial: false,
+    });
   });
 
   it('the Book a court block is no longer on Home (AD-2)', async () => {
