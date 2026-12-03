@@ -10,11 +10,11 @@ const METRICS = {
   insets: { top: 24, left: 0, right: 0, bottom: 0 },
 };
 
-function bar(unreadCount: number) {
+function bar(unreadCount: number, name = 'Sam') {
   return render(
     <SafeAreaProvider initialMetrics={METRICS}>
       <HomeTopBar
-        name="Sam"
+        name={name}
         photoUrl={null}
         unreadCount={unreadCount}
         onHamburgerPress={jest.fn()}
@@ -46,4 +46,22 @@ it('shows the exact count and puts it in the accessibility label', () => {
 it('shows 99 as 99 and 100+ as 99+', () => {
   expect(texts(badges(bar(99))[0])).toEqual(['99']);
   expect(texts(badges(bar(150))[0])).toEqual(['99+']);
+});
+
+describe('greeting (priority-changes-nov30 AD-10 v1.4)', () => {
+  const nameNodes = (root: ReturnType<typeof bar>) =>
+    root.findAll(n => typeof n.type === 'string' && n.props.testID === 'home-greeting-name');
+
+  it('shows the prefix, then the trimmed name followed by "!" on its own line', () => {
+    const root = bar(0, '  Sam Smith ');
+    expect(texts(root)).toContain('Good to see you');
+    expect(texts(nameNodes(root)[0])).toEqual(['Sam Smith!']);
+    expect(texts(root).some(text => /ready to play/i.test(text))).toBe(false);
+  });
+
+  it('shows no name line when the name is blank', () => {
+    const root = bar(0, '   ');
+    expect(texts(root)).toContain('Good to see you');
+    expect(nameNodes(root)).toHaveLength(0);
+  });
 });
