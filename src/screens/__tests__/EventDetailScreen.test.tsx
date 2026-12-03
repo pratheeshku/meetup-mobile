@@ -213,7 +213,7 @@ it('renders without throwing when the participants endpoint resolves with a non-
 });
 
 describe('organiser (organizer_id === signed-in user id)', () => {
-  it('sees the Edit Game and Cancel Game icons, the Invite card and Share, but not Register or Decline', async () => {
+  it('sees the Edit Game and Cancel Game icons, the Invite card and Share, but not Join or Decline', async () => {
     const root = await mount(rawEvent({ organizer_id: 'user-me' }));
     expect(hasLabelled(root, 'Cancel Game')).toBe(true);
     expect(hasLabelled(root, 'Edit Game')).toBe(true);
@@ -221,7 +221,7 @@ describe('organiser (organizer_id === signed-in user id)', () => {
     expect(has(root, 'Invite players')).toBe(true);
     expect(hasLabelled(root, 'Share app link')).toBe(true);
     expect(has(root, 'Host')).toBe(true);
-    expect(has(root, 'Register')).toBe(false);
+    expect(has(root, 'Join')).toBe(false);
     expect(has(root, 'Decline')).toBe(false);
   });
 
@@ -245,7 +245,7 @@ describe('organiser (organizer_id === signed-in user id)', () => {
     expect(has(root, 'Invite groups')).toBe(true);
     expect(has(root, 'Invite players')).toBe(true);
     expect(has(root, 'Decline')).toBe(false);
-    expect(has(root, 'Register')).toBe(false);
+    expect(has(root, 'Join')).toBe(false);
   });
 
   it('sees organiser actions for an in-progress (active) event', async () => {
@@ -264,19 +264,19 @@ describe('organiser (organizer_id === signed-in user id)', () => {
       expect(hasLabelled(root, 'Edit Game')).toBe(false);
       expect(has(root, 'Invite groups')).toBe(false);
       expect(has(root, 'Invite players')).toBe(false);
-      expect(has(root, 'Register')).toBe(false);
+      expect(has(root, 'Join')).toBe(false);
     },
   );
 });
 
-describe('public game: Register alone (tournament-registration TR-04, AD-3)', () => {
+describe('public game: Join alone (tournament-registration TR-04, AD-3, v1.4 D-9)', () => {
   const buttons = (root: Instance, id: string): Instance[] =>
     root.findAll(n => n.props.testID === id && typeof n.props.onPress === 'function');
 
-  it('a user who has not joined sees one Register button and no Decline; group and invite-only games are unchanged', async () => {
+  it('a user who has not joined sees one Join button and no Decline; group and invite-only games are unchanged', async () => {
     const pub = await mount(rawEvent({ organizer_id: 'someone-else', visibility: 'public' }));
-    expect(has(pub, 'Register')).toBe(true);
-    expect(has(pub, 'Join')).toBe(false);
+    expect(has(pub, 'Join')).toBe(true);
+    expect(has(pub, 'Register')).toBe(false);
     expect(has(pub, 'Decline')).toBe(false);
     expect(buttons(pub, 'decline-button')).toHaveLength(0);
 
@@ -303,7 +303,7 @@ describe('public game: Register alone (tournament-registration TR-04, AD-3)', ()
 describe('non-organiser', () => {
   it('sees "Join" and does NOT see organiser actions', async () => {
     const root = await mount(rawEvent({ organizer_id: 'someone-else' }));
-    expect(has(root, 'Register')).toBe(true);
+    expect(has(root, 'Join')).toBe(true);
     expect(has(root, 'Cancel Event')).toBe(false);
     expect(has(root, 'Edit Game')).toBe(false);
     expect(has(root, 'Invite Group')).toBe(false);
@@ -319,12 +319,12 @@ describe('non-organiser', () => {
     expect(has(root, 'Invite Group')).toBe(false);
     expect(has(root, 'Invite Individual')).toBe(false);
     expect(has(root, 'Share Event')).toBe(false);
-    expect(has(root, 'Register')).toBe(false);
+    expect(has(root, 'Join')).toBe(false);
   });
 
   it.each(['cancelled', 'completed'])('sees no RSVP control on a %s event', async status => {
     const root = await mount(rawEvent({ status }));
-    expect(has(root, 'Register')).toBe(false);
+    expect(has(root, 'Join')).toBe(false);
     expect(has(root, 'Decline')).toBe(false);
     expect(has(root, 'Cancel Event')).toBe(false);
   });
@@ -332,7 +332,7 @@ describe('non-organiser', () => {
   it('is never treated as organiser when there is no signed-in user', async () => {
     mockUser = null;
     const root = await mount(rawEvent({ organizer_id: 'someone-else' }));
-    expect(has(root, 'Register')).toBe(true);
+    expect(has(root, 'Join')).toBe(true);
     expect(has(root, 'Cancel Event')).toBe(false);
   });
 });
@@ -359,7 +359,7 @@ describe('RSVP / withdraw contract', () => {
   it('Join sends POST /events/{id}/rsvp with { action: "going" }', async () => {
     const root = await mount(rawEvent({ user_rsvp_status: null }));
     await act(async () => {
-      pressableLabelled(root, 'Register').props.onPress();
+      pressableLabelled(root, 'Join').props.onPress();
     });
     expect(mockPost).toHaveBeenCalledTimes(1);
     expect(mockPost.mock.calls[0][0]).toBe('/events/evt-1/rsvp');
@@ -379,7 +379,7 @@ describe('RSVP / withdraw contract', () => {
     mockPost.mockRejectedValue(new Error('422'));
     const root = await mount(rawEvent({ user_rsvp_status: null }));
     await act(async () => {
-      pressableLabelled(root, 'Register').props.onPress();
+      pressableLabelled(root, 'Join').props.onPress();
     });
     expect(has(root, 'Could not join this game. Please try again.')).toBe(true);
   });
@@ -830,7 +830,7 @@ describe('Game view layout (game-view-redesign: banner, details card, Remarks, P
       expect(has(root, 'Waitlist')).toBe(false);
 
       const all = texts(root);
-      const order = ['Invite type', 'Remarks', 'Players', 'Register'].map(label => all.indexOf(label));
+      const order = ['Invite type', 'Remarks', 'Players', 'Join'].map(label => all.indexOf(label));
       expect(order.every(index => index > -1)).toBe(true);
       expect([...order].sort((x, y) => x - y)).toEqual(order);
     });

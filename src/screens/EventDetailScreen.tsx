@@ -1999,9 +1999,9 @@ export default function EventDetailScreen({ navigation, route }: Props): React.J
                   />
                 </View>
               ) : event.visibility === 'public' ? (
-                // Public game (tournament-registration TR-04, AD-3): Register alone, no Decline.
+                // Public game (tournament-registration TR-04, AD-3, v1.4 D-9): Join alone, no Decline.
                 <Button
-                  label={t('mob.reg.register')}
+                  label={t('mob.respond.join')}
                   variant="cta"
                   onPress={handleRsvp}
                   loading={isActionLoading}
