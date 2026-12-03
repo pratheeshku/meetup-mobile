@@ -5,6 +5,7 @@
  * - P1-06 (amended by priority-changes-nov30 AD-4): Share status captures the Status picture (name and schedule over
  *   the Invited content) and opens the share sheet with the image and the game link;
  * - P1-07: Add to calendar opens the calendar entry (iOS: the .ics preview).
+ * - tournament-registration v1.4 D-9: a public game's button reads Join, not Register.
  */
 import React from 'react';
 import ReactNativeBlobUtil from 'react-native-blob-util';
@@ -82,6 +83,21 @@ describe('P1-04 / P1-05: decline on a joined game', () => {
   it('Accept on a declined public game joins (RSVP going)', async () => {
     const root = await mount({ my_declined: true, visibility: 'public' });
     await press(root, 'Accept');
+    expect(mockPost.mock.calls.some(call => call[0] === '/events/evt-1/rsvp')).toBe(true);
+  });
+});
+
+describe('tournament-registration v1.4 D-9: public game button', () => {
+  it('a public game not yet joined shows Join alone, never Register or Decline', async () => {
+    const root = await mount({ visibility: 'public' });
+    expect(root.findByProps({ testID: 'join-button' }).props.label).toBe('Join');
+    expect(texts(root)).not.toContain('Register');
+    expect(texts(root)).not.toContain('Decline');
+  });
+
+  it('Join on a public game sends RSVP going', async () => {
+    const root = await mount({ visibility: 'public' });
+    await press(root, 'Join');
     expect(mockPost.mock.calls.some(call => call[0] === '/events/evt-1/rsvp')).toBe(true);
   });
 });

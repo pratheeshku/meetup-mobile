@@ -117,7 +117,7 @@ describe('refresh after Leave and Join', () => {
     const root = await mount(rawEvent({ going_count: 1 }), [person('u-2', 'Bob', 'going')]);
     server.event = rawEvent({ going_count: 2, user_rsvp_status: 'going' });
     server.participants = [person('u-2', 'Bob', 'going'), person('user-me', 'Sam', 'going')];
-    await press(root, 'Register');
+    await press(root, 'Join');
     expect(avatars(root)).toHaveLength(2);
     expect(texts(root)).toContain('2 of 12 joined');
     expect(pressableLabelled(root, 'Decline')).toBeDefined();
