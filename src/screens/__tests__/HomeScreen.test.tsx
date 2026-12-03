@@ -1,7 +1,7 @@
 /**
  * Home dashboard, as shipped: GameOn SG top bar, banner, profile stats and the
  * "Upcoming games" / "Open Games" folder tabs (board design-refs/home-v2;
- * priority-changes-nov30 AD-1, AD-6, AD-7, AD-10, AD-12: Open Games replaced My groups, no "Ready to play" line;
+ * priority-changes-nov30 AD-1, AD-6, AD-7, AD-10, AD-12: Open Games replaced My groups, no "Ready to play" line (the name stays, AD-10 v1.4);
  * DES-MEETUP-ADDENDUM-dashboard.md v1.9 AD-9, AD-12, AD-13, AD-20;
  * DES-MEETUP-ADDENDUM-closure-report.md AD-8). Integration test:
  * the REAL screen, hooks, selectors and child components are rendered and
@@ -240,19 +240,30 @@ describe('layout and order (AD-1)', () => {
 });
 
 describe('banner (AD-12, AD-13)', () => {
-  it('greets with plain "Good to see you" and the same display name as before (not the nickname)', async () => {
+  it('greets with "Good to see you" and the display name with "!" below it, not the nickname (AD-10 v1.4)', async () => {
     const all = texts(await mount());
     expect(all).toContain('Good to see you');
-    // priority-changes-nov30 AD-10: no "Ready to play" line, and no replacement text.
+    expect(all).toContain('Sam Smith!');
+    // priority-changes-nov30 AD-10: "Ready to play" stays removed.
     expect(all.some(text => /ready to play/i.test(text))).toBe(false);
     expect(all.some(text => text.includes('sam99'))).toBe(false);
   });
 
-  it('shows no "Ready to play" line with an empty display name either (AD-10)', async () => {
+  it('falls back to the nickname when the display name is blank (AD-10 v1.4)', async () => {
     mockUser.current = { ...mockUser.current, display_name: ' ' };
     const all = texts(await mount());
     expect(all).toContain('Good to see you');
+    expect(all).toContain('sam99!');
     expect(all.some(text => /ready to play/i.test(text))).toBe(false);
+  });
+
+  it('shows the prefix alone when both names are blank (AD-10 v1.4)', async () => {
+    mockUser.current = { ...mockUser.current, display_name: '', nickname: '  ' };
+    const root = await mount();
+    const all = texts(root);
+    expect(all).toContain('Good to see you');
+    expect(all.some(text => text.endsWith('!'))).toBe(false);
+    expect(root.findAll(n => typeof n.type === 'string' && n.props.testID === 'home-greeting-name')).toHaveLength(0);
   });
 
   it('shows the uploaded photo when the profile has one', async () => {

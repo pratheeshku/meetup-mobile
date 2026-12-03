@@ -137,8 +137,14 @@ export default function HomeTopBar({
       {/* Row 2: Greeting on the left; Sport selector at top right BELOW profile photo */}
       <View style={styles.subRow}>
         <View style={styles.greetingBlock}>
-          {/* priority-changes-nov30 AD-10: the "Ready to play" line is gone, with no replacement; its space collapses. */}
+          {/* priority-changes-nov30 AD-10 (v1.4): prefix, then the person's name and "!" below it, as the web.
+              "Ready to play" stays removed; with no name the prefix stands alone. */}
           <Text style={styles.greetingPrefix}>{greetingPrefix}</Text>
+          {trimmed ? (
+            <Text testID="home-greeting-name" style={styles.greetingName} numberOfLines={1}>
+              {`${trimmed}!`}
+            </Text>
+          ) : null}
         </View>
 
         {/* Sport selector (icon-only chips) */}
@@ -291,6 +297,13 @@ const styles = StyleSheet.create({
     ...typography.caption,
     color: colors.textSecondary,
     fontSize: 12,
+  },
+  greetingName: {
+    ...typography.h3,
+    color: colors.textPrimary,
+    fontSize: 16,
+    fontWeight: '700',
+    marginTop: 1,
   },
   sportSelectorContainer: {
     alignItems: 'flex-end',

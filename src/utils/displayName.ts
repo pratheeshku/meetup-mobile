@@ -1,5 +1,5 @@
 /**
- * The name used to address the signed-in user ("Ready to play, <name>?",
+ * The name used to address the signed-in user (the Home greeting name line,
  * the Profile title). `display_name` is the user-editable name; `nickname`
  * is the unique, read-only handle and is only a fallback for when
  * `display_name` is absent or blank (e.g. an auth response that predates it).
