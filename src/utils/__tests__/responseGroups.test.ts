@@ -113,11 +113,41 @@ describe('groupTournamentResponses (AD-1, Registered = every registration with s
   });
 });
 
-describe('invitedPeople (Invited sheet)', () => {
-  it('lists people by response without the organizer', () => {
+describe('invitedPeople (Invited sheet and Share picture)', () => {
+  it('lists people by response with the organizer in Accepted, first', () => {
     const people = invitedPeople(responses(), 'u-org');
-    expect(people.accepted.map(x => x.display_name)).toEqual(['Alice', 'Bob']);
+    expect(people.accepted.map(x => x.display_name)).toEqual(['Pratheesh', 'Alice', 'Bob']);
     expect(people.declined.map(x => x.display_name)).toEqual(['Ravi']);
     expect(people.pending).toHaveLength(2);
+  });
+
+  it('a new game with only the organizer has Accepted 1, not 0', () => {
+    const people = invitedPeople(
+      responses({ accepted: section([p('u-org', 'Pratheesh')]), pending: section([]), declined: section([]) }),
+      'u-org',
+    );
+    expect(people.accepted).toHaveLength(1);
+    expect(people.accepted[0].user_id).toBe('u-org');
+  });
+
+  it('never counts anyone twice: totals equal the server lists', () => {
+    const r = responses();
+    const people = invitedPeople(r, 'u-org');
+    expect(people.accepted).toHaveLength(r.accepted.items.length);
+    expect(people.declined).toHaveLength(r.declined!.items.length);
+    expect(people.pending).toHaveLength(r.pending!.items.length);
+    expect(new Set(people.accepted.map(x => x.user_id)).size).toBe(people.accepted.length);
+  });
+
+  it('tournament: the organizer is not added when the server does not list them; order is kept', () => {
+    const r = responses({ accepted: section([p('u-1', 'Alice'), p('u-2', 'Bob')]) });
+    expect(invitedPeople(r, 'u-org').accepted.map(x => x.display_name)).toEqual(['Alice', 'Bob']);
+    expect(invitedPeople(r, null).accepted.map(x => x.display_name)).toEqual(['Alice', 'Bob']);
+  });
+
+  it('a missing declined or pending section reads as empty', () => {
+    const people = invitedPeople({ accepted: section([p('u-org', 'Pratheesh')]) } as ResponsesResponse, 'u-org');
+    expect(people.declined).toEqual([]);
+    expect(people.pending).toEqual([]);
   });
 });
