@@ -74,7 +74,7 @@ describe('T3 invite type row', () => {
     expect(root.findAll(n => n.props.testID === 'invite-type-row' && typeof n.props.onPress === 'function')).toHaveLength(0);
   });
 
-  it('organizer: the Invited sheet lists Groups first, then People by response (Accepted, Declined, Pending) without the organizer', async () => {
+  it('organizer: the Invited sheet lists Groups first, then People by response (Accepted, Declined, Pending) with the organizer first in Accepted', async () => {
     const root = mount();
     expect(byId(root, 'invited-sheet')).toHaveLength(0);
     await open(root);
@@ -89,8 +89,30 @@ describe('T3 invite type row', () => {
       .findAll(n => typeof n.type === 'string' && String(n.props.testID ?? '').startsWith('invited-section-'))
       .map(n => String(n.props.testID).replace('invited-section-', ''));
     expect(sections).toEqual(['accepted', 'declined', 'pending']);
-    expect(sheetTexts).toEqual(expect.arrayContaining(['Priya M', 'Arun Raj', 'Ravi N', 'Sam J', 'friend@example.com', 'email']));
-    expect(sheetTexts).not.toContain('Pratheesh');
+    expect(sheetTexts).toEqual(
+      expect.arrayContaining(['Pratheesh', 'Priya M', 'Arun Raj', 'Ravi N', 'Sam J', 'friend@example.com', 'email']),
+    );
+    expect(texts(byId(root, 'invited-accepted-row-0')[0])).toContain('Pratheesh');
+    expect(sheetTexts.filter(x => x === 'Pratheesh')).toHaveLength(1);
+  });
+
+  it('the count badges equal the lists, the organizer included in Accepted', async () => {
+    const root = mount();
+    await open(root);
+    const header = (key: string): string[] => texts(byId(root, `invited-section-${key}`)[0]);
+    expect(header('accepted')).toEqual(expect.arrayContaining(['3']));
+    expect(header('declined')).toEqual(expect.arrayContaining(['1']));
+    expect(header('pending')).toEqual(expect.arrayContaining(['2']));
+  });
+
+  it('a new game with only the organizer shows Accepted 1, not 0', async () => {
+    const root = mount({
+      responses: { accepted: { total: 1, items: [{ user_id: 'u-org', display_name: 'Pratheesh' }] } },
+    });
+    await open(root);
+    const accepted = texts(byId(root, 'invited-section-accepted')[0]);
+    expect(accepted).toEqual(expect.arrayContaining(['1', 'Pratheesh']));
+    expect(accepted).not.toContain('0');
   });
 
   it('non-organizer: groups only (no people section, no responses read)', async () => {

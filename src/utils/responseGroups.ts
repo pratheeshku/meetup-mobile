@@ -106,16 +106,17 @@ export interface InvitedPeople {
   pending: ResponsePerson[];
 }
 
-/** People of the Invited sheet (GV-3): the responses listing without the organizer, by response. */
+/**
+ * People of the Invited sheet (GV-3) and the Share status picture (priority-changes-nov30 AD-4), by response.
+ * The lists match the Responses block (GV-4): Accepted includes the organizer, who goes first, exactly as the
+ * server returned them (decline-response AD-5), so the Accepted count badge equals the server's Accepted list
+ * and nobody is counted twice. A tournament's Accepted holds accepted invitations only, so the organizer is
+ * there only when the server lists them.
+ */
 export function invitedPeople(
   responses: ResponsesResponse,
-  excludeUserId?: string | null,
+  organizerId?: string | null,
 ): InvitedPeople {
-  const keep = (person: ResponsePerson): boolean =>
-    !excludeUserId || person.user_id !== excludeUserId;
-  return {
-    accepted: responses.accepted.items.filter(keep),
-    declined: (responses.declined?.items ?? []).filter(keep),
-    pending: (responses.pending?.items ?? []).filter(keep),
-  };
+  const { accepted, declined, pending } = groupGameResponses(responses, organizerId);
+  return { accepted, declined, pending };
 }

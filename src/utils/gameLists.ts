@@ -12,12 +12,13 @@
  * Definitions (AD-14), all over events that start in the future and are
  * not cancelled:
  * - My games   = the user organises it, or is going / waitlisted.
- * - Open games = public OR group games, not organised by the user,
- *   `rsvp === 'none'`. The backend only returns group games the caller is a
+ * - Open games = public OR group games, not organised by the user, not
+ *   declined (`my_declined`), not an invitation, with `rsvp` `'none'` or
+ *   `'withdrawn'` (a game the user only withdrew from, without declining, is
+ *   open to them again). The backend only returns group games the caller is a
  *   member of, so a returned group game is one the user can join. Invite-only
  *   games stay excluded: they need the accept-invitation step, not a Join.
- *   (Declined/withdrawn games carry a non-`none` status and are excluded;
- *   see the Implementation Report for the unverified `null` case.)
+ *   Declined games stay out of Open.
  * - Order: `starts_at` ascending, ties by `created_at` ascending.
  *
  * Organiser detection: `Event.is_organiser` is a stub the API mapper always
@@ -102,7 +103,8 @@ export function isOpenGame(event: Event, userId: string | undefined): boolean {
     !event.is_invited &&
     (event.visibility === 'public' || event.visibility === 'group') &&
     !isOrganiserOf(event, userId) &&
-    event.current_user_rsvp_status === 'none'
+    // A game the person only withdrew from (no decline) is open to them again, like one they never answered.
+    (event.current_user_rsvp_status === 'none' || event.current_user_rsvp_status === 'withdrawn')
   );
 }
 

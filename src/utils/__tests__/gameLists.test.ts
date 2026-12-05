@@ -42,9 +42,9 @@ const FEED: Event[] = [
   makeEvent({ id: 'cancelled-open', status: 'cancelled', starts_at: iso(9) }),
   // Group games the user can see are joinable, so they count as open.
   makeEvent({ id: 'group-open', visibility: 'group', starts_at: iso(6) }),
-  // Not open: invite-only (needs accept step), declined/withdrawn (non-"none" status).
+  // Not open: invite-only (needs accept step) and declined (a decline row, even after withdrawing).
   makeEvent({ id: 'invite-only', visibility: 'invite_only', starts_at: iso(7) }),
-  makeEvent({ id: 'declined', current_user_rsvp_status: 'withdrawn', starts_at: iso(11) }),
+  makeEvent({ id: 'declined', my_declined: true, current_user_rsvp_status: 'withdrawn', starts_at: iso(11) }),
 ];
 
 describe('My games (AD-14)', () => {
@@ -84,6 +84,35 @@ describe('Open / Recommended games (AD-14)', () => {
     ]) {
       expect(open).not.toContain(excluded);
     }
+  });
+});
+
+describe('withdrawn without a decline (Open again)', () => {
+  const withdrawn = makeEvent({ id: 'withdrawn-only', current_user_rsvp_status: 'withdrawn', starts_at: iso(15) });
+  const withdrawnGroup = makeEvent({
+    id: 'withdrawn-group',
+    visibility: 'group',
+    current_user_rsvp_status: 'withdrawn',
+    starts_at: iso(16),
+  });
+
+  it('keeps the Open badge on a public or group game the user only withdrew from', () => {
+    expect(getGameBadge(withdrawn, ME)).toBe('Open');
+    expect(getGameBadge(withdrawnGroup, ME)).toBe('Open');
+  });
+
+  it('is listed in Open and in All (Home fallback), not in Mine', () => {
+    const feed = [...FEED, withdrawn, withdrawnGroup];
+    expect(ids(selectOpenGames(feed, opts))).toEqual(['open-a', 'group-open', 'withdrawn-only', 'withdrawn-group', 'open-b']);
+    expect(ids(selectGames(feed, 'all', opts))).toEqual(expect.arrayContaining(['withdrawn-only', 'withdrawn-group']));
+    expect(ids(selectGames(feed, 'mine', opts))).not.toContain('withdrawn-only');
+  });
+
+  it('stays out of Open when withdrawn and declined, invite-only, or hosted', () => {
+    const declined = makeEvent({ id: 'w-dec', my_declined: true, current_user_rsvp_status: 'withdrawn', starts_at: iso(15) });
+    const inviteOnly = makeEvent({ id: 'w-inv', visibility: 'invite_only', current_user_rsvp_status: 'withdrawn', starts_at: iso(15) });
+    const hosted = makeEvent({ id: 'w-host', organiser_id: ME, current_user_rsvp_status: 'withdrawn', starts_at: iso(15) });
+    expect(selectOpenGames([declined, inviteOnly, hosted], opts)).toEqual([]);
   });
 });
 
@@ -174,7 +203,10 @@ describe('badges (AD-15)', () => {
 
   it('has no badge for a game that is neither mine nor open', () => {
     expect(getGameBadge(byId('invite-only'), ME)).toBeNull();
-    expect(getGameBadge(byId('declined'), ME)).toBeNull();
+  });
+
+  it('a declined game shows Declined, never Open, even after withdrawing', () => {
+    expect(getGameBadge(byId('declined'), ME)).toBe('Declined');
   });
 
   it('excludes games with my_declined from open and my games', () => {
