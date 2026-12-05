@@ -102,7 +102,8 @@ export function isOpenGame(event: Event, userId: string | undefined): boolean {
     !event.is_invited &&
     (event.visibility === 'public' || event.visibility === 'group') &&
     !isOrganiserOf(event, userId) &&
-    event.current_user_rsvp_status === 'none'
+    // A game the person only withdrew from (no decline) is open to them again, like one they never answered.
+    (event.current_user_rsvp_status === 'none' || event.current_user_rsvp_status === 'withdrawn')
   );
 }
 
