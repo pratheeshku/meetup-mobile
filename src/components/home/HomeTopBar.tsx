@@ -5,6 +5,9 @@
  * - Greeting on the left.
  * - Sport selector at top right below the profile photo (multi-select, filters
  *   content, defaults to sports the user has a skill level for).
+ * - Greeting switch on (DES-MEETUP-ADDENDUM-greeting AD-15, boards M2 to M11): one plain-text line
+ *   in place of the prefix and name, 14/600 line height 18, no clamp or truncation; a tappable
+ *   server line is brand blue with a trailing chevron and the whole block is the button.
  */
 import React from 'react';
 import {
@@ -25,8 +28,15 @@ import { dash, dashRadius, sportTileColors } from '../../theme/dashboardTheme';
 import { colors, sizes, spacing, typography } from '../../theme/tokens';
 import { formatBadgeCount } from '../../utils/badgeCount';
 import type { SportOption } from '../../utils/gameLists';
+import type { GreetingView } from '../../hooks/useHomeGreeting';
 
 const WORDMARK_ASSET = require('../../assets/gameonsg-wordmark.png');
+/**
+ * Board M2: the chevron is a glyph in the line's colour, not a label, 4 px after the text and
+ * wrapping with the last word. A nested Text takes no margin, so a no-break space (about 4 px at
+ * 14 px) gives the gap and keeps the chevron on the last word's line.
+ */
+const GREETING_CHEVRON = '\u00A0\u203A';
 
 interface HomeTopBarProps {
   name: string;
@@ -40,6 +50,9 @@ interface HomeTopBarProps {
   selectedSports: readonly string[];
   onToggleSport: (key: string | null) => void;
   isLoadingSports?: boolean;
+  /** Greeting line (AD-15); absent or `static` keeps today's welcome (AD-14). */
+  greeting?: GreetingView;
+  onGreetingPress?: () => void;
 }
 
 export default function HomeTopBar({
@@ -53,6 +66,8 @@ export default function HomeTopBar({
   selectedSports,
   onToggleSport,
   isLoadingSports = false,
+  greeting,
+  onGreetingPress,
 }: HomeTopBarProps): React.JSX.Element {
   const insets = useSafeAreaInsets();
   const t = useT();
@@ -136,16 +151,37 @@ export default function HomeTopBar({
 
       {/* Row 2: Greeting on the left; Sport selector at top right BELOW profile photo */}
       <View style={styles.subRow}>
-        <View style={styles.greetingBlock}>
-          {/* priority-changes-nov30 AD-10 (v1.4): prefix, then the person's name and "!" below it, as the web.
-              "Ready to play" stays removed; with no name the prefix stands alone. */}
-          <Text style={styles.greetingPrefix}>{greetingPrefix}</Text>
-          {trimmed ? (
-            <Text testID="home-greeting-name" style={styles.greetingName} numberOfLines={1}>
-              {`${trimmed}!`}
-            </Text>
-          ) : null}
-        </View>
+        {greeting && greeting.mode === 'line' ? (
+          greeting.tap ? (
+            <Pressable
+              testID="home-greeting-line"
+              accessibilityRole="button"
+              accessibilityLabel={greeting.text}
+              onPress={onGreetingPress}
+              style={({ pressed }) => [styles.greetingBlock, styles.greetingLineBlock, pressed ? styles.pressed : null]}
+            >
+              <Text style={[styles.greetingLine, styles.greetingLineTappable]}>
+                {greeting.text}
+                <Text style={styles.greetingChevron}>{GREETING_CHEVRON}</Text>
+              </Text>
+            </Pressable>
+          ) : (
+            <View testID="home-greeting-line" style={[styles.greetingBlock, styles.greetingLineBlock]}>
+              <Text style={styles.greetingLine}>{greeting.text}</Text>
+            </View>
+          )
+        ) : (
+          <View style={styles.greetingBlock}>
+            {/* priority-changes-nov30 AD-10 (v1.4): prefix, then the person's name and "!" below it, as the web.
+                "Ready to play" stays removed; with no name the prefix stands alone. */}
+            <Text style={styles.greetingPrefix}>{greetingPrefix}</Text>
+            {trimmed ? (
+              <Text testID="home-greeting-name" style={styles.greetingName} numberOfLines={1}>
+                {`${trimmed}!`}
+              </Text>
+            ) : null}
+          </View>
+        )}
 
         {/* Sport selector (icon-only chips) */}
         <View style={styles.sportSelectorContainer}>
@@ -292,6 +328,26 @@ const styles = StyleSheet.create({
   greetingBlock: {
     flex: 1,
     paddingRight: spacing.sm,
+  },
+  // Boards M2/M10/M11: block at least 48 high, text centred; the row grows only past 2 lines. The tap
+  // target ends 8 before the sport selector (margin, not padding, so the gap is not pressable).
+  greetingLineBlock: {
+    minHeight: 48,
+    justifyContent: 'center',
+    paddingRight: 0,
+    marginRight: spacing.sm,
+  },
+  greetingLine: {
+    fontSize: 14,
+    fontWeight: '600',
+    lineHeight: 18,
+    color: colors.textPrimary,
+  },
+  greetingLineTappable: {
+    color: dash.brand,
+  },
+  greetingChevron: {
+    fontWeight: '700',
   },
   greetingPrefix: {
     ...typography.caption,

@@ -100,6 +100,11 @@ export interface UserProfile {
    * Null when the user has not uploaded a custom cover.
    */
   cover_url?: string | null;
+  /**
+   * DES-MEETUP-ADDENDUM-greeting AD-23: optional first name. null = never set (sign-in may fill),
+   * '' = cleared by the person (never refilled). Both mean "no name". Absent on older servers.
+   */
+  first_name?: string | null;
 }
 
 /**

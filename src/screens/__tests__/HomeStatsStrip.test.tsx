@@ -27,6 +27,11 @@ jest.mock('../../api/groups', () => ({
 }));
 jest.mock('../../api/profile', () => ({ getProfile: jest.fn(), getProfileSummary: jest.fn() }));
 jest.mock('../../api/sports', () => ({ getSports: jest.fn() }));
+// Greeting AD-16: Home reads GET /config/client on every open; no network in tests (switch off by default).
+jest.mock('../../api/config', () => ({
+  ...jest.requireActual('../../api/config'),
+  getClientConfig: jest.fn().mockResolvedValue({}),
+}));
 jest.mock('../../api/home', () => ({
   gameItem: (event: { id: string }) => ({ kind: 'game', id: event.id, event }),
   listItemKey: (item: { kind: string; id: string }) => `${item.kind}-${item.id}`,
