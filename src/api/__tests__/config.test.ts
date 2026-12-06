@@ -1,5 +1,6 @@
 import { apiClient } from '../client';
 import { getClientConfig, getGameLimits } from '../config';
+import { peekGreetingStore, resetGreetingStoreForTests } from '../../greeting/store';
 
 jest.mock('../client', () => ({
   apiClient: {
@@ -115,5 +116,24 @@ describe('getClientConfig & getGameLimits', () => {
     expect(await getClientConfig()).toMatchObject({ game_fee_enabled: false, game_fee_currency: null, game_fee_max_cents: null });
     mockedGet.mockResolvedValueOnce({ data: { game_fee_enabled: 'true' } });
     expect((await getClientConfig()).game_fee_enabled).toBe(false);
+  });
+
+  it('every config response updates the stored greeting switch and keeps the last valid fallback (greeting AD-16)', async () => {
+    resetGreetingStoreForTests();
+    const fallback = {
+      fallback_contract_version: 1,
+      max_chars: 60,
+      client_timeout_ms: 800,
+      slots: [{ key: 'all', start: '00:00', end: '00:00', unnamed: 'Hello' }],
+    };
+    mockedGet.mockResolvedValueOnce({ data: { greeting_enabled: true, greeting_fallback: fallback } });
+    await getClientConfig();
+    expect(peekGreetingStore()).toEqual({ enabled: true, fallback });
+    mockedGet.mockResolvedValueOnce({ data: { greeting_enabled: false, greeting_fallback: null } });
+    await getClientConfig();
+    expect(peekGreetingStore()).toEqual({ enabled: false, fallback });
+    mockedGet.mockRejectedValueOnce(new Error('offline'));
+    await getClientConfig();
+    expect(peekGreetingStore()).toEqual({ enabled: false, fallback });
   });
 });

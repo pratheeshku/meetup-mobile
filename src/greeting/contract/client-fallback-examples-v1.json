@@ -1,0 +1,197 @@
+{
+  "examples_version": 1,
+  "fallback_contract_version": 1,
+  "unicode_table": "unicode-table-v1.json",
+  "description": "Worked examples for the client fallback rule (DES-GREETING-CORE-001 AD-17 step 2). Each client checks that config + local_time + first_name gives text. first_name null means the user has no name.",
+  "configs": {
+    "A": {
+      "fallback_contract_version": 1,
+      "max_chars": 60,
+      "client_timeout_ms": 1000,
+      "slots": [
+        {
+          "key": "morning",
+          "start": "05:00",
+          "end": "12:00",
+          "unnamed": "Good morning",
+          "named": "Good morning, $first_name"
+        },
+        {
+          "key": "afternoon",
+          "start": "12:00",
+          "end": "17:00",
+          "unnamed": "Good afternoon",
+          "named": "Good afternoon, ${first_name}"
+        },
+        {
+          "key": "evening",
+          "start": "17:00",
+          "end": "21:00",
+          "unnamed": "Good evening",
+          "named": "Good evening, $first_name"
+        },
+        {
+          "key": "night",
+          "start": "21:00",
+          "end": "05:00",
+          "unnamed": "Hello",
+          "named": "Hello, $first_name"
+        }
+      ]
+    },
+    "B": {
+      "fallback_contract_version": 1,
+      "max_chars": 60,
+      "client_timeout_ms": 1000,
+      "slots": [
+        {
+          "key": "day",
+          "start": "06:00",
+          "end": "18:00",
+          "unnamed": "Have a good day"
+        },
+        {
+          "key": "night",
+          "start": "18:00",
+          "end": "06:00",
+          "unnamed": "Good evening"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "config": "A",
+      "local_time": "05:00",
+      "first_name": "Ann",
+      "text": "Good morning, Ann",
+      "note": "slot start is inclusive"
+    },
+    {
+      "config": "A",
+      "local_time": "11:59",
+      "first_name": null,
+      "text": "Good morning",
+      "note": "no name: unnamed template"
+    },
+    {
+      "config": "A",
+      "local_time": "12:00",
+      "first_name": "  Ann \tMarie ",
+      "text": "Good afternoon, Ann Marie",
+      "note": "tab is a control character and is removed (no space added); ends trimmed; ${name} form"
+    },
+    {
+      "config": "A",
+      "local_time": "12:30",
+      "first_name": "Ann\u00a0\u00a0 Marie",
+      "text": "Good afternoon, Ann Marie",
+      "note": "a whitespace run collapses to one space"
+    },
+    {
+      "config": "A",
+      "local_time": "04:59",
+      "first_name": "Ann",
+      "text": "Hello, Ann",
+      "note": "slots wrap at midnight"
+    },
+    {
+      "config": "A",
+      "local_time": "23:30",
+      "first_name": "\u202e\u0000 ",
+      "text": "Hello",
+      "note": "name empty after cleaning: unnamed template"
+    },
+    {
+      "config": "A",
+      "local_time": "09:00",
+      "first_name": "Jose\u0301",
+      "text": "Good morning, Jos\u00e9",
+      "note": "NFC normalisation"
+    },
+    {
+      "config": "A",
+      "local_time": "18:00",
+      "first_name": "\u0301\u200d Bob",
+      "text": "Good evening, Bob",
+      "note": "leading combining mark, joiner and space removed"
+    },
+    {
+      "config": "A",
+      "local_time": "18:00",
+      "first_name": "Ann\u2028Marie",
+      "text": "Good evening, AnnMarie",
+      "note": "line separator removed"
+    },
+    {
+      "config": "A",
+      "local_time": "18:00",
+      "first_name": "\u2066Ann\u2069",
+      "text": "Good evening, Ann",
+      "note": "bidirectional isolates removed"
+    },
+    {
+      "config": "A",
+      "local_time": "09:00",
+      "first_name": "Abcdefghijklmnopqrst",
+      "text": "Good morning, Abcdefghijklmnopqrst",
+      "note": "exactly 20 code points: unchanged"
+    },
+    {
+      "config": "A",
+      "local_time": "09:00",
+      "first_name": "Abcdefghijklmnopqrstu",
+      "text": "Good morning, Abcdefghijklmnopqrs\u2026",
+      "note": "21 code points: 19 kept plus an ellipsis"
+    },
+    {
+      "config": "A",
+      "local_time": "09:00",
+      "first_name": "Abcdefghijklmnopqrq\u0307xyz",
+      "text": "Good morning, Abcdefghijklmnopqr\u2026",
+      "note": "never cut before a combining mark"
+    },
+    {
+      "config": "A",
+      "local_time": "09:00",
+      "first_name": "Abcdefghijklmnop\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+      "text": "Good morning, Abcdefghijklmnop\u2026",
+      "note": "never cut inside a zero-width-joiner sequence"
+    },
+    {
+      "config": "A",
+      "local_time": "09:00",
+      "first_name": "Abcdefghijklmnopqr\ud83d\udc4d\ud83c\udffdx",
+      "text": "Good morning, Abcdefghijklmnopqr\u2026",
+      "note": "never cut before an emoji modifier"
+    },
+    {
+      "config": "A",
+      "local_time": "09:00",
+      "first_name": "Abcdefghijklmnopq\ud83c\uddf8\ud83c\uddec\ud83c\uddee\ud83c\uddf3",
+      "text": "Good morning, Abcdefghijklmnopq\ud83c\uddf8\ud83c\uddec\u2026",
+      "note": "cut between two regional-indicator pairs"
+    },
+    {
+      "config": "A",
+      "local_time": "09:00",
+      "first_name": "Abcdefghijklmnopqr\ud83c\uddf8\ud83c\uddecx",
+      "text": "Good morning, Abcdefghijklmnopqr\u2026",
+      "note": "never split a regional-indicator pair"
+    },
+    {
+      "config": "B",
+      "local_time": "09:00",
+      "first_name": "Ann",
+      "text": "Have a good day",
+      "note": "config with unnamed templates only"
+    },
+    {
+      "config": "B",
+      "local_time": "05:59",
+      "first_name": "Ann",
+      "text": "Good evening",
+      "note": "unnamed only, wrapping slot"
+    }
+  ]
+}

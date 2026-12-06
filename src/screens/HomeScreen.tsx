@@ -65,6 +65,7 @@ import {
   type HomeSummaryResponse,
   type ListItem,
 } from '../api/home';
+import { firstNameOf } from '../api/greeting';
 import { getProfile, getProfileSummary, type ProfileSummary } from '../api/profile';
 import { getSports } from '../api/sports';
 import { useAuth } from '../auth/AuthContext';
@@ -82,6 +83,7 @@ import {
 import ListItemCard from '../components/home/ListItemCard';
 import { UnifiedGameCard } from '../components/home/UnifiedCard';
 import Toast from '../components/Toast';
+import { useHomeGreeting, type GreetingTap } from '../hooks/useHomeGreeting';
 import { useRefetchOnFocus } from '../hooks/useRefetchOnFocus';
 import { useResource } from '../hooks/useResource';
 import { useSportFilter } from '../hooks/useSportFilter';
@@ -107,6 +109,25 @@ type Props = CompositeScreenProps<
 export default function HomeScreen({ navigation, route }: Props): React.JSX.Element {
   const { user } = useAuth();
   const t = useT();
+  // Greeting AD-15 / AD-17: the line beside the sport selector and where its tap goes.
+  const openGreetingTap = useCallback(
+    (tap: GreetingTap) => {
+      if (tap.kind === 'game') {
+        navigation.navigate('EventDetail', { eventId: tap.id });
+      } else if (tap.kind === 'tournament') {
+        navigation.navigate('Tournaments', {
+          screen: 'TournamentDetail',
+          params: { tournamentId: tap.id },
+          initial: false,
+        });
+      } else {
+        navigation.navigate('CreateGame');
+      }
+    },
+    [navigation],
+  );
+  const greeting = useHomeGreeting({ firstName: firstNameOf(user), onOpen: openGreetingTap });
+  const { refresh: refreshGreeting } = greeting;
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [selectedTab, setSelectedTab] = useState<HomeTab>('upcoming');
@@ -373,6 +394,8 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
       const isFresh = Boolean(options?.isFresh);
 
       await withCorrelationId(async correlationId => {
+        // Never awaited: Home and pull to refresh never wait for the greeting (AD-15).
+        refreshGreeting(correlationId);
         const promises: Promise<unknown>[] = [
           loadDynamicHomeData(selectedSportsRef.current, correlationId, isFresh),
         ];
@@ -382,7 +405,7 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
         await Promise.all(promises);
       });
     },
-    [loadDynamicHomeData, loadBootstrapData],
+    [loadDynamicHomeData, loadBootstrapData, refreshGreeting],
   );
 
   // Fetch on every focus (the first included) and when the app returns to the foreground
@@ -556,6 +579,8 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
           selectedSports={filter.selected}
           onToggleSport={filter.toggle}
           isLoadingSports={filter.isLoading}
+          greeting={greeting.view}
+          onGreetingPress={greeting.press}
         />
 
         {/* Banner carousel with dots */}

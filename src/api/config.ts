@@ -1,4 +1,6 @@
 import { apiClient } from './client';
+import { readGreetingClientConfig } from './greeting';
+import { rememberClientConfig } from '../greeting/store';
 
 export interface GameLimits {
   players_min: number;
@@ -63,6 +65,9 @@ export async function getGameLimits(): Promise<GameLimits> {
 export async function getClientConfig(): Promise<ClientConfig> {
   try {
     const { data } = await apiClient.get<Partial<ClientConfig>>('/config/client');
+    // Greeting AD-16: every config response updates the stored greeting switch and fallback.
+    const greeting = readGreetingClientConfig(data);
+    rememberClientConfig(greeting.enabled, greeting.fallback);
     return {
       google_maps_api_key: data?.google_maps_api_key ?? null,
       venue_catalogue_enabled: Boolean(data?.venue_catalogue_enabled),

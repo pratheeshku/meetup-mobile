@@ -15,7 +15,11 @@ import React from 'react';
 import { RefreshControl } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import { getEvents } from '../../api/events';
+import { fetchHomeGreeting } from '../../api/greeting';
+import { resetGreetingStoreForTests } from '../../greeting/store';
 import { getPublicGames, getUpcoming } from '../../api/home';
 import { getProfile } from '../../api/profile';
 import { getSports } from '../../api/sports';
@@ -43,6 +47,21 @@ jest.mock('@react-navigation/native', () => {
 jest.mock('../../api/events', () => ({ getEvents: jest.fn() }));
 jest.mock('../../api/profile', () => ({ getProfile: jest.fn(), getProfileSummary: jest.fn() }));
 jest.mock('../../api/sports', () => ({ getSports: jest.fn() }));
+// Greeting AD-16: GET /config/client drives the stored greeting switch; GET /home/greeting is the line.
+const mockGreetingConfig: { enabled: boolean } = { enabled: false };
+jest.mock('../../api/config', () => ({
+  ...jest.requireActual('../../api/config'),
+  getClientConfig: jest.fn(async () => {
+    const { rememberClientConfig } = jest.requireActual('../../greeting/store');
+    rememberClientConfig(mockGreetingConfig.enabled, null);
+    return {};
+  }),
+}));
+jest.mock('../../api/greeting', () => ({
+  ...jest.requireActual('../../api/greeting'),
+  fetchHomeGreeting: jest.fn(),
+  postGreetingEvents: jest.fn().mockResolvedValue(undefined),
+}));
 jest.mock('../../api/home', () => ({
   gameItem: (event: { id: string }) => ({ kind: 'game', id: event.id, event }),
   listItemKey: (item: { kind: string; id: string }) => `${item.kind}-${item.id}`,
@@ -191,7 +210,11 @@ const pressRowStartingWith = (root: Instance, prefix: string) =>
       .props.onPress();
   });
 
-beforeEach(() => {
+beforeEach(async () => {
+  await AsyncStorage.clear();
+  resetGreetingStoreForTests();
+  mockGreetingConfig.enabled = false;
+  (fetchHomeGreeting as jest.Mock).mockReset();
   mockUser.current = { id: ME, nickname: 'sam99', display_name: 'Sam Smith', email: 'sam@example.com' };
   mockUnread.count = 0;
   navigate.mockReset();
@@ -632,5 +655,85 @@ describe('entry points and navigation', () => {
   it('the Book a court block is no longer on Home (AD-2)', async () => {
     const root = await mount();
     expect(root.findAll(node => node.props.testID === 'court-booking-block')).toHaveLength(0);
+  });
+});
+
+describe('greeting line (DES-MEETUP-ADDENDUM-greeting AD-14, AD-15, AD-17)', () => {
+  const greetingLine = (root: Instance) =>
+    root.findAll(node => typeof node.type === 'string' && node.props.testID === 'home-greeting-line');
+  const settle = () =>
+    act(async () => {
+      for (let i = 0; i < 10; i += 1) {
+        await Promise.resolve();
+      }
+    });
+
+  it('switch off: today\'s welcome, no greeting call', async () => {
+    const root = await mount();
+    await settle();
+    expect(texts(root)).toEqual(expect.arrayContaining(['Good to see you', 'Sam Smith!']));
+    expect(greetingLine(root)).toHaveLength(0);
+    expect(fetchHomeGreeting).not.toHaveBeenCalled();
+  });
+
+  it('switch on: the server line replaces the welcome; a tap opens the game', async () => {
+    mockGreetingConfig.enabled = true;
+    mockUser.current = { ...mockUser.current, first_name: 'Sam' };
+    (fetchHomeGreeting as jest.Mock).mockResolvedValue({
+      kind: 'greeting',
+      greeting: {
+        greeting_id: 'g-1',
+        locale: 'en',
+        slot: 'evening',
+        catalogue_version: 1,
+        priority_version: '1',
+        fallback_reason: null,
+        item: {
+          rank: 1,
+          situation_key: 'app.today',
+          text: 'Sam, Badminton at 7:30 PM today',
+          action: { type: 'open_item', target_type: 'game', target_id: 'going-b' },
+          variant_id: 'v-1',
+        },
+      },
+    });
+    const root = await mount();
+    await settle();
+    expect(texts(root)).not.toContain('Good to see you');
+    await tap(root, 'Sam, Badminton at 7:30 PM today');
+    expect(navigate).toHaveBeenCalledWith('EventDetail', { eventId: 'going-b' });
+  });
+
+  it('switch on: a tournament line opens the tournament on the Games tab; no game opens Create Game', async () => {
+    mockGreetingConfig.enabled = true;
+    const answer = (action: Record<string, string>, text: string) => ({
+      kind: 'greeting',
+      greeting: {
+        greeting_id: 'g-2',
+        locale: 'en',
+        slot: 'day',
+        catalogue_version: 1,
+        priority_version: '1',
+        fallback_reason: null,
+        item: { rank: 1, situation_key: 'x', text, action, variant_id: 'v' },
+      },
+    });
+    (fetchHomeGreeting as jest.Mock)
+      .mockResolvedValueOnce(answer({ type: 'open_item', target_type: 'tournament', target_id: 't-9' }, 'Tournament today'))
+      .mockResolvedValue(answer({ type: 'open_destination', destination: 'create_game' }, 'Free this week? Create a game'));
+    const root = await mount();
+    await settle();
+    await tap(root, 'Tournament today');
+    expect(navigate).toHaveBeenCalledWith('Tournaments', {
+      screen: 'TournamentDetail',
+      params: { tournamentId: 't-9' },
+      initial: false,
+    });
+    await act(async () => {
+      root.findByType(RefreshControl).props.onRefresh();
+    });
+    await settle();
+    await tap(root, 'Free this week? Create a game');
+    expect(navigate).toHaveBeenCalledWith('CreateGame');
   });
 });
