@@ -19,7 +19,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { getEvents } from '../../api/events';
 import { fetchHomeGreeting } from '../../api/greeting';
-import { resetGreetingStoreForTests } from '../../greeting/store';
+import type { GreetingFallbackConfig } from '../../greeting/fallback';
+import { rememberClientConfig as storeClientConfig, resetGreetingStoreForTests } from '../../greeting/store';
 import { getPublicGames, getUpcoming } from '../../api/home';
 import { getProfile } from '../../api/profile';
 import { getSports } from '../../api/sports';
@@ -48,12 +49,12 @@ jest.mock('../../api/events', () => ({ getEvents: jest.fn() }));
 jest.mock('../../api/profile', () => ({ getProfile: jest.fn(), getProfileSummary: jest.fn() }));
 jest.mock('../../api/sports', () => ({ getSports: jest.fn() }));
 // Greeting AD-16: GET /config/client drives the stored greeting switch; GET /home/greeting is the line.
-const mockGreetingConfig: { enabled: boolean } = { enabled: false };
+const mockGreetingConfig: { enabled: boolean; fallback: unknown } = { enabled: false, fallback: null };
 jest.mock('../../api/config', () => ({
   ...jest.requireActual('../../api/config'),
   getClientConfig: jest.fn(async () => {
     const { rememberClientConfig } = jest.requireActual('../../greeting/store');
-    rememberClientConfig(mockGreetingConfig.enabled, null);
+    rememberClientConfig(mockGreetingConfig.enabled, mockGreetingConfig.fallback);
     return {};
   }),
 }));
@@ -214,6 +215,7 @@ beforeEach(async () => {
   await AsyncStorage.clear();
   resetGreetingStoreForTests();
   mockGreetingConfig.enabled = false;
+  mockGreetingConfig.fallback = null;
   (fetchHomeGreeting as jest.Mock).mockReset();
   mockUser.current = { id: ME, nickname: 'sam99', display_name: 'Sam Smith', email: 'sam@example.com' };
   mockUnread.count = 0;
@@ -676,9 +678,42 @@ describe('greeting line (DES-MEETUP-ADDENDUM-greeting AD-14, AD-15, AD-17)', () 
     expect(fetchHomeGreeting).not.toHaveBeenCalled();
   });
 
+  // Greeting v1.8 AD-16, AD-23: the local fallback names the person from display_name.
+  const allDayFallback: GreetingFallbackConfig = {
+    fallback_contract_version: 1,
+    max_chars: 60,
+    client_timeout_ms: 1000,
+    slots: [{ key: 'day', start: '00:00', end: '00:00', unnamed: 'Hello', named: 'Hello, $first_name' }],
+  };
+  const showFallback = async (displayName: string) => {
+    mockGreetingConfig.enabled = true;
+    mockGreetingConfig.fallback = allDayFallback;
+    storeClientConfig(true, allDayFallback);
+    mockUser.current = { ...mockUser.current, display_name: displayName };
+    (fetchHomeGreeting as jest.Mock).mockReturnValue(new Promise(() => {}));
+    const root = await mount();
+    await settle();
+    return root;
+  };
+
+  it('switch on: the local fallback names the person from a short display name', async () => {
+    const root = await showFallback('Sam Smith');
+    expect(texts(root)).toContain('Hello, Sam Smith');
+  });
+
+  it('switch on: the local fallback uses the first word of a display name over 20', async () => {
+    const root = await showFallback('Christopher Alexander Montgomery');
+    expect(texts(root)).toContain('Hello, Christopher');
+  });
+
+  it('switch on: a blank display name gives the no-name fallback line', async () => {
+    const root = await showFallback('   ');
+    expect(texts(root)).toContain('Hello');
+    expect(texts(root).some(t => t.startsWith('Hello,'))).toBe(false);
+  });
+
   it('switch on: the server line replaces the welcome; a tap opens the game', async () => {
     mockGreetingConfig.enabled = true;
-    mockUser.current = { ...mockUser.current, first_name: 'Sam' };
     (fetchHomeGreeting as jest.Mock).mockResolvedValue({
       kind: 'greeting',
       greeting: {

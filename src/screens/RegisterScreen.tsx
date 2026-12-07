@@ -54,6 +54,7 @@ import {
 } from '../utils/networkError';
 import { toHttpsUrl } from '../utils/httpsUrl';
 import { openLink } from '../utils/openLink';
+import { DISPLAY_NAME_MAX } from '../utils/displayName';
 import type { AuthStackParamList } from '../navigation/types';
 import { useT } from '../labels/LabelsContext';
 
@@ -320,6 +321,7 @@ export default function RegisterScreen({ navigation }: Props): React.JSX.Element
         placeholder={t('mob.register.display_name_placeholder')}
         value={displayName}
         onChangeText={setDisplayName}
+        maxLength={DISPLAY_NAME_MAX}
         editable={!isSubmitting}
       />
       <TextField
