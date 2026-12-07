@@ -1,3 +1,5 @@
+import { isSafeCut } from '../greeting/fallback';
+
 /**
  * Display name cap (DES-MEETUP-ADDENDUM-greeting v1.7 AD-23): at most 20 characters on every
  * create or change path. A longer stored name is shown as it is; the server checks the cap only
@@ -27,4 +29,33 @@ export function getDisplayName(
   user: { display_name?: string | null; nickname?: string | null } | null | undefined,
 ): string {
   return user?.display_name?.trim() || user?.nickname?.trim() || '';
+}
+
+/**
+ * The name the Home greeting's local fallback uses (DES-MEETUP-ADDENDUM-greeting v1.8 AD-16, AD-23):
+ * the display name, trimmed; whole when at most `limit` code points (after NFC), otherwise its first
+ * word cut to `limit` at a safe point (never inside a combining sequence). The fallback rule then
+ * cleans it as the library's worked examples do. '' when there is no name. Mirrors
+ * `nameFromDisplayName` in the meetup repo's frontend/home-greeting.js.
+ */
+export function greetingNameFromDisplayName(
+  raw: string | null | undefined,
+  limit: number = DISPLAY_NAME_MAX,
+): string {
+  if (typeof raw !== 'string') {
+    return '';
+  }
+  const chars = Array.from(raw.trim().normalize('NFC'));
+  if (chars.length <= limit) {
+    return chars.join('');
+  }
+  const word = Array.from(chars.join('').split(/\s+/)[0] || '');
+  if (word.length <= limit) {
+    return word.join('');
+  }
+  let index = limit;
+  while (index > 0 && !isSafeCut(word, index)) {
+    index -= 1;
+  }
+  return word.slice(0, index > 0 ? index : limit).join('');
 }

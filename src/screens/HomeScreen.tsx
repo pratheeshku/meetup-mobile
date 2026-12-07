@@ -91,7 +91,7 @@ import { useT } from '../labels/LabelsContext';
 import type { AppTabParamList, HomeStackParamList } from '../navigation/types';
 import { colors, spacing } from '../theme/tokens';
 import type { Event } from '../types/event';
-import { getDisplayName } from '../utils/displayName';
+import { getDisplayName, greetingNameFromDisplayName } from '../utils/displayName';
 import {
   filteredEmptyMessage,
   getGameBadge,
@@ -125,9 +125,12 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
     },
     [navigation],
   );
-  // Greeting v1.7 AD-23: GET /users/me no longer carries first_name, so the local fallback has no name
-  // (its no-name line); the server line, which names the person from display_name, replaces it.
-  const greeting = useHomeGreeting({ firstName: null, onOpen: openGreetingTap });
+  // Greeting v1.8 AD-16, AD-23: the local fallback names the person from display_name like the server
+  // line does; no name left means null, so the fallback uses its no-name line.
+  const greeting = useHomeGreeting({
+    firstName: greetingNameFromDisplayName(user?.display_name) || null,
+    onOpen: openGreetingTap,
+  });
   const { refresh: refreshGreeting } = greeting;
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);

@@ -73,7 +73,8 @@ const LEADING_STRIP = new CodePointSet(classes.leading_strip);
 const cpOf = (ch: string): number => ch.codePointAt(0) ?? 0;
 const nfc = (text: string): string => text.normalize('NFC');
 
-function isSafeCut(chars: readonly string[], index: number): boolean {
+/** Whether a cut between `chars[index - 1]` and `chars[index]` is safe (library AD-13). */
+export function isSafeCut(chars: readonly string[], index: number): boolean {
   if (index <= 0 || index >= chars.length) {
     return true;
   }

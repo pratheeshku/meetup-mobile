@@ -96,7 +96,7 @@ function fallbackView(state: GreetingStoreState | null, firstName: string | null
 }
 
 interface Options {
-  /** `users.first_name` of the signed-in person; null and '' mean no name (AD-23). */
+  /** Signed-in person's name from display_name by the AD-23 rule (v1.8 AD-16); null and '' mean no name. */
   firstName: string | null;
   /** Opens the screen a tapped line names (AD-17). */
   onOpen: (tap: GreetingTap) => void;
