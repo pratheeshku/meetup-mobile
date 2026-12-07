@@ -6,8 +6,10 @@
  * - Sport selector at top right below the profile photo (multi-select, filters
  *   content, defaults to sports the user has a skill level for).
  * - Greeting switch on (DES-MEETUP-ADDENDUM-greeting AD-15, boards M2 to M11): one plain-text line
- *   in place of the prefix and name, 14/600 line height 18, no clamp or truncation; a tappable
- *   server line is brand blue with a trailing chevron and the whole block is the button.
+ *   in place of the prefix and name, 14/600 line height 18, no clamp or truncation, always in the
+ *   ordinary text colour; a tappable server line has a trailing chevron, the only brand-blue part
+ *   (v1.9), and the whole block is the button. While the line is held back (`holding`, v1.9) the
+ *   block keeps the line's 48 minimum height and shows nothing.
  */
 import React from 'react';
 import {
@@ -160,7 +162,7 @@ export default function HomeTopBar({
               onPress={onGreetingPress}
               style={({ pressed }) => [styles.greetingBlock, styles.greetingLineBlock, pressed ? styles.pressed : null]}
             >
-              <Text style={[styles.greetingLine, styles.greetingLineTappable]}>
+              <Text style={styles.greetingLine}>
                 {greeting.text}
                 <Text style={styles.greetingChevron}>{GREETING_CHEVRON}</Text>
               </Text>
@@ -170,6 +172,12 @@ export default function HomeTopBar({
               <Text style={styles.greetingLine}>{greeting.text}</Text>
             </View>
           )
+        ) : greeting && greeting.mode === 'holding' ? (
+          <View
+            testID="home-greeting-hold"
+            importantForAccessibility="no-hide-descendants"
+            style={[styles.greetingBlock, styles.greetingLineBlock]}
+          />
         ) : (
           <View style={styles.greetingBlock}>
             {/* priority-changes-nov30 AD-10 (v1.4): prefix, then the person's name and "!" below it, as the web.
@@ -343,11 +351,10 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     color: colors.textPrimary,
   },
-  greetingLineTappable: {
-    color: dash.brand,
-  },
+  // v1.9 AD-15: the chevron is the only brand-blue part of a tappable line.
   greetingChevron: {
     fontWeight: '700',
+    color: dash.brand,
   },
   greetingPrefix: {
     ...typography.caption,
