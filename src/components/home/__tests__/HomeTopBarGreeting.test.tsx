@@ -48,7 +48,7 @@ describe('switch off (M1)', () => {
 });
 
 describe('switch on', () => {
-  it('a tappable line is one button: brand blue, 14/600/18, trailing chevron, label = the text (M2, M11)', () => {
+  it('a tappable line is one button: ink text, 14/600/18, brand-blue trailing chevron, label = the text (M2, M11, v1.9)', () => {
     const onPress = jest.fn();
     const root = bar({ mode: 'line', text: 'Arun, Badminton at 7:30 PM today', tap: { kind: 'game', id: 'e-1' } }, onPress);
     expect(texts(root)).not.toContain('Good to see you');
@@ -56,7 +56,9 @@ describe('switch on', () => {
     button.props.onPress();
     expect(onPress).toHaveBeenCalledTimes(1);
     const style = StyleSheet.flatten(lineText(root).props.style);
-    expect(style).toMatchObject({ fontSize: 14, fontWeight: '600', lineHeight: 18, color: dash.brand });
+    expect(style).toMatchObject({ fontSize: 14, fontWeight: '600', lineHeight: 18, color: colors.textPrimary });
+    const chevron = line(root)[0].findAll(n => (n.type as unknown) === 'Text')[1];
+    expect(StyleSheet.flatten(chevron.props.style).color).toBe(dash.brand);
     expect(texts(line(root)[0])).toEqual(['Arun, Badminton at 7:30 PM today', ' ›']);
     const block = StyleSheet.flatten(button.props.style({ pressed: false }));
     expect(block.minHeight).toBe(48);
@@ -68,6 +70,16 @@ describe('switch on', () => {
     expect(pressables(root).some(p => p.props.accessibilityLabel === 'Happy Deepavali, Arun!')).toBe(false);
     expect(texts(line(root)[0])).toEqual(['Happy Deepavali, Arun!']);
     expect(StyleSheet.flatten(lineText(root).props.style)).toMatchObject({ color: colors.textPrimary, fontSize: 14 });
+  });
+
+  it('holding (v1.9): the block keeps the 48 line height and shows nothing, no welcome, no button', () => {
+    const root = bar({ mode: 'holding' });
+    const hold = root.findAll(n => typeof n.type === 'string' && n.props.testID === 'home-greeting-hold');
+    expect(hold).toHaveLength(1);
+    expect(StyleSheet.flatten(hold[0].props.style).minHeight).toBe(48);
+    expect(texts(hold[0])).toEqual([]);
+    expect(texts(root)).not.toContain('Good to see you');
+    expect(line(root)).toHaveLength(0);
   });
 
   it('never clamps or truncates the line (M10)', () => {
