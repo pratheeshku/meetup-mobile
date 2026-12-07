@@ -19,7 +19,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { getEvents } from '../../api/events';
 import { fetchHomeGreeting } from '../../api/greeting';
-import { FALLBACK_HOLD_MS } from '../../hooks/useHomeGreeting';
+import { CLIENT_WAIT_MS } from '../../hooks/useHomeGreeting';
 import type { GreetingFallbackConfig } from '../../greeting/fallback';
 import { rememberClientConfig as storeClientConfig, resetGreetingStoreForTests } from '../../greeting/store';
 import { getPublicGames, getUpcoming } from '../../api/home';
@@ -694,9 +694,9 @@ describe('greeting line (DES-MEETUP-ADDENDUM-greeting AD-14, AD-15, AD-17)', () 
     (fetchHomeGreeting as jest.Mock).mockReturnValue(new Promise(() => {}));
     const root = await mount();
     await settle();
-    // v1.9: the fallback is drawn only after the 400 ms hold with no answer.
+    // v1.12: the fallback is drawn only after the 2,500 ms wait with no answer.
     await act(async () => {
-      await new Promise<void>(resolve => setTimeout(resolve, FALLBACK_HOLD_MS + 50));
+      await new Promise<void>(resolve => setTimeout(resolve, CLIENT_WAIT_MS + 50));
     });
     await settle();
     return root;
