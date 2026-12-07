@@ -4,16 +4,17 @@
  *
  * - Switch off, missing or unknown (nothing stored): `static`, today's welcome; no greeting call,
  *   no events (AD-14, M1).
- * - Switch on: GET /home/greeting at once. The local fallback is drawn only if no response has
- *   arrived after FALLBACK_HOLD_MS (400 ms, v1.9 AD-15, section 4.1); meanwhile the block keeps its
- *   height (`holding`, or the line already on screen on a refresh), so nothing jumps. A failed
- *   request draws the fallback at once. A response within `client_timeout_ms` is drawn directly
- *   (replacing the fallback if it was drawn); a later one is discarded (AD-15), except
- *   enabled:false, which always returns to the static welcome and stores the switch off (M12).
+ * - Switch on: GET /home/greeting at once, then wait up to CLIENT_WAIT_MS (2,500 ms, v1.12 AD-15,
+ *   section 4.1, D-9) with nothing new drawn: the block keeps its height (`holding`, or the line
+ *   already on screen on a refresh), so nothing jumps. A server response within the wait is drawn
+ *   when it arrives. With no answer by CLIENT_WAIT_MS the local fallback is drawn; a failed request
+ *   draws it at once. A later response is discarded (AD-15), except enabled:false, which always
+ *   returns to the static welcome and stores the switch off (M12). The library `client_timeout_ms`
+ *   is not used (D-9).
  * - `refresh()` runs on every Home open, focus, app foreground and pull to refresh. A newer
  *   refresh supersedes an older one: its answer is discarded.
  * - Events (AD-21): one `greeting.shown` per greeting displayed (server, or the local fallback when
- *   was drawn and stays), one `greeting.tapped` per tap. Fire-and-forget, one retry, then dropped; never sent
+ *   it was drawn), one `greeting.tapped` per tap. Fire-and-forget, one retry, then dropped; never sent
  *   while the switch is off, and a pending fallback `shown` is dropped when it goes off.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -39,10 +40,11 @@ import {
   type GreetingStoreState,
 } from '../greeting/store';
 
-/** Default `client_timeout_ms` when no fallback config is stored (library §4.5). */
-export const DEFAULT_CLIENT_TIMEOUT_MS = 1_000;
-/** v1.9 AD-15: how long the local fallback is held back waiting for the server line (a constant, not a setting). */
-export const FALLBACK_HOLD_MS = 400;
+/**
+ * v1.12 AD-15, D-9: how long the client waits for the server line before drawing the local fallback
+ * (a client constant, not a setting; replaces the v1.9 400 ms hold and the library `client_timeout_ms`).
+ */
+export const CLIENT_WAIT_MS = 2_500;
 /** Wait before the single event retry (section 4.10: "dropped after one retry"). */
 export const EVENT_RETRY_DELAY_MS = 2_000;
 /** fallback_reason of a client_fallback `shown` (library §4.5 names `timeout`; G-3 for the rest). */
@@ -56,7 +58,7 @@ export type GreetingTap =
   | { kind: 'create_game' };
 
 /**
- * `static`: today's welcome (switch off). `holding`: switch on, waiting up to FALLBACK_HOLD_MS for the
+ * `static`: today's welcome (switch off). `holding`: switch on, waiting up to CLIENT_WAIT_MS for the
  * server line; the block keeps the line's height and shows nothing. `line`: one greeting line.
  */
 export type GreetingView =
@@ -124,17 +126,12 @@ export function useHomeGreeting({ firstName, onOpen }: Options): {
   const seqRef = useRef(0);
   const mountedRef = useRef(true);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shownGreetingRef = useRef<ServerGreeting | null>(null);
 
   const clearTimer = (): void => {
     if (timerRef.current !== null) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
-    }
-    if (holdTimerRef.current !== null) {
-      clearTimeout(holdTimerRef.current);
-      holdTimerRef.current = null;
     }
   };
 
@@ -161,28 +158,21 @@ export function useHomeGreeting({ firstName, onOpen }: Options): {
   }, []);
 
   const begin = useCallback((seq: number, state: GreetingStoreState, correlationId?: string) => {
-    // v1.9 hold: nothing new is drawn yet. A line already on screen (a refresh) stays until the
+    // v1.12 wait: nothing new is drawn yet. A line already on screen (a refresh) stays until the
     // answer or the fallback replaces it; otherwise the block holds its height empty.
     setView(prev => (prev.mode === 'line' ? prev : { mode: 'holding' }));
 
     let settled = false;
-    let fallback: ReturnType<typeof localFallback> | null = null;
-    const drawFallback = (): ReturnType<typeof localFallback> => {
-      if (fallback === null) {
-        fallback = localFallback(state.fallback, deviceMinuteOfDay(), firstNameRef.current);
-        shownGreetingRef.current = null;
-        setView({ mode: 'line', text: fallback.text, tap: null });
-      }
-      return fallback;
-    };
-    const keepFallback = (reason: string): void => {
-      if (settled || seq !== seqRef.current) {
+    const drawFallback = (reason: string): void => {
+      if (settled || seq !== seqRef.current || !mountedRef.current) {
         return;
       }
       settled = true;
       clearTimer();
+      const drawn = localFallback(state.fallback, deviceMinuteOfDay(), firstNameRef.current);
+      shownGreetingRef.current = null;
+      setView({ mode: 'line', text: drawn.text, tap: null });
       // The shown event follows the drawing: a client_fallback shown only for a fallback on screen.
-      const drawn = drawFallback();
       sendEvent({
         event: 'greeting.shown',
         fields: {
@@ -204,16 +194,10 @@ export function useHomeGreeting({ firstName, onOpen }: Options): {
     };
 
     clearTimer();
-    holdTimerRef.current = setTimeout(() => {
-      holdTimerRef.current = null;
-      if (!settled && seq === seqRef.current && mountedRef.current) {
-        drawFallback();
-      }
-    }, FALLBACK_HOLD_MS);
-    timerRef.current = setTimeout(
-      () => keepFallback(CLIENT_FALLBACK_REASON_TIMEOUT),
-      state.fallback?.client_timeout_ms ?? DEFAULT_CLIENT_TIMEOUT_MS,
-    );
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null;
+      drawFallback(CLIENT_FALLBACK_REASON_TIMEOUT);
+    }, CLIENT_WAIT_MS);
 
     fetchHomeGreeting({ timeZone: deviceTimeZone(), correlationId }).then(
       result => {
@@ -250,7 +234,7 @@ export function useHomeGreeting({ firstName, onOpen }: Options): {
           },
         });
       },
-      () => keepFallback(CLIENT_FALLBACK_REASON_FAILED),
+      () => drawFallback(CLIENT_FALLBACK_REASON_FAILED),
     );
   }, []);
 

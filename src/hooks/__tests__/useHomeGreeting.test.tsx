@@ -1,6 +1,6 @@
 /**
  * Home greeting line behaviour (DES-MEETUP-ADDENDUM-greeting AD-14 to AD-17, AD-21, section 4.10;
- * boards M1, M8, M9, M12; v1.9 AD-15 and section 4.1: the 400 ms fallback hold).
+ * boards M1, M8, M9, M12; v1.12 AD-15, section 4.1 and D-9: the 2,500 ms client wait).
  */
 import React from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -15,7 +15,7 @@ import {
 } from '../../greeting/store';
 import { parseFallbackConfig } from '../../greeting/fallback';
 import {
-  FALLBACK_HOLD_MS,
+  CLIENT_WAIT_MS,
   tapFor,
   useHomeGreeting,
   type GreetingTap,
@@ -146,18 +146,19 @@ describe('switch off (AD-14, M1)', () => {
 describe('switch on (AD-15, M8)', () => {
   beforeEach(() => rememberClientConfig(true, FALLBACK));
 
-  it('the hold is 400 ms, a constant', () => {
-    expect(FALLBACK_HOLD_MS).toBe(400);
+  it('the wait is 2,500 ms, a constant', () => {
+    expect(CLIENT_WAIT_MS).toBe(2500);
   });
 
-  it('a server line within the hold is drawn directly: the fallback never drawn, one server shown only', async () => {
+  it('a server line within the wait is drawn when it arrives: the fallback never drawn, one server shown only', async () => {
     const answer = deferred<unknown>();
     mockedFetch.mockReturnValue(answer.promise);
     await mount('Arun');
     expect(handle.current!.view).toEqual({ mode: 'holding' });
     expect(mockedFetch).toHaveBeenCalledWith({ timeZone: expect.any(String), correlationId: 'corr-1' });
-    await flush(FALLBACK_HOLD_MS - 1);
+    await flush(CLIENT_WAIT_MS - 1);
     expect(handle.current!.view).toEqual({ mode: 'holding' });
+    expect(sent()).toHaveLength(0);
 
     const views: GreetingView[] = [];
     const record = () => views.push(handle.current!.view);
@@ -169,7 +170,7 @@ describe('switch on (AD-15, M8)', () => {
       text: 'Arun, Badminton at 7:30 PM today',
       tap: { kind: 'game', id: 'e-1' },
     });
-    await flush(FALLBACK_HOLD_MS);
+    await flush(CLIENT_WAIT_MS);
     record();
     expect(views.some(v => v.mode === 'line' && v.text === 'Good evening, Arun')).toBe(false);
     const events = sent();
@@ -195,23 +196,30 @@ describe('switch on (AD-15, M8)', () => {
     expect(sent().some(e => 'source' in e.fields && e.fields.source === 'client_fallback')).toBe(false);
   });
 
-  it('no answer: the fallback is not drawn before 400 ms and is drawn at 400 ms, with no shown until it stays', async () => {
+  it('no answer: nothing drawn at 400 ms or 1,000 ms; the fallback is drawn at 2,500 ms with one client_fallback shown', async () => {
     mockedFetch.mockReturnValue(new Promise(() => undefined));
     await mount('Arun');
     expect(handle.current!.view).toEqual({ mode: 'holding' });
-    await flush(FALLBACK_HOLD_MS - 1);
+    await flush(400);
     expect(handle.current!.view).toEqual({ mode: 'holding' });
+    await flush(600);
+    expect(handle.current!.view).toEqual({ mode: 'holding' });
+    await flush(CLIENT_WAIT_MS - 1000 - 1);
+    expect(handle.current!.view).toEqual({ mode: 'holding' });
+    expect(sent()).toHaveLength(0);
     await flush(1);
     expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening, Arun', tap: null });
-    expect(sent()).toHaveLength(0);
+    expect(sent()).toHaveLength(1);
+    expect(sent()[0].fields).toMatchObject({ source: 'client_fallback', fallback_reason: 'timeout' });
   });
 
-  it('a server line after the hold but within the timeout replaces the drawn fallback; no client_fallback shown', async () => {
+  it('the stored client_timeout_ms is not used: a 1,000 ms value still waits 2,500 ms (D-9)', async () => {
+    expect(FALLBACK.client_timeout_ms).toBe(1000);
     const answer = deferred<unknown>();
     mockedFetch.mockReturnValue(answer.promise);
     await mount('Arun');
-    await flush(FALLBACK_HOLD_MS);
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening, Arun', tap: null });
+    await flush(1500);
+    expect(handle.current!.view).toEqual({ mode: 'holding' });
     await act(async () => answer.resolve(serverGreeting({ type: 'none' }, 'Server line')));
     await flush();
     expect(handle.current!.view).toEqual({ mode: 'line', text: 'Server line', tap: null });
@@ -220,13 +228,13 @@ describe('switch on (AD-15, M8)', () => {
     expect(sent()[0].fields).toMatchObject({ source: 'server' });
   });
 
-  it('a refresh keeps the line on screen during the hold, then draws the fallback if no answer', async () => {
+  it('a refresh keeps the line on screen during the wait, then draws the fallback at 2,500 ms if no answer', async () => {
     mockedFetch.mockResolvedValueOnce(serverGreeting({ type: 'none' }, 'Earlier line'));
     mockedFetch.mockReturnValue(new Promise(() => undefined));
     await mount('Arun');
     expect(handle.current!.view).toEqual({ mode: 'line', text: 'Earlier line', tap: null });
     await act(async () => handle.current!.refresh('corr-2'));
-    await flush(FALLBACK_HOLD_MS - 1);
+    await flush(CLIENT_WAIT_MS - 1);
     expect(handle.current!.view).toEqual({ mode: 'line', text: 'Earlier line', tap: null });
     await flush(1);
     expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening, Arun', tap: null });
@@ -237,7 +245,7 @@ describe('switch on (AD-15, M8)', () => {
     mockedFetch.mockReturnValue(answer.promise);
     await mount(null);
     expect(handle.current!.view).toEqual({ mode: 'holding' });
-    await flush(1000);
+    await flush(CLIENT_WAIT_MS);
     expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening', tap: null });
     expect(sent()).toHaveLength(1);
     expect(sent()[0].fields).toMatchObject({
@@ -265,18 +273,19 @@ describe('switch on (AD-15, M8)', () => {
     expect(sent()).toHaveLength(1);
   });
 
-  it('no stored fallback config: the built-in "Hello" and the 1,000 ms default timeout', async () => {
+  it('no stored fallback config: the built-in "Hello", drawn at 2,500 ms', async () => {
     resetGreetingStoreForTests();
     rememberClientConfig(true, null);
     mockedConfig.mockImplementation(async () => ({}));
     mockedFetch.mockReturnValue(new Promise(() => undefined));
     await mount('Arun');
     expect(handle.current!.view).toEqual({ mode: 'holding' });
-    await flush(FALLBACK_HOLD_MS);
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Hello', tap: null });
-    await flush(999 - FALLBACK_HOLD_MS);
+    await flush(CLIENT_WAIT_MS - 1);
+    expect(handle.current!.view).toEqual({ mode: 'holding' });
     expect(sent()).toHaveLength(0);
     await flush(1);
+    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Hello', tap: null });
+    expect(sent()).toHaveLength(1);
     expect(sent()[0].fields).toMatchObject({ slot: null, fallback_reason: 'timeout' });
   });
 
@@ -284,7 +293,7 @@ describe('switch on (AD-15, M8)', () => {
     const answer = deferred<unknown>();
     mockedFetch.mockReturnValue(answer.promise);
     await mount('Arun');
-    await flush(1000);
+    await flush(CLIENT_WAIT_MS);
     expect(sent()).toHaveLength(1);
     await act(async () => answer.resolve({ kind: 'disabled' }));
     await flush();
@@ -301,11 +310,11 @@ describe('switch on (AD-15, M8)', () => {
     expect(mockedPost).not.toHaveBeenCalled();
   });
 
-  it('enabled:false during the hold: the fallback is never drawn', async () => {
+  it('enabled:false during the wait: the fallback is never drawn', async () => {
     const answer = deferred<unknown>();
     mockedFetch.mockReturnValue(answer.promise);
     await mount('Arun');
-    await flush(FALLBACK_HOLD_MS - 100);
+    await flush(CLIENT_WAIT_MS - 100);
     await act(async () => answer.resolve({ kind: 'disabled' }));
     await flush();
     expect(handle.current!.view).toEqual({ mode: 'static' });
