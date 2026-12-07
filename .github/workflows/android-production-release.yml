@@ -1,9 +1,18 @@
-# Production Android release build (Task 3.3; DES-MEETUP-ADDENDUM-staging-pipeline AD-9, OI-3).
+# Production Android release build (Task 3.3; DES-MEETUP-ADDENDUM-staging-pipeline AD-9, A-21).
 #
 # Manual only (workflow_dispatch) and only on main. Builds and signs the PRODUCTION AAB
 # with the upload keystore held in the GitHub Environment "production" (owner is the
 # required reviewer; the environment is limited to main) and keeps it as a workflow
-# artefact. There is NO Play API upload: the owner uploads the AAB in the Play Console.
+# artefact.
+#
+# Play upload (A-21): the `play-upload` job then uploads that AAB to the INTERNAL TESTING
+# track of the production app org.duckdns.meetups through the Play Developer API, as a
+# completed release (scripts/play-upload-production.py). It never uses the production
+# track, sets no rollout percentage or release notes and never touches the store listing.
+# Promotion to production users stays MANUAL: the owner promotes the internal testing
+# release in the Play Console, adds release notes and rolls out. The upload never fails the
+# release: any failure (missing secret, credentials, permission, network, a versionCode
+# Play already has) is written to the run summary and the owner uploads the AAB by hand.
 #
 # SECRETS (Environment "production"; names only):
 #   ANDROID_KEYSTORE_B64               base64 of the upload keystore
@@ -11,15 +20,20 @@
 #   ANDROID_KEYSTORE_PASSWORD          keystore (store) password
 #   ANDROID_GOOGLE_SERVICES_JSON_B64   base64 of google-services.json (clients of both packages)
 #   ANDROID_KEY_PASSWORD               OPTIONAL; when absent the key password = the store password
+#   PLAY_SERVICE_ACCOUNT_JSON_B64      base64 of the PRODUCTION-scoped Play service account JSON
+#                                      key (production app only, testing tracks only). OPTIONAL
+#                                      for the build: when absent the upload is skipped with a
+#                                      warning. Not the staging Environment's secret of that name.
 #
 # Versions: versionName and versionCode come ONLY from android/version.properties,
 # assigned by the architect. This workflow never computes or bumps a number.
 #
-# Version guard (no Play API here, so git tags are the record): before building, fail if
+# Version guard (git tags are the record): before building, fail if
 # android-prod-v<versionName>-<versionCode> already exists or if the committed
 # versionCode is <= the highest versionCode in any android-prod-v* tag. After the AAB is
 # built, signed and verified, and the artefact is uploaded, the `tag` job creates and
-# pushes that tag. A failed or cancelled run creates no tag. Re-running a successful
+# pushes that tag. The tag job needs only the build, so it runs whether or not the Play
+# upload succeeds. A failed or cancelled build creates no tag. Re-running a successful
 # version fails the guard by design.
 name: Android production release
 
@@ -210,7 +224,7 @@ jobs:
             echo "- AAB: android-production-${VERSION_NAME}-${VERSION_CODE} (artefact, kept 30 days)"
             echo "- AAB file SHA-256: \`$file_sha\`"
             echo "- Signing certificate SHA-256 (compare with the upload key in the Play Console): \`$fingerprint\`"
-            echo "- Next: download the artefact and upload it in the Play Console by hand (no API upload)."
+            echo "- Play upload: see the Play upload section of this summary. If it did not upload, download the artefact and upload it in the Play Console by hand."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the AAB as a workflow artefact
@@ -271,3 +285,142 @@ jobs:
           git tag "$TAG" "$GITHUB_SHA"
           git push origin "refs/tags/$TAG"
           echo "- Tag **$TAG** created at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+
+  # A-21: upload the production AAB to the Play INTERNAL testing track of org.duckdns.meetups.
+  # Never fails the release (job and steps continue on error); the outcome is written to the
+  # run summary. The tag job does not depend on this job.
+  play-upload:
+    name: Upload the AAB to the Play internal testing track (production app)
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    continue-on-error: true
+    permissions:
+      contents: read
+    env:
+      ARTIFACT_NAME: android-production-${{ needs.build.outputs.version_name }}-${{ needs.build.outputs.version_code }}
+      VERSION_CODE: ${{ needs.build.outputs.version_code }}
+    steps:
+      - name: Set scratch paths
+        run: |
+          set -euo pipefail
+          {
+            echo "PLAY_CREDENTIALS_PATH=$RUNNER_TEMP/play-service-account.json"
+            echo "PLAY_RESULT_PATH=$RUNNER_TEMP/play-upload-result.txt"
+            echo "AAB_DIR=$RUNNER_TEMP/production-aab"
+          } >> "$GITHUB_ENV"
+
+      - name: Check the Play service account secret
+        id: secret
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON_B64: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON_B64" ]; then
+            echo "::warning::Secret PLAY_SERVICE_ACCOUNT_JSON_B64 is empty or not defined in the 'production' Environment. The Play upload is skipped; upload the AAB by hand in the Play Console."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out (upload script only)
+        id: checkout
+        if: steps.secret.outputs.present == 'true'
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the AAB artefact
+        id: download
+        if: steps.checkout.outcome == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: ${{ env.AAB_DIR }}
+
+      - name: Install the Play upload dependencies
+        id: deps
+        if: steps.download.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/play-venv"
+          "$RUNNER_TEMP/play-venv/bin/pip" install --disable-pip-version-check -r scripts/requirements-play-upload.txt
+
+      - name: Upload to the Play internal testing track
+        id: upload
+        if: steps.deps.outcome == 'success'
+        continue-on-error: true
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON_B64: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON_B64 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON_B64" | python3 -c 'import base64, sys; sys.stdout.buffer.write(base64.b64decode(sys.stdin.read()))' > "$PLAY_CREDENTIALS_PATH"
+          chmod 600 "$PLAY_CREDENTIALS_PATH"
+          python3 - "$PLAY_CREDENTIALS_PATH" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1]))
+          for field in ("client_email", "private_key_id", "private_key"):
+              for line in str(data.get(field, "")).splitlines():
+                  if line.strip():
+                      print(f"::add-mask::{line.strip()}")
+          PY
+          aab="$AAB_DIR/app-production-release.aab"
+          if [ ! -s "$aab" ]; then
+            echo "ERROR: the downloaded artefact has no app-production-release.aab" | tee "$PLAY_RESULT_PATH"
+            exit 1
+          fi
+          status=0
+          "$RUNNER_TEMP/play-venv/bin/python" scripts/play-upload-production.py "$aab" "$PLAY_CREDENTIALS_PATH" > "$PLAY_RESULT_PATH" 2>&1 || status=$?
+          cat "$PLAY_RESULT_PATH"
+          exit "$status"
+
+      - name: Write the upload outcome to the run summary
+        if: always()
+        env:
+          SECRET_PRESENT: ${{ steps.secret.outputs.present }}
+          CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
+          DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
+          DEPS_OUTCOME: ${{ steps.deps.outcome }}
+          UPLOAD_OUTCOME: ${{ steps.upload.outcome }}
+        run: |
+          set -euo pipefail
+          reason=""
+          if [ "$SECRET_PRESENT" != "true" ]; then
+            reason="secret PLAY_SERVICE_ACCOUNT_JSON_B64 is not set in the 'production' Environment"
+          elif [ "$CHECKOUT_OUTCOME" != "success" ]; then
+            reason="the repository checkout failed ($CHECKOUT_OUTCOME)"
+          elif [ "$DOWNLOAD_OUTCOME" != "success" ]; then
+            reason="the artefact $ARTIFACT_NAME could not be downloaded ($DOWNLOAD_OUTCOME)"
+          elif [ "$DEPS_OUTCOME" != "success" ]; then
+            reason="the Play upload dependencies could not be installed ($DEPS_OUTCOME)"
+          elif [ "$UPLOAD_OUTCOME" != "success" ]; then
+            reason="$(grep -h '^ERROR: ' "${PLAY_RESULT_PATH:-/dev/null}" 2>/dev/null | tail -1 | sed 's/^ERROR: //' || true)"
+            if [ -z "$reason" ]; then
+              reason="the service account key could not be decoded or read, or the step ended early ($UPLOAD_OUTCOME); see the job log"
+            fi
+          fi
+          {
+            echo "### Play upload (internal testing track, org.duckdns.meetups)"
+            if [ -z "$reason" ]; then
+              echo "- Uploaded versionCode $VERSION_CODE to the internal testing track as a completed release."
+              echo "- Promotion to production users is manual: promote this release in the Play Console, add release notes and roll out."
+            else
+              echo "- Not uploaded: $reason"
+              echo "- Upload the AAB by hand in the Play Console."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$reason" ]; then
+            echo "::warning::Play upload did not complete: $reason. Upload the AAB by hand in the Play Console."
+          fi
+
+      - name: Delete decoded secret files
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -f "${PLAY_CREDENTIALS_PATH:-}" "${PLAY_RESULT_PATH:-}" "${AAB_DIR:-/nonexistent}/app-production-release.aab"
