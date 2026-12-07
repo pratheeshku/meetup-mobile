@@ -10,7 +10,13 @@
 #                ANDROID_GOOGLE_SERVICES_JSON_B64, and PLAY_SERVICE_ACCOUNT_JSON_B64
 #                (only when android_upload is true)
 #   ios job:     IOS_GOOGLE_SERVICE_INFO_PLIST_B64, ASC_API_KEY_P8_B64, ASC_API_KEY_ID,
-#                ASC_API_ISSUER_ID, APPLE_TEAM_ID
+#                ASC_API_ISSUER_ID, APPLE_TEAM_ID, IOS_DIST_CERT_P12_B64 (base64 .p12, Apple
+#                Distribution certificate with its private key), IOS_DIST_CERT_PASSWORD and
+#                IOS_PROFILE_STAGING_B64 (base64 App Store profile for org.duckdns.meetups.staging)
+#
+# iOS signing is manual (scripts/ios-signing.sh), as in ios-testflight.yml: the stored
+# certificate and profile, no certificate requested from Apple; the App Store Connect API
+# key is used only by the export step that uploads the build.
 #
 # Versions: the marketing version comes from the committed files only
 # (config/appConfig.json ios.marketingVersion; Android versionName from
@@ -275,10 +281,13 @@ jobs:
           ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
           ASC_API_KEY_P8_B64: ${{ secrets.ASC_API_KEY_P8_B64 }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          IOS_DIST_CERT_P12_B64: ${{ secrets.IOS_DIST_CERT_P12_B64 }}
+          IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+          IOS_PROFILE_STAGING_B64: ${{ secrets.IOS_PROFILE_STAGING_B64 }}
         run: |
           set -euo pipefail
           missing=0
-          for name in IOS_GOOGLE_SERVICE_INFO_PLIST_B64 ASC_API_KEY_ID ASC_API_ISSUER_ID ASC_API_KEY_P8_B64 APPLE_TEAM_ID; do
+          for name in IOS_GOOGLE_SERVICE_INFO_PLIST_B64 ASC_API_KEY_ID ASC_API_ISSUER_ID ASC_API_KEY_P8_B64 APPLE_TEAM_ID IOS_DIST_CERT_P12_B64 IOS_DIST_CERT_PASSWORD IOS_PROFILE_STAGING_B64; do
             if [ -z "${!name}" ]; then
               echo "::error::Secret $name is empty or not defined in the 'staging' Environment."
               missing=1
@@ -379,6 +388,17 @@ jobs:
           fi
           echo "Version $APP_MARKETING_VERSION ($BUILD_NUMBER) as '$APP_DISPLAY_NAME_CONFIG' ($IOS_BUNDLE_ID)"
 
+      # Manual signing with the stored Apple Distribution certificate and App Store profile
+      # (no certificate is ever requested from Apple). Runs early so a wrong, expired or
+      # mismatched profile fails before the long Pods and archive steps.
+      - name: Install the signing certificate and provisioning profile
+        env:
+          IOS_DIST_CERT_P12_B64: ${{ secrets.IOS_DIST_CERT_P12_B64 }}
+          IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+          IOS_PROFILE_B64: ${{ secrets.IOS_PROFILE_STAGING_B64 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: bash scripts/ios-signing.sh install
+
       - name: Decode GoogleService-Info.plist and reference it as an app resource
         env:
           PLIST_B64: ${{ secrets.IOS_GOOGLE_SERVICE_INFO_PLIST_B64 }}
@@ -440,10 +460,11 @@ jobs:
           set -euo pipefail
           bundle exec pod install
 
-      - name: Archive (Release, generic iOS device, automatic signing)
+      # The profile applies to the app target only: PROVISIONING_PROFILE_SPECIFIER resolves to
+      # GAMEON_PROFILE_app (the profile name) for the .app target and to an empty value for the
+      # Pods targets (static libraries and resource bundles), which do not take a profile.
+      - name: Archive (Release, generic iOS device, manual signing)
         env:
-          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
-          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           set -euo pipefail
@@ -455,12 +476,11 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath "$ARCHIVE_PATH" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$ASC_KEY_PATH" \
-            -authenticationKeyID "$ASC_API_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_API_ISSUER_ID" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
-            CODE_SIGN_STYLE=Automatic \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            GAMEON_PROFILE_app="$IOS_PROFILE_NAME" \
+            'PROVISIONING_PROFILE_SPECIFIER=$(GAMEON_PROFILE_$(WRAPPER_EXTENSION))' \
             MARKETING_VERSION="$APP_MARKETING_VERSION" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             APP_DISPLAY_NAME="$APP_DISPLAY_NAME_CONFIG" \
@@ -486,9 +506,16 @@ jobs:
             <key>method</key>
             <string>app-store-connect</string>
             <key>signingStyle</key>
-            <string>automatic</string>
+            <string>manual</string>
+            <key>signingCertificate</key>
+            <string>Apple Distribution</string>
             <key>teamID</key>
             <string>${APPLE_TEAM_ID}</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>${IOS_BUNDLE_ID}</key>
+              <string>${IOS_PROFILE_NAME}</string>
+            </dict>
             <key>destination</key>
             <string>upload</string>
             <key>uploadSymbols</key>
@@ -503,7 +530,6 @@ jobs:
             -archivePath "$ARCHIVE_PATH" \
             -exportOptionsPlist "$EXPORT_OPTIONS_PATH" \
             -exportPath "$EXPORT_PATH" \
-            -allowProvisioningUpdates \
             -authenticationKeyPath "$ASC_KEY_PATH" \
             -authenticationKeyID "$ASC_API_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_API_ISSUER_ID" \
@@ -542,3 +568,7 @@ jobs:
             echo "- Build number (CURRENT_PROJECT_VERSION): ${BUILD_NUMBER:-not derived}"
             echo "- Note: the build must be in an internal TestFlight group with automatic distribution to reach testers."
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the signing keychain and provisioning profile
+        if: always()
+        run: bash scripts/ios-signing.sh cleanup
