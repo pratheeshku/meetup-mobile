@@ -678,7 +678,6 @@ describe('greeting line (DES-MEETUP-ADDENDUM-greeting AD-14, AD-15, AD-17)', () 
 
   it('switch on: the server line replaces the welcome; a tap opens the game', async () => {
     mockGreetingConfig.enabled = true;
-    mockUser.current = { ...mockUser.current, first_name: 'Sam' };
     (fetchHomeGreeting as jest.Mock).mockResolvedValue({
       kind: 'greeting',
       greeting: {

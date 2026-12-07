@@ -3,22 +3,19 @@ import { apiClient } from '../client';
 import {
   deviceTimeZone,
   fetchHomeGreeting,
-  firstNameOf,
   MalformedGreetingError,
   parseGreetingResponse,
   postGreetingEvents,
   readGreetingClientConfig,
-  saveFirstName,
   toEnvelope,
 } from '../greeting';
 
 jest.mock('../client', () => ({
-  apiClient: { get: jest.fn(), post: jest.fn(), patch: jest.fn() },
+  apiClient: { get: jest.fn(), post: jest.fn() },
 }));
 
 const mockedGet = apiClient.get as jest.Mock;
 const mockedPost = apiClient.post as jest.Mock;
-const mockedPatch = apiClient.patch as jest.Mock;
 
 const GREETING = {
   enabled: true,
@@ -187,24 +184,6 @@ describe('client config (AD-13, AD-16)', () => {
       enabled: false,
       fallback: null,
     });
-  });
-});
-
-describe('first name (AD-23)', () => {
-  it('reads first_name: text, empty or null', () => {
-    expect(firstNameOf({ first_name: 'Ann' })).toBe('Ann');
-    expect(firstNameOf({ first_name: '' })).toBe('');
-    expect(firstNameOf({ first_name: null })).toBeNull();
-    expect(firstNameOf({})).toBeNull();
-    expect(firstNameOf(null)).toBeNull();
-  });
-
-  it('PATCHes only first_name, trimmed; whitespace saves "" never null', async () => {
-    mockedPatch.mockResolvedValue({});
-    await expect(saveFirstName('  Ann ')).resolves.toBe('Ann');
-    expect(mockedPatch).toHaveBeenLastCalledWith('/users/me', { first_name: 'Ann' }, { correlationId: undefined });
-    await expect(saveFirstName('   ')).resolves.toBe('');
-    expect(mockedPatch).toHaveBeenLastCalledWith('/users/me', { first_name: '' }, { correlationId: undefined });
   });
 });
 

@@ -573,8 +573,6 @@ export const DEFAULT_LABELS = {
   'mob.profile.change_photo': 'Change photo',
   'mob.profile.nickname_label': 'Nickname',
   'mob.profile.mobile_optional': 'Mobile number (optional)',
-  // DES-MEETUP-ADDENDUM-greeting AD-23 (Profile First name field); backend seeds the same key.
-  'mob.profile.first_name_optional': 'First name (optional)',
   'mob.profile.mobile_visible_admins': 'Only visible to GameOn SG admins.',
   'mob.profile.skill_levels_title': 'Skill levels',
   'mob.profile.skill_levels_intro': 'Set a level for each sport you play. A sport with no level is not saved.',

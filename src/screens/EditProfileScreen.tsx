@@ -4,7 +4,7 @@
  * Controls:
  * - Cover image card: 3:1 preview with "Default banner" badge, "Choose image" and "Use default" buttons
  * - Profile photo card: 72x72 avatar with camera badge, "Profile photo" title and "Change photo" link
- * - Form fields card: Display name (editable), First name (optional, greeting AD-23), Nickname (read-only), Mobile number (optional) with admin visibility hint
+ * - Form fields card: Display name (editable, 20 characters, greeting AD-23), Nickname (read-only), Mobile number (optional) with admin visibility hint
  * - Skill levels card: summary of saved levels, with an Edit link to the skill screen
  * - Sticky footer: Cancel and Save buttons
  */
@@ -33,7 +33,6 @@ import {
   uploadAvatar,
   uploadCover,
 } from '../api/profile';
-import { saveFirstName } from '../api/greeting';
 import { getSports } from '../api/sports';
 import { useAuth } from '../auth/AuthContext';
 import { classifyMobileNumberError, updateMobileNumber } from '../api/mobileNumber';
@@ -49,7 +48,7 @@ import ScreenContainer from '../components/ScreenContainer';
 import { findSport } from '../sports/catalog';
 import { sportPalette } from '../sports/style';
 import { levelLabelKey } from '../components/skills/levels';
-import { getDisplayName } from '../utils/displayName';
+import { displayNameMaxLength, getDisplayName } from '../utils/displayName';
 import { getApiErrorMessage } from '../utils/apiError';
 import { getLabel, useLabels, useT } from '../labels/LabelsContext';
 import { showCompletion } from '../navigation/showCompletion';
@@ -124,8 +123,6 @@ export default function EditProfileScreen({ navigation }: Props): React.JSX.Elem
 
   // Form states
   const [displayName, setDisplayName] = useState('');
-  // Greeting AD-23: null (never set) and '' (cleared) both show as an empty field; sent only when changed.
-  const [firstName, setFirstName] = useState('');
   // Mobile number (teams-payments AD-6): the country dropdown (default +65) and the number are two fields, `MobileNumberInput`. `null` = not edited;
   // the stored number is E.164 and unchanged by the split. Hidden while the country list or consent text is unavailable (profile-onboarding §7).
   const mobileConfig = useMobileNumberConfig();
@@ -155,7 +152,6 @@ export default function EditProfileScreen({ navigation }: Props): React.JSX.Elem
       const data = await getProfile();
       setProfile(data);
       setDisplayName(data.display_name || '');
-      setFirstName(data.first_name ?? '');
       setSavedSkills(data.skill_levels ?? []);
     } catch {
       setLoadError(t('mob.profile.load_error'));
@@ -287,12 +283,6 @@ export default function EditProfileScreen({ navigation }: Props): React.JSX.Elem
       if (displayName.trim() && displayName.trim() !== profile.display_name) {
         await updateProfile({ display_name: displayName.trim() });
         updateUser({ display_name: displayName.trim() });
-      }
-
-      // 1b. First name (AD-23): only when the person changed it; empty or whitespace saves '' (cleared).
-      if (firstName.trim() !== (profile.first_name ?? '').trim()) {
-        const savedFirstName = await saveFirstName(firstName);
-        updateUser({ first_name: savedFirstName });
       }
 
       // 2. Cover image
@@ -511,23 +501,9 @@ export default function EditProfileScreen({ navigation }: Props): React.JSX.Elem
               style={styles.textInput}
               value={displayName}
               onChangeText={setDisplayName}
-              maxLength={100}
+              maxLength={displayNameMaxLength(displayName)}
               placeholder={t('mob.profile.display_name')}
               placeholderTextColor={colors.textMuted}
-            />
-          </View>
-
-          <View style={styles.inputFieldGroup} testID="edit-profile-first-name">
-            <Text style={styles.inputLabel}>{t('mob.profile.first_name_optional')}</Text>
-            <TextInput
-              style={styles.textInput}
-              value={firstName}
-              onChangeText={setFirstName}
-              maxLength={50}
-              accessibilityLabel={t('mob.profile.first_name_optional')}
-              autoCapitalize="words"
-              autoComplete="given-name"
-              textContentType="givenName"
             />
           </View>
 

@@ -208,12 +208,11 @@ describe('EditProfileScreen display name editing', () => {
   it('edits display_name (prefilled), never nickname', async () => {
     const root = await startEdit();
     expect(displayNameInput(root).props.value).toBe('Sam Smith');
-    // Nickname is read-only text, not an input: the text fields are the display name and the optional
-    // First name (greeting addendum AD-23), never the nickname.
+    // Nickname is read-only text, not an input: the only text field is the display name (greeting
+    // addendum v1.7 AD-23 removed the First name field).
     expect(texts(root)).toContain('sam99');
-    const inputs = root.findAll(node => (node.type as unknown) === 'TextInput');
-    expect(inputs).toHaveLength(2);
-    expect(inputs.map(node => node.props.value)).not.toContain('sam99');
+    expect(root.findAll(node => (node.type as unknown) === 'TextInput')).toHaveLength(1);
+    expect(displayNameInput(root).props.maxLength).toBe(20);
   });
 
   it('saves via PATCH { display_name } only', async () => {

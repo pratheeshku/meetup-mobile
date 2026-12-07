@@ -23,7 +23,6 @@
  * gesture, which this is not).
  */
 import { apiClient } from './client';
-import { firstNameOf } from './greeting';
 import { getAvatarUrl } from '../utils/avatar';
 import type { SkillLevel, SkillLevelValue, UpdateProfilePayload, UserProfile } from '../types/user';
 
@@ -48,8 +47,6 @@ interface PrivateUserProfileApiItem {
   is_admin: boolean;
   mobile_number?: string | null;
   cover_url?: string | null;
-  /** Greeting AD-23; absent on older servers. */
-  first_name?: string | null;
 }
 
 function mapPrivateUserProfile(raw: PrivateUserProfileApiItem, skillLevels: SkillLevel[]): UserProfile {
@@ -71,7 +68,6 @@ function mapPrivateUserProfile(raw: PrivateUserProfileApiItem, skillLevels: Skil
     skill_levels: skillLevels,
     mobile_number: raw.mobile_number ?? null,
     cover_url: raw.cover_url ?? null,
-    first_name: firstNameOf(raw),
   };
 }
 

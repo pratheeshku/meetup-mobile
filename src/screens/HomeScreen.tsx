@@ -65,7 +65,6 @@ import {
   type HomeSummaryResponse,
   type ListItem,
 } from '../api/home';
-import { firstNameOf } from '../api/greeting';
 import { getProfile, getProfileSummary, type ProfileSummary } from '../api/profile';
 import { getSports } from '../api/sports';
 import { useAuth } from '../auth/AuthContext';
@@ -126,7 +125,9 @@ export default function HomeScreen({ navigation, route }: Props): React.JSX.Elem
     },
     [navigation],
   );
-  const greeting = useHomeGreeting({ firstName: firstNameOf(user), onOpen: openGreetingTap });
+  // Greeting v1.7 AD-23: GET /users/me no longer carries first_name, so the local fallback has no name
+  // (its no-name line); the server line, which names the person from display_name, replaces it.
+  const greeting = useHomeGreeting({ firstName: null, onOpen: openGreetingTap });
   const { refresh: refreshGreeting } = greeting;
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);

@@ -7,8 +7,6 @@
  *   GET  /home/greeting?tz=<IANA zone>   -> {"enabled": false} | {"enabled": true, ...GreetingResponse v1}
  *   POST /home/greeting/events           <- {"events": [GreetingEventEnvelope, ...]} (at most 10)
  *   GET  /config/client                  -> adds greeting_enabled, greeting_fallback (read here)
- *   GET  /users/me                       -> adds first_name (null = never set, '' = cleared)
- *   PATCH /users/me                      <- {"first_name": "<text>" | ""}
  *
  * Nothing here logs a name, a greeting text or a target id.
  */
@@ -239,23 +237,4 @@ export function readGreetingClientConfig(data: unknown): GreetingClientConfig {
     enabled: d.greeting_enabled === true,
     fallback: parseFallbackConfig(d.greeting_fallback),
   };
-}
-
-/** `first_name` of the signed-in person's own profile (AD-23): null or '' both mean no name. */
-export function firstNameOf(profile: unknown): string | null {
-  if (!profile || typeof profile !== 'object') {
-    return null;
-  }
-  const value = (profile as Record<string, unknown>).first_name;
-  return typeof value === 'string' ? value : null;
-}
-
-/**
- * PATCH /users/me with `first_name` only (AD-23): trimmed text, or '' to clear. Never null, so a
- * cleared value can never become fillable again. Returns the value stored.
- */
-export async function saveFirstName(value: string, options?: { correlationId?: string }): Promise<string> {
-  const trimmed = value.trim();
-  await apiClient.patch('/users/me', { first_name: trimmed }, { correlationId: options?.correlationId });
-  return trimmed;
 }

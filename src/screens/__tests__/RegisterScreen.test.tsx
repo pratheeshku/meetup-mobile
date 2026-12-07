@@ -117,6 +117,12 @@ describe('RegisterScreen', () => {
     expect(sentBody).not.toHaveProperty('invite');
   });
 
+  it('[Execute] limits the display name input to 20 characters (greeting v1.7 AD-23)', async () => {
+    const root = await mount();
+    const displayNameInput = root.findAllByType(TextInput).find(i => i.props.placeholder === 'Display Name');
+    expect(displayNameInput?.props.maxLength).toBe(20);
+  });
+
   it('[Execute] shows no mobile number field while the server does not require it (NE-01: the field is covered in RegisterPhone.test.tsx)', async () => {
     const root = await mount();
     for (const input of root.findAllByType(TextInput)) {
