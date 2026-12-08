@@ -6,10 +6,11 @@
  * - Sport selector at top right below the profile photo (multi-select, filters
  *   content, defaults to sports the user has a skill level for).
  * - Greeting switch on (DES-MEETUP-ADDENDUM-greeting AD-15, boards M2 to M11): one plain-text line
- *   in place of the prefix and name, 14/600 line height 18, no clamp or truncation, always in the
- *   ordinary text colour; a tappable server line has a trailing chevron, the only brand-blue part
- *   (v1.9), and the whole block is the button. While the line is held back (`holding`, v1.9) the
- *   block keeps the line's 48 minimum height and shows nothing.
+ *   in place of the prefix and name, 14/600 line height 18, no clamp or truncation, in navy
+ *   (v1.13); a tappable line has a trailing chevron in brand blue (v1.9), and the whole block is
+ *   the button. A server line carries AD-25 spans (**bold** at the heaviest weight, ==accent== in
+ *   brand blue, same size); the local fallback is never parsed. While the line is held back
+ *   (`holding`) the block keeps the line's 48 minimum height and shows nothing.
  */
 import React from 'react';
 import {
@@ -27,7 +28,8 @@ import { BellGoldIcon } from '../icons/HomeV2Icons';
 import UserAvatar from '../UserAvatar';
 import { useT } from '../../labels/LabelsContext';
 import { dash, dashRadius, sportTileColors } from '../../theme/dashboardTheme';
-import { colors, sizes, spacing, typography } from '../../theme/tokens';
+import { colors, groupView, sizes, spacing, typography } from '../../theme/tokens';
+import { accessibleText, parseStyledLine, type Segment } from '../../greeting/styledLine';
 import { formatBadgeCount } from '../../utils/badgeCount';
 import type { SportOption } from '../../utils/gameLists';
 import type { GreetingView } from '../../hooks/useHomeGreeting';
@@ -39,6 +41,28 @@ const WORDMARK_ASSET = require('../../assets/gameonsg-wordmark.png');
  * 14 px) gives the gap and keeps the chevron on the last word's line.
  */
 const GREETING_CHEVRON = '\u00A0\u203A';
+
+/** AD-25: only a server line is parsed; the local fallback (AD-16) stays one plain segment. */
+function greetingSegments(greeting: { text: string; source: 'server' | 'fallback' }): Segment[] {
+  return greeting.source === 'server' ? parseStyledLine(greeting.text) : [{ kind: 'plain', text: greeting.text }];
+}
+
+/** Plain segments are bare strings in the line's Text; bold and accent are nested Text (same size). */
+function renderSegments(segments: readonly Segment[]): React.ReactNode[] {
+  return segments.map((segment, index) =>
+    segment.kind === 'plain' ? (
+      segment.text
+    ) : (
+      <Text
+        key={index}
+        testID={`home-greeting-${segment.kind}`}
+        style={segment.kind === 'bold' ? styles.greetingBold : styles.greetingAccent}
+      >
+        {segment.text}
+      </Text>
+    ),
+  );
+}
 
 interface HomeTopBarProps {
   name: string;
@@ -76,6 +100,9 @@ export default function HomeTopBar({
 
   const trimmed = name.trim();
   const greetingPrefix = t('mob.home.greeting_prefix');
+
+  const greetingParts = greeting && greeting.mode === 'line' ? greetingSegments(greeting) : [];
+  const greetingLabel = accessibleText(greetingParts);
 
   const badgeText = formatBadgeCount(unreadCount);
   const hasUnread = badgeText !== null;
@@ -158,18 +185,22 @@ export default function HomeTopBar({
             <Pressable
               testID="home-greeting-line"
               accessibilityRole="button"
-              accessibilityLabel={greeting.text}
+              accessibilityLabel={greetingLabel}
               onPress={onGreetingPress}
               style={({ pressed }) => [styles.greetingBlock, styles.greetingLineBlock, pressed ? styles.pressed : null]}
             >
               <Text style={styles.greetingLine}>
-                {greeting.text}
-                <Text style={styles.greetingChevron}>{GREETING_CHEVRON}</Text>
+                {[
+                  ...renderSegments(greetingParts),
+                  <Text key="chevron" style={styles.greetingChevron}>{GREETING_CHEVRON}</Text>,
+                ]}
               </Text>
             </Pressable>
           ) : (
             <View testID="home-greeting-line" style={[styles.greetingBlock, styles.greetingLineBlock]}>
-              <Text style={styles.greetingLine}>{greeting.text}</Text>
+              <Text style={styles.greetingLine} accessibilityLabel={greetingLabel}>
+                {renderSegments(greetingParts)}
+              </Text>
             </View>
           )
         ) : greeting && greeting.mode === 'holding' ? (
@@ -345,11 +376,20 @@ const styles = StyleSheet.create({
     paddingRight: 0,
     marginRight: spacing.sm,
   },
+  // v1.13 AD-15: the line is navy (the theme's navy token, #0B2A5B).
   greetingLine: {
     fontSize: 14,
     fontWeight: '600',
     lineHeight: 18,
-    color: colors.textPrimary,
+    color: groupView.navy,
+  },
+  // AD-25: bold raises the line's weight to the heaviest the (system) font offers; size unchanged.
+  greetingBold: {
+    fontWeight: '900',
+  },
+  // AD-25: the one accent colour is the brand blue; weight and size are the line's.
+  greetingAccent: {
+    color: dash.brand,
   },
   // v1.9 AD-15: the chevron is the only brand-blue part of a tappable line.
   greetingChevron: {

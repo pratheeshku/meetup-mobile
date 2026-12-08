@@ -169,6 +169,7 @@ describe('switch on (AD-15, M8)', () => {
       mode: 'line',
       text: 'Arun, Badminton at 7:30 PM today',
       tap: { kind: 'game', id: 'e-1' },
+      source: 'server',
     });
     await flush(CLIENT_WAIT_MS);
     record();
@@ -208,7 +209,7 @@ describe('switch on (AD-15, M8)', () => {
     expect(handle.current!.view).toEqual({ mode: 'holding' });
     expect(sent()).toHaveLength(0);
     await flush(1);
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening, Arun', tap: null });
+    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening, Arun', tap: null, source: 'fallback' });
     expect(sent()).toHaveLength(1);
     expect(sent()[0].fields).toMatchObject({ source: 'client_fallback', fallback_reason: 'timeout' });
   });
@@ -222,7 +223,7 @@ describe('switch on (AD-15, M8)', () => {
     expect(handle.current!.view).toEqual({ mode: 'holding' });
     await act(async () => answer.resolve(serverGreeting({ type: 'none' }, 'Server line')));
     await flush();
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Server line', tap: null });
+    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Server line', tap: null, source: 'server' });
     await flush(5000);
     expect(sent()).toHaveLength(1);
     expect(sent()[0].fields).toMatchObject({ source: 'server' });
@@ -232,12 +233,12 @@ describe('switch on (AD-15, M8)', () => {
     mockedFetch.mockResolvedValueOnce(serverGreeting({ type: 'none' }, 'Earlier line'));
     mockedFetch.mockReturnValue(new Promise(() => undefined));
     await mount('Arun');
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Earlier line', tap: null });
+    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Earlier line', tap: null, source: 'server' });
     await act(async () => handle.current!.refresh('corr-2'));
     await flush(CLIENT_WAIT_MS - 1);
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Earlier line', tap: null });
+    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Earlier line', tap: null, source: 'server' });
     await flush(1);
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening, Arun', tap: null });
+    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening, Arun', tap: null, source: 'fallback' });
   });
 
   it('timeout: the fallback stays, one client_fallback shown with reason timeout, the late answer is discarded', async () => {
@@ -246,7 +247,7 @@ describe('switch on (AD-15, M8)', () => {
     await mount(null);
     expect(handle.current!.view).toEqual({ mode: 'holding' });
     await flush(CLIENT_WAIT_MS);
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening', tap: null });
+    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening', tap: null, source: 'fallback' });
     expect(sent()).toHaveLength(1);
     expect(sent()[0].fields).toMatchObject({
       greeting_id: null,
@@ -259,14 +260,14 @@ describe('switch on (AD-15, M8)', () => {
     });
     await act(async () => answer.resolve(serverGreeting({ type: 'none' })));
     await flush();
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening', tap: null });
+    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening', tap: null, source: 'fallback' });
     expect(sent()).toHaveLength(1);
   });
 
   it('failure: the fallback is drawn at once and stays, no error text, shown with reason request_failed (M9)', async () => {
     mockedFetch.mockRejectedValue(new Error('offline'));
     await mount('Arun');
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening, Arun', tap: null });
+    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Good evening, Arun', tap: null, source: 'fallback' });
     expect(sent()).toHaveLength(1);
     expect(sent()[0].fields).toMatchObject({ source: 'client_fallback', fallback_reason: 'request_failed' });
     await flush(5000);
@@ -284,7 +285,7 @@ describe('switch on (AD-15, M8)', () => {
     expect(handle.current!.view).toEqual({ mode: 'holding' });
     expect(sent()).toHaveLength(0);
     await flush(1);
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Hello', tap: null });
+    expect(handle.current!.view).toEqual({ mode: 'line', text: 'Hello', tap: null, source: 'fallback' });
     expect(sent()).toHaveLength(1);
     expect(sent()[0].fields).toMatchObject({ slot: null, fallback_reason: 'timeout' });
   });
@@ -335,7 +336,7 @@ describe('switch on (AD-15, M8)', () => {
     expect(handle.current!.view).toEqual({ mode: 'holding' });
     await act(async () => second.resolve(serverGreeting({ type: 'none' }, 'New line')));
     await flush();
-    expect(handle.current!.view).toEqual({ mode: 'line', text: 'New line', tap: null });
+    expect(handle.current!.view).toEqual({ mode: 'line', text: 'New line', tap: null, source: 'server' });
   });
 
   it('a config read that turns the switch off returns to the static welcome', async () => {
