@@ -89,22 +89,28 @@ describe('parseGreetingResponse', () => {
 });
 
 describe('fetchHomeGreeting', () => {
-  it('calls GET /home/greeting with tz and the correlation id', async () => {
+  it('calls GET /home/greeting with tz, styled=1 and the correlation id', async () => {
     mockedGet.mockResolvedValueOnce({ data: { enabled: false } });
     await expect(fetchHomeGreeting({ timeZone: 'Asia/Singapore', correlationId: 'c-1' })).resolves.toEqual({
       kind: 'disabled',
     });
     expect(mockedGet).toHaveBeenCalledWith('/home/greeting', {
-      params: { tz: 'Asia/Singapore' },
+      params: { tz: 'Asia/Singapore', styled: '1' },
       timeout: 10000,
       correlationId: 'c-1',
     });
   });
 
-  it('omits tz when the zone is unknown (server default, AD-10)', async () => {
+  it('omits tz when the zone is unknown (server default, AD-10) but still sends styled=1 (v1.17)', async () => {
     mockedGet.mockResolvedValueOnce({ data: GREETING });
     await fetchHomeGreeting({});
-    expect(mockedGet.mock.calls[0][1].params).toBeUndefined();
+    expect(mockedGet.mock.calls[0][1].params).toEqual({ styled: '1' });
+  });
+
+  it('sends styled=1 when called with no options (v1.17 AD-25)', async () => {
+    mockedGet.mockResolvedValueOnce({ data: GREETING });
+    await fetchHomeGreeting();
+    expect(mockedGet.mock.calls[0][1].params).toEqual({ styled: '1' });
   });
 
   it('rejects on transport failure', async () => {

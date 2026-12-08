@@ -4,7 +4,7 @@
  * client fallback contract v1, event schema v1). Any difference with the final backend shape is
  * fixed here only.
  *
- *   GET  /home/greeting?tz=<IANA zone>   -> {"enabled": false} | {"enabled": true, ...GreetingResponse v1}
+ *   GET  /home/greeting?tz=<IANA zone>&styled=1 -> {"enabled": false} | {"enabled": true, ...GreetingResponse v1}
  *   POST /home/greeting/events           <- {"events": [GreetingEventEnvelope, ...]} (at most 10)
  *   GET  /config/client                  -> adds greeting_enabled, greeting_fallback (read here)
  *
@@ -140,13 +140,16 @@ export function deviceTimeZone(): string | undefined {
   }
 }
 
-/** GET /home/greeting. Rejects on any transport or shape failure; never retried. */
+/**
+ * GET /home/greeting. Rejects on any transport or shape failure; never retried.
+ * Always sends styled=1: this client draws bold and accent spans (addendum v1.17 AD-25 "Older clients", 4.1 step 1).
+ */
 export async function fetchHomeGreeting(options?: {
   timeZone?: string;
   correlationId?: string;
 }): Promise<GreetingFetchResult> {
   const { data } = await apiClient.get<unknown>('/home/greeting', {
-    params: options?.timeZone ? { tz: options.timeZone } : undefined,
+    params: options?.timeZone ? { tz: options.timeZone, styled: '1' } : { styled: '1' },
     timeout: GREETING_HTTP_TIMEOUT_MS,
     correlationId: options?.correlationId,
   });
