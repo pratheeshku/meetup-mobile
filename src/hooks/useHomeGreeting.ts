@@ -59,12 +59,14 @@ export type GreetingTap =
 
 /**
  * `static`: today's welcome (switch off). `holding`: switch on, waiting up to CLIENT_WAIT_MS for the
- * server line; the block keeps the line's height and shows nothing. `line`: one greeting line.
+ * server line; the block keeps the line's height and shows nothing. `line`: one greeting line;
+ * `source` says whether it is the server line (styled per AD-25, v1.13) or the local fallback
+ * (AD-16, never styled).
  */
 export type GreetingView =
   | { mode: 'static' }
   | { mode: 'holding' }
-  | { mode: 'line'; text: string; tap: GreetingTap | null };
+  | { mode: 'line'; text: string; tap: GreetingTap | null; source: 'server' | 'fallback' };
 
 /** AD-17 tap mapping; anything else (none, unknown type, unknown target or destination) is not tappable. */
 export function tapFor(action: GreetingAction): GreetingTap | null {
@@ -171,7 +173,7 @@ export function useHomeGreeting({ firstName, onOpen }: Options): {
       clearTimer();
       const drawn = localFallback(state.fallback, deviceMinuteOfDay(), firstNameRef.current);
       shownGreetingRef.current = null;
-      setView({ mode: 'line', text: drawn.text, tap: null });
+      setView({ mode: 'line', text: drawn.text, tap: null, source: 'fallback' });
       // The shown event follows the drawing: a client_fallback shown only for a fallback on screen.
       sendEvent({
         event: 'greeting.shown',
@@ -214,7 +216,7 @@ export function useHomeGreeting({ firstName, onOpen }: Options): {
         clearTimer();
         const { greeting } = result;
         shownGreetingRef.current = greeting;
-        setView({ mode: 'line', text: greeting.item.text, tap: tapFor(greeting.item.action) });
+        setView({ mode: 'line', text: greeting.item.text, tap: tapFor(greeting.item.action), source: 'server' });
         sendEvent({
           event: 'greeting.shown',
           fields: {
