@@ -1,0 +1,49 @@
+name: code index
+
+# Self-contained workflow for a PUBLIC repository (design section 4.5), because a public repository
+# cannot call a reusable workflow in a private one. Copy to .github/workflows/code-index.yml.
+# It fetches index-core from sadhana with a read-only deploy key held in the secret
+# SADHANA_READ_KEY. It runs only on push to main and on manual start, never on pull requests, so the
+# key is never available to code from a fork. The index has no pointer to infra-snapshots.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: code-index-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  index:
+    name: index main into code-index
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch index-core from sadhana (read-only deploy key)
+        env:
+          SADHANA_READ_KEY: ${{ secrets.SADHANA_READ_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          install -d "$RUNNER_TEMP/ssh"
+          printf '%s\n' "$SADHANA_READ_KEY" > "$RUNNER_TEMP/ssh/key"
+          curl -fsS https://api.github.com/meta | python3 -c '
+          import json, sys
+          for k in json.load(sys.stdin)["ssh_keys"]:
+              print("github.com " + k)
+          ' > "$RUNNER_TEMP/ssh/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/ssh/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/ssh/known_hosts"
+          git clone --quiet --depth 1 --branch index-core-v1 \
+            git@github.com:pratheeshku/sadhana.git "$RUNNER_TEMP/sadhana"
+          rm -f "$RUNNER_TEMP/ssh/key"
+      - name: Index and publish
+        env:
+          INDEX_CORE_TOKEN: ${{ github.token }}
+        run: '"$RUNNER_TEMP/sadhana/libs/index-core/tools/ci-run.sh"'

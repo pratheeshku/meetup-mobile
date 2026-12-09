@@ -1,0 +1,19 @@
+# index-core configuration (DES-INDEX-CORE-001). Invalid or missing keys fail the index run.
+app = "meetup-mobile"
+
+# React Native app code under src/. App.tsx cannot be a root (roots must be directories); it is a thin entry file.
+typescript_roots = ["src"]
+
+tests = ["__tests__/**", "src/**/*.test.ts", "src/**/*.test.tsx", "src/test-utils/**"]
+
+# Native projects, generated and design-reference folders, branding assets and scripts.
+exclude = [
+  "android",
+  "ios",
+  "design-ref",
+  "design-ref-p23",
+  "design-refs",
+  "branding",
+  "docs",
+  "src/assets",
+]
