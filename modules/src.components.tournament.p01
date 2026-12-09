@@ -1,0 +1,85 @@
+#index-core/1	modules	src.components.tournament.p01
+D	interface	src/components/tournament/CommitteeInvitationCard:Props	src/components/tournament/CommitteeInvitationCard.tsx:25-35		
+M	summary	CommitteeInvitationSummary | null	27
+M	state	CommitteeAnswerState | null	29
+M	messageKey	LabelKey | null	30
+M	busy	"*" | "*" | null	31
+M	onAccept	() => void	32
+M	onDecline	() => void	33
+M	onRetry	() => void	34
+S	component	src/components/tournament/CommitteeInvitationCard:CommitteeInvitationCard	src/components/tournament/CommitteeInvitationCard.tsx:37-132	({ summary, state, messageKey, busy, onAccept, onDecline, onRetry, }: Props): React.JSX.Element	
+D	interface	src/components/tournament/FeeEditSheet:FeeEditConfig	src/components/tournament/FeeEditSheet.tsx:26-29		
+M	currency	string | null	27
+M	maxCents	number | null	28
+D	interface	src/components/tournament/FeeEditSheet:Props	src/components/tournament/FeeEditSheet.tsx:31-42		
+M	tournamentId	string	32
+M	storedCents	number | null	34
+M	storedNumber	string | null	36
+M	config	FeeEditConfig	37
+M	activeRegistrations	number	39
+M	onSaved	() => void	40
+M	onClose	() => void	41
+S	function	src/components/tournament/FeeEditSheet:feeMaxLabel	src/components/tournament/FeeEditSheet.tsx:44-46	(config: FeeEditConfig): string	
+S	component	src/components/tournament/FeeEditSheet:FeeEditRow	src/components/tournament/FeeEditSheet.tsx:49-74	({ storedCents, currency, onPress, }: { storedCents: number | null; currency: string | null; onPress: () => void; }): React.JSX.Element	The row that opens the sheet (organizer only, while registration is open). Shows the current fee beside the label.
+S	component	src/components/tournament/FeeEditSheet:FeeEditSheet	src/components/tournament/FeeEditSheet.tsx:76-209	(props: Props): React.JSX.Element	
+D	interface	src/components/tournament/PaymentCard:PaymentCardProps	src/components/tournament/PaymentCard.tsx:22-36		
+M	feeCents	number | null | undefined	24
+M	currency	string | null | undefined	25
+M	perTeam	boolean	27
+M	paid	boolean	29
+M	exempt	boolean	31
+M	number	string | null | undefined	33
+M	game	boolean	35
+S	component	src/components/tournament/PaymentCard:PaymentCard	src/components/tournament/PaymentCard.tsx:38-92	(props: PaymentCardProps): React.JSX.Element | null	
+D	interface	src/components/tournament/RegistrationDialogs:RegistrationConfirmSheetProps	src/components/tournament/RegistrationDialogs.tsx:25-45		
+M	title	string	26
+M	subtitle	string	27
+M	entryLabel	string | null	29
+M	feeValue	string	31
+M	paymentNote	string | null	33
+M	feeReadable	boolean	35
+M	notice	string | null	37
+M	busy	boolean	38
+M	teams	ReadonlyArray<{ id: string; label: string }>	40
+M	selectedTeamId	string | null	41
+M	onSelectTeam	(teamId: string) => void	42
+M	onConfirm	() => void	43
+M	onCancel	() => void	44
+S	component	src/components/tournament/RegistrationDialogs:RegistrationConfirmSheet	src/components/tournament/RegistrationDialogs.tsx:47-125	(props: RegistrationConfirmSheetProps): React.JSX.Element	
+D	interface	src/components/tournament/RegistrationDialogs:RegistrationPaymentInfo	src/components/tournament/RegistrationDialogs.tsx:128-133		What the success pop-up shows under "You're registered" when a fee applies (teams-payments AD-7).
+M	amount	string	130
+M	number	string | null	132
+D	interface	src/components/tournament/RegistrationDialogs:RegistrationResultPopupProps	src/components/tournament/RegistrationDialogs.tsx:135-148		
+M	title	string	137
+M	subtitle	string	139
+M	failure	RegistrationFailure | null	141
+M	payment	RegistrationPaymentInfo | null	143
+M	onRetry	() => void	144
+M	onSkillLevel	() => void	145
+M	onChooseTeam	() => void	146
+M	onClose	() => void	147
+S	component	src/components/tournament/RegistrationDialogs:RegistrationResultPopup	src/components/tournament/RegistrationDialogs.tsx:150-244	(props: RegistrationResultPopupProps): React.JSX.Element	
+D	interface	src/components/tournament/RegistrationDialogs:CreateTeamPromptProps	src/components/tournament/RegistrationDialogs.tsx:246-252		
+M	tournamentName	string	247
+M	sport	string	249
+M	onNotNow	() => void	250
+M	onCreate	() => void	251
+S	component	src/components/tournament/RegistrationDialogs:CreateTeamPrompt	src/components/tournament/RegistrationDialogs.tsx:255-281	(props: CreateTeamPromptProps): React.JSX.Element	J5: a team tournament and no eligible tournament team.
+S	component	src/components/tournament/TournamentCloseButton:TournamentCloseButton	src/components/tournament/TournamentCloseButton.tsx:12-26	({ onPress }: { onPress: () => void }): React.JSX.Element	
+S	function	src/components/tournament/TournamentCloseButton:tournamentCloseButton	src/components/tournament/TournamentCloseButton.tsx:33-35	(onPress: () => void): () => React.JSX.Element	A `headerRight` render function, module-level so it is not a component defined during render (same pattern as `head<cut>
+S	component	src/components/tournament/TournamentFeeLine:TournamentFeeLine	src/components/tournament/TournamentFeeLine.tsx:15-36	({ tournament }: { tournament: Tournament }): React.JSX.Element | null	
+D	interface	src/components/tournament/TournamentInvitationBanner:Props	src/components/tournament/TournamentInvitationBanner.tsx:24-33		
+M	tournamentId	string	25
+M	onRegister	() => void	27
+M	status	TournamentInvitationStatus | null | undefined	28
+M	onResponded	(result?: { accepted: boolean }) => Promise<void>	30
+M	onNotFound	() => void	32
+S	component	src/components/tournament/TournamentInvitationBanner:TournamentInvitationBanner	src/components/tournament/TournamentInvitationBanner.tsx:35-122	({ tournamentId, onRegister, status, onResponded, onNotFound, }: Props): React.JSX.Element | null	
+D	interface	src/components/tournament/TournamentInvitePanel:Props	src/components/tournament/TournamentInvitePanel.tsx:38-47		
+M	tournamentId	string	39
+M	access	TournamentInviteAccess | null | undefined	40
+M	title	string	42
+M	responses	ResponsesResponse | null	44
+M	onSent	(result: InviteSendResult) => void	46
+S	component	src/components/tournament/TournamentInvitePanel:TournamentInvitePanel	src/components/tournament/TournamentInvitePanel.tsx:49-165	({ tournamentId, access, title = "*", responses = null, onSent, }: Props): React.JSX.Element | null	
+S	component	src/components/tournament/TournamentInvitePanel:ActionButton	src/components/tournament/TournamentInvitePanel.tsx:167-198	({ label, icon, onPress, last = false, }: { label: string; icon: React.ReactNode; onPress: () => void; last?: boolean; }): React.JSX.Element	

@@ -1,0 +1,64 @@
+#index-core/1	modules	src.links
+D	type	src/links/linkCounters:LinkCounterKind	src/links/linkCounters.ts:10-10	"*" | "*" | "*" | "*" | "*"	
+D	type	src/links/linkCounters:LinkOutcome	src/links/linkCounters.ts:11-11	"*" | "*" | "*" | "*" | "*"	
+S	function	src/links/linkCounters:countLinkOpened	src/links/linkCounters.ts:13-15	(kind: LinkCounterKind, outcome: LinkOutcome): void	
+S	function	src/links/linkCounters:countLinkGenerated	src/links/linkCounters.ts:18-20	(kind: "*" | "*", form: "*" | "*"): void	A share link was built: `form` is which grammar it used.
+D	type	src/links/linkGate:Waiter	src/links/linkGate.ts:8-8	() => void	The force-update gate runs before any link is handled (deep-links AD-6). `ForceUpdateGate` reports
+S	function	src/links/linkGate:reportUpdatePolicy	src/links/linkGate.ts:14-23	(isBlocked: boolean): void	
+S	function	src/links/linkGate:linksAllowed	src/links/linkGate.ts:25-27	(): boolean	
+S	function	src/links/linkGate:whenLinksAllowed	src/links/linkGate.ts:30-37	(): Promise<void>	Resolves once the gate is open; never resolves while the app is blocked.
+S	function	src/links/linkGate:_resetLinkGateForTesting	src/links/linkGate.ts:40-44	(): void	Test helper.
+D	type	src/links/linkStore:PendingTarget	src/links/linkStore.ts:9-14	| { kind: "*"; eventId: string; ref?: string; invite?: string } | { kind: "*"; tournamentId: string; invite?: string } | { kind: "*"; token: string } /** Set after account creation joined the per<cut>	What to open once the person is signed in (or, for game and group invitation, what the signed-out landing shows).
+D	interface	src/links/linkStore:InvitationFields	src/links/linkStore.ts:16-21		
+M	invitation_token	string	17
+M	ref	string	18
+M	event_id	string	19
+M	invite	string	20
+D	type	src/links/linkStore:AuthLanding	src/links/linkStore.ts:24-24	"*" | "*"	Where the Sign In stack starts after a signed-in device was signed out from the reset screen.
+D	type	src/links/linkStore:Listener	src/links/linkStore.ts:26-26	() => void	
+S	function	src/links/linkStore:emit	src/links/linkStore.ts:34-36	(): void	
+S	function	src/links/linkStore:subscribeToLinkStore	src/links/linkStore.ts:38-41	(listener: Listener): () => void	
+S	function	src/links/linkStore:setPendingTarget	src/links/linkStore.ts:43-46	(target: PendingTarget): void	
+S	function	src/links/linkStore:peekPendingTarget	src/links/linkStore.ts:48-50	(): PendingTarget | null	
+S	function	src/links/linkStore:takePendingTarget	src/links/linkStore.ts:53-60	(): PendingTarget | null	Returns the pending target and forgets it.
+S	function	src/links/linkStore:clearPendingTarget	src/links/linkStore.ts:62-64	(): void	
+S	function	src/links/linkStore:setResetToken	src/links/linkStore.ts:66-69	(token: string): void	
+S	function	src/links/linkStore:getResetToken	src/links/linkStore.ts:71-73	(): string | null	
+S	function	src/links/linkStore:clearResetToken	src/links/linkStore.ts:75-80	(): void	
+S	function	src/links/linkStore:setAuthLanding	src/links/linkStore.ts:86-88	(landing: AuthLanding): void	A signed-in device that finishes (or gives up on) a reset is signed out; the Sign In stack it lands
+S	function	src/links/linkStore:consumeAuthLanding	src/links/linkStore.ts:90-94	(): AuthLanding | null	
+S	function	src/links/linkStore:getInvitationFields	src/links/linkStore.ts:101-122	(): InvitationFields	The invitation fields a link supplied, for account-creation requests only (sign-up and the social
+S	function	src/links/linkStore:noteJoinedGroup	src/links/linkStore.ts:125-129	(groupId: string | null | undefined): void	Account creation returned `joined_group_id`: after sign-in open that group. A non-UUID value is ignored.
+S	function	src/links/linkStore:setGroupJoinToken	src/links/linkStore.ts:136-138	(token: string): void	The group invitation token the signed-in confirm screen will offer to join with (group-invite-existing-accounts
+S	function	src/links/linkStore:getGroupJoinToken	src/links/linkStore.ts:140-142	(): string | null	
+S	function	src/links/linkStore:clearGroupJoinToken	src/links/linkStore.ts:144-146	(): void	
+S	function	src/links/linkStore:_resetLinkStoreForTesting	src/links/linkStore.ts:149-155	(): void	Test helper.
+S	function	src/links/linking:isOwnLink	src/links/linking.ts:24-26	(url: string | null | undefined): url is string	True for `https://{this host}/l/...` (host compared case-insensitively).
+S	function	src/links/linking:createLinking	src/links/linking.ts:29-67	(isSignedIn: () => boolean): LinkingOptions<Record<string, object | undefined>>	Builds the options. `isSignedIn` is read at the moment a link is handled.
+D	type	src/links/parseLink:LinkKind	src/links/parseLink.ts:15-15	"*" | "*" | "*" | "*"	Link grammar (deep-links AD-2). Pure parsing of the part of a GameOn SG link after the host.
+D	type	src/links/parseLink:ParsedLink	src/links/parseLink.ts:17-22	| { kind: "*"; token: string } | { kind: "*"; eventId: string; ref?: string; invite?: string } | { kind: "*"; tournamentId: string; invite?: string } | { kind: "*"; token: string } | { kind: "*" }	
+S	function	src/links/parseLink:isUuid	src/links/parseLink.ts:28-30	(value: unknown): value is string	
+S	function	src/links/parseLink:decode	src/links/parseLink.ts:32-38	(value: string): string | null	
+S	function	src/links/parseLink:parseParams	src/links/parseLink.ts:41-55	(raw: string): Record<string, string>	`a=1&b=2` to a map; a repeated key keeps its first value.
+S	function	src/links/parseLink:optionalUuid	src/links/parseLink.ts:59-61	(value: string | undefined): string | undefined	
+S	function	src/links/parseLink:parseLinkPath	src/links/parseLink.ts:64-114	(path: string): ParsedLink	`path` starts at the first `/` after the host and may carry `?query` and `#fragment`.
+S	function	src/links/parseLink:parseLinkUrl	src/links/parseLink.ts:121-130	(url: string, host: string): ParsedLink	A full URL: accepted only when it is `https` and its host is exactly `host` (no userinfo, no port).
+D	type	src/links/resolveLink:LinkState	src/links/resolveLink.ts:23-23	PartialState<NavigationState>	
+D	type	src/links/resolveLink:Route	src/links/resolveLink.ts:25-25	{ name: string; params?: object; state?: LinkState }	
+M	name	string	25
+M	params	object	25
+M	state	LinkState	25
+S	function	src/links/resolveLink:stack	src/links/resolveLink.ts:27-27	(...routes: Route[]): LinkState	
+S	function	src/links/resolveLink:inTab	src/links/resolveLink.ts:28-29	(tab: string, ...routes: Route[]): LinkState	
+S	function	src/links/resolveLink:homeState	src/links/resolveLink.ts:32-34	(signedIn: boolean): LinkState	Signed-in Home.
+S	function	src/links/resolveLink:stateForPending	src/links/resolveLink.ts:40-56	(target: PendingTarget): LinkState	Where a remembered target opens once the person is signed in (also used right after sign-in). For a group
+S	function	src/links/resolveLink:resolveLink	src/links/resolveLink.ts:58-105	(link: ParsedLink, signedIn: boolean): LinkState	
+S	function	src/links/resolveLink:dropLinkMemory	src/links/resolveLink.ts:108-111	(): void	Drops whatever a link left in memory (used when the person backs out of a link flow).
+D	type	src/links/shareLinks:ShareTarget	src/links/shareLinks.ts:12-12	{ kind: "*"; eventId: string } | { kind: "*"; tournamentId: string }	Share links (deep-links AD-11). Game and tournament shares end with a link built from two server
+D	interface	src/links/shareLinks:ShareLinkConfig	src/links/shareLinks.ts:14-17		
+M	link_base_url	string | null	15
+M	app_links_enabled	boolean	16
+D	interface	src/links/shareLinks:BuiltShareLink	src/links/shareLinks.ts:19-22		
+M	url	string	20
+M	form	"*" | "*"	21
+S	function	src/links/shareLinks:buildShareLink	src/links/shareLinks.ts:26-47	(config: ShareLinkConfig | null | undefined, target: ShareTarget, userId?: string | null): BuiltShareLink | null	

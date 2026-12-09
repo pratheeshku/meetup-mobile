@@ -1,0 +1,66 @@
+#index-core/1	modules	src.components.venue
+D	interface	src/components/venue/OthersVenueModal:OthersVenueModalProps	src/components/venue/OthersVenueModal.tsx:30-41		
+M	visible	boolean	31
+M	onClose	() => void	32
+M	onSaveOthers	(othersVenue: { othersInput: OthersVenueInput; venueItem: VenueItem; address?: string; lat?: number | null; lng?: number | null; geocoding_status: "*" | "*" | "*"; }) => void	33
+S	component	src/components/venue/OthersVenueModal:OthersVenueModal	src/components/venue/OthersVenueModal.tsx:56-363	({ visible, onClose, onSaveOthers, }: OthersVenueModalProps): React.JSX.Element	
+D	interface	src/components/venue/VenueDetailCard:VenueDetailCardProps	src/components/venue/VenueDetailCard.tsx:49-63		
+M	snapshot	VenueSnapshot | null	50
+M	fallbackText	string	51
+M	courtDetails	string | null	52
+M	mapsApiKey	string | null	53
+M	eventId	string	54
+M	tournamentId	string	55
+M	venueId	string | null	56
+M	isOrganiser	boolean	57
+M	variant	"*" | "*"	62
+S	component	src/components/venue/VenueDetailCard:VenueDetailCard	src/components/venue/VenueDetailCard.tsx:67-472	({ snapshot, fallbackText, courtDetails, mapsApiKey, eventId, tournamentId, venueId, isOrganiser = false, variant = "*", }: VenueDetailCardProps): React.JSX.Element	
+D	interface	src/components/venue/VenueIcons:IconProps	src/components/venue/VenueIcons.tsx:5-8		
+M	size	number	6
+M	color	string	7
+S	component	src/components/venue/VenueIcons:VenuePinBadgeIcon	src/components/venue/VenueIcons.tsx:10-29	({ size = 18, color = colors.venuePinIcon, }: IconProps): React.JSX.Element	
+S	component	src/components/venue/VenueIcons:VenuePlusIcon	src/components/venue/VenueIcons.tsx:31-49	({ size = 18, color = colors.venueOthersIcon, }: IconProps): React.JSX.Element	
+S	component	src/components/venue/VenueIcons:VenueChevronDownIcon	src/components/venue/VenueIcons.tsx:51-69	({ size = 16, color = colors.venueOthersIcon, }: IconProps): React.JSX.Element	
+D	interface	src/components/venue/VenuePicker:SelectedVenueState	src/components/venue/VenuePicker.tsx:38-51		
+M	venueId	string | null	39
+M	name	string	40
+M	address	string | null	41
+M	lat	number | null	42
+M	lng	number | null	43
+M	source	string	44
+M	isOthers	boolean	45
+M	geocoding_status	"*" | "*" | "*" | null	46
+M	snapshot	VenueSnapshot | null	47
+M	othersInput	OthersVenueInput	48
+M	savedVenueId	string | null	50
+D	interface	src/components/venue/VenuePicker:VenuePickerProps	src/components/venue/VenuePicker.tsx:53-78		
+M	sportId	string	54
+M	sportDisplayName	string	55
+M	selectedVenue	SelectedVenueState | null	56
+M	onSelectVenue	(venue: VenueItem) => void	57
+M	onSelectOthers	() => void	58
+M	onSaveOthersVenue	(othersVenue: { othersInput: OthersVenueInput; venueItem: VenueItem; address?: string; lat?: number | null; lng?: number | null; geocoding_status: "*" | "*" | "*"; }) => void	59
+M	onClearVenue	() => void	67
+M	mapsApiKey	string | null	68
+M	variant	"*" | "*"	69
+M	helperText	string	70
+M	autoFocusSearch	boolean	75
+M	onSelectSavedVenue	(venue: SavedVenue) => void	77
+S	component	src/components/venue/VenuePicker:VenuePicker	src/components/venue/VenuePicker.tsx:82-541	({ sportId, sportDisplayName, selectedVenue, onSelectVenue, onSelectOthers, onSaveOthersVenue, onClearVenue, mapsApiKey, variant = "*", helperText, autoFocusSearch = true, onSelectSavedVenue, }: <cut>	
+S	function	src/components/venue/VenuePicker:savedVenueSelection	src/components/venue/VenuePicker.tsx:862-874	(item: SavedVenue, t: TranslateFn): SelectedVenueState	The picker selection for a My venues pick (NV-01): shown like an Others venue (its snapshot source is `user`) and
+D	interface	src/components/venue/VenueRow:VenueRowProps	src/components/venue/VenueRow.tsx:42-58		
+M	snapshot	VenueSnapshot | null	43
+M	fallbackText	string	45
+M	venueName	string | null	47
+M	venueAddress	string | null	48
+M	venueLat	number | null	49
+M	venueLng	number | null	50
+M	venuePlaceId	string | null	51
+M	mapsApiKey	string | null	52
+M	eventId	string	53
+M	tournamentId	string	54
+M	isOrganiser	boolean	55
+M	showAddress	boolean	57
+S	component	src/components/venue/VenueRow:VenueRow	src/components/venue/VenueRow.tsx:64-220	({ snapshot, fallbackText, venueName, venueAddress, venueLat, venueLng, venuePlaceId, mapsApiKey, eventId, tournamentId, isOrganiser = false, showAddress = false, }: VenueRowProps): React.JSX.Element	
+S	function	src/components/venue/logMapFailure:logMapFailureOnce	src/components/venue/logMapFailure.ts:8-14	(): void	Logs a Static Maps load failure once per app session. The request URL
+S	function	src/components/venue/logMapFailure:resetMapFailureLogForTests	src/components/venue/logMapFailure.ts:16-18	(): void	

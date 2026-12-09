@@ -1,0 +1,194 @@
+#index-core/1	modules	src.utils.p03
+D	type	src/utils/tournamentExperience:StageKey	src/utils/tournamentExperience.ts:11-11	"*" | "*" | "*" | "*"	
+D	type	src/utils/tournamentExperience:StageState	src/utils/tournamentExperience.ts:12-12	"*" | "*" | "*"	
+S	const	src/utils/tournamentExperience:STAGE_ORDER	src/utils/tournamentExperience.ts:13-13	readonly StageKey[]	
+S	const	src/utils/tournamentExperience:STAGE_LABEL	src/utils/tournamentExperience.ts:15-20	Record<StageKey, LabelKey>	
+D	type	src/utils/tournamentExperience:PillDot	src/utils/tournamentExperience.ts:22-22	"*" | "*" | "*" | "*" | "*"	
+D	interface	src/utils/tournamentExperience:StripModel	src/utils/tournamentExperience.ts:24-31		
+M	pill	LabelKey	25
+M	dot	PillDot	26
+M	chip	LabelKey | null	28
+M	stages	Record<StageKey, StageState> | null	30
+D	interface	src/utils/tournamentExperience:StripInput	src/utils/tournamentExperience.ts:33-44		
+M	lifecycle	string | undefined	34
+M	closureOutcome	string | null	35
+M	phase	string | null	40
+M	fixturesPublished	boolean	41
+M	registrationOpen	boolean | null	43
+S	function	src/utils/tournamentExperience:registrationStage	src/utils/tournamentExperience.ts:51-62	(phase: string | null, registrationOpen?: boolean | null): "*" | "*" | null	`open` or `closed` from the server's phase (A39). A phase this build does not know falls back to the API's
+S	function	src/utils/tournamentExperience:stages	src/utils/tournamentExperience.ts:64-70	(done: StageKey[], current: StageKey | null): Record<StageKey, StageState>	
+S	function	src/utils/tournamentExperience:stripModel	src/utils/tournamentExperience.ts:73-114	(input: StripInput): StripModel	Status pill, chip and stepper from server facts.
+S	function	src/utils/tournamentExperience:stripTone	src/utils/tournamentExperience.ts:120-123	(tone: BannerTone | null | undefined, scrim: number | null | undefined): { tone: BannerTone; scrim: number }	Text tone and scrim of the status strip, as the server stored them. A tournament without a picture, and a server
+D	type	src/utils/tournamentExperience:OverviewKind	src/utils/tournamentExperience.ts:125-125	"*" | "*" | "*" | "*" | "*" | "*"	
+S	function	src/utils/tournamentExperience:overviewKind	src/utils/tournamentExperience.ts:128-140	(input: StripInput): OverviewKind	Which Overview the page shows, from the same server facts as the strip. `live` has no board (see the te-a1 report).
+D	interface	src/utils/tournamentExperience:KeyDateStates	src/utils/tournamentExperience.ts:142-148		
+M	opened	StageState	143
+M	soft	StageState	144
+M	hard	StageState	145
+M	fixtures	StageState	146
+M	days	StageState	147
+S	function	src/utils/tournamentExperience:keyDateStates	src/utils/tournamentExperience.ts:154-169	(kind: OverviewKind, rosterFrozen = ...): KeyDateStates	Glyph state of the rows of "Key dates" per Overview kind (server facts only, no date arithmetic). `rosterFrozen` is
+S	const	src/utils/tournamentExperience:TAB_ORDER	src/utils/tournamentExperience.ts:172-172	readonly TournamentTabKey[]	---- tabs ------------------------------------------------------------------------------------------------
+D	interface	src/utils/tournamentExperience:TabEntry	src/utils/tournamentExperience.ts:174-179		
+M	key	TournamentTabKey	175
+M	locked	boolean	176
+M	unlocks	TabUnlockCode | string | null	177
+M	badge	number | null	178
+S	function	src/utils/tournamentExperience:tabEntries	src/utils/tournamentExperience.ts:185-198	(tabs: TournamentTabs): TabEntry[]	The tabs to draw, from the server `tabs` object only: its six fixed tabs in order, then Approvals only when the
+S	function	src/utils/tournamentExperience:unlockLabelKey	src/utils/tournamentExperience.ts:208-210	(code: string | null | undefined): LabelKey	Unlock message key for a code; an unknown code falls back to the generic locked title.
+S	function	src/utils/tournamentExperience:committeeNames	src/utils/tournamentExperience.ts:214-220	(people: readonly TournamentPerson[], shown = ...): string	"Alicia, Joyce +1": the first `shown` names then the rest as a count. Names only, never ids.
+S	function	src/utils/tournamentExperience:formatDayShort	src/utils/tournamentExperience.ts:224-226	(iso: string): string	"Sat 14 Nov"
+S	function	src/utils/tournamentExperience:formatDateRange	src/utils/tournamentExperience.ts:229-241	(startIso: string, endIso: string | null | undefined): string	"Sat 14 – Sun 15 Nov" (one month), "Sat 14 Nov – Tue 1 Dec" (two months), "Sat 14 Nov" (one day).
+S	function	src/utils/tournamentExperience:formatClock	src/utils/tournamentExperience.ts:244-246	(iso: string): string	"9:00 AM"
+S	function	src/utils/tournamentExperience:dayCount	src/utils/tournamentExperience.ts:249-256	(startIso: string, endIso: string | null | undefined): number | null	Number of tournament days for the Results summary: the span of the two server dates, counted in whole days (at least 1).
+D	interface	src/utils/tournamentInviteError:TournamentInviteError	src/utils/tournamentInviteError.ts:10-16		
+M	status	number | null	11
+M	code	string | null	13
+M	message	string | null	15
+D	interface	src/utils/tournamentInviteError:ErrorLike	src/utils/tournamentInviteError.ts:18-20		
+M	response	{ status?: number; data?: { detail?: unknown; code?: unknown; message?: unknown } }	19
+S	function	src/utils/tournamentInviteError:textOf	src/utils/tournamentInviteError.ts:24-26	(value: unknown): string | null	
+S	function	src/utils/tournamentInviteError:readTournamentInviteError	src/utils/tournamentInviteError.ts:28-65	(error: unknown): TournamentInviteError	
+S	function	src/utils/tournamentInviteError:isInvitesClosed	src/utils/tournamentInviteError.ts:67-69	(error: TournamentInviteError): boolean	
+S	function	src/utils/tournamentInviteError:inviteRefusal	src/utils/tournamentInviteError.ts:92-110	(error: unknown): { labelKey: LabelKey; featureOff: boolean }	The label for a refused invite-user / invite-group / invite-email call (teams-payments AD-1: every refusal says why<cut>
+D	type	src/utils/tournamentScoring:Json	src/utils/tournamentScoring.ts:26-26	Record<string, unknown>	
+S	function	src/utils/tournamentScoring:isObject	src/utils/tournamentScoring.ts:28-29	(value: unknown): value is Json	
+S	function	src/utils/tournamentScoring:str	src/utils/tournamentScoring.ts:30-30	(value: unknown): string | null	
+S	function	src/utils/tournamentScoring:num	src/utils/tournamentScoring.ts:31-32	(value: unknown, fallback = ...): number	
+S	function	src/utils/tournamentScoring:bool	src/utils/tournamentScoring.ts:33-33	(value: unknown): boolean	
+S	function	src/utils/tournamentScoring:list	src/utils/tournamentScoring.ts:34-34	(value: unknown): unknown[]	
+S	function	src/utils/tournamentScoring:normaliseDetail	src/utils/tournamentScoring.ts:36-47	(raw: unknown): ScoringPlaceholderDetail | null	
+S	function	src/utils/tournamentScoring:normaliseSide	src/utils/tournamentScoring.ts:49-62	(raw: unknown): ScoringSide	
+S	function	src/utils/tournamentScoring:normaliseResult	src/utils/tournamentScoring.ts:64-79	(raw: unknown): ScoringResult | null	
+S	function	src/utils/tournamentScoring:normaliseMatch	src/utils/tournamentScoring.ts:81-103	(raw: unknown): ScoringMatch | null	
+S	function	src/utils/tournamentScoring:normaliseRow	src/utils/tournamentScoring.ts:105-129	(raw: unknown): ScoringTableRow | null	
+S	function	src/utils/tournamentScoring:normaliseGroup	src/utils/tournamentScoring.ts:131-154	(raw: unknown): ScoringGroup | null	
+S	function	src/utils/tournamentScoring:normaliseStandings	src/utils/tournamentScoring.ts:162-182	(raw: unknown): TournamentStandingsView | null	The scoring shape is an object with `groups` and `knockout`. A tournament
+S	function	src/utils/tournamentScoring:sortKnockout	src/utils/tournamentScoring.ts:185-189	(matches: ScoringMatch[]): ScoringMatch[]	Knockout matches ordered round_number, then fixture_order (round numbers continue after the group rounds).
+D	interface	src/utils/tournamentScoring:KnockoutRound	src/utils/tournamentScoring.ts:191-196		
+M	key	string	193
+M	stage	string	194
+M	matches	ScoringMatch[]	195
+S	function	src/utils/tournamentScoring:groupKnockoutRounds	src/utils/tournamentScoring.ts:202-221	(matches: ScoringMatch[]): KnockoutRound[]	One pill per stage in bracket order. Stages other than `main` appear once;
+S	function	src/utils/tournamentScoring:mainRoundSize	src/utils/tournamentScoring.ts:224-229	(match: ScoringMatch, all: ScoringMatch[]): number | undefined	Number of entrants of a `main` round (16 for R16): twice its matches. Other stages carry their own label.
+S	function	src/utils/tournamentScoring:isMyMatch	src/utils/tournamentScoring.ts:232-234	(match: ScoringMatch): boolean	True when the signed-in user plays in either side (server-computed `is_mine`).
+S	function	src/utils/tournamentScoring:normaliseScoringState	src/utils/tournamentScoring.ts:240-269	(raw: unknown): TournamentScoringState | null	`GET /tournaments/{id}/scoring/state`: scoring UI is shown only when the backend says it is on
+S	function	src/utils/tournamentScoring:normaliseCommitteeSetup	src/utils/tournamentScoring.ts:271-305	(raw: Json): CommitteeSetup	
+S	function	src/utils/tournamentScoring:normaliseTabs	src/utils/tournamentScoring.ts:310-327	(raw: unknown): TournamentTabs | null	The `tabs` object as sent; `null` when absent or unreadable (the legacy page). Unknown tabs are ignored.
+S	function	src/utils/tournamentScoring:sideSetScores	src/utils/tournamentScoring.ts:330-332	(result: ScoringResult | null, side: "*" | "*"): number[]	The score line of one side: its games in each set, as returned.
+S	function	src/utils/tournamentScoring:signed	src/utils/tournamentScoring.ts:334-336	(value: number): string	
+D	type	src/utils/tournamentTabs:Json	src/utils/tournamentTabs.ts:39-39	Record<string, unknown>	
+S	function	src/utils/tournamentTabs:isObject	src/utils/tournamentTabs.ts:40-40	(value: unknown): value is Json	
+S	function	src/utils/tournamentTabs:str	src/utils/tournamentTabs.ts:41-41	(value: unknown): string | null	
+S	function	src/utils/tournamentTabs:list	src/utils/tournamentTabs.ts:42-42	(value: unknown): unknown[]	
+S	function	src/utils/tournamentTabs:groups	src/utils/tournamentTabs.ts:45-49	(raw: unknown): ScoringGroup[]	---- normalisers (what the server returned, defensively) -----------------------------------------------------------
+S	function	src/utils/tournamentTabs:matches	src/utils/tournamentTabs.ts:51-55	(raw: unknown): ScoringMatch[]	
+S	function	src/utils/tournamentTabs:advancedSlots	src/utils/tournamentTabs.ts:57-69	(raw: unknown): AdvancedSlot[]	
+S	function	src/utils/tournamentTabs:normalisePreview	src/utils/tournamentTabs.ts:71-94	(raw: unknown): MatchPreview	
+S	function	src/utils/tournamentTabs:normaliseEntryResponse	src/utils/tournamentTabs.ts:96-114	(raw: unknown): MatchEntryResponse	
+S	function	src/utils/tournamentTabs:normaliseApprovals	src/utils/tournamentTabs.ts:116-131	(raw: unknown): ApprovalRequest[]	
+S	function	src/utils/tournamentTabs:normaliseMediaPage	src/utils/tournamentTabs.ts:133-149	(raw: unknown): MediaPage	
+S	function	src/utils/tournamentTabs:pollMs	src/utils/tournamentTabs.ts:153-156	(state: Pick<TournamentScoringState, "*"> | null | undefined): number	Milliseconds between refreshes, from the server's `live_poll_seconds`; 0 when the server did not send a usable value.
+S	function	src/utils/tournamentTabs:usesV2Page	src/utils/tournamentTabs.ts:163-174	(tournament: Pick<Tournament, "*">, scoring: Pick<TournamentScoringState, "*"> | null | undefined): boolean	Which page the tournament gets. `lifecycle_version` (te-b3) decides: 2 is the new page, 1 the legacy one. An older
+D	interface	src/utils/tournamentTabs:FormatRule	src/utils/tournamentTabs.ts:177-181		---- Overview: Format rows and Key dates (A2) ---------------------------------------------------------------------
+M	key	"*" | "*" | "*"	178
+M	labelKey	LabelKey	179
+M	params	Record<string, number>	180
+S	function	src/utils/tournamentTabs:formatRuleRows	src/utils/tournamentTabs.ts:187-206	(rules: TournamentFormatRules | null | undefined): FormatRule[]	The rule rows of the Format card, only those that have a stored value. `elimination` and `courts` are not read: the
+D	type	src/utils/tournamentTabs:FixtureFilter	src/utils/tournamentTabs.ts:209-209	"*" | "*" | "*" | "*"	---- Fixtures and Standings ----------------------------------------------------------------------------------------
+S	function	src/utils/tournamentTabs:byTime	src/utils/tournamentTabs.ts:211-214	(a: ScoringMatch, b: ScoringMatch): number	
+D	interface	src/utils/tournamentTabs:FixtureEntry	src/utils/tournamentTabs.ts:216-220		
+M	match	ScoringMatch	217
+M	group	string | null	219
+S	function	src/utils/tournamentTabs:matchesFor	src/utils/tournamentTabs.ts:223-230	(view: TournamentStandingsView | null, filter: FixtureFilter): FixtureEntry[]	The matches of one filter chip in time order, as the board holds them (nothing is re-derived).
+S	function	src/utils/tournamentTabs:playedCount	src/utils/tournamentTabs.ts:233-235	(entries: FixtureEntry[]): { played: number; total: number }	"N of M played": a match is played when the server sent a result for it.
+S	function	src/utils/tournamentTabs:setsWon	src/utils/tournamentTabs.ts:238-241	(match: Pick<ScoringMatch, "*"> | null): [number, number]	Sets won by each side, for display beside a name: a count of the stored sets, not a winner rule.
+S	function	src/utils/tournamentTabs:winnerSide	src/utils/tournamentTabs.ts:244-255	(match: ScoringMatch | null): "*" | "*" | null	The side the server named as winner of the match: `a`, `b` or null. Read, never decided here.
+S	function	src/utils/tournamentTabs:bothSidesKnown	src/utils/tournamentTabs.ts:258-260	(match: ScoringMatch): boolean	A side is ready to score when the server resolved both registrations.
+S	function	src/utils/tournamentTabs:replaceMatch	src/utils/tournamentTabs.ts:262-264	(all: ScoringMatch[], next: ScoringMatch): ScoringMatch[]	
+S	function	src/utils/tournamentTabs:applyEntry	src/utils/tournamentTabs.ts:271-291	(view: TournamentStandingsView | null, entry: MatchEntryResponse): TournamentStandingsView | null	Puts an entry response into the board in memory: the saved match, the matches whose slots moved and the recomputed
+S	function	src/utils/tournamentTabs:justSetIds	src/utils/tournamentTabs.ts:297-309	(before: TournamentStandingsView | null, after: TournamentStandingsView | null): Set<string>	Knockout matches that got a name on a side they did not have before ("Just set"): compares the board held with the
+S	function	src/utils/tournamentTabs:advancedFixtureIds	src/utils/tournamentTabs.ts:312-314	(advanced: AdvancedSlot[]): Set<string>	Fixture ids named by an entry response's `advanced` list (slots filled just now).
+S	const	src/utils/tournamentTabs:SET_SLOTS	src/utils/tournamentTabs.ts:317-317		---- score form (Enter score, Edit score) ----------------------------------------------------------------------------
+D	interface	src/utils/tournamentTabs:ScoreForm	src/utils/tournamentTabs.ts:319-326		
+M	mode	"*" | "*"	320
+M	resultType	EntryResultType	321
+M	sets	{ a: string; b: string }[]	322
+M	advancing	"*" | "*" | null	323
+M	reason	string	324
+M	expectedVersion	number	325
+S	function	src/utils/tournamentTabs:scoreFormInit	src/utils/tournamentTabs.ts:328-342	(match: ScoringMatch): ScoreForm	
+S	function	src/utils/tournamentTabs:scoreSets	src/utils/tournamentTabs.ts:345-353	(form: ScoreForm): ScoringSet[]	The sets that are complete (both boxes whole numbers), in order. The server checks every rule again.
+S	function	src/utils/tournamentTabs:scoreBody	src/utils/tournamentTabs.ts:359-373	(form: ScoreForm, options: { requestId?: string; withReason?: boolean } = ...): MatchResultBody	The body of the preview and of the save. There is NO winner field: the server derives it from the sets (AD-T8).
+D	type	src/utils/tournamentTabs:ScoreIssueCode	src/utils/tournamentTabs.ts:375-375	"*" | "*" | "*" | "*" | "*"	
+S	function	src/utils/tournamentTabs:scoreIssues	src/utils/tournamentTabs.ts:382-404	(form: ScoreForm): ScoreIssueCode[]	Shape problems the app may flag before asking (the server checks everything again): a half-filled set, set 3 without
+S	function	src/utils/tournamentTabs:digitsOnly	src/utils/tournamentTabs.ts:407-409	(value: string): string	Digits only in a score box.
+S	function	src/utils/tournamentTabs:readResultRefusal	src/utils/tournamentTabs.ts:413-426	(error: unknown): ResultRefusal	Reads a coded refusal of the result routes from an axios-shaped error.
+S	function	src/utils/tournamentTabs:scoreErrorKey	src/utils/tournamentTabs.ts:429-441	(refusal: ResultRefusal): LabelKey	The label of a refusal. `NO_DERIVABLE_WINNER` is kept for an older server only and reads as `MATCH_TIED`.
+D	interface	src/utils/tournamentTabs:Impact	src/utils/tournamentTabs.ts:444-455		---- the impact box (from the server's preview) -----------------------------------------------------------------------
+M	needsApproval	boolean	445
+M	downstream	{ stage: string; matchId: string | null }[]	447
+M	hasWillBe	boolean	448
+M	from	string	449
+M	to	string	450
+M	winnerChanged	boolean	451
+M	newWinner	string	452
+M	rankMoves	{ group: string; name: string; from: number; to: number }[]	453
+M	advances	{ fixtureId: string; change: string; oldName: string; newName: string; target: ScoringMatch | null }[]	454
+S	function	src/utils/tournamentTabs:sideName	src/utils/tournamentTabs.ts:457-460	(match: ScoringMatch | null | undefined, side: "*" | "*"): string	
+S	function	src/utils/tournamentTabs:impactOf	src/utils/tournamentTabs.ts:463-516	(preview: MatchPreview, view: TournamentStandingsView | null): Impact	What the impact box says, read from the preview and the board held (`was` ranks come from the held tables).
+S	function	src/utils/tournamentTabs:roundTitle	src/utils/tournamentTabs.ts:527-530	(stage: string, matchCount: number): { key: LabelKey; count: number | null }	Label of a knockout round; the open-ended `main` rounds are "Round of N" (twice the number of matches).
+S	function	src/utils/tournamentTabs:tiebreakKeys	src/utils/tournamentTabs.ts:541-543	(view: TournamentStandingsView | null): LabelKey[]	The tie-break order the server sent, as label keys (a code the app has no words for is skipped).
+D	type	src/utils/tournamentTabs:ParticipantRole	src/utils/tournamentTabs.ts:546-546	"*" | "*" | null	---- Participants ------------------------------------------------------------------------------------------------------
+S	function	src/utils/tournamentTabs:participantRows	src/utils/tournamentTabs.ts:548-565	(registrations: TournamentRegistration[]): ParticipantRow[]	
+S	function	src/utils/tournamentTabs:participantRole	src/utils/tournamentTabs.ts:568-576	(row: ParticipantRow, tournament: Pick<Tournament, "*" | "*">): ParticipantRole	Role chip of a participant: only the people the server named as organizer or committee on the tournament.
+S	function	src/utils/tournamentTabs:filterParticipants	src/utils/tournamentTabs.ts:579-582	(rows: ParticipantRow[], query: string): ParticipantRow[]	Case-insensitive name filter of the search box.
+D	type	src/utils/tournamentTabs:ApprovalBucket	src/utils/tournamentTabs.ts:585-585	"*" | "*" | "*"	---- Approvals ----------------------------------------------------------------------------------------------------<cut>
+S	function	src/utils/tournamentTabs:isApprovalType	src/utils/tournamentTabs.ts:589-591	(type: string): boolean	
+S	function	src/utils/tournamentTabs:sameId	src/utils/tournamentTabs.ts:593-594	(a: string | null | undefined, b: string | null | undefined): boolean	
+S	function	src/utils/tournamentTabs:approvalBucket	src/utils/tournamentTabs.ts:600-605	(request: ApprovalRequest, viewerId: string | undefined): ApprovalBucket	Where a request goes: someone else's pending request waits for the viewer; the viewer's own pending request waits for
+D	interface	src/utils/tournamentTabs:ApprovalCard	src/utils/tournamentTabs.ts:607-628		
+M	id	string	608
+M	bucket	ApprovalBucket	609
+M	titleKey	LabelKey	610
+M	actionType	string	611
+M	draftId	string | null	613
+M	subject	string | null	615
+M	reason	string | null	617
+M	initiatorName	string	618
+M	initiatorIsViewer	boolean	619
+M	approverName	string | null	620
+M	status	string	621
+M	waitingFor	string	623
+M	createdAt	string	624
+M	resolvedAt	string | null	625
+M	canDecide	boolean	626
+M	canWithdraw	boolean	627
+D	interface	src/utils/tournamentTabs:ApprovalContext	src/utils/tournamentTabs.ts:636-645		
+M	viewerId	string | undefined	637
+M	names	Map<string, string>	639
+M	activeMemberIds	string[]	640
+M	isActiveMember	boolean	641
+M	view	TournamentStandingsView | null	642
+M	matchLabel	(a: string, b: string) => string	643
+M	groupLabel	(group: string) => string	644
+S	function	src/utils/tournamentTabs:approvalCards	src/utils/tournamentTabs.ts:647-702	(requests: ApprovalRequest[], ctx: ApprovalContext): ApprovalCard[]	
+S	const	src/utils/tournamentTabs:CLOSURE_COMMENTS_MAX	src/utils/tournamentTabs.ts:705-705		---- Closure form (Results tab) -----------------------------------------------------------------------------------<cut>
+D	interface	src/utils/tournamentTabs:ClosureForm	src/utils/tournamentTabs.ts:707-716		
+M	outcome	"*" | "*"	708
+M	attendees	string[]	709
+M	winner	string	710
+M	runnerUp	string	711
+M	third	string	712
+M	star	string	713
+M	comments	string	714
+M	version	number	715
+S	function	src/utils/tournamentTabs:registrationOf	src/utils/tournamentTabs.ts:718-718	(person: TournamentClosurePerson | null | undefined): string	
+S	function	src/utils/tournamentTabs:closureInit	src/utils/tournamentTabs.ts:721-746	(closure: TournamentClosureResponse | null): ClosureForm	Starting values: the saved report, else the server's prefill from the posted results.
+S	function	src/utils/tournamentTabs:closureBody	src/utils/tournamentTabs.ts:749-762	(form: ClosureForm): TournamentClosurePut	The body of `PUT .../closure`. "Not held" carries no players, podium or star (AD-T9).
+D	type	src/utils/tournamentTabs:ClosureIssue	src/utils/tournamentTabs.ts:764-769	| "*" | "*" | "*" | "*" | "*"	
+S	function	src/utils/tournamentTabs:closureIssues	src/utils/tournamentTabs.ts:772-797	(form: ClosureForm, candidates: TournamentClosurePerson[] | null | undefined): ClosureIssue[]	Shape checks before asking; the server checks every rule again and has the last word.
+S	function	src/utils/tournamentTabs:starOptions	src/utils/tournamentTabs.ts:800-818	(candidates: TournamentClosurePerson[] | null | undefined, attendees: string[]): { userId: string; name: string }[]	The people one can pick as star: the members of attended registrations (a team lists its players).
+S	function	src/utils/tournamentTabs:closureErrorKey	src/utils/tournamentTabs.ts:831-837	(error: unknown): LabelKey | null	Label for a coded closure refusal (`detail.code` or `code`); null when the code is not one of the closure codes.
+S	function	src/utils/tournamentTabs:mediaErrorKey	src/utils/tournamentTabs.ts:841-858	(error: unknown): LabelKey | null	Label of a refused upload from the server's code; the server's own message is shown when the code is unknown.
+S	function	src/utils/tournamentTabs:mediaErrorMessage	src/utils/tournamentTabs.ts:861-866	(error: unknown): string | null	The server's own message of a refused upload (`detail.message`), when it sent one.

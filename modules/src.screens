@@ -1,0 +1,157 @@
+#index-core/1	modules	src.screens
+D	type	src/screens/AccountDeletionBlockedScreen:Props	src/screens/AccountDeletionBlockedScreen.tsx:24-24	NativeStackScreenProps<ProfileStackParamList, "*">	
+S	function	src/screens/AccountDeletionBlockedScreen:getInitials	src/screens/AccountDeletionBlockedScreen.tsx:26-31	(name: string): string	
+S	component	src/screens/AccountDeletionBlockedScreen:AccountDeletionBlockedScreen	src/screens/AccountDeletionBlockedScreen.tsx:33-228	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/AccountDeletionCodeScreen:Props	src/screens/AccountDeletionCodeScreen.tsx:26-26	NativeStackScreenProps<ProfileStackParamList, "*">	
+S	function	src/screens/AccountDeletionCodeScreen:maskEmail	src/screens/AccountDeletionCodeScreen.tsx:28-37	(email?: string, fallback = ...): string	
+S	component	src/screens/AccountDeletionCodeScreen:AccountDeletionCodeScreen	src/screens/AccountDeletionCodeScreen.tsx:39-211	({ navigation }: Props): React.JSX.Element	
+D	type	src/screens/BookCourtScreen:Props	src/screens/BookCourtScreen.tsx:27-27	NativeStackScreenProps<BookCourtStackParamList, "*">	
+S	function	src/screens/BookCourtScreen:filterProviders	src/screens/BookCourtScreen.tsx:32-38	(providers: readonly CourtProvider[], query: string): CourtProvider[]	Case-insensitive name match; a blank query keeps every provider.
+S	component	src/screens/BookCourtScreen:BookCourtScreen	src/screens/BookCourtScreen.tsx:40-134	({ navigation }: Props): React.JSX.Element	
+D	type	src/screens/CompleteAccountScreen:Props	src/screens/CompleteAccountScreen.tsx:31-31	NativeStackScreenProps<AuthStackParamList, "*">	
+S	component	src/screens/CompleteAccountScreen:CompleteAccountScreen	src/screens/CompleteAccountScreen.tsx:33-232	({ navigation }: Props): React.JSX.Element	
+D	interface	src/screens/CompletionScreen:CompletionScreenProps	src/screens/CompletionScreen.tsx:85-93		
+M	flow	CompletionFlow	86
+M	rows	CompletionRow[]	87
+M	primary	CompletionPrimary	88
+M	secondary	CompletionSecondary	89
+M	onPrimary	() => void	91
+M	edges	ScreenEdge	92
+S	component	src/screens/CompletionScreen:CompletionScreen	src/screens/CompletionScreen.tsx:95-225	({ flow: flowProp, rows: rowsProp, primary: primaryProp, secondary: secondaryProp, onPrimary, edges = "*", }: CompletionScreenProps): React.JSX.Element | null	
+D	type	src/screens/CreateGameScreen:Props	src/screens/CreateGameScreen.tsx:118-121	CompositeScreenProps< NativeStackScreenProps<HomeStackParamList, "*">, BottomTabScreenProps<AppTabParamList, "*"> >	
+D	type	src/screens/CreateGameScreen:GameKind	src/screens/CreateGameScreen.tsx:123-123	"*" | "*"	
+S	const	src/screens/CreateGameScreen:DATE_ROW_COMPACT_MAX_WIDTH	src/screens/CreateGameScreen.tsx:133-133		Games put Date, Start time and Duration in one row. Below this width, or with a large
+S	const	src/screens/CreateGameScreen:DATE_ROW_COMPACT_FONT_SCALE	src/screens/CreateGameScreen.tsx:134-134		
+S	function	src/screens/CreateGameScreen:isCompactDateRow	src/screens/CreateGameScreen.tsx:135-137	(width: number, fontScale: number): boolean	
+S	component	src/screens/CreateGameScreen:CreateGameScreen	src/screens/CreateGameScreen.tsx:139-1496	({ navigation }: Props): React.JSX.Element	
+S	function	src/screens/CreateGameScreen:noop	src/screens/CreateGameScreen.tsx:1499-1499	(): void	A staged invitee is already added: its control only offers "−".
+D	type	src/screens/CreateGroupScreen:Props	src/screens/CreateGroupScreen.tsx:50-50	NativeStackScreenProps<GroupsStackParamList, "*">	
+D	type	src/screens/CreateGroupScreen:GroupKind	src/screens/CreateGroupScreen.tsx:52-52	"*" | "*"	
+S	component	src/screens/CreateGroupScreen:CreateGroupScreen	src/screens/CreateGroupScreen.tsx:56-358	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/EditGroupScreen:Props	src/screens/EditGroupScreen.tsx:34-34	NativeStackScreenProps<GroupsStackParamList, "*">	
+S	function	src/screens/EditGroupScreen:getInitials	src/screens/EditGroupScreen.tsx:38-43	(name: string): string	
+S	component	src/screens/EditGroupScreen:EditGroupScreen	src/screens/EditGroupScreen.tsx:45-282	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/EditProfileScreen:Props	src/screens/EditProfileScreen.tsx:67-67	NativeStackScreenProps<ProfileStackParamList, "*">	
+S	function	src/screens/EditProfileScreen:maskMobileLast4	src/screens/EditProfileScreen.tsx:70-77	(value: string): string	Last four digits only. The full number is never logged.
+S	function	src/screens/EditProfileScreen:getInitials	src/screens/EditProfileScreen.tsx:79-85	(name?: string | null): string	
+S	component	src/screens/EditProfileScreen:SkillSummaryChip	src/screens/EditProfileScreen.tsx:87-112	({ skill, sport, }: { skill: SkillLevel; sport: Sport | undefined; }): React.JSX.Element	
+S	component	src/screens/EditProfileScreen:EditProfileScreen	src/screens/EditProfileScreen.tsx:114-591	({ navigation }: Props): React.JSX.Element	
+D	type	src/screens/EditSkillLevelsScreen:Props	src/screens/EditSkillLevelsScreen.tsx:30-30	NativeStackScreenProps<ProfileStackParamList, "*">	
+S	component	src/screens/EditSkillLevelsScreen:SkillLevelRow	src/screens/EditSkillLevelsScreen.tsx:34-93	({ sport, level, onChange, onClear, }: { sport: Sport; level: SkillLevelValue | null; onChange: (level: SkillLevelValue) => void; onClear: () => void; }): React.JSX.Element	
+S	component	src/screens/EditSkillLevelsScreen:EditSkillLevelsScreen	src/screens/EditSkillLevelsScreen.tsx:95-245	({ navigation }: Props): React.JSX.Element	
+D	type	src/screens/EventDetailScreen:Props	src/screens/EventDetailScreen.tsx:150-150	NativeStackScreenProps<HomeStackParamList, "*">	
+S	function	src/screens/EventDetailScreen:getInitials	src/screens/EventDetailScreen.tsx:154-160	(name: string): string	
+S	function	src/screens/EventDetailScreen:feeChanged	src/screens/EventDetailScreen.tsx:163-166	(stored: number | null | undefined, text: string, config: GameFeeConfig): boolean	True when the typed fee differs from the stored one (null and 0 are both "free"): the edit form then warns when pla<cut>
+S	component	src/screens/EventDetailScreen:EventDetailScreen	src/screens/EventDetailScreen.tsx:168-2211	({ navigation, route }: Props): React.JSX.Element	
+D	interface	src/screens/ForceUpdateScreen:ForceUpdateScreenProps	src/screens/ForceUpdateScreen.tsx:22-26		
+M	storeUrl	string | null	24
+M	platform	UpdatePlatform	25
+S	component	src/screens/ForceUpdateScreen:ForceUpdateScreen	src/screens/ForceUpdateScreen.tsx:28-53	({ storeUrl, platform = "*", }: ForceUpdateScreenProps): React.JSX.Element	
+D	type	src/screens/ForgotPasswordScreen:Props	src/screens/ForgotPasswordScreen.tsx:44-44	NativeStackScreenProps<AuthStackParamList, "*">	
+S	component	src/screens/ForgotPasswordScreen:ForgotPasswordScreen	src/screens/ForgotPasswordScreen.tsx:46-238	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/GameLinkScreen:Props	src/screens/GameLinkScreen.tsx:25-25	NativeStackScreenProps<HomeStackParamList, "*">	
+S	component	src/screens/GameLinkScreen:GameLinkScreen	src/screens/GameLinkScreen.tsx:27-74	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/GamePreviewScreen:Props	src/screens/GamePreviewScreen.tsx:24-24	NativeStackScreenProps<AuthStackParamList, "*">	
+S	component	src/screens/GamePreviewScreen:GamePreviewScreen	src/screens/GamePreviewScreen.tsx:26-78	({ navigation }: Props): React.JSX.Element	
+D	type	src/screens/GamesScreen:Props	src/screens/GamesScreen.tsx:54-54	NativeStackScreenProps<TournamentsStackParamList, "*">	
+S	function	src/screens/GamesScreen:routeType	src/screens/GamesScreen.tsx:83-91	(params: Props["*"]["*"]): BrowseType | undefined	A route's legacy `segment` names a type: Games or Tournaments.
+D	type	src/screens/GamesScreen:BrowseListPage	src/screens/GamesScreen.tsx:93-93	BrowsePage & { isFirst: boolean }	
+D	type	src/screens/GamesScreen:Available	src/screens/GamesScreen.tsx:96-96	string[] | "*" | null	Sports shown as chips: `null` = not known yet, `'all'` = the server did not say (show every sport).
+S	component	src/screens/GamesScreen:ScopeChips	src/screens/GamesScreen.tsx:98-137	({ value, onChange, trailing, }: { value: GamesScope; onChange: (scope: GamesScope) => void; /** Right-aligned control in the same row (the Active | All switch). */ trailing?: React.ReactNode; })<cut>	
+S	component	src/screens/GamesScreen:GamesScreen	src/screens/GamesScreen.tsx:139-403	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/GroupDetailScreen:Props	src/screens/GroupDetailScreen.tsx:64-64	NativeStackScreenProps<GroupsStackParamList, "*">	
+S	function	src/screens/GroupDetailScreen:getInitials	src/screens/GroupDetailScreen.tsx:66-71	(name: string): string	
+S	function	src/screens/GroupDetailScreen:memberIdentity	src/screens/GroupDetailScreen.tsx:73-78	(member: GroupMember): UserIdentity	
+S	function	src/screens/GroupDetailScreen:sortMembers	src/screens/GroupDetailScreen.tsx:83-92	(members: GroupMember[]): GroupMember[]	Owner, then admins, then members; alphabetical (case-insensitive) within each; stable.
+S	component	src/screens/GroupDetailScreen:GroupDetailScreen	src/screens/GroupDetailScreen.tsx:94-626	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/GroupInviteJoinScreen:Props	src/screens/GroupInviteJoinScreen.tsx:25-25	NativeStackScreenProps<GroupsStackParamList, "*">	
+D	type	src/screens/GroupInviteJoinScreen:Name	src/screens/GroupInviteJoinScreen.tsx:27-27	{ status: "*" } | { status: "*"; name: string | null }	
+S	function	src/screens/GroupInviteJoinScreen:httpStatus	src/screens/GroupInviteJoinScreen.tsx:29-31	(error: unknown): number | undefined	
+S	component	src/screens/GroupInviteJoinScreen:GroupInviteJoinScreen	src/screens/GroupInviteJoinScreen.tsx:33-117	({ navigation }: Props): React.JSX.Element	
+D	type	src/screens/GroupInviteScreen:Props	src/screens/GroupInviteScreen.tsx:22-22	NativeStackScreenProps<AuthStackParamList, "*">	
+D	type	src/screens/GroupInviteScreen:State	src/screens/GroupInviteScreen.tsx:24-24	{ status: "*" } | { status: "*"; name: string | null } | { status: "*" }	
+S	component	src/screens/GroupInviteScreen:GroupInviteScreen	src/screens/GroupInviteScreen.tsx:26-82	({ navigation }: Props): React.JSX.Element	
+D	type	src/screens/GroupsScreen:Props	src/screens/GroupsScreen.tsx:36-36	NativeStackScreenProps<GroupsStackParamList, "*">	
+D	type	src/screens/GroupsScreen:GroupFilter	src/screens/GroupsScreen.tsx:38-38	"*" | "*" | "*"	
+S	component	src/screens/GroupsScreen:GroupsListBody	src/screens/GroupsScreen.tsx:46-236	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/GroupsScreen:Section	src/screens/GroupsScreen.tsx:238-238	"*" | "*"	
+S	component	src/screens/GroupsScreen:GroupsScreen	src/screens/GroupsScreen.tsx:245-339	(props: Props): React.JSX.Element	Groups screen: a "Groups | Tournament teams" switch (the Games | Tournaments switch component) over the groups list<cut>
+D	type	src/screens/HomeGamesListScreen:Props	src/screens/HomeGamesListScreen.tsx:35-35	NativeStackScreenProps<HomeStackParamList, "*">	
+S	const	src/screens/HomeGamesListScreen:HOME_LIST_TITLE_KEYS	src/screens/HomeGamesListScreen.tsx:37-40	Record<HomeGamesKind, LabelKey>	
+S	component	src/screens/HomeGamesListScreen:HomeGamesListScreen	src/screens/HomeGamesListScreen.tsx:50-177	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/HomeScreen:Props	src/screens/HomeScreen.tsx:103-106	CompositeScreenProps< NativeStackScreenProps<HomeStackParamList, "*">, BottomTabScreenProps<AppTabParamList, "*"> >	
+S	component	src/screens/HomeScreen:HomeScreen	src/screens/HomeScreen.tsx:108-732	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/InviteMembersScreen:Props	src/screens/InviteMembersScreen.tsx:30-30	NativeStackScreenProps<GroupsStackParamList, "*">	
+S	function	src/screens/InviteMembersScreen:getAvatarTint	src/screens/InviteMembersScreen.tsx:40-44	(name: string)	
+S	component	src/screens/InviteMembersScreen:InviteMembersScreen	src/screens/InviteMembersScreen.tsx:46-255	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/LoginScreen:Props	src/screens/LoginScreen.tsx:50-50	NativeStackScreenProps<AuthStackParamList, "*">	
+S	component	src/screens/LoginScreen:LoginScreen	src/screens/LoginScreen.tsx:52-275	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/NotificationHistoryScreen:TabType	src/screens/NotificationHistoryScreen.tsx:63-63	"*" | "*" | "*"	
+D	interface	src/screens/NotificationHistoryScreen:UndoState	src/screens/NotificationHistoryScreen.tsx:65-70		
+M	type	"*" | "*" | "*"	66
+M	message	string	67
+M	itemIds	string[]	68
+M	previousReadAtMap	Record<string, string | null>	69
+S	function	src/screens/NotificationHistoryScreen:isKnownType	src/screens/NotificationHistoryScreen.tsx:72-74	(value: string): value is NotificationType	
+S	function	src/screens/NotificationHistoryScreen:absoluteUrlOf	src/screens/NotificationHistoryScreen.tsx:77-86	(url: string | null | undefined): URL | null	The absolute `https`/app-scheme URL of a row, or null when it has none or is a web-relative path (teams-payments: `<cut>
+S	function	src/screens/NotificationHistoryScreen:openNotification	src/screens/NotificationHistoryScreen.tsx:88-117	(item: NotificationHistoryItem): void	
+D	interface	src/screens/NotificationHistoryScreen:Props	src/screens/NotificationHistoryScreen.tsx:119-126		
+M	navigation	{ goBack?: () => void; navigate?: (name: string, params?: any) => void; addListener?: (event: "*", callback: () => void) => () => void; isFocused?: () => boolean; }	120
+S	component	src/screens/NotificationHistoryScreen:NotificationHistoryScreen	src/screens/NotificationHistoryScreen.tsx:128-704	({ navigation }: Props = ...): React.JSX.Element	
+S	component	src/screens/NotificationPreferencesScreen:NotificationPreferencesScreen	src/screens/NotificationPreferencesScreen.tsx:11-13	(): React.JSX.Element	
+D	type	src/screens/OnboardingScreen:StepOutcome	src/screens/OnboardingScreen.tsx:31-31	"*" | "*"	
+D	type	src/screens/OnboardingScreen:TrackedStep	src/screens/OnboardingScreen.tsx:32-32	"*" | "*" | "*"	
+D	interface	src/screens/OnboardingScreen:OnboardingScreenProps	src/screens/OnboardingScreen.tsx:47-54		
+M	hasMobileNumber	boolean	49
+M	onDone	() => void	51
+M	stepFlags	Pick<StepContext, "*" | "*">	53
+S	component	src/screens/OnboardingScreen:OnboardingScreen	src/screens/OnboardingScreen.tsx:56-187	({ hasMobileNumber, onDone, stepFlags = DEFAULT_STEP_CONTEXT, }: OnboardingScreenProps): React.JSX.Element	
+D	type	src/screens/ProfileScreen:Props	src/screens/ProfileScreen.tsx:79-79	NativeStackScreenProps<ProfileStackParamList, "*">	
+S	function	src/screens/ProfileScreen:getInitials	src/screens/ProfileScreen.tsx:81-87	(name?: string | null): string	
+S	function	src/screens/ProfileScreen:formatRecentGameDate	src/screens/ProfileScreen.tsx:89-101	(isoString: string): string	
+S	function	src/screens/ProfileScreen:getLevelTextColor	src/screens/ProfileScreen.tsx:116-122	(level?: string | null): string	
+S	function	src/screens/ProfileScreen:getLevelBgColor	src/screens/ProfileScreen.tsx:124-130	(level?: string | null): string	
+S	component	src/screens/ProfileScreen:SkillTileItem	src/screens/ProfileScreen.tsx:132-164	({ sport, level, }: { sport: string; level: string; }): React.JSX.Element	
+S	component	src/screens/ProfileScreen:GameSportMark	src/screens/ProfileScreen.tsx:166-174	({ sport }: { sport: string }): React.JSX.Element	
+S	component	src/screens/ProfileScreen:ProfileScreen	src/screens/ProfileScreen.tsx:176-603	({ navigation }: Props): React.JSX.Element	
+D	type	src/screens/RegisterScreen:Props	src/screens/RegisterScreen.tsx:61-61	NativeStackScreenProps<AuthStackParamList, "*">	
+S	component	src/screens/RegisterScreen:RegisterScreen	src/screens/RegisterScreen.tsx:63-466	({ navigation }: Props): React.JSX.Element	
+S	const	src/screens/ResetPasswordScreen:RESET_PASSWORD_MIN_LENGTH	src/screens/ResetPasswordScreen.tsx:31-31		Same rule as the server (email-auth AD-3) and the sign-up screen.
+S	component	src/screens/ResetPasswordScreen:ResetPasswordScreen	src/screens/ResetPasswordScreen.tsx:33-167	(): React.JSX.Element	
+D	type	src/screens/SettingsScreen:Props	src/screens/SettingsScreen.tsx:62-62	NativeStackScreenProps<ProfileStackParamList, "*">	
+S	component	src/screens/SettingsScreen:SettingsScreen	src/screens/SettingsScreen.tsx:64-369	({ navigation }: Props): React.JSX.Element	
+D	type	src/screens/StatGamesScreen:Props	src/screens/StatGamesScreen.tsx:31-31	NativeStackScreenProps<HomeStackParamList, "*">	
+S	const	src/screens/StatGamesScreen:STAT_TITLE_KEYS	src/screens/StatGamesScreen.tsx:33-37	Record<StatKind, LabelKey>	
+S	component	src/screens/StatGamesScreen:StatRow	src/screens/StatGamesScreen.tsx:42-74	({ item, onPress }: { item: StatItem; onPress: () => void }): React.JSX.Element	
+S	component	src/screens/StatGamesScreen:StatGamesScreen	src/screens/StatGamesScreen.tsx:76-190	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/TeamDetailScreen:Props	src/screens/TeamDetailScreen.tsx:43-43	NativeStackScreenProps<GroupsStackParamList, "*">	
+D	type	src/screens/TeamDetailScreen:LoadState	src/screens/TeamDetailScreen.tsx:45-45	{ kind: "*" } | { kind: "*" } | { kind: "*" } | { kind: "*"; team: Team; roster: TeamMembership[] | null }	
+S	function	src/screens/TeamDetailScreen:statusOf	src/screens/TeamDetailScreen.tsx:49-52	(error: unknown): number | null	
+S	component	src/screens/TeamDetailScreen:TeamDetailScreen	src/screens/TeamDetailScreen.tsx:54-115	({ navigation, route }: Props): React.JSX.Element	
+D	interface	src/screens/TeamDetailScreen:BodyProps	src/screens/TeamDetailScreen.tsx:117-125		
+M	team	Team	118
+M	roster	TeamMembership[] | null	119
+M	userId	string	120
+M	reload	() => Promise<boolean>	122
+M	onLeft	() => void	124
+S	component	src/screens/TeamDetailScreen:TeamDetailBody	src/screens/TeamDetailScreen.tsx:129-412	({ team, roster, userId, reload, onLeft }: BodyProps): React.JSX.Element	
+D	type	src/screens/TournamentDetailScreen:Props	src/screens/TournamentDetailScreen.tsx:116-116	NativeStackScreenProps<TournamentsStackParamList, "*">	
+S	function	src/screens/TournamentDetailScreen:canWithdrawNow	src/screens/TournamentDetailScreen.tsx:119-121	(status: string, ended: boolean): boolean	The viewer's own registration is active and the tournament is still on: the banner shows "You're registered".
+S	function	src/screens/TournamentDetailScreen:formatDateTime	src/screens/TournamentDetailScreen.tsx:123-131	(isoString: string): string	
+S	component	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/TournamentEditScreen:Props	src/screens/TournamentEditScreen.tsx:44-44	NativeStackScreenProps<TournamentsStackParamList, "*">	
+S	component	src/screens/TournamentEditScreen:TournamentEditScreen	src/screens/TournamentEditScreen.tsx:56-413	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/TournamentScoringScreen:Props	src/screens/TournamentScoringScreen.tsx:36-36	NativeStackScreenProps<TournamentsStackParamList, "*">	
+D	type	src/screens/TournamentScoringScreen:Tab	src/screens/TournamentScoringScreen.tsx:38-38	"*" | "*"	
+D	type	src/screens/TournamentScoringScreen:Filter	src/screens/TournamentScoringScreen.tsx:39-39	"*" | "*"	
+S	component	src/screens/TournamentScoringScreen:TournamentScoringScreen	src/screens/TournamentScoringScreen.tsx:48-259	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/TournamentTeamsScreen:Props	src/screens/TournamentTeamsScreen.tsx:17-17	NativeStackScreenProps<GroupsStackParamList, "*">	
+S	component	src/screens/TournamentTeamsScreen:TournamentTeamsScreen	src/screens/TournamentTeamsScreen.tsx:19-33	({}: Props): React.JSX.Element	
+D	type	src/screens/TournamentWizardScreen:Props	src/screens/TournamentWizardScreen.tsx:71-71	NativeStackScreenProps<HomeStackParamList, "*">	
+D	type	src/screens/TournamentWizardScreen:View_	src/screens/TournamentWizardScreen.tsx:73-73	"*" | "*" | "*"	
+S	component	src/screens/TournamentWizardScreen:TournamentWizardScreen	src/screens/TournamentWizardScreen.tsx:79-560	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/TransferGroupOwnershipScreen:Props	src/screens/TransferGroupOwnershipScreen.tsx:28-28	NativeStackScreenProps<ProfileStackParamList, "*">	
+S	function	src/screens/TransferGroupOwnershipScreen:getInitials	src/screens/TransferGroupOwnershipScreen.tsx:30-35	(name: string): string	
+S	component	src/screens/TransferGroupOwnershipScreen:TransferGroupOwnershipScreen	src/screens/TransferGroupOwnershipScreen.tsx:53-251	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/VerifyScreen:Props	src/screens/VerifyScreen.tsx:31-31	NativeStackScreenProps<AuthStackParamList, "*">	
+S	component	src/screens/VerifyScreen:VerifyScreen	src/screens/VerifyScreen.tsx:33-158	({ navigation, route }: Props): React.JSX.Element	

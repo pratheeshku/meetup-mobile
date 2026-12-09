@@ -1,0 +1,29 @@
+#index-core/1	modules	src.components.tournament.participants
+D	interface	src/components/tournament/participants/AddTeamSheet:AddTeamSheetProps	src/components/tournament/participants/AddTeamSheet.tsx:25-37		
+M	visible	boolean	26
+M	tournamentId	string	27
+M	sport	string	29
+M	enteredTeamIds	readonly string[]	31
+M	warnReset	boolean	33
+M	onClose	() => void	34
+M	onAdded	() => void	36
+S	component	src/components/tournament/participants/AddTeamSheet:AddTeamSheet	src/components/tournament/participants/AddTeamSheet.tsx:39-179	(props: AddTeamSheetProps): React.JSX.Element	
+D	interface	src/components/tournament/participants/TeamDetailsSheet:TeamDetailsSheetProps	src/components/tournament/participants/TeamDetailsSheet.tsx:19-32		
+M	name	string	20
+M	sport	string	22
+M	playerCount	number | null	24
+M	captainName	string | null	25
+M	roster	RegistrationRoster | null	26
+M	rosterStatus	"*" | "*" | "*"	27
+M	onOpenPlayer	(person: UserIdentity) => void	28
+M	extras	React.ReactNode	30
+M	onClose	() => void	31
+S	component	src/components/tournament/participants/TeamDetailsSheet:TeamDetailsSheet	src/components/tournament/participants/TeamDetailsSheet.tsx:34-101	(props: TeamDetailsSheetProps): React.JSX.Element	
+S	component	src/components/tournament/participants/parts:SummaryTiles	src/components/tournament/participants/parts.tsx:22-45	({ summary, teamMode }: { summary: RegistrationSummary; teamMode: boolean }): React.JSX.Element	Registered (or tournament teams), Paid, Unpaid and the Cash collected box, from the server's summary.
+S	component	src/components/tournament/participants/parts:Tile	src/components/tournament/participants/parts.tsx:47-56	({ value, label, testID }: { value: number; label: string; testID: string }): React.JSX.Element	
+S	component	src/components/tournament/participants/parts:UnpaidWarning	src/components/tournament/participants/parts.tsx:59-76	({ count, teamMode }: { count: number; teamMode: boolean }): React.JSX.Element | null	The unpaid or excluded count, shown first (before the filters and the list).
+S	component	src/components/tournament/participants/parts:PaidSwitch	src/components/tournament/participants/parts.tsx:79-104	({ value, busy, name, onChange, testID, }: { value: boolean; busy: boolean; name: string; onChange: (next: boolean) => void; testID: string; }): React.JSX.Element	The Paid switch. The caller sets it from the server's answer, so it stays where it was while a request is in flight<cut>
+S	component	src/components/tournament/participants/parts:PointsBox	src/components/tournament/participants/parts.tsx:110-170	({ points, name, editable, onCommit, testID, wide = false, }: { /** The server's value (a decimal string) or null. */ points: string | null | undefined; name: string; editable: boolean; /** Resol<cut>	The points box: one number per entrant (empty = unrated). It sends on blur or submit when the value changed; a refu<cut>
+S	component	src/components/tournament/participants/parts:OrganizerSection	src/components/tournament/participants/parts.tsx:176-232	(props: { /** "*"; null hides the fee and payment rows (a free tournament). */ feeValue: string | null; paid: boolean; exempt: boolean; busy: boolean; name: string; onTogglePaid: (next: boolean) <cut>	The organizer section of the details pop-ups (P3, P4): registration fee, payment received (switch, undoable), point<cut>
+S	component	src/components/tournament/participants/parts:RemoveConfirmDialog	src/components/tournament/participants/parts.tsx:235-269	(props: { body: string; paid: boolean; busy: boolean; onCancel: () => void; onYes: () => void; }): React.JSX.Element	"Are you sure?": the same confirmation pattern as the existing remove dialog (P5). A paid entrant adds the refund l<cut>
+S	component	src/components/tournament/participants/parts:TeamTile	src/components/tournament/participants/parts.tsx:272-278	({ size = TEAM_TILE }: { size?: number }): React.JSX.Element	The team icon tile of a team row and of the team details pop-up.

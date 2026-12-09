@@ -1,0 +1,22 @@
+#index-core/1	modules	src.theme
+S	const	src/theme/dashboardTheme:dash	src/theme/dashboardTheme.ts:11-32		Dashboard theme tokens — the single module for the colours, radii and
+S	const	src/theme/dashboardTheme:sportTileColors	src/theme/dashboardTheme.ts:35-43		"All sports" chip fill. Per-sport fills come from the sports API colour.
+S	const	src/theme/dashboardTheme:dashRadius	src/theme/dashboardTheme.ts:45-55		
+S	const	src/theme/dashboardTheme:dashSize	src/theme/dashboardTheme.ts:57-73		
+S	const	src/theme/dashboardTheme:brandBlock	src/theme/dashboardTheme.ts:80-87		Phone brand block (AD-17): the single constant for the wordmark, tagline
+S	const	src/theme/navigationTheme:navigationTheme	src/theme/navigationTheme.ts:16-28	Theme	
+S	const	src/theme/tokens:colors	src/theme/tokens.ts:31-93		Design tokens — the single source of every colour, spacing, radius,
+S	const	src/theme/tokens:groupView	src/theme/tokens.ts:100-122		Additive: Group detail (WhatsApp-style) redesign, from the screenshots in
+S	const	src/theme/tokens:spacing	src/theme/tokens.ts:124-131		
+S	const	src/theme/tokens:radius	src/theme/tokens.ts:133-138		
+S	const	src/theme/tokens:typography	src/theme/tokens.ts:140-150		
+S	const	src/theme/tokens:shadows	src/theme/tokens.ts:152-172		
+S	const	src/theme/tokens:borderWidth	src/theme/tokens.ts:178-183		
+S	const	src/theme/tokens:opacity	src/theme/tokens.ts:185-189		
+S	const	src/theme/tokens:sizes	src/theme/tokens.ts:191-203		
+S	const	src/theme/tokens:levelColors	src/theme/tokens.ts:212-219		Skill-level tints (skill-level selection redesign). Keyed by the STORED
+S	const	src/theme/tokens:levelColorsUnknown	src/theme/tokens.ts:222-226		Neutral stand-in for a stored level this app version does not know.
+S	const	src/theme/tokens:levelDotEmpty	src/theme/tokens.ts:229-229		Unfilled level dot.
+S	const	src/theme/tokens:skillSizes	src/theme/tokens.ts:232-241		Fixed sizes for the sport picker, level cards and My sports rows.
+S	const	src/theme/tokens:gradientTokens	src/theme/tokens.ts:247-256		Gradient badge palettes (IconBadge, design-ref-p23 Icons.png).
+D	type	src/theme/tokens:GradientTokenKey	src/theme/tokens.ts:258-258	keyof typeof gradientTokens	

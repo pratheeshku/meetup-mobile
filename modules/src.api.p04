@@ -1,0 +1,193 @@
+#index-core/1	modules	src.api.p04
+D	interface	src/api/tournaments:RequestOptions	src/api/tournaments.ts:75-77		
+M	correlationId	string	76
+D	interface	src/api/tournaments:TournamentApiItem	src/api/tournaments.ts:85-149		Full-contract-audit fix (2026-09-18, see
+M	id	string	86
+M	organizer_id	string	87
+M	sport	string	88
+M	title	string	89
+M	name	string | null	90
+M	description	string | null	91
+M	format	string	92
+M	capacity	number	93
+M	registration_closes_at	string | null	94
+M	starts_at	string	95
+M	status	string	96
+M	created_at	string	97
+M	registered_count	number | null	99
+M	is_full	boolean | null	101
+M	registration_open	boolean | null	102
+M	my_registration_status	TournamentRegistrationStatus | null	103
+M	my_invite_access	string | null	104
+M	group_name	string | null	105
+M	visibility	string | null	106
+M	my_invitation_status	string | null	107
+M	my_committee_invitation	string | null	108
+M	venue_name	string | null	109
+M	venue_label	string | null	110
+M	venue_detail	string | null	111
+M	venue_id	string | null	112
+M	venue_snapshot	VenueSnapshot | null	113
+M	lifecycle_status	string | null	114
+M	closure_outcome	string | null	115
+M	my_declined	boolean | null	116
+M	participation_mode	string | null	117
+M	team_size	number | null	119
+M	max_participants	number | null	121
+M	ends_at	string | null	122
+M	schedule_published_at	string | null	123
+M	banner_url	string | null	124
+M	logo_url	string | null	125
+M	banner_tone	string | null	126
+M	banner_scrim	number | null	127
+M	has_custom_banner	boolean | null	128
+M	organizer	TournamentPerson | null	129
+M	committee	TournamentPerson[] | null	130
+M	lifecycle_version	number | null	131
+M	registration_opened_at	string | null	132
+M	registration_hard_block_at	string | null	133
+M	roster_frozen_at	string | null	134
+M	format_rules	TournamentFormatRules | null	135
+M	registration_fee_cents	number | null	137
+M	registration_fee_currency	string | null	138
+M	payment_contact_number	string | null	140
+M	my_registration	Partial<TournamentMyRegistration> | null	141
+M	venue_address	string | null	143
+M	venue_lat	number | null	144
+M	venue_lng	number | null	145
+M	venue_place_id	string | null	146
+M	groups	Array<{ id?: unknown; name?: unknown }> | null	147
+M	group_ids	string[] | null	148
+S	function	src/api/tournaments:ruleNumber	src/api/tournaments.ts:151-152	(value: unknown): number | null	
+S	function	src/api/tournaments:normaliseFormatRules	src/api/tournaments.ts:155-168	(raw: unknown): TournamentFormatRules | null	`format_rules` as stored (te-b3): a value that is not a number or a string stays null; nothing is defaulted.
+S	function	src/api/tournaments:normaliseInviteAccess	src/api/tournaments.ts:171-173	(value: string | null | undefined): TournamentInviteAccess	Unknown, null or absent -> `'none'` (never a value that shows buttons).
+S	function	src/api/tournaments:normaliseInvitationStatus	src/api/tournaments.ts:175-179	(value: string | null | undefined): TournamentInvitationStatus | null	
+S	function	src/api/tournaments:mapTournamentApiItem	src/api/tournaments.ts:183-252	(raw: TournamentApiItem, currentUserId?: string): Tournament	See the `Tournament` type's own header comment for the numbered,
+S	function	src/api/tournaments:normaliseMyRegistration	src/api/tournaments.ts:255-270	(raw: Partial<TournamentMyRegistration> | null | undefined): TournamentMyRegistration | null	`my_registration` as sent; null when absent or without a registration id. A missing field is null/false, never invented.
+S	function	src/api/tournaments:normaliseAudienceGroups	src/api/tournaments.ts:273-284	(raw: TournamentApiItem["*"]): TournamentAudienceGroup[]	`groups` as sent: `[{id, name}]` in selection order. An entry without a text id and name is dropped.
+S	function	src/api/tournaments:getTournaments	src/api/tournaments.ts:286-295	async (options?: RequestOptions & { currentUserId?: string; view?: "*" | "*" }): Promise<TournamentsListResponse>	
+S	function	src/api/tournaments:getTournament	src/api/tournaments.ts:297-302	async (id: string, options?: RequestOptions): Promise<Tournament>	
+S	function	src/api/tournaments:registerForTournament	src/api/tournaments.ts:309-327	async (id: string, options?: RequestOptions & { acceptedFeeCents?: number | null; teamId?: string | null }): Promise<void>	`POST /tournaments/{id}/registrations` (tournament-registration AD-1, AD-5). A free individual tournament posts no <cut>
+S	function	src/api/tournaments:updateTournamentFee	src/api/tournaments.ts:333-344	async (id: string, cents: number | null, options?: RequestOptions & { paymentContactNumber?: string | null }): Promise<void>	`PATCH /tournaments/{id}` with `{ registration_fee_cents }` (tournament-registration AD-4, "Set and edit"): whole c<cut>
+S	function	src/api/tournaments:withdrawFromTournament	src/api/tournaments.ts:347-356	async (id: string, registrationId: string, options?: RequestOptions): Promise<{ wasPaid: boolean }>	`DELETE /tournaments/{id}/registrations/{registration_id}`. `wasPaid` is the server's `was_paid` (teams-payments AD-12).
+S	function	src/api/tournaments:summaryNumber	src/api/tournaments.ts:358-358	(value: unknown): number	
+S	function	src/api/tournaments:normaliseSummary	src/api/tournaments.ts:360-373	(raw: Partial<RegistrationSummary> | null | undefined): RegistrationSummary	
+S	function	src/api/tournaments:getRegistrationSummary	src/api/tournaments.ts:376-381	async (id: string, options?: RequestOptions): Promise<RegistrationSummary>	`GET /tournaments/{id}/registrations/summary`: organizer and active committee (403 otherwise). Every figure is the <cut>
+S	function	src/api/tournaments:setRegistrationPayment	src/api/tournaments.ts:387-405	async (id: string, registrationId: string, received: boolean, options?: RequestOptions): Promise<RegistrationPaymentResult>	`PUT /tournaments/{id}/registrations/{registration_id}/payment` `{received}`: an idempotent set, not a toggle (team<cut>
+S	function	src/api/tournaments:setRegistrationPoints	src/api/tournaments.ts:408-415	async (id: string, registrationId: string, points: number | null, options?: RequestOptions): Promise<void>	`PUT /tournaments/{id}/registrations/{registration_id}/points` `{points}`: a number, or null for unrated (teams-pay<cut>
+S	function	src/api/tournaments:getRegistrationRoster	src/api/tournaments.ts:418-437	async (id: string, registrationId: string, options?: RequestOptions): Promise<RegistrationRoster>	`GET /tournaments/{id}/registrations/{registration_id}/roster`: the team details sheet. `players` is null unless th<cut>
+S	function	src/api/tournaments:getFixtures	src/api/tournaments.ts:460-468	async (id: string, options?: RequestOptions): Promise<TournamentFixture[]>	BLOCKED — needs an architect decision, not fixed here (do not guess):
+D	interface	src/api/tournaments:TournamentRegistrationApiItem	src/api/tournaments.ts:478-491		Full-contract-audit fix: real `TournamentRegistrationResponse` has no
+M	id	string	479
+M	user_id	string | null	480
+M	team_id	string | null	481
+M	registered_at	string	482
+M	participant_name	string | null	483
+M	status	string	484
+M	payment_received_at	string | null	485
+M	effective_fee_cents	number | null	486
+M	points	string | number | null	487
+M	payment_exempt	boolean | null	488
+M	team_player_count	number | null	489
+M	team_captain_name	string | null	490
+S	function	src/api/tournaments:mapTournamentRegistration	src/api/tournaments.ts:493-508	(raw: TournamentRegistrationApiItem): TournamentRegistration	
+S	function	src/api/tournaments:getRegistrations	src/api/tournaments.ts:510-519	async (id: string, options?: RequestOptions): Promise<TournamentRegistration[]>	
+S	function	src/api/tournaments:cancelTournament	src/api/tournaments.ts:525-529	async (id: string, options?: RequestOptions): Promise<void>	Verified compatible against the live OpenAPI schema: `POST
+S	function	src/api/tournaments:createTournament	src/api/tournaments.ts:538-546	async (input: CreateTournamentInput, options?: RequestOptions): Promise<Tournament>	`POST /tournaments` (DES §4.3 Create Flow Amendment, §4.5, §7.7; R-040).
+S	function	src/api/tournaments:inviteUserToTournament	src/api/tournaments.ts:554-565	async (id: string, userId: string, options?: RequestOptions): Promise<TournamentInvitation>	Tournament invitations (tournament-lifecycle addendum v1.2.2, AD-4). All
+S	function	src/api/tournaments:inviteGroupToTournament	src/api/tournaments.ts:567-578	async (id: string, groupId: string, options?: RequestOptions): Promise<TournamentInvitation[]>	
+S	function	src/api/tournaments:inviteEmailToTournament	src/api/tournaments.ts:580-591	async (id: string, email: string, options?: RequestOptions): Promise<TournamentInvitation>	
+S	function	src/api/tournaments:respondToTournamentInvitation	src/api/tournaments.ts:594-604	async (id: string, accept: boolean, options?: RequestOptions): Promise<void>	`POST /tournaments/{id}/invitations/respond` `{ accept }` (the invitee only).
+S	function	src/api/tournaments:getTournamentClosure	src/api/tournaments.ts:610-618	async (id: string, options?: RequestOptions): Promise<TournamentClosureResponse>	Fetch tournament closure report (DES-MEETUP-ADDENDUM-closure-report AD-3).
+S	function	src/api/tournaments:putTournamentClosure	src/api/tournaments.ts:624-633	async (id: string, payload: TournamentClosurePut, options?: RequestOptions): Promise<TournamentClosureResponse>	Submit or update tournament closure report (DES-MEETUP-ADDENDUM-closure-report AD-3).
+S	function	src/api/tournaments:declineTournament	src/api/tournaments.ts:636-646	async (id: string, options?: RequestOptions): Promise<DeclineAck>	`POST /tournaments/{id}/decline` (DES-MEETUP-ADDENDUM-decline-response AD-3).
+S	function	src/api/tournaments:getTournamentInvitations	src/api/tournaments.ts:649-657	async (id: string, options?: RequestOptions): Promise<TournamentInvitation[]>	`GET /tournaments/{id}/invitations`. Organizer or committee only.
+S	function	src/api/tournaments:getTournamentResponses	src/api/tournaments.ts:660-668	async (id: string, options?: RequestOptions): Promise<ResponsesResponse>	`GET /tournaments/{id}/responses` (DES-MEETUP-ADDENDUM-decline-response AD-5). Organizer or committee only.
+S	function	src/api/tournaments:remindTournamentInvitee	src/api/tournaments.ts:674-685	async (id: string, userId: string, options?: RequestOptions): Promise<ReminderAck>	`POST /tournaments/{id}/reminders` with `{"user_id"}` (DES-MEETUP-ADDENDUM-invite-reminder v1.0.2). Same
+S	function	src/api/tournaments:getTournamentStandings	src/api/tournaments.ts:692-707	async (id: string, options?: RequestOptions): Promise<TournamentStandingsView | null>	`GET /tournaments/{id}/standings` (match-scoring v1.2, ms-s4 Appendix A1). Any viewer of the
+S	function	src/api/tournaments:getTournamentScoringState	src/api/tournaments.ts:713-728	async (id: string, options?: RequestOptions): Promise<TournamentScoringState | null>	`GET /tournaments/{id}/scoring/state` (match-scoring ms-s5). Any viewer; answers 200 whether or not the
+S	function	src/api/tournaments:getCommitteeInvitation	src/api/tournaments.ts:737-745	async (id: string, options?: RequestOptions): Promise<CommitteeInvitationSummary>	Committee invitation (tl-c-accept). Accept and decline take no body and no request id: the server changes the
+S	function	src/api/tournaments:respondToCommitteeInvitation	src/api/tournaments.ts:747-758	async (id: string, accept: boolean, options?: RequestOptions): Promise<CommitteeInvitationAck>	
+S	function	src/api/tournaments:getCommitteeMembers	src/api/tournaments.ts:761-766	async (id: string, options?: RequestOptions): Promise<CommitteeMember[]>	`GET /tournaments/{id}/committee/members`: names to show; `[]` unless the caller is an active committee member.
+S	function	src/api/tournaments:getWizardTemplates	src/api/tournaments.ts:772-777	async (options?: RequestOptions): Promise<WizardTemplatesResponse>	Creation wizard (AD-20). `GET /tournaments/v2/templates`: published templates plus the limits the wizard
+S	function	src/api/tournaments:createWizardTournament	src/api/tournaments.ts:783-791	async (body: WizardCreateBody, options?: RequestOptions): Promise<{ result: WizardCreateResult; replayed: boolean }>	`POST /tournaments/v2/create`. 201 (created) and 200 (replay of the same `client_request_id`) are both success;
+S	function	src/api/tournaments:uploadTournamentImage	src/api/tournaments.ts:799-812	async (id: string, kind: TournamentImageKind, file: { uri: string; name: string; type: string }, options?: RequestOptions): Promise<TournamentImages>	Tournament banner and logo (tournament-experience AD-T1, te-b1). `PUT /tournaments/{id}/banner` and `/logo` take one
+S	function	src/api/tournaments:deleteTournamentImage	src/api/tournaments.ts:815-824	async (id: string, kind: TournamentImageKind, options?: RequestOptions): Promise<TournamentImages>	`DELETE /tournaments/{id}/banner` or `/logo`: clears the tournament's own image; the default shows again.
+S	function	src/api/tournaments:previewMatchResult	src/api/tournaments.ts:831-841	async (id: string, fixtureId: string, body: MatchResultBody, options?: RequestOptions): Promise<MatchPreview>	`POST /tournaments/{id}/matches/{match_id}/result/preview` (AD-T7, te-b2): the impact box of Enter score and Edit
+S	function	src/api/tournaments:postMatchResult	src/api/tournaments.ts:849-859	async (id: string, fixtureId: string, body: MatchResultBody, options?: RequestOptions): Promise<MatchEntryResponse>	`POST /tournaments/{id}/matches/{match_id}/result` (AD-S13, AD-T8). The server derives the winner from the sets; the
+S	function	src/api/tournaments:submitResultChangeForApproval	src/api/tournaments.ts:865-883	async (id: string, fixtureId: string, body: Pick<MatchResultBody, "*" | "*" | "*"> & { reason: string }, options?: RequestOptions): Promise<void>	`POST /tournaments/{id}/committee/actions` with `result_winner_change`: the proposed result of a correction that
+S	function	src/api/tournaments:getCommitteeActions	src/api/tournaments.ts:886-891	async (id: string, options?: RequestOptions): Promise<ApprovalRequest[]>	`GET /tournaments/{id}/committee/actions`: the requests the caller may see (all for an active committee member).
+S	function	src/api/tournaments:approveCommitteeAction	src/api/tournaments.ts:894-898	async (id: string, requestId: string, options?: RequestOptions): Promise<void>	`POST .../committee/actions/{request_id}/approve`: a version 2 approval executes in the same call (no code, no confirm).
+S	function	src/api/tournaments:rejectCommitteeAction	src/api/tournaments.ts:901-905	async (id: string, requestId: string, options?: RequestOptions): Promise<void>	`POST .../committee/actions/{request_id}/reject`: takes no body and no reason. The maker uses it to withdraw.
+S	function	src/api/tournaments:committeeAddPlayer	src/api/tournaments.ts:908-912	async (id: string, userId: string, options?: RequestOptions): Promise<void>	`POST /tournaments/{id}/registrations/committee-add`: an active committee member adds one individual (version 2).
+S	function	src/api/tournaments:committeeAddTeam	src/api/tournaments.ts:915-919	async (id: string, teamId: string, options?: RequestOptions): Promise<void>	`POST /tournaments/{id}/registrations/committee-add` with `team_id` only (AD-2: exactly one of `user_id` or `team_id`).
+S	function	src/api/tournaments:updateTournament	src/api/tournaments.ts:925-934	async (id: string, body: TournamentEditBody, options?: RequestOptions): Promise<{ fixturesReset: boolean }>	`PATCH /tournaments/{id}` for Edit tournament (AD-3, lifecycle version 2): only the fields in `body` are sent. The <cut>
+S	function	src/api/tournaments:getTournamentMedia	src/api/tournaments.ts:937-947	async (id: string, page: { limit: number; offset: number }, options?: RequestOptions): Promise<MediaPage>	`GET /tournaments/{id}/media`: newest first, paginated. Anyone who can view the tournament.
+S	function	src/api/tournaments:uploadTournamentMedia	src/api/tournaments.ts:954-965	async (id: string, file: { uri: string; name: string; type: string }, options?: RequestOptions): Promise<void>	`POST /tournaments/{id}/media`, one multipart field `file`. The server decides the kind from the bytes and holds every
+S	function	src/api/tournaments:deleteTournamentMedia	src/api/tournaments.ts:968-970	async (id: string, mediaId: string, options?: RequestOptions): Promise<void>	`DELETE /tournaments/{id}/media/{media_id}` (204): the uploader or an active committee member.
+D	type	src/api/tournaments:UploadFile	src/api/tournaments.ts:973-973	{ uri: string; name: string; type: string }	---- Fixtures setup and results file (te-a3, AD-T12): the routes the web already uses ------------------------------
+M	uri	string	973
+M	name	string	973
+M	type	string	973
+S	function	src/api/tournaments:postWorkbook	src/api/tournaments.ts:975-983	async <T>(path: string, file: UploadFile, options?: RequestOptions): Promise<T>	
+S	function	src/api/tournaments:uploadPoints	src/api/tournaments.ts:990-993	async (id: string, file: UploadFile, options?: RequestOptions): Promise<PointsAccepted>	`POST /tournaments/{id}/points` (all or nothing): 422 lists the row errors and nothing is saved.
+S	function	src/api/tournaments:generateFixtureDraft	src/api/tournaments.ts:996-1005	async (id: string, body: { group_count: number | null; advance_per_group: number }, options?: RequestOptions): Promise<DraftDetail | null>	`POST /tournaments/{id}/fixtures/generate`: a new draft (replaces the open one). 409 `FIXTURE_FROZEN` once a result<cut>
+S	function	src/api/tournaments:shuffleFixtureDraft	src/api/tournaments.ts:1011-1021	async (id: string, options?: RequestOptions): Promise<ShuffleResult>	`POST /tournaments/{id}/fixtures/shuffle` (AD-7, committee only, 10 per minute): NO body. The server picks the next<cut>
+S	function	src/api/tournaments:getFixtureDraft	src/api/tournaments.ts:1024-1029	async (id: string, draftId: string, options?: RequestOptions): Promise<DraftDetail | null>	`GET /tournaments/{id}/drafts/{draft_id}`: registration ids only (no names).
+S	function	src/api/tournaments:submitFixturePublication	src/api/tournaments.ts:1032-1043	async (id: string, draftId: string, payloadHash: string, options?: RequestOptions): Promise<void>	`POST .../committee/actions` `fixture_publication`: submits the draft, bound by its hash, for a second member to ap<cut>
+S	function	src/api/tournaments:uploadResultsFile	src/api/tournaments.ts:1046-1049	async (id: string, file: UploadFile, options?: RequestOptions): Promise<ResultsUploadSummary>	`POST /tournaments/{id}/fixtures/results-upload`: the optional bulk scoring workbook.
+D	interface	src/api/users:SearchUsersParams	src/api/users.ts:29-34		
+M	q	string	30
+M	excludeGroupId	string	31
+M	excludeEventId	string	32
+M	excludeTeamId	string	33
+D	interface	src/api/users:RequestOptions	src/api/users.ts:36-38		
+M	correlationId	string	37
+D	interface	src/api/users:UserSearchResultApiItem	src/api/users.ts:40-52		
+M	id	string	41
+M	display_name	string	42
+M	nickname	string	43
+M	avatar_storage_key	string | null	44
+M	theme_preference	string	45
+M	created_at	string	46
+M	pending	boolean	47
+M	image_url	string | null	48
+M	in_my_groups	boolean	49
+M	shared_group	string | null	50
+M	shared_group_count	number	51
+S	function	src/api/users:searchUsers	src/api/users.ts:54-78	async (params: SearchUsersParams, options?: RequestOptions): Promise<UserSearchResult[]>	
+D	interface	src/api/venues:GetVenuesParams	src/api/venues.ts:30-34		
+M	sport_id	string	31
+M	q	string	32
+M	cursor	string	33
+D	interface	src/api/venues:RequestOptions	src/api/venues.ts:36-38		
+M	correlationId	string	37
+S	function	src/api/venues:getVenues	src/api/venues.ts:44-57	async (params: GetVenuesParams, options?: RequestOptions): Promise<VenuesListResponse>	Query catalogue venues filtered by sport and search text.
+S	function	src/api/venues:getVenue	src/api/venues.ts:63-71	async (id: string, options?: RequestOptions): Promise<VenueDetail>	Fetch a single venue by ID with shared admin photos.
+S	function	src/api/venues:getPostalVenue	src/api/venues.ts:77-92	async (code: string, options?: RequestOptions): Promise<PostalLookupResponse>	Resolve address and coordinates from a 6-digit postal code.
+S	function	src/api/venues:uploadGameVenueImage	src/api/venues.ts:98-121	async (gameId: string, image: { uri: string; type: string; name: string }, acceptedStatement: boolean, options?: RequestOptions): Promise<VenueImage>	Upload an organizer photo for a game.
+S	function	src/api/venues:uploadTournamentVenueImage	src/api/venues.ts:127-150	async (tournamentId: string, image: { uri: string; type: string; name: string }, acceptedStatement: boolean, options?: RequestOptions): Promise<VenueImage>	Upload an organizer photo for a tournament.
+S	function	src/api/venues:deleteVenueImage	src/api/venues.ts:156-163	async (imageId: string, options?: RequestOptions): Promise<void>	Delete an organizer photo.
+S	function	src/api/venues:reportVenueImage	src/api/venues.ts:169-179	async (imageId: string, reason?: string, options?: RequestOptions): Promise<void>	Report an image for inappropriate content.
+S	const	src/api/venues:SAVED_VENUES_QUERY_MAX	src/api/venues.ts:182-182		The longest `q` the saved-venues list accepts (nov24-enhancements data contracts).
+S	function	src/api/venues:getSavedVenues	src/api/venues.ts:188-198	async (q?: string, options?: RequestOptions): Promise<SavedVenue[]>	The caller's own saved venues, last used first (nov24-enhancements NV-01, AD-2).
+S	function	src/api/venues:deleteSavedVenue	src/api/venues.ts:204-208	async (id: string, options?: RequestOptions): Promise<void>	Removes one of the caller's saved venues. 204 on success; 404 when it is not theirs or unknown.
+D	type	src/api/versionPolicy:UpdatePlatform	src/api/versionPolicy.ts:29-29	"*" | "*"	
+D	interface	src/api/versionPolicy:PlatformVersionPolicy	src/api/versionPolicy.ts:31-38		
+M	minBuild	number	33
+M	latestBuild	number	35
+M	storeUrl	string | null	37
+D	interface	src/api/versionPolicy:VersionPolicy	src/api/versionPolicy.ts:40-45		
+M	android	PlatformVersionPolicy | null	41
+M	ios	PlatformVersionPolicy | null	42
+M	reminderHours	number	44
+S	const	src/api/versionPolicy:DEFAULT_REMINDER_HOURS	src/api/versionPolicy.ts:48-48		AD-7 default when the server does not send `reminder_hours`.
+S	const	src/api/versionPolicy:VERSION_POLICY_PATH	src/api/versionPolicy.ts:50-50		
+S	const	src/api/versionPolicy:VERSION_POLICY_TIMEOUT_MS	src/api/versionPolicy.ts:57-57		In this React Native version the request timeout becomes OkHttp's
+S	const	src/api/versionPolicy:versionPolicyClient	src/api/versionPolicy.ts:61-65		Exported ONLY so tests can stub the transport; feature code uses
+S	function	src/api/versionPolicy:isBuild	src/api/versionPolicy.ts:67-68	(value: unknown): value is number	
+S	function	src/api/versionPolicy:optionalBuild	src/api/versionPolicy.ts:71-76	(value: unknown): number | null	Optional build field: absent means 0 (off); present but not a whole number makes the platform malformed.
+S	function	src/api/versionPolicy:parseAndroid	src/api/versionPolicy.ts:82-99	(android: unknown): PlatformVersionPolicy | null	Android keeps today's rules (a non-negative whole `min_version_code` and a non-empty `store_url` string) so the
+S	function	src/api/versionPolicy:parseIos	src/api/versionPolicy.ts:101-115	(ios: unknown): PlatformVersionPolicy | null	
+S	function	src/api/versionPolicy:parseVersionPolicy	src/api/versionPolicy.ts:121-134	(body: unknown): VersionPolicy | null	Validates the response body. Returns `null` when neither platform is readable. Each platform is `null` on its own
+S	function	src/api/versionPolicy:fetchVersionPolicy	src/api/versionPolicy.ts:137-155	async (): Promise<VersionPolicy | null>	Fetches the policy once. Resolves `null` on ANY failure (fail open); never rejects.

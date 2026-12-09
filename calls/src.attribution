@@ -1,0 +1,9 @@
+#index-core/1	calls	src.attribution
+I	src/attribution/installReferrer:clearAttributionCode	src/auth/appleAuth:signIn	src/auth/appleAuth.ts:33-112	100
+I	src/attribution/installReferrer:clearAttributionCode	src/auth/emailAuth:signup	src/auth/emailAuth.ts:48-69	67
+I	src/attribution/installReferrer:clearAttributionCode	src/auth/googleAuth:signIn	src/auth/googleAuth.ts:99-145	136
+I	src/attribution/installReferrer:getAttributionFields	src/auth/appleAuth:signIn	src/auth/appleAuth.ts:33-112	88
+I	src/attribution/installReferrer:getAttributionFields	src/auth/emailAuth:signup	src/auth/emailAuth.ts:48-69	53
+I	src/attribution/installReferrer:getAttributionFields	src/auth/googleAuth:signIn	src/auth/googleAuth.ts:99-145	134
+I	src/attribution/installReferrer:readInstallReferrerOnce	src/navigation/RootNavigator:RootNavigator	src/navigation/RootNavigator.tsx:521-703	535
+U	2

@@ -1,0 +1,17 @@
+#index-core/1	modules	src.labels
+S	const	src/labels/LabelsContext:LABELS_CACHE_KEY	src/labels/LabelsContext.tsx:29-29		
+S	const	src/labels/LabelsContext:LABELS_FETCHED_AT_KEY	src/labels/LabelsContext.tsx:30-30		
+D	type	src/labels/LabelsContext:LabelParams	src/labels/LabelsContext.tsx:32-32	Record<string, string | number>	
+D	type	src/labels/LabelsContext:TranslateFn	src/labels/LabelsContext.tsx:33-33	(key: LabelKey, params?: LabelParams) => string	
+S	function	src/labels/LabelsContext:cacheTtlMs	src/labels/LabelsContext.tsx:46-49	(): number	
+S	component	src/labels/LabelsContext:LabelsProvider	src/labels/LabelsContext.tsx:51-126	({ children }: { children: React.ReactNode }): React.JSX.Element	
+S	hook	src/labels/LabelsContext:useLabels	src/labels/LabelsContext.tsx:128-130	(): LabelMap	
+S	function	src/labels/LabelsContext:formatLabel	src/labels/LabelsContext.tsx:133-137	(template: string, params?: LabelParams): string	Fills `{name}` placeholders; an unknown name is replaced with nothing.
+S	function	src/labels/LabelsContext:placeholdersResolvable	src/labels/LabelsContext.tsx:139-146	(template: string, params?: LabelParams): boolean	
+S	function	src/labels/LabelsContext:getLabel	src/labels/LabelsContext.tsx:154-164	(labels: LabelMap, key: string, params?: LabelParams): string	Resolves a label key: the fetched/cached value when it is a non-empty
+S	hook	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	(): TranslateFn	`const t = useT(); t('mob.login.title')` — resolves by key with bundled default.
+S	function	src/labels/LabelsContext:currentT	src/labels/LabelsContext.tsx:176-176	(key, params)	Translator over the most recent labels (bundled defaults until the provider has loaded).
+S	function	src/labels/LabelsContext:bundledT	src/labels/LabelsContext.tsx:179-179	(key, params)	Translator over the bundled defaults only — default for pure helpers called without a `t`.
+S	const	src/labels/defaultLabels:DEFAULT_LABELS	src/labels/defaultLabels.ts:11-2228		Bundled default text for every customer-facing string in the app
+D	type	src/labels/fallbackLabels:LabelKey	src/labels/fallbackLabels.ts:144-144	keyof typeof ALL_LABELS	Every label key the app resolves; `t()` only accepts these.
+S	const	src/labels/fallbackLabels:FALLBACK_LABELS	src/labels/fallbackLabels.ts:147-147	LabelMap	Bundled default per key (DES-MEETUP-FEEDBACK-001 AD-7).

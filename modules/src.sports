@@ -1,0 +1,26 @@
+#index-core/1	modules	src.sports
+S	function	src/sports/catalog:sportLookupKey	src/sports/catalog.ts:16-18	(value: string | null | undefined): string	
+S	function	src/sports/catalog:findSport	src/sports/catalog.ts:20-30	(sports: readonly Sport[], key: string | null | undefined): Sport | undefined	
+S	function	src/sports/catalog:rememberSportsCatalog	src/sports/catalog.ts:32-35	(sports: Sport[]): void	
+S	function	src/sports/catalog:invalidateSportsCatalog	src/sports/catalog.ts:37-40	(): void	
+S	function	src/sports/catalog:primeSportsCatalogForTests	src/sports/catalog.ts:43-45	(sports: Sport[]): void	Test-only: install a catalog without a network round-trip.
+S	function	src/sports/catalog:loadSportsCatalog	src/sports/catalog.ts:47-63	(): Promise<Sport[]>	
+S	hook	src/sports/catalog:useSportRecord	src/sports/catalog.ts:65-92	(key: string | null | undefined): Sport | undefined	
+S	hook	src/sports/catalog:useSportVisual	src/sports/catalog.ts:94-103	(key: string | null | undefined): { iconKey: string | null; color: string | null; }	
+S	const	src/sports/iconKeys:SPORT_ICON_KEYS	src/sports/iconKeys.ts:7-92		Sport icon keys: a checked-in copy of every manifest entry with a `group`
+D	type	src/sports/iconKeys:SportIconKey	src/sports/iconKeys.ts:94-94	(typeof SPORT_ICON_KEYS)[number]	
+S	const	src/sports/style:NEUTRAL_SPORT_TINT	src/sports/style.ts:7-7		Colour treatment for one sport, derived only from the colour the sports
+S	const	src/sports/style:NEUTRAL_SPORT_CHIP	src/sports/style.ts:8-8		
+S	const	src/sports/style:NEUTRAL_SPORT_SHADOW	src/sports/style.ts:9-9		
+D	interface	src/sports/style:SportPalette	src/sports/style.ts:11-18		
+M	tint	string	13
+M	chip	string	15
+M	shadow	string	17
+D	interface	src/sports/style:Rgb	src/sports/style.ts:26-30		
+M	r	number	27
+M	g	number	28
+M	b	number	29
+S	function	src/sports/style:parseHex	src/sports/style.ts:32-43	(input: string): Rgb | null	
+S	function	src/sports/style:toHex	src/sports/style.ts:45-47	(value: number): string	
+S	function	src/sports/style:mixWhite	src/sports/style.ts:50-53	(rgb: Rgb, amount: number): string	Mix `amount` of white into `rgb` (0 = the colour, 1 = white).
+S	function	src/sports/style:sportPalette	src/sports/style.ts:55-72	(color: string | null | undefined): SportPalette	

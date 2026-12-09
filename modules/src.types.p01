@@ -1,0 +1,326 @@
+#index-core/1	modules	src.types.p01
+D	type	src/types/event:EventVisibility	src/types/event.ts:25-25	"*" | "*" | "*"	
+D	type	src/types/event:EventStatus	src/types/event.ts:26-26	"*" | "*" | "*" | "*"	
+D	type	src/types/event:GameDisplayStatus	src/types/event.ts:32-32	"*" | "*" | "*"	Backend `display_status`: what the UI shows as the game's state. Older
+D	type	src/types/event:RsvpStatus	src/types/event.ts:33-33	"*" | "*" | "*" | "*"	
+D	type	src/types/event:LifecycleStatus	src/types/event.ts:39-39	"*" | "*" | "*" | "*"	Server-computed lifecycle status (DES-MEETUP-ADDENDUM-closure-report AD-1).
+D	type	src/types/event:EventSkillLevel	src/types/event.ts:45-45	"*" | "*" | "*" | "*"	`EventCreate.skill_level_requirement` (`events/schemas.py`,
+D	interface	src/types/event:EventSeries	src/types/event.ts:52-60		`EventResponse.series` (tournament-edit-recurring AD-8): set only for a game that belongs to a weekly series; every<cut>
+M	rule_id	string	53
+M	interval	number	54
+M	ends_on	string | null	55
+M	occurrence_limit	number | null	56
+M	index	number | null	57
+M	total	number | null	58
+M	my_membership	"*" | "*" | "*"	59
+D	interface	src/types/event:Event	src/types/event.ts:62-137		
+M	id	string	63
+M	title	string	64
+M	description	string	65
+M	sport	string	66
+M	location	string	67
+M	starts_at	string	68
+M	ends_at	string | null	73
+M	capacity	number	74
+M	participant_count	number	75
+M	waitlist_count	number	76
+M	visibility	EventVisibility	77
+M	status	EventStatus	78
+M	display_status	GameDisplayStatus	79
+M	organiser_id	string	80
+M	organiser_nickname	string	81
+M	is_recurring	boolean	82
+M	series	EventSeries | null	84
+M	cost	number | null	90
+M	current_user_rsvp_status	RsvpStatus	91
+M	is_organiser	boolean	92
+M	group_name	string | null	94
+M	group_ids	string[]	96
+M	group_names	string[]	98
+M	venue_name	string | null	99
+M	venue_address	string | null	100
+M	venue_place_id	string | null	101
+M	venue_lat	number | null	102
+M	venue_lng	number | null	103
+M	venue_id	string | null	104
+M	venue_snapshot	VenueSnapshot | null	105
+M	skill_level_requirement	EventSkillLevel | null	106
+M	allow_waitlist	boolean	107
+M	estimated_cost_cents	number | null	108
+M	estimated_cost_currency	string | null	109
+M	created_at	string	111
+M	players_preview	Array<{ display_name: string; photo_url: string | null; user_id?: string }>	113
+M	lifecycle_status	LifecycleStatus	115
+M	closure_outcome	string | null	117
+M	my_declined	boolean	119
+M	is_invited	boolean	124
+M	registration_fee_cents	number | null	129
+M	registration_fee_currency	string | null	130
+M	payment_contact_number	string | null	132
+M	my_participation	EventMyParticipation | null	134
+M	banner_url	string | null	136
+D	interface	src/types/event:EventMyParticipation	src/types/event.ts:140-147		`GET /events/{id}` `my_participation`.
+M	status	string	141
+M	fee_cents_at_join	number | null	142
+M	effective_fee_cents	number | null	143
+M	payment_received_at	string | null	144
+M	payment_exempt	boolean	145
+M	payment_contact_number	string | null	146
+D	interface	src/types/event:UpdateEventInput	src/types/event.ts:149-174		
+M	title	string	150
+M	description	string | null	151
+M	venue_name	string | null	152
+M	venue_address	string | null	153
+M	venue_id	string | null	154
+M	others	OthersVenueInput | null	155
+M	saved_venue_id	string	157
+M	skill_level_requirement	EventSkillLevel | string | null	158
+M	capacity	number	159
+M	starts_at	string	160
+M	ends_at	string | null	161
+M	visibility	EventVisibility | string	162
+M	group_ids	string[]	163
+M	sport	string	164
+M	allow_waitlist	boolean	165
+M	estimated_cost_cents	number | null	166
+M	estimated_cost_currency	string | null	167
+M	registration_fee_cents	number | null	169
+M	payment_contact_number	string | null	170
+M	venue_place_id	string | null	171
+M	venue_lat	number | null	172
+M	venue_lng	number | null	173
+D	interface	src/types/event:EventInvitation	src/types/event.ts:176-187		
+M	id	string	177
+M	event_id	string	178
+M	invitee_user_id	string | null	179
+M	invited_email	string | null	180
+M	source_group_id	string | null	182
+M	status	string	183
+M	created_at	string	184
+M	invited_at	string	185
+M	invited_by_user_id	string	186
+D	interface	src/types/event:EventsListResponse	src/types/event.ts:189-194		
+M	items	Event[]	190
+M	total	number	191
+M	page	number	192
+M	page_size	number	193
+D	interface	src/types/event:EventParticipant	src/types/event.ts:196-212		
+M	id	string	197
+M	event_id	string	198
+M	user_id	string	199
+M	status	"*" | "*" | string	200
+M	joined_at	string	201
+M	user_display_name	string | null	202
+M	user_nickname	string	203
+M	user_photo_url	string | null	205
+M	is_checked_in	boolean	206
+M	payment_received_at	string | null	208
+M	effective_fee_cents	number | null	209
+M	payment_exempt	boolean	211
+D	interface	src/types/event:CreateEventInput	src/types/event.ts:232-286		`POST /events` request body — a subset of the live `EventCreate` schema
+M	title	string	233
+M	sport	string	234
+M	visibility	EventVisibility	235
+M	group_ids	string[]	236
+M	invite_user_ids	string[]	237
+M	skill_level_requirement	EventSkillLevel	238
+M	capacity	number	240
+M	starts_at	string	242
+M	ends_at	string | null	243
+M	venue_name	string	244
+M	venue_address	string	245
+M	venue_place_id	string | null	246
+M	venue_lat	number | null	247
+M	venue_lng	number | null	248
+M	venue_id	string	249
+M	others	OthersVenueInput	250
+M	saved_venue_id	string	252
+M	description	string | null	254
+M	estimated_cost_cents	number | null	265
+M	estimated_cost_currency	string | null	273
+M	registration_fee_cents	number | null	275
+M	payment_contact_number	string | null	276
+M	recurrence_frequency	"*"	282
+M	recurrence_interval	number	283
+M	recurrence_ends_on	string	284
+M	recurrence_occurrence_limit	number	285
+D	interface	src/types/event:ClosurePerson	src/types/event.ts:288-294		
+M	user_id	string | null	289
+M	display_name	string	290
+M	photo_url	string | null	291
+M	registration_id	string | null	292
+M	kind	string | null	293
+D	interface	src/types/event:ClosureResponse	src/types/event.ts:296-306		
+M	can_close	boolean	297
+M	outcome	string | null	298
+M	version	number	299
+M	winner	ClosurePerson | null	300
+M	runner_up	ClosurePerson | null	301
+M	closed_at	string | null	302
+M	updated_at	string | null	303
+M	attendees	ClosurePerson[] | null	304
+M	candidates	ClosurePerson[] | null	305
+D	interface	src/types/event:EventClosurePut	src/types/event.ts:308-314		
+M	outcome	"*" | "*"	309
+M	attendee_user_ids	string[]	310
+M	winner_user_id	string | null	311
+M	runner_up_user_id	string | null	312
+M	expected_version	number	313
+D	interface	src/types/event:ResponsePerson	src/types/event.ts:317-337		DES-MEETUP-ADDENDUM-decline-response AD-5: response person preview
+M	user_id	string | null	318
+M	display_name	string	319
+M	photo_url	string | null	320
+M	email	string | null	321
+M	responded_at	string | null	322
+M	declined_at	string | null	323
+M	via	"*" | "*" | "*" | string | null	324
+M	waitlisted	boolean	325
+M	last_reminded_at	string | null	330
+M	reminder_count	number	331
+M	can_remind	boolean	332
+M	remind_blocked_reason	"*" | "*" | "*" | "*" | string | null	334
+M	remind_retry_after_seconds	number | null	336
+D	interface	src/types/event:ReminderAck	src/types/event.ts:340-344		`POST /events|tournaments/{id}/reminders` 200 (invite-reminder v1.0.2); a repeat tap within 60 s returns the same shape.
+M	sent_at	string	341
+M	last_reminded_at	string	342
+M	reminder_count	number	343
+D	interface	src/types/event:ResponseSection	src/types/event.ts:346-349		
+M	total	number	347
+M	items	ResponsePerson[]	348
+D	interface	src/types/event:ResponsesResponse	src/types/event.ts:351-360		
+M	accepted	ResponseSection	352
+M	pending	ResponseSection | null	357
+M	declined	ResponseSection	359
+D	interface	src/types/event:DeclineAck	src/types/event.ts:362-364		
+M	my_declined	boolean	363
+D	type	src/types/group:GroupMemberRole	src/types/group.ts:12-12	"*" | "*" | "*"	Group domain types (DES-MEETUP-MOBILE.md §4.4, §7.3, §7.5; R-030, R-031).
+D	type	src/types/group:GroupRole	src/types/group.ts:13-13	GroupMemberRole | "*"	
+D	interface	src/types/group:GroupMember	src/types/group.ts:15-24		
+M	user_id	string	16
+M	nickname	string	17
+M	display_name	string	19
+M	photo_url	string | null	21
+M	role	GroupMemberRole	22
+M	joined_at	string	23
+D	interface	src/types/group:Group	src/types/group.ts:26-65		
+M	id	string	27
+M	name	string	28
+M	description	string	29
+M	owner_id	string	30
+M	owner_nickname	string	41
+M	owner_display_name	string	43
+M	owner	{ display_name: string; nickname?: string } | null	44
+M	logo_url	string | null	45
+M	members_preview	Array<{ display_name: string; photo_url: string | null; user_id?: string }>	46
+M	member_count	number | null	47
+M	upcoming_game_count	number | null	48
+M	created_at	string	49
+M	last_activity_at	string | null	51
+M	current_user_role	GroupRole	64
+D	interface	src/types/group:GroupDetail	src/types/group.ts:82-84	Group	Proposed Assumption: `GroupDetail` (an addition beyond the brief's
+M	members	GroupMember[]	83
+D	interface	src/types/group:SuggestedMember	src/types/group.ts:91-96		One suggested group member card (DES-MEETUP-FEEDBACK-001 C4, suggestions
+M	user_id	string	92
+M	display_name	string	93
+M	nickname	string	94
+M	image_url	string | null	95
+D	interface	src/types/group:InviteMemberResult	src/types/group.ts:99-101		Result of adding a member: the next candidate to backfill the list, or `null` when none remain.
+M	nextCandidate	SuggestedMember | null	100
+D	interface	src/types/group:GroupsListResponse	src/types/group.ts:103-108		
+M	items	Group[]	104
+M	total	number	105
+M	page	number	106
+M	page_size	number	107
+D	interface	src/types/group:CreateGroupInput	src/types/group.ts:116-119		`POST /groups` request body — the live OpenAPI `GroupCreate` schema:
+M	name	string	117
+M	description	string	118
+D	interface	src/types/group:UpdateGroupInput	src/types/group.ts:124-127		`PATCH /groups/{id}` request body — { name, description? }.
+M	name	string	125
+M	description	string	126
+D	interface	src/types/group:GroupInviteJoinResponse	src/types/group.ts:130-133		`POST /groups/invitations/join` (group-invite-existing-accounts AD-2).
+M	group_id	string	131
+M	outcome	"*" | "*"	132
+D	interface	src/types/group:GroupInvitationResponse	src/types/group.ts:138-141		Response from `POST /groups/invitations` (DES-MEETUP-ADDENDUM-shareable-links Decision 15).
+M	token	string	139
+M	invitation_url	string	140
+D	type	src/types/notification:NotificationType	src/types/notification.ts:26-53	| "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*"	Push notification domain types (DES-MEETUP-MOBILE.md §3.6, §4.8, §7.6;
+S	const	src/types/notification:NOTIFICATION_TYPES	src/types/notification.ts:56-84	NotificationType[]	All 27 known (response-notice v1.0.1 added `event_response`, `tournament_response`: organizer-only, informational; <cut>
+D	interface	src/types/notification:NotificationPreference	src/types/notification.ts:97-100		A user's preference for one notification type
+M	notification_type	NotificationType	98
+M	enabled	boolean	99
+D	interface	src/types/notification:PushNotificationPayload	src/types/notification.ts:108-115		The `data` payload of an FCM message this app understands (§3.6, §4.8).
+M	notification_type	NotificationType	109
+M	entity_id	string	110
+M	title	string	111
+M	body	string	112
+M	open_registration	boolean	114
+D	interface	src/types/notification:NotificationHistoryItem	src/types/notification.ts:125-152		One stored notification (`GET /notifications/history` item). Shape taken
+M	id	string	126
+M	notification_type	string	127
+M	title	string | null	128
+M	body	string | null	129
+M	entity_id	string | null	130
+M	entity_type	string | null	131
+M	created_at	string	133
+M	read_at	string | null	135
+M	action_state	string | null	141
+M	data	Record<string, any> | null	143
+M	payload	{ display?: { title?: string | null; body?: string | null; url?: string | null; } | null; [key: string]: any; } | null	144
+D	interface	src/types/notification:NotificationHistoryPage	src/types/notification.ts:159-164		`GET /notifications/history` response (`NotificationHistoryResponse`).
+M	items	NotificationHistoryItem[]	160
+M	next_cursor	string | null	161
+M	retention_days	number	162
+M	days	number	163
+D	interface	src/types/sport:Sport	src/types/sport.ts:9-20		A sport from `GET /admin/sports/public` (unauthenticated; DES-MEETUP-MOBILE.md
+M	id	string	11
+M	name	string	13
+M	display_name	string	14
+M	slug	string	15
+M	icon_key	string | null	17
+M	color	string | null	19
+D	type	src/types/team:TeamVisibility	src/types/team.ts:17-17	"*" | "*"	Team visibility — `public` or `private` only.
+D	interface	src/types/team:CreateTeamInput	src/types/team.ts:27-31		`POST /teams` request body — the live `TeamCreate` schema:
+M	name	string	28
+M	sport	string	29
+M	visibility	TeamVisibility	30
+D	interface	src/types/team:Team	src/types/team.ts:37-48		`TeamResponse` — the shape returned by `POST /teams` and
+M	id	string	38
+M	name	string	39
+M	sport	string	40
+M	visibility	string	41
+M	captain_user_id	string	42
+M	created_at	string	43
+M	player_count	number | null	45
+M	my_role	TeamRole | null	47
+D	type	src/types/team:TeamRole	src/types/team.ts:51-51	"*" | "*"	The caller's role on a tournament team (`GET /teams/mine` `my_role`).
+D	type	src/types/team:TeamMembershipStatus	src/types/team.ts:54-54	"*" | "*" | "*" | "*" | "*" | "*"	`TeamMembership.status` (DES-MEETUP-ADDENDUM-team-screens-remarks section 4).
+D	interface	src/types/team:TeamMembership	src/types/team.ts:57-66		One row of `GET /teams/{id}/members` (`TeamMembershipResponse`). `role` is `captain` or `member` on the wire.
+M	id	string	58
+M	team_id	string	59
+M	user_id	string	60
+M	role	string	61
+M	status	string	62
+M	created_at	string	63
+M	user_display_name	string | null	64
+M	user_nickname	string | null	65
+D	interface	src/types/team:UpdateTeamInput	src/types/team.ts:69-72		`PATCH /teams/{id}` body (`TeamUpdate`): changed fields only; the server forbids any other key.
+M	name	string	70
+M	visibility	TeamVisibility	71
+D	interface	src/types/team:PendingTeamInvitation	src/types/team.ts:75-82		One row of `GET /teams/pending` `invitations`: an invitation to the caller (NE-05, AD-5).
+M	team_id	string	76
+M	team_name	string	77
+M	sport	string	78
+M	inviter_user_id	string	79
+M	inviter_display_name	string | null	80
+M	created_at	string	81
+D	interface	src/types/team:PendingTeamRequest	src/types/team.ts:85-92		One row of `GET /teams/pending` `requests`: a join request on a team the caller captains.
+M	team_id	string	86
+M	team_name	string	87
+M	sport	string	88
+M	requester_user_id	string	89
+M	requester_display_name	string | null	90
+M	created_at	string	91
+D	interface	src/types/team:PendingTeams	src/types/team.ts:95-99		`GET /teams/pending`. `pending_count` is the server's number (never recomputed here).
+M	invitations	PendingTeamInvitation[]	96
+M	requests	PendingTeamRequest[]	97
+M	pending_count	number	98

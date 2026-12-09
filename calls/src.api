@@ -1,0 +1,4 @@
+#index-core/1	calls	src.api
+X	calls/src.api.p01	src/api/client:endSession	src/api/events:getEvent
+X	calls/src.api.p02	src/api/events:getEventClosure	src/api/teams:removeTeamMember
+X	calls/src.api.p03	src/api/teams:requestToJoinTeam	233

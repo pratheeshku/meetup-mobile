@@ -1,0 +1,7 @@
+#index-core/1	modules	src.storage
+S	function	src/storage/tokens:logStorageBacking	src/storage/tokens.ts:45-51	(label: string, storage: Keychain.STORAGE_TYPE | undefined): void	
+S	function	src/storage/tokens:publishRead	src/storage/tokens.ts:69-75	(token: string | null, genAtStart: number): void	
+S	function	src/storage/tokens:saveTokens	src/storage/tokens.ts:87-143	async (access: string, refresh?: string | null): Promise<void>	Persists the session tokens.
+S	function	src/storage/tokens:getAccessToken	src/storage/tokens.ts:145-196	async (): Promise<string | null>	
+S	function	src/storage/tokens:clearTokens	src/storage/tokens.ts:198-217	async (): Promise<void>	
+S	function	src/storage/tokens:logKeychainReady	src/storage/tokens.ts:225-227	(): void	Called by AuthContext after resolving the perf runtime flag, so the boot

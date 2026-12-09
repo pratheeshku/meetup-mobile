@@ -1,0 +1,16 @@
+#index-core/1	modules	src.components.groups
+D	interface	src/components/groups/DeleteGroupSheet:DeleteGroupSheetProps	src/components/groups/DeleteGroupSheet.tsx:17-26		
+M	groupId	string	18
+M	groupName	string	19
+M	memberCount	number	20
+M	visible	boolean	21
+M	onClose	() => void	22
+M	onDeleted	() => void	23
+M	onNotFound	() => void	25
+S	component	src/components/groups/DeleteGroupSheet:DeleteGroupSheet	src/components/groups/DeleteGroupSheet.tsx:28-140	({ groupId, groupName, memberCount, visible, onClose, onDeleted, onNotFound, }: DeleteGroupSheetProps): React.JSX.Element | null	
+D	interface	src/components/groups/UndoAddButton:UndoAddButtonProps	src/components/groups/UndoAddButton.tsx:12-17		
+M	onPress	() => void	13
+M	accessibilityLabel	string	14
+M	busy	boolean	15
+M	disabled	boolean	16
+S	component	src/components/groups/UndoAddButton:UndoAddButton	src/components/groups/UndoAddButton.tsx:22-47	({ onPress, accessibilityLabel, busy = false, disabled = false, }: UndoAddButtonProps): React.JSX.Element	

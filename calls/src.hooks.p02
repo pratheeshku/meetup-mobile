@@ -1,0 +1,21 @@
+#index-core/1	calls	src.hooks.p02
+I	src/hooks/useUnavailableScreen:useUnavailableScreen	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	270
+I	src/hooks/useUnreadCount:readOnce	src/hooks/useUnreadCount:run	src/hooks/useUnreadCount.ts:40-49	44
+I	src/hooks/useUnreadCount:refreshUnreadCount	src/notifications/fcm:onMessage	src/notifications/fcm.ts:274-326	285
+I	src/hooks/useUnreadCount:refreshUnreadCount	src/screens/HomeScreen:HomeScreen	src/screens/HomeScreen.tsx:108-732	421
+I	src/hooks/useUnreadCount:resetUnreadCount	src/auth/AuthContext:AuthProvider	src/auth/AuthContext.tsx:138-525	156
+I	src/hooks/useUnreadCount:run	src/hooks/useUnreadCount:refreshUnreadCount	src/hooks/useUnreadCount.ts:51-58	56
+I	src/hooks/useUnreadCount:useUnreadBadgeCount	src/screens/HomeScreen:HomeScreen	src/screens/HomeScreen.tsx:108-732	161
+I	src/hooks/useUnreadCount:useUnreadBadgeCount	src/screens/NotificationHistoryScreen:NotificationHistoryScreen	src/screens/NotificationHistoryScreen.tsx:128-704	136
+I	src/hooks/useUserMenu:useUserMenu	src/components/UserSearchPicker:UserSearchPicker	src/components/UserSearchPicker.tsx:107-552	132
+I	src/hooks/useUserMenu:useUserMenu	src/components/home/UnifiedCard:UnifiedCard	src/components/home/UnifiedCard.tsx:75-158	91
+I	src/hooks/useUserMenu:useUserMenu	src/components/home/UnifiedCard:UnifiedGameCard	src/components/home/UnifiedCard.tsx:435-551	499
+I	src/hooks/useUserMenu:useUserMenu	src/components/invite/InvitePicker:InvitePicker	src/components/invite/InvitePicker.tsx:86-462	102
+I	src/hooks/useUserMenu:useUserMenu	src/components/invite/InvitedSheet:InvitedSheet	src/components/invite/InvitedSheet.tsx:44-104	56
+I	src/hooks/useUserMenu:useUserMenu	src/components/tournament/v2/tabs/ParticipantsTab:ParticipantsTab	src/components/tournament/v2/tabs/ParticipantsTab.tsx:88-621	115
+I	src/hooks/useUserMenu:useUserMenu	src/screens/CreateGameScreen:CreateGameScreen	src/screens/CreateGameScreen.tsx:139-1496	227
+I	src/hooks/useUserMenu:useUserMenu	src/screens/EventDetailScreen:EventDetailScreen	src/screens/EventDetailScreen.tsx:168-2211	354
+I	src/hooks/useUserMenu:useUserMenu	src/screens/GroupDetailScreen:GroupDetailScreen	src/screens/GroupDetailScreen.tsx:94-626	153,159
+I	src/hooks/useUserMenu:useUserMenu	src/screens/InviteMembersScreen:InviteMembersScreen	src/screens/InviteMembersScreen.tsx:46-255	55
+I	src/hooks/useUserMenu:useUserMenu	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	144
+U	324

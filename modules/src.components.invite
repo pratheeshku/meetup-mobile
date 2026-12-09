@@ -1,0 +1,87 @@
+#index-core/1	modules	src.components.invite
+D	interface	src/components/invite/InviteCard:InviteCardProps	src/components/invite/InviteCard.tsx:23-27		
+M	onInviteGroups	() => void	24
+M	onInvitePlayers	() => void	25
+M	footer	React.ReactNode	26
+S	component	src/components/invite/InviteCard:Entry	src/components/invite/InviteCard.tsx:31-55	({ label, onPress, testID, }: { label: string; onPress: () => void; testID: string; }): React.JSX.Element	
+S	component	src/components/invite/InviteCard:InviteCard	src/components/invite/InviteCard.tsx:57-86	({ onInviteGroups, onInvitePlayers, footer, }: InviteCardProps): React.JSX.Element	
+D	type	src/components/invite/InvitePicker:InviteTab	src/components/invite/InvitePicker.tsx:42-42	"*" | "*"	
+D	interface	src/components/invite/InvitePicker:InviteSenders	src/components/invite/InvitePicker.tsx:44-49		
+M	group	(groupId: string, correlationId: string) => Promise<unknown>	46
+M	user	(userId: string, correlationId: string) => Promise<unknown>	47
+M	email	(email: string, correlationId: string) => Promise<unknown>	48
+D	interface	src/components/invite/InvitePicker:InviteSendResult	src/components/invite/InvitePicker.tsx:51-56		
+M	sent	number	52
+M	failedNames	string[]	53
+M	noNewGroups	string[]	55
+D	interface	src/components/invite/InvitePicker:InvitePickerProps	src/components/invite/InvitePicker.tsx:58-79		
+M	visible	boolean	59
+M	onClose	() => void	60
+M	title	string	62
+M	initialTab	InviteTab	63
+M	allowGroups	boolean	65
+M	senders	InviteSenders	66
+M	excludeEventId	string	68
+M	alreadyInPeople	readonly AlreadyInPerson[]	70
+M	alreadyInHeading	string	71
+M	alreadyInGroupIds	readonly string[]	73
+M	alreadyInGroupLabel	string	74
+M	failureDetail	(error: unknown) => string | null	76
+M	onSent	(result: InviteSendResult) => void	78
+D	type	src/components/invite/InvitePicker:StagedGroup	src/components/invite/InvitePicker.tsx:81-81	{ id: string; name: string }	
+M	id	string	81
+M	name	string	81
+D	type	src/components/invite/InvitePicker:StagedEmail	src/components/invite/InvitePicker.tsx:82-82	{ email: string }	
+M	email	string	82
+S	component	src/components/invite/InvitePicker:InvitePicker	src/components/invite/InvitePicker.tsx:86-462	({ visible, onClose, title, initialTab, allowGroups, senders, excludeEventId, alreadyInPeople, alreadyInHeading, alreadyInGroupIds, alreadyInGroupLabel, failureDetail, onSent, }: InvitePickerProp<cut>	
+S	function	src/components/invite/InvitePicker:noop	src/components/invite/InvitePicker.tsx:465-465	(): void	A staged selection is already added: its control only offers "−".
+D	type	src/components/invite/InviteTypeRow:InviteSourceRow	src/components/invite/InviteTypeRow.tsx:25-29	{ invitee_user_id?: string | null; source_group_id?: string | null; invited_email?: string | null; }	The invitation fields the row reads (`GET …/invitations`, organizer/committee only).
+M	invitee_user_id	string | null	26
+M	source_group_id	string | null	27
+M	invited_email	string | null	28
+D	interface	src/components/invite/InviteTypeRow:InviteTypeRowProps	src/components/invite/InviteTypeRow.tsx:31-43		
+M	isPublic	boolean	32
+M	groups	readonly InvitedGroup[]	33
+M	responses	ResponsesResponse | null	35
+M	invitations	InviteSourceRow[] | null	37
+M	organizerId	string | null	38
+M	menuContext	UserMenuContext	39
+M	currentUserId	string | null	40
+M	onChanged	() => void	41
+M	nicknames	Record<string, string | null | undefined>	42
+S	component	src/components/invite/InviteTypeRow:ListInviteTypeRow	src/components/invite/InviteTypeRow.tsx:52-107	({ visibility, groups, menuContext, }: { visibility: "*" | "*" | "*" | undefined; groups: readonly InvitedGroup[]; menuContext: UserMenuContext; }): React.JSX.Element | null	Invite-type line of a tournament LIST row (DES-MEETUP-ADDENDUM-tournament-registration AD-7): `Public`, the group n<cut>
+S	component	src/components/invite/InviteTypeRow:InviteTypeRow	src/components/invite/InviteTypeRow.tsx:109-194	({ isPublic, groups, responses, invitations = null, organizerId, menuContext, currentUserId, onChanged, nicknames, }: InviteTypeRowProps): React.JSX.Element | null	
+D	interface	src/components/invite/InvitedContent:InvitedGroup	src/components/invite/InvitedContent.tsx:22-25		
+M	key	string	23
+M	name	string	24
+D	type	src/components/invite/InvitedContent:InvitationSource	src/components/invite/InvitedContent.tsx:27-31	{ invitee_user_id?: string | null; source_group_id?: string | null; invited_email?: string | null; }	
+M	invitee_user_id	string | null	28
+M	source_group_id	string | null	29
+M	invited_email	string | null	30
+D	interface	src/components/invite/InvitedContent:InvitedContentProps	src/components/invite/InvitedContent.tsx:33-43		
+M	groups	readonly InvitedGroup[]	34
+M	people	InvitedPeople | null	35
+M	invitations	InvitationSource[] | null	37
+M	nicknames	Record<string, string | null | undefined>	38
+M	menu	UserMenuApi	40
+M	testIDPrefix	string	42
+S	function	src/components/invite/InvitedContent:initialsOf	src/components/invite/InvitedContent.tsx:48-56	(name: string): string	
+S	component	src/components/invite/InvitedContent:InvitedContent	src/components/invite/InvitedContent.tsx:58-252	({ groups, people, invitations = null, nicknames, menu, testIDPrefix = "*", }: InvitedContentProps): React.JSX.Element	
+D	interface	src/components/invite/InvitedSheet:InvitedSheetProps	src/components/invite/InvitedSheet.tsx:30-42		
+M	visible	boolean	31
+M	onClose	() => void	32
+M	groups	readonly InvitedGroup[]	33
+M	people	InvitedPeople | null	34
+M	invitations	InvitationSource[] | null	36
+M	menuContext	UserMenuContext	37
+M	currentUserId	string | null	38
+M	onChanged	() => void	40
+M	nicknames	Record<string, string | null | undefined>	41
+S	component	src/components/invite/InvitedSheet:InvitedSheet	src/components/invite/InvitedSheet.tsx:44-104	({ visible, onClose, groups, people, invitations = null, menuContext, currentUserId, onChanged, nicknames, }: InvitedSheetProps): React.JSX.Element	
+D	interface	src/components/invite/StatusSharePicture:StatusSharePictureProps	src/components/invite/StatusSharePicture.tsx:16-24		
+M	title	string	17
+M	schedule	string	19
+M	groups	readonly InvitedGroup[]	20
+M	people	InvitedPeople | null	21
+M	invitations	InvitationSource[] | null	22
+M	nicknames	Record<string, string | null | undefined>	23

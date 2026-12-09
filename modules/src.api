@@ -1,0 +1,5 @@
+#index-core/1	modules	src.api
+X	modules/src.api.p01	src/api/authEvents.ts	src/api/greeting.ts
+X	modules/src.api.p02	src/api/groups.ts	src/api/places.ts
+X	modules/src.api.p03	src/api/profile.ts	src/api/teams.ts
+X	modules/src.api.p04	src/api/tournaments.ts	src/api/versionPolicy.ts

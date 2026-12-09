@@ -1,0 +1,143 @@
+#index-core/1	modules	src.components.home
+D	interface	src/components/home/BannerCarousel:BannerCarouselProps	src/components/home/BannerCarousel.tsx:41-45		
+M	banners	BannerItem[]	42
+M	fallback	BannerFallback	43
+M	intervalSeconds	number	44
+S	component	src/components/home/BannerCarousel:BannerCarousel	src/components/home/BannerCarousel.tsx:47-433	({ banners, fallback, intervalSeconds = 5, }: BannerCarouselProps): React.JSX.Element	
+D	interface	src/components/home/DashboardBanner:DashboardBannerProps	src/components/home/DashboardBanner.tsx:29-35		
+M	name	string	30
+M	photoUrl	string | null | undefined	31
+M	unreadCount	number	32
+M	onBellPress	() => void	33
+M	onAvatarPress	() => void	34
+S	component	src/components/home/DashboardBanner:DashboardBanner	src/components/home/DashboardBanner.tsx:37-142	({ name, photoUrl, unreadCount, onBellPress, onAvatarPress, }: DashboardBannerProps): React.JSX.Element	
+S	component	src/components/home/DashboardBanner:BellGlyph	src/components/home/DashboardBanner.tsx:145-156	(): React.JSX.Element	Simple bell drawn from views (no emoji, no extra icon module entry).
+D	type	src/components/home/DrawerMenu:DrawerActiveItem	src/components/home/DrawerMenu.tsx:44-50	| "*" | "*" | "*" | "*" | "*" | null	
+D	type	src/components/home/DrawerMenu:DrawerSection	src/components/home/DrawerMenu.tsx:52-52	"*" | "*" | "*" | null	
+S	function	src/components/home/DrawerMenu:resolveDrawerActive	src/components/home/DrawerMenu.tsx:63-115	(screenName?: string): { activeItem: DrawerActiveItem; activeSection: DrawerSection; }	Screen-to-item mapping per requirement B5:
+D	interface	src/components/home/DrawerMenu:DrawerMenuProps	src/components/home/DrawerMenu.tsx:141-154		
+M	visible	boolean	142
+M	onClose	() => void	143
+M	user	UserProfile | null	144
+M	avatarUrl	string | null	145
+M	menuData	HomeMenuResponse | null	146
+M	currentScreen	string	147
+M	onNavigateHome	() => void	148
+M	onNavigateGroups	() => void	149
+M	onNavigateTournamentTeams	() => void	150
+M	onNavigateGames	() => void	151
+M	onNavigateTournaments	() => void	152
+M	onNavigateProfile	() => void	153
+S	component	src/components/home/DrawerMenu:DrawerMenu	src/components/home/DrawerMenu.tsx:156-653	({ visible, onClose, user, avatarUrl, menuData, currentScreen = "*", onNavigateHome, onNavigateGroups, onNavigateTournamentTeams, onNavigateGames, onNavigateTournaments, onNavigateProfile, }: Dra<cut>	
+D	interface	src/components/home/GameRow:GameRowProps	src/components/home/GameRow.tsx:21-26		
+M	event	Event	22
+M	onPress	() => void	23
+M	badge	GameBadge | null	25
+S	component	src/components/home/GameRow:GameRow	src/components/home/GameRow.tsx:37-95	({ event, onPress, badge }: GameRowProps): React.JSX.Element	
+D	interface	src/components/home/GroupRow:GroupRowProps	src/components/home/GroupRow.tsx:17-22		
+M	group	Group	18
+M	onPress	() => void	19
+M	team	{ sportSlug: string; sportName: string }	21
+S	component	src/components/home/GroupRow:GroupRow	src/components/home/GroupRow.tsx:24-67	({ group, onPress, team }: GroupRowProps): React.JSX.Element	
+D	type	src/components/home/HomeTabTiles:HomeTab	src/components/home/HomeTabTiles.tsx:20-20	"*" | "*"	
+S	const	src/components/home/HomeTabTiles:TAB_ACTIVE_HEIGHT	src/components/home/HomeTabTiles.tsx:22-22		
+S	const	src/components/home/HomeTabTiles:TAB_IDLE_HEIGHT	src/components/home/HomeTabTiles.tsx:23-23		
+S	const	src/components/home/HomeTabTiles:PANEL_RADIUS	src/components/home/HomeTabTiles.tsx:24-24		
+D	interface	src/components/home/HomeTabTiles:HomeTabTilesProps	src/components/home/HomeTabTiles.tsx:28-38		
+M	selectedTab	HomeTab	29
+M	onSelectTab	(tab: HomeTab) => void	30
+M	upcomingCount	number | null	31
+M	upcomingWindowDays	number	33
+M	publicCount	number | null	35
+M	publicWindowDays	number	37
+D	interface	src/components/home/HomeTabTiles:TabProps	src/components/home/HomeTabTiles.tsx:40-49		
+M	testID	string	41
+M	selected	boolean	42
+M	onPress	() => void	43
+M	icon	React.ReactNode	44
+M	iconBg	string	45
+M	count	number | null	46
+M	title	string	47
+M	subtitle	string	48
+S	component	src/components/home/HomeTabTiles:Tab	src/components/home/HomeTabTiles.tsx:51-75	({ testID, selected, onPress, icon, iconBg, count, title, subtitle }: TabProps): React.JSX.Element	
+S	component	src/components/home/HomeTabTiles:HomeTabTiles	src/components/home/HomeTabTiles.tsx:77-111	({ selectedTab, onSelectTab, upcomingCount, upcomingWindowDays, publicCount, publicWindowDays, }: HomeTabTilesProps): React.JSX.Element	
+S	function	src/components/home/HomeTabTiles:panelStyle	src/components/home/HomeTabTiles.tsx:114-116	(selectedTab: HomeTab): object[]	Panel container: square top corner under the active tab, rounded elsewhere.
+S	function	src/components/home/HomeTopBar:greetingSegments	src/components/home/HomeTopBar.tsx:46-48	(greeting: { text: string; source: "*" | "*" }): Segment[]	AD-25: only a server line is parsed; the local fallback (AD-16) stays one plain segment.
+S	function	src/components/home/HomeTopBar:renderSegments	src/components/home/HomeTopBar.tsx:51-65	(segments: readonly Segment[]): React.ReactNode[]	Plain segments are bare strings in the line's Text; bold and accent are nested Text (same size).
+D	interface	src/components/home/HomeTopBar:HomeTopBarProps	src/components/home/HomeTopBar.tsx:67-82		
+M	name	string	68
+M	photoUrl	string | null | undefined	69
+M	unreadCount	number	70
+M	onHamburgerPress	() => void	71
+M	onBellPress	() => void	72
+M	onProfilePress	() => void	73
+M	sportOptions	readonly SportOption[]	75
+M	selectedSports	readonly string[]	76
+M	onToggleSport	(key: string | null) => void	77
+M	isLoadingSports	boolean	78
+M	greeting	GreetingView	80
+M	onGreetingPress	() => void	81
+S	component	src/components/home/HomeTopBar:HomeTopBar	src/components/home/HomeTopBar.tsx:84-274	({ name, photoUrl, unreadCount, onHamburgerPress, onBellPress, onProfilePress, sportOptions, selectedSports, onToggleSport, isLoadingSports = false, greeting, onGreetingPress, }: HomeTopBarProps)<cut>	
+S	component	src/components/home/ListItemCard:ListItemCard	src/components/home/ListItemCard.tsx:13-63	({ item, userId, showKind, showStatus = false, perfScreen, onOpenGame, onOpenTournament, }: { item: ListItem; userId: string | undefined; showKind: boolean; /** Game rows also show their display-<cut>	
+S	component	src/components/home/NextGameCard:NextGameCard	src/components/home/NextGameCard.tsx:18-57	({ event, onPress, }: { event: Event; onPress: () => void; }): React.JSX.Element	
+S	component	src/components/home/SectionParts:SectionHeader	src/components/home/SectionParts.tsx:16-55	({ title, onViewAll, variant = "*", hideTitle = false, }: { title: string; onViewAll?: () => void; /** "*": Home folder-panel header (title 16/800, View all 13/700). */ variant?: "*" | "*"; /** *<cut>	
+S	component	src/components/home/SectionParts:SkeletonRows	src/components/home/SectionParts.tsx:57-78	({ count = 2, testID, }: { count?: number; testID?: string; }): React.JSX.Element	
+S	component	src/components/home/SectionParts:InlineError	src/components/home/SectionParts.tsx:80-103	({ message, onRetry, }: { message: string; onRetry: () => void; }): React.JSX.Element	
+S	component	src/components/home/SectionParts:EmptyText	src/components/home/SectionParts.tsx:105-107	({ children }: { children: string }): React.JSX.Element	
+S	const	src/components/home/SectionParts:COPY	src/components/home/SectionParts.tsx:110-117		Section copy label keys (§5 "States"); resolve with `t(COPY.x)`.
+D	interface	src/components/home/ShortcutTiles:ShortcutTilesProps	src/components/home/ShortcutTiles.tsx:16-23		
+M	gamesCount	number | null	18
+M	groupsCount	number | null	20
+M	onPressGames	() => void	21
+M	onPressGroups	() => void	22
+S	component	src/components/home/ShortcutTiles:Tile	src/components/home/ShortcutTiles.tsx:25-48	({ title, subtitle, onPress, children, }: { title: string; subtitle: string; onPress: () => void; children: React.ReactNode; }): React.JSX.Element	
+S	component	src/components/home/ShortcutTiles:ShortcutTiles	src/components/home/ShortcutTiles.tsx:50-81	({ gamesCount, groupsCount, onPressGames, onPressGroups, }: ShortcutTilesProps): React.JSX.Element	
+D	interface	src/components/home/SportChipsRow:SportChipsRowProps	src/components/home/SportChipsRow.tsx:26-33		
+M	options	readonly SportOption[]	27
+M	selected	readonly string[]	29
+M	onToggle	(key: string | null) => void	30
+M	isLoading	boolean	32
+S	component	src/components/home/SportChipsRow:Chip	src/components/home/SportChipsRow.tsx:35-71	({ label, selected, onPress, tileColor, children, }: { label: string; selected: boolean; onPress: () => void; tileColor: string; children: React.ReactNode; }): React.JSX.Element	
+S	component	src/components/home/SportChipsRow:SportChipsRow	src/components/home/SportChipsRow.tsx:73-118	({ options, selected, onToggle, isLoading = false, }: SportChipsRowProps): React.JSX.Element	
+D	interface	src/components/home/UnifiedCard:AvatarItem	src/components/home/UnifiedCard.tsx:51-56		
+M	display_name	string	52
+M	photo_url	string | null	53
+M	user_id	string	55
+D	interface	src/components/home/UnifiedCard:UnifiedCardProps	src/components/home/UnifiedCard.tsx:58-73		
+M	leftTile	React.ReactNode	59
+M	title	string	60
+M	details	React.ReactNode	61
+M	avatars	AvatarItem[]	62
+M	moreCount	number	63
+M	countLabel	string | null	64
+M	actionButtonLabel	string	65
+M	onPress	() => void	67
+M	accessibilityLabel	string	68
+M	badge	React.ReactNode	69
+M	belowCount	React.ReactNode	71
+M	perfScreen	string	72
+S	component	src/components/home/UnifiedCard:UnifiedCard	src/components/home/UnifiedCard.tsx:75-158	({ leftTile, title, details, avatars, moreCount, countLabel, actionButtonLabel, onPress, accessibilityLabel, badge, belowCount, perfScreen, }: UnifiedCardProps): React.JSX.Element	
+S	component	src/components/home/UnifiedCard:AvatarStack	src/components/home/UnifiedCard.tsx:164-214	({ avatars, moreCount, menu, perfScreen, style, }: { avatars: AvatarItem[]; moreCount: number; menu: UserMenuApi; perfScreen?: string; style?: StyleProp<ViewStyle>; }): React.JSX.Element	Overlapped initials/photo avatars (max four) plus the "+n" badge. Each avatar is a tap target that opens the user m<cut>
+D	interface	src/components/home/UnifiedCard:ListCardProps	src/components/home/UnifiedCard.tsx:216-232		
+M	dateString	string	217
+M	title	string	218
+M	chips	React.ReactNode	220
+M	children	React.ReactNode	222
+M	footerLeft	React.ReactNode	224
+M	footerCount	React.ReactNode	226
+M	actionButtonLabel	string	227
+M	onPress	() => void	228
+M	accessibilityLabel	string	229
+M	belowFooter	React.ReactNode	231
+S	component	src/components/home/UnifiedCard:ListCard	src/components/home/UnifiedCard.tsx:238-282	({ dateString, title, chips, children, footerLeft, footerCount, actionButtonLabel, onPress, accessibilityLabel, belowFooter, }: ListCardProps): React.JSX.Element	Phone list card of games and tournaments (DES-MEETUP-ADDENDUM-nov10-enhancements AD-7, NE-06; boards docs/design/li<cut>
+S	component	src/components/home/UnifiedCard:ListCardCount	src/components/home/UnifiedCard.tsx:285-292	({ label }: { label: string }): React.JSX.Element	"x of y going" / "n registered": green line people icon and the count in the brand blue (board footer).
+S	component	src/components/home/UnifiedCard:ListCardRow	src/components/home/UnifiedCard.tsx:295-312	({ icon, children, testID, }: { icon?: React.ReactNode; children: string; testID?: string; }): React.JSX.Element	One 12 px text row of a list card: 16 px line icon (optional) and the text.
+S	component	src/components/home/UnifiedCard:DateBlock	src/components/home/UnifiedCard.tsx:315-333	({ dateString }: { dateString: string }): React.JSX.Element	Date tile for Game Cards
+S	component	src/components/home/UnifiedCard:GroupLogoBlock	src/components/home/UnifiedCard.tsx:336-383	({ logoUrl, perfScreen, }: { logoUrl: string | null | undefined; perfScreen?: string; }): React.JSX.Element	Logo tile for Group Cards
+S	component	src/components/home/UnifiedCard:GameStatusBadge	src/components/home/UnifiedCard.tsx:394-417	({ badge }: { badge: GameBadge }): React.JSX.Element	
+S	component	src/components/home/UnifiedCard:ItemKindBadge	src/components/home/UnifiedCard.tsx:425-432	({ kind }: { kind: "*" | "*" }): React.JSX.Element	Game / Tournament badge on rows of a list that holds both kinds (priority-changes-nov30 v1.3 AD-13, AD-16).
+S	component	src/components/home/UnifiedCard:UnifiedGameCard	src/components/home/UnifiedCard.tsx:435-551	({ event, onPress, badge, perfScreen, onJoin, joining = false, showStatus = false, }: { event: Event; onPress: () => void; badge?: GameBadge | null | React.ReactNode; perfScreen?: string; /** Whe<cut>	Game Card implementation using UnifiedCard
+S	component	src/components/home/UnifiedCard:TournamentRegistrationBadge	src/components/home/UnifiedCard.tsx:564-578	({ status, }: { status: TournamentRegistrationStatus; }): React.JSX.Element	Registration badge using the game badge treatment: "not registered" takes
+S	component	src/components/home/UnifiedCard:UnifiedTournamentCard	src/components/home/UnifiedCard.tsx:586-669	({ tournament, onPress, leadingBadges, }: { tournament: Tournament; onPress: () => void; /** Shown before the registration badge (the Tournament badge and the Invited chip on mixed lists, v1.3). <cut>	Tournament Card using UnifiedCard. `participant_count` and
+S	component	src/components/home/UnifiedCard:UnifiedTeamCard	src/components/home/UnifiedCard.tsx:675-720	({ team, onPress }: { team: Team; onPress?: () => void }): React.JSX.Element	Tournament team card (teams-payments AD-4): the tournament-list card layout. A tap opens the team detail (team-scre<cut>
+S	component	src/components/home/UnifiedCard:UnifiedGroupCard	src/components/home/UnifiedCard.tsx:723-805	({ group, onPress, currentUserId, showRolePill = false, perfScreen, }: { group: Group; onPress: () => void; currentUserId?: string; showRolePill?: boolean; perfScreen?: string; }): React.JSX.Element	Group Card implementation using UnifiedCard

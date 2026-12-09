@@ -1,0 +1,4 @@
+#index-core/1	tests	src.screens.__tests__
+X	tests/src.screens.__tests__.p01	src/screens/__tests__/AccessActionNotFound.test.tsx	src/screens/__tests__/EventSeries.test.tsx
+X	tests/src.screens.__tests__.p02	src/screens/__tests__/ForgotPasswordScreen.test.tsx	src/screens/__tests__/TournamentDetailV2.test.tsx
+X	tests/src.screens.__tests__.p03	src/screens/__tests__/TournamentEdit.test.tsx	src/screens/__tests__/linkScreens.test.tsx

@@ -1,0 +1,15 @@
+#index-core/1	modules	src.components.onboarding
+D	type	src/components/onboarding/MobileNumberStep:ReadyConfig	src/components/onboarding/MobileNumberStep.tsx:20-20	Extract<MobileNumberConfig, { status: "*" }>	
+S	component	src/components/onboarding/MobileNumberStep:MobileNumberStep	src/components/onboarding/MobileNumberStep.tsx:22-69	({ config, onDone, }: { config: ReadyConfig; onDone: (outcome: "*" | "*") => void; }): React.JSX.Element	
+S	component	src/components/onboarding/NotificationsStep:NotificationsStep	src/components/onboarding/NotificationsStep.tsx:15-28	({ onDone, }: { onDone: (outcome: "*" | "*") => void; }): React.JSX.Element	
+D	interface	src/components/onboarding/SkillsStep:SkillsStepProps	src/components/onboarding/SkillsStep.tsx:24-26		
+M	onDone	(outcome: "*" | "*") => void	25
+S	function	src/components/onboarding/SkillsStep:storageKey	src/components/onboarding/SkillsStep.tsx:28-29	(sport: Sport | string): string	
+S	component	src/components/onboarding/SkillsStep:SkillsStep	src/components/onboarding/SkillsStep.tsx:31-123	({ onDone }: SkillsStepProps): React.JSX.Element	
+D	interface	src/components/onboarding/StepFooter:StepFooterProps	src/components/onboarding/StepFooter.tsx:9-16		
+M	onSave	() => void	10
+M	onSkip	() => void	11
+M	saving	boolean	12
+M	error	string | null	14
+M	saveLabel	string	15
+S	component	src/components/onboarding/StepFooter:StepFooter	src/components/onboarding/StepFooter.tsx:18-37	({ onSave, onSkip, saving = false, error, saveLabel, }: StepFooterProps): React.JSX.Element	

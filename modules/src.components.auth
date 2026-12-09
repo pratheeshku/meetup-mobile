@@ -1,0 +1,27 @@
+#index-core/1	modules	src.components.auth
+S	component	src/components/auth/PhoneCodeStep:PhoneCodeStep	src/components/auth/PhoneCodeStep.tsx:10-37	({ otp }: { otp: PhoneVerification }): React.JSX.Element	
+S	component	src/components/auth/SocialTermsNotice:SocialTermsNotice	src/components/auth/SocialTermsNotice.tsx:18-85	(): React.JSX.Element	Terms and Privacy notice under social login buttons (DES-MEETUP-ADDENDUM-social-login AD-9).
+D	interface	src/components/auth/VerificationCodeForm:Props	src/components/auth/VerificationCodeForm.tsx:19-44		
+M	title	string	20
+M	explanation	string | null	21
+M	instructions	string	22
+M	target	string	24
+M	codePlaceholder	string	25
+M	code	string	26
+M	onChangeCode	(code: string) => void	27
+M	verifyLabel	string	28
+M	onVerify	() => void	29
+M	isVerifying	boolean	30
+M	resendLabel	string	31
+M	onResend	() => void	32
+M	isResending	boolean	33
+M	resendDisabled	boolean	34
+M	backLabel	string	35
+M	onBack	() => void	36
+M	retryLabel	string	37
+M	error	string | null	38
+M	info	string | null	39
+M	retryError	string | null	40
+M	retryAction	(() => Promise<void>) | null	41
+M	focusSignal	number	43
+S	component	src/components/auth/VerificationCodeForm:VerificationCodeForm	src/components/auth/VerificationCodeForm.tsx:46-104	(props: Props): React.JSX.Element	

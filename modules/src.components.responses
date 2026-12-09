@@ -1,0 +1,31 @@
+#index-core/1	modules	src.components.responses
+D	type	src/components/responses/ResponsesSection:SectionKey	src/components/responses/ResponsesSection.tsx:39-39	"*" | "*" | "*" | "*" | "*"	
+D	type	src/components/responses/ResponsesSection:Tone	src/components/responses/ResponsesSection.tsx:40-40	"*" | "*" | "*" | "*"	
+D	interface	src/components/responses/ResponsesSection:ReminderApi	src/components/responses/ResponsesSection.tsx:43-48		What the screen gives the section to send a reminder (invite-reminder v1.0.2).
+M	send	(userId: string) => Promise<ReminderAck>	45
+M	refresh	() => void	47
+D	type	src/components/responses/ResponsesSection:BlockedReason	src/components/responses/ResponsesSection.tsx:50-50	"*" | "*" | "*" | "*"	
+D	interface	src/components/responses/ResponsesSection:RowState	src/components/responses/ResponsesSection.tsx:53-58		Per-row UI state that is not server data: sending, sent, failed, and what a 404 / 409 told us.
+M	phase	"*" | "*" | "*" | "*"	54
+M	hidden	boolean	55
+M	notPending	boolean	56
+M	blocked	{ reason: BlockedReason; retryAt?: number }	57
+D	interface	src/components/responses/ResponsesSection:ResponsesSectionProps	src/components/responses/ResponsesSection.tsx:60-78		
+M	responses	ResponsesResponse | null	61
+M	loading	boolean	62
+M	error	string | null	63
+M	entity	"*" | "*"	65
+M	menu	UserMenuApi	67
+M	summary	string	69
+M	organizerId	string | null	71
+M	nicknames	Record<string, string | null | undefined>	73
+M	registrations	readonly TournamentRegistration[]	75
+M	remind	ReminderApi	77
+D	interface	src/components/responses/ResponsesSection:Section	src/components/responses/ResponsesSection.tsx:80-87		
+M	key	SectionKey	81
+M	title	string	82
+M	total	number	83
+M	items	ResponsePerson[]	84
+M	emptyText	string	85
+M	tone	Tone	86
+S	component	src/components/responses/ResponsesSection:ResponsesSection	src/components/responses/ResponsesSection.tsx:89-460	({ responses, loading = false, error = null, entity = "*", menu, summary, organizerId = null, nicknames, registrations = [], remind, }: ResponsesSectionProps): React.JSX.Element | null	

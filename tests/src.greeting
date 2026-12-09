@@ -1,0 +1,5 @@
+#index-core/1	tests	src.greeting
+Y	function	src/greeting/__tests__/fallback.test:minutes	src/greeting/__tests__/fallback.test.ts:17-17
+Y	function	src/greeting/__tests__/styledLine.test:p	src/greeting/__tests__/styledLine.test.ts:4-4
+Y	function	src/greeting/__tests__/styledLine.test:b	src/greeting/__tests__/styledLine.test.ts:5-5
+Y	function	src/greeting/__tests__/styledLine.test:a	src/greeting/__tests__/styledLine.test.ts:6-6

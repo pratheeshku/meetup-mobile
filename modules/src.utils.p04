@@ -1,0 +1,114 @@
+#index-core/1	modules	src.utils.p04
+S	const	src/utils/tournamentWizard:WIZARD_STEP	src/utils/tournamentWizard.ts:27-35		
+S	const	src/utils/tournamentWizard:WIZARD_SCREEN_COUNT	src/utils/tournamentWizard.ts:37-37		Number of screens.
+S	const	src/utils/tournamentWizard:WIZARD_TOTAL_STEPS	src/utils/tournamentWizard.ts:39-39		Steps the server counts (te-b1 report): the count the header shows.
+S	function	src/utils/tournamentWizard:displayStep	src/utils/tournamentWizard.ts:42-58	(step: number): number	The server's step number for a screen: "When and where" and "Registration dates" are both its Dates step 3.
+D	type	src/utils/tournamentWizard:WizardRange	src/utils/tournamentWizard.ts:61-61	{ min: number; max: number }	---- capacity and team size (team-size-capacity AD-3, AD-4, AD-8) -----------------------------------------
+M	min	number	61
+M	max	number	61
+D	interface	src/utils/tournamentWizard:WizardRangeHints	src/utils/tournamentWizard.ts:63-66		Range hints for the two steppers. UX only: the server decides (AD-4, `OVERRIDE_OUTSIDE_LIMITS`, `TEAM_SIZE_INVALID`).
+M	entrants	WizardRange	64
+M	teamSize	WizardRange	65
+S	const	src/utils/tournamentWizard:FALLBACK_RANGE_HINTS	src/utils/tournamentWizard.ts:68-71	WizardRangeHints	Used when the templates answer carries no `organizer_overrides` for a field (the pinned contract's fallback hints).
+S	const	src/utils/tournamentWizard:FALLBACK_ENTRANTS_DEFAULT	src/utils/tournamentWizard.ts:73-73		Prefill when the server's client config sends no default (an older server): today's values (AD-3).
+S	const	src/utils/tournamentWizard:FALLBACK_TEAM_SIZE_DEFAULT	src/utils/tournamentWizard.ts:74-74		
+S	function	src/utils/tournamentWizard:overrideRange	src/utils/tournamentWizard.ts:76-81	(template: WizardTemplate | undefined, fields: string[]): WizardRange | null	
+S	function	src/utils/tournamentWizard:rangeHints	src/utils/tournamentWizard.ts:84-90	(response: WizardTemplatesResponse | null | undefined): WizardRangeHints	The hints from the first listable template's `organizer_overrides`, else the fallback hints.
+S	function	src/utils/tournamentWizard:inRange	src/utils/tournamentWizard.ts:92-93	(value: unknown, range: WizardRange): boolean	
+S	const	src/utils/tournamentWizard:FALLBACK_LIMITS	src/utils/tournamentWizard.ts:96-96	WizardLimits	Server defaults when `limits` is absent (`create_contract.DEFAULT_*`). Read from the server whenever it sends them.
+S	const	src/utils/tournamentWizard:TITLE_MAX	src/utils/tournamentWizard.ts:98-98		
+S	const	src/utils/tournamentWizard:DESCRIPTION_MAX	src/utils/tournamentWizard.ts:99-99		
+S	const	src/utils/tournamentWizard:VENUE_DETAIL_MAX	src/utils/tournamentWizard.ts:101-101		AD-T13: the server's limit on `venue_detail`, counted after trimming.
+D	interface	src/utils/tournamentWizard:WizardVenue	src/utils/tournamentWizard.ts:103-112		
+M	venueId	string | null	105
+M	othersInput	OthersVenueInput	106
+M	name	string	107
+M	address	string	108
+M	lat	number | null	110
+M	lng	number | null	111
+D	interface	src/utils/tournamentWizard:WizardCommitteePerson	src/utils/tournamentWizard.ts:114-117		
+M	id	string	115
+M	displayName	string	116
+D	interface	src/utils/tournamentWizard:WizardState	src/utils/tournamentWizard.ts:120-160		Everything the organizer has entered. Lives in the client only (BP-12): leaving discards it.
+M	clientRequestId	string	122
+M	sport	string	123
+M	title	string	124
+M	description	string	125
+M	participation	WizardParticipation	126
+M	entrantsMax	number	128
+M	teamSize	number	130
+M	sizesTouched	boolean	132
+M	startsAt	string	134
+M	endsAt	string	135
+M	closesAt	string	136
+M	hardBlockAt	string	137
+M	hardBlockTouched	boolean	139
+M	feeAmount	string	141
+M	payeeNumber	string | null	146
+M	venue	WizardVenue | null	147
+M	venueName	string	149
+M	venueAddress	string	150
+M	venueDetail	string	152
+M	isPrivate	boolean	154
+M	groupIds	string[]	155
+M	committee	WizardCommitteePerson[]	156
+M	banner	PickedImage | null	158
+M	logo	PickedImage | null	159
+S	function	src/utils/tournamentWizard:initialWizardState	src/utils/tournamentWizard.ts:162-189	(clientRequestId: string, sport = ...): WizardState	
+D	interface	src/utils/tournamentWizard:WizardIssue	src/utils/tournamentWizard.ts:192-198		A validation message: a label key plus its params, and the field it belongs under.
+M	key	LabelKey	193
+M	params	Record<string, string | number>	194
+M	field	string	195
+M	step	number	197
+S	const	src/utils/tournamentWizard:GROUP_STAGE_ALGORITHM	src/utils/tournamentWizard.ts:202-202		Groups + knockout is the only format this build offers (task tl-c-mobile-2).
+S	function	src/utils/tournamentWizard:listableTemplates	src/utils/tournamentWizard.ts:204-206	(response: WizardTemplatesResponse | null | undefined): WizardTemplate[]	
+S	function	src/utils/tournamentWizard:validateParticipation	src/utils/tournamentWizard.ts:210-219	(state: WizardState, hints: WizardRangeHints = ...): WizardIssue[]	Step 2: both counts inside the hints (UX only, the stepper already stops at the ends; the server decides).
+S	function	src/utils/tournamentWizard:validateBasics	src/utils/tournamentWizard.ts:221-232	(state: WizardState): WizardIssue[]	
+S	function	src/utils/tournamentWizard:validateRemarks	src/utils/tournamentWizard.ts:238-242	(state: WizardState): WizardIssue[]	Remarks (team-screens-remarks AD-4, D-2): the description row moved from step 1 to the last input step before the r<cut>
+D	type	src/utils/tournamentWizard:DateReason	src/utils/tournamentWizard.ts:245-250	| "*" | "*" | "*" | "*" | "*"	---- dates: the client mirror of the five server rules (AD-20 step 3) -------------------------------------
+D	type	src/utils/tournamentWizard:DateField	src/utils/tournamentWizard.ts:252-252	"*" | "*" | "*" | "*"	
+D	interface	src/utils/tournamentWizard:DateFailure	src/utils/tournamentWizard.ts:254-257		
+M	field	DateField	255
+M	reason	DateReason	256
+S	function	src/utils/tournamentWizard:toDate	src/utils/tournamentWizard.ts:259-261	(value: string): Date | null	
+S	function	src/utils/tournamentWizard:minutesOfDay	src/utils/tournamentWizard.ts:264-266	(date: Date): number	Minutes after local midnight: the daily playing window is the local time of start and end (AD-20).
+S	function	src/utils/tournamentWizard:firstDateFailure	src/utils/tournamentWizard.ts:273-302	(dates: { startsAt: Date; endsAt: Date; closesAt: Date; hardBlockAt: Date }, now: Date): DateFailure | null	The five rules, first failure only, in the server's order (`create_contract.validate_dates`, AD-T4). There is no
+S	function	src/utils/tournamentWizard:dateFailureStep	src/utils/tournamentWizard.ts:305-307	(field: DateField | string | undefined): number	Screen a date failure is shown on: the window fields on "When and where", the registration ones on "Registration dates".
+S	function	src/utils/tournamentWizard:dateFailureIssue	src/utils/tournamentWizard.ts:314-332	(failure: DateFailure, ctx: { startLabel: string }): WizardIssue	The message for a date failure (server or client). `startLabel` is the formatted first game ("Sat 14 Nov, 9:00 AM")
+D	type	src/utils/tournamentWizard:RuleState	src/utils/tournamentWizard.ts:335-335	"*" | "*" | "*"	One row of the rule checklist of the board TV2MobCreateDates: met, broken, or not decidable yet.
+S	function	src/utils/tournamentWizard:registrationRules	src/utils/tournamentWizard.ts:341-354	(state: WizardState, now: Date): { future: RuleState; order: RuleState; start: RuleState }	The three registration rules the board lists, for the dates entered so far. The first game is "start"; a missing
+S	function	src/utils/tournamentWizard:withClosure	src/utils/tournamentWizard.ts:357-359	(state: WizardState, closesAt: string): WizardState	Hard block follows the closure until the organizer sets it (AD-20).
+S	function	src/utils/tournamentWizard:withHardBlock	src/utils/tournamentWizard.ts:361-363	(state: WizardState, hardBlockAt: string): WizardState	
+S	function	src/utils/tournamentWizard:requiredIssue	src/utils/tournamentWizard.ts:365-367	(field: DateField, step: number): WizardIssue	
+S	function	src/utils/tournamentWizard:validateWindow	src/utils/tournamentWizard.ts:370-390	(state: WizardState, now: Date): WizardIssue[]	Step 4: start and end present, in the future, ordered, one daily window.
+S	function	src/utils/tournamentWizard:hasVenue	src/utils/tournamentWizard.ts:392-394	(state: WizardState, catalogueEnabled: boolean): boolean	
+S	function	src/utils/tournamentWizard:validateVenue	src/utils/tournamentWizard.ts:396-404	(state: WizardState, catalogueEnabled: boolean): WizardIssue[]	
+D	interface	src/utils/tournamentWizard:WizardFeeConfig	src/utils/tournamentWizard.ts:407-410		The fee settings from `GET /config/client`; null while the fee flag is off (the control is hidden and nothing is sent).
+M	currency	string | null	408
+M	maxCents	number | null	409
+S	function	src/utils/tournamentWizard:feeMaxText	src/utils/tournamentWizard.ts:413-415	(fee: WizardFeeConfig | null | undefined): string	The `{max}` of the fee error: the server's maximum, formatted as an amount in the config currency.
+S	function	src/utils/tournamentWizard:validateFee	src/utils/tournamentWizard.ts:418-432	(state: WizardState, fee: WizardFeeConfig | null | undefined): WizardIssue | null	The fee field: empty is fine (free); otherwise an amount with at most two decimals, 0 up to the server's maximum. T<cut>
+S	function	src/utils/tournamentWizard:needsPayeeNumber	src/utils/tournamentWizard.ts:435-441	(state: WizardState, fee: WizardFeeConfig | null | undefined): boolean	True when the typed fee is above 0 while the server's fee flag is on: the payee number is then asked for and required.
+S	function	src/utils/tournamentWizard:validatePayee	src/utils/tournamentWizard.ts:444-449	(state: WizardState, fee: WizardFeeConfig | null | undefined): WizardIssue | null	A fee above 0 needs a payment number (the server answers 422 PAYMENT_NUMBER_REQUIRED); the label is the server seed.
+S	function	src/utils/tournamentWizard:validateRegistration	src/utils/tournamentWizard.ts:452-485	(state: WizardState, now: Date, formatDayTime: (date: Date) => string, fee?: WizardFeeConfig | null): WizardIssue[]	Registration dates: closure and hard block present and consistent with the window (first failure, the server's order).
+S	function	src/utils/tournamentWizard:visibilityOf	src/utils/tournamentWizard.ts:489-494	(state: WizardState): "*" | "*" | "*"	Board "Private" maps to the contract's `group` when groups are chosen and `invite` when none are.
+S	function	src/utils/tournamentWizard:groupCapReached	src/utils/tournamentWizard.ts:496-498	(state: WizardState, cap: number): boolean	
+S	function	src/utils/tournamentWizard:validateCommittee	src/utils/tournamentWizard.ts:501-511	(state: WizardState, committeeMax: number): WizardIssue[]	At least one additional member besides the organizer, at most `committee_max - 1` (AD-20 step 6).
+D	interface	src/utils/tournamentWizard:WizardContext	src/utils/tournamentWizard.ts:513-522		
+M	hints	WizardRangeHints	515
+M	fee	WizardFeeConfig | null	517
+M	limits	WizardLimits	518
+M	catalogueEnabled	boolean	519
+M	now	Date	520
+M	formatDayTime	(date: Date) => string	521
+S	function	src/utils/tournamentWizard:validateStep	src/utils/tournamentWizard.ts:525-540	(step: number, state: WizardState, ctx: WizardContext): WizardIssue[]	Issues for one screen.
+S	function	src/utils/tournamentWizard:firstInvalidStep	src/utils/tournamentWizard.ts:543-550	(state: WizardState, ctx: WizardContext): number | null	First screen (1 to 6) with an issue, or null when the whole wizard is valid.
+S	function	src/utils/tournamentWizard:isoOf	src/utils/tournamentWizard.ts:553-559	(value: string): string	---- request body ----------------------------------------------------------------------------------------
+S	function	src/utils/tournamentWizard:feeFields	src/utils/tournamentWizard.ts:562-569	(state: WizardState): { registration_fee_cents?: number; payment_contact_number?: string }	`registration_fee_cents` from the typed amount; nothing for an empty or invalid field (validation stops an invalid <cut>
+S	function	src/utils/tournamentWizard:buildCreateBody	src/utils/tournamentWizard.ts:575-613	(state: WizardState, catalogueEnabled: boolean, feeEnabled = ...): WizardCreateBody	The exact `POST /tournaments/v2/create` body. `template_id` is never sent (AD-T3): the server uses the single default
+D	type	src/utils/tournamentWizard:RejectionOutcome	src/utils/tournamentWizard.ts:616-619	| { kind: "*"; step: number; issue: WizardIssue; dropGroupId?: string; dropUserId?: string } | { kind: "*"; issue: WizardIssue } | { kind: "*"; issue: WizardIssue }	---- server rejections -----------------------------------------------------------------------------------
+D	interface	src/utils/tournamentWizard:ErrorLike	src/utils/tournamentWizard.ts:621-623		
+M	response	{ status?: number; data?: WizardRejection }	622
+S	function	src/utils/tournamentWizard:boardStepFor	src/utils/tournamentWizard.ts:626-641	(serverStep: number | undefined, field: string | undefined): number | null	Server step (te-b1 six-step numbering) to screen; a date rejection goes by field.
+S	function	src/utils/tournamentWizard:mapCreateRejection	src/utils/tournamentWizard.ts:650-764	(error: unknown, ctx: { committeeMax: number; startLabel: string; feeMaxText?: string; hints?: WizardRangeHints }): RejectionOutcome	Turns a failed create into where to send the organizer and what to tell them. Anything the client cannot place
+S	function	src/utils/tournamentWizard:firstFocusField	src/utils/tournamentWizard.ts:771-789	(step: number, errors: Record<string, string>): string	The field that takes focus on a step (te-a4, AD-T13): the first field with an error, else the first field of the step.

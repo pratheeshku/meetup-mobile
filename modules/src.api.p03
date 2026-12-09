@@ -1,0 +1,113 @@
+#index-core/1	modules	src.api.p03
+D	interface	src/api/profile:RequestOptions	src/api/profile.ts:29-31		
+M	correlationId	string	30
+D	interface	src/api/profile:PrivateUserProfileApiItem	src/api/profile.ts:40-50		Full-contract-audit fix (2026-09-18, see
+M	id	string	41
+M	display_name	string	42
+M	nickname	string	43
+M	avatar_storage_key	string | null	44
+M	created_at	string	45
+M	email	string	46
+M	is_admin	boolean	47
+M	mobile_number	string | null	48
+M	cover_url	string | null	49
+S	function	src/api/profile:mapPrivateUserProfile	src/api/profile.ts:52-72	(raw: PrivateUserProfileApiItem, skillLevels: SkillLevel[]): UserProfile	
+S	function	src/api/profile:normalizeSkillLevel	src/api/profile.ts:92-99	(level?: string | null): SkillLevelValue | null	`GET /users/me/skill-levels` (plural) is a real, separate endpoint —
+S	function	src/api/profile:getSkillLevels	src/api/profile.ts:101-122	async (options?: RequestOptions): Promise<SkillLevel[]>	
+S	function	src/api/profile:getProfile	src/api/profile.ts:124-131	async (options?: RequestOptions): Promise<UserProfile>	
+S	function	src/api/profile:updateProfile	src/api/profile.ts:139-144	async (payload: UpdateProfilePayload, options?: RequestOptions): Promise<void>	`PATCH /users/me` — body `UserUpdate` accepts `{ display_name?,
+S	function	src/api/profile:updateSkillLevel	src/api/profile.ts:150-161	async (sport: string, skill_level: SkillLevelValue, options?: RequestOptions): Promise<void>	Verified compatible against the live OpenAPI schema: body `{ sport,
+S	function	src/api/profile:deleteSkillLevel	src/api/profile.ts:173-177	async (sport: string, options?: RequestOptions): Promise<void>	`DELETE /users/me/skill-level/{sport}` (ADDENDUM-MOBILE-SKILL-DELETE-001,
+S	function	src/api/profile:uploadAvatar	src/api/profile.ts:192-211	async (fileUri: string, fileName: string, fileType: string, options?: RequestOptions): Promise<void>	`POST /users/me/avatar` — multipart file upload
+S	function	src/api/profile:deleteAvatar	src/api/profile.ts:221-225	async (options?: RequestOptions): Promise<void>	`DELETE /users/me/avatar` — self-remove current profile photo
+D	interface	src/api/profile:OwnedGroupInfo	src/api/profile.ts:227-231		
+M	id	string	228
+M	name	string	229
+M	member_count	number	230
+D	interface	src/api/profile:OwnsGroupsErrorData	src/api/profile.ts:233-236		
+M	code	"*"	234
+M	groups	OwnedGroupInfo[]	235
+S	function	src/api/profile:parseOwnsGroupsError	src/api/profile.ts:238-245	(error: unknown): OwnedGroupInfo[] | null	
+S	function	src/api/profile:requestDeletion	src/api/profile.ts:252-256	async (options?: RequestOptions): Promise<void>	`POST /users/me/deletion-request` -> 202 (confirmation code is emailed).
+S	function	src/api/profile:confirmDeletion	src/api/profile.ts:262-268	async (code: string, options?: RequestOptions): Promise<void>	`POST /users/me/deletion-confirm` with `{"code": "<6 digits>"}` -> 200.
+S	function	src/api/profile:uploadCover	src/api/profile.ts:274-294	async (fileUri: string, fileName: string, fileType: string, options?: RequestOptions): Promise<{ cover_url: string }>	`POST /users/me/cover` — multipart file upload (Phase 2 revamp, 3:1 aspect ratio).
+S	function	src/api/profile:deleteCover	src/api/profile.ts:299-303	async (options?: RequestOptions): Promise<void>	`DELETE /users/me/cover` — remove custom cover image, reverting to default banner.
+D	interface	src/api/profile:RecentGameItem	src/api/profile.ts:305-311		
+M	id	string	306
+M	title	string	307
+M	sport	string	308
+M	starts_at	string	309
+M	venue_name	string	310
+D	interface	src/api/profile:ProfileSummary	src/api/profile.ts:313-320		
+M	games_played	number	314
+M	games_hosted	number	315
+M	groups_count	number	316
+M	games_won	number	318
+M	recent_games	RecentGameItem[]	319
+S	function	src/api/profile:getProfileSummary	src/api/profile.ts:325-330	async (options?: RequestOptions): Promise<ProfileSummary>	`GET /users/me/profile-summary` — summary metrics and recent games for profile home.
+D	interface	src/api/profile:NotificationSettings	src/api/profile.ts:332-335		
+M	push_enabled	boolean	333
+M	email_enabled	boolean	334
+S	function	src/api/profile:getNotificationSettings	src/api/profile.ts:340-348	async (options?: RequestOptions): Promise<NotificationSettings>	`GET /users/me/notification-settings` — read push and email notification master toggles.
+S	function	src/api/profile:updateNotificationSettings	src/api/profile.ts:353-363	async (settings: Partial<NotificationSettings>, options?: RequestOptions): Promise<NotificationSettings>	`PUT /users/me/notification-settings` — update push and email notification master toggles.
+D	type	src/api/profile:StatKind	src/api/profile.ts:368-368	"*" | "*" | "*"	priority1-nov23 P1-03: which profile count a list belongs to.
+D	interface	src/api/profile:StatItem	src/api/profile.ts:370-377		
+M	kind	"*" | "*"	371
+M	id	string	372
+M	title	string	373
+M	sport	string	374
+M	starts_at	string	375
+M	venue_name	string | null	376
+D	interface	src/api/profile:StatItemsResponse	src/api/profile.ts:379-383		
+M	stat	StatKind	380
+M	total	number	381
+M	items	StatItem[]	382
+S	function	src/api/profile:getMyStatItems	src/api/profile.ts:389-404	async (stat: StatKind, params: { q?: string; limit?: number; offset?: number } = ..., options?: RequestOptions): Promise<StatItemsResponse>	`GET /users/me/stats/{stat}`: the games and tournaments behind Played, Hosted or Won, newest first.
+D	interface	src/api/publicLinks:PublicEventPreview	src/api/publicLinks.ts:11-19		
+M	sport	string | null	12
+M	starts_at	string | null	13
+M	ends_at	string | null	14
+M	venue_name	string | null	15
+M	capacity	number | null	16
+M	organizer_display_name	string | null	17
+M	going_count	number | null	18
+S	function	src/api/publicLinks:str	src/api/publicLinks.ts:21-23	(value: unknown): string | null	
+S	function	src/api/publicLinks:num	src/api/publicLinks.ts:25-27	(value: unknown): number | null	
+S	function	src/api/publicLinks:getPublicEventPreview	src/api/publicLinks.ts:29-43	async (eventId: string, ref?: string): Promise<PublicEventPreview>	
+S	function	src/api/publicLinks:getPublicGroupInvitation	src/api/publicLinks.ts:45-50	async (token: string): Promise<{ group_name: string | null }>	
+D	interface	src/api/sports:RequestOptions	src/api/sports.ts:17-19		
+M	correlationId	string	18
+D	interface	src/api/sports:SportApiItem	src/api/sports.ts:21-31		
+M	id	string	22
+M	name	string	23
+M	slug	string	24
+M	display_name	string	25
+M	is_active	boolean	26
+M	icon_key	string | null	28
+M	color	string | null	30
+S	function	src/api/sports:optionalText	src/api/sports.ts:33-39	(value: string | null | undefined): string | null	
+S	function	src/api/sports:getSports	src/api/sports.ts:41-55	async (options?: RequestOptions): Promise<Sport[]>	
+D	interface	src/api/teams:RequestOptions	src/api/teams.ts:14-16		
+M	correlationId	string	15
+D	interface	src/api/teams:TeamApiItem	src/api/teams.ts:19-28		Raw shape returned by `POST /teams` (and `GET /teams/{id}`).
+M	id	string	20
+M	name	string	21
+M	sport	string	22
+M	visibility	string	23
+M	captain_user_id	string	24
+M	created_at	string	25
+M	player_count	number | null	26
+M	my_role	string | null	27
+S	function	src/api/teams:mapTeamApiItem	src/api/teams.ts:30-41	(raw: TeamApiItem): Team	
+S	function	src/api/teams:createTeam	src/api/teams.ts:47-55	async (input: CreateTeamInput, options?: RequestOptions): Promise<Team>	`POST /teams` (DES §4.4). Request body is the live `TeamCreate` schema —
+S	function	src/api/teams:getMyTeams	src/api/teams.ts:58-63	async (options?: RequestOptions): Promise<Team[]>	`GET /teams/mine`: the caller's tournament teams (existing endpoint; tournament-registration AD-1 team picker).
+S	function	src/api/teams:getPendingTeams	src/api/teams.ts:69-78	async (options?: RequestOptions): Promise<PendingTeams>	`GET /teams/pending` (NE-05, AD-5): invitations to the caller and join requests on teams the caller captains, with <cut>
+S	function	src/api/teams:getTeams	src/api/teams.ts:84-89	async (options?: RequestOptions): Promise<Team[]>	`GET /teams`: the teams the caller may see (visibility is enforced by the server). Used by the committee's Add team<cut>
+S	function	src/api/teams:getTeam	src/api/teams.ts:92-95	async (teamId: string, options?: RequestOptions): Promise<Team>	`GET /teams/{id}` (`TeamResponse`). 404 = not available (deleted, or private and not visible to the caller); the sc<cut>
+S	function	src/api/teams:getTeamMembers	src/api/teams.ts:98-112	async (teamId: string, options?: RequestOptions): Promise<TeamMembership[]>	`GET /teams/{id}/members`: the roster, for a caller with a membership row (or an admin). 403 = no row: the caller i<cut>
+S	function	src/api/teams:requestToJoinTeam	src/api/teams.ts:115-117	async (teamId: string, options?: RequestOptions): Promise<void>	`POST /teams/{id}/requests`: ask to join a public tournament team (no body). Creates the caller's `requested` row.
+S	function	src/api/teams:inviteToTeam	src/api/teams.ts:120-122	async (teamId: string, userId: string, options?: RequestOptions): Promise<void>	`POST /teams/{id}/invites` (`TeamInviteRequest`): an active team player invites a person.
+S	function	src/api/teams:respondToTeamInvite	src/api/teams.ts:125-130	async (teamId: string, accept: boolean, options?: RequestOptions): Promise<void>	`POST /teams/{id}/invites/respond?accept=`: the invited person accepts or declines.
+S	function	src/api/teams:respondToTeamRequest	src/api/teams.ts:133-143	async (teamId: string, userId: string, accept: boolean, options?: RequestOptions): Promise<void>	`POST /teams/{id}/requests/{user_id}/respond?accept=`: the captain approves or rejects a join request.
+S	function	src/api/teams:removeTeamMember	src/api/teams.ts:149-158	async (teamId: string, userId: string, options?: RequestOptions & { replacementCaptainId?: string }): Promise<void>	`DELETE /teams/{id}/members/{user_id}`: the captain removes a team player, or a team player leaves (the id is the c<cut>
+S	function	src/api/teams:updateTeam	src/api/teams.ts:161-164	async (teamId: string, input: UpdateTeamInput, options?: RequestOptions): Promise<Team>	`PATCH /teams/{id}` (`TeamUpdate`): captain edits the name and/or visibility. Send changed fields only.

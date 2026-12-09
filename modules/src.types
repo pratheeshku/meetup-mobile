@@ -1,0 +1,4 @@
+#index-core/1	modules	src.types
+X	modules/src.types.p01	src/types/event.ts	src/types/team.ts
+X	modules/src.types.p02	src/types/tournament.ts	src/types/tournamentScoring.ts
+X	modules/src.types.p03	src/types/tournamentTabs.ts	src/types/venue.ts

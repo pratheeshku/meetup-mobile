@@ -1,0 +1,17 @@
+#index-core/1	tests	src.auth
+Y	function	src/auth/__tests__/AuthContext.push.test:mount	src/auth/__tests__/AuthContext.push.test.tsx:58-63
+Y	function	src/auth/__tests__/googleSignInPlatform.test:mountLogin	src/auth/__tests__/googleSignInPlatform.test.tsx:34-43
+Y	function	src/auth/__tests__/sessionExpiry.test:mount	src/auth/__tests__/sessionExpiry.test.tsx:54-62
+Y	function	src/auth/__tests__/sessionExpiry.test:serve	src/auth/__tests__/sessionExpiry.test.tsx:68-83
+Y	function	src/auth/__tests__/sessionExpiry.test:mountSignedOut	src/auth/__tests__/sessionExpiry.test.tsx:90-93
+Y	function	src/auth/__tests__/sessionExpiry.test:signInByEmail	src/auth/__tests__/sessionExpiry.test.tsx:95-99
+Y	function	src/auth/__tests__/sessionExpiry.test:logged	src/auth/__tests__/sessionExpiry.test.tsx:207-209
+Y	function	src/auth/__tests__/signInNoRefreshToken.test:mount	src/auth/__tests__/signInNoRefreshToken.test.tsx:58-63
+Y	function	src/auth/__tests__/signInNoRefreshToken.test:writtenServices	src/auth/__tests__/signInNoRefreshToken.test.tsx:65-65
+Y	function	src/auth/__tests__/signOut.test:axiosNetworkError	src/auth/__tests__/signOut.test.ts:43-48
+Y	function	src/auth/__tests__/silentRefresh.test:mount	src/auth/__tests__/silentRefresh.test.tsx:49-57
+Y	function	src/auth/__tests__/silentRefresh.test:serve	src/auth/__tests__/silentRefresh.test.tsx:60-67
+Y	function	src/auth/__tests__/silentRefresh.test:logged	src/auth/__tests__/silentRefresh.test.tsx:332-334
+Y	function	src/auth/__tests__/silentRefresh.test:installAppState	src/auth/__tests__/silentRefresh.test.tsx:337-353
+Y	function	src/auth/__tests__/socialSignupTicket.test:mount	src/auth/__tests__/socialSignupTicket.test.tsx:43-48
+Y	function	src/auth/__tests__/socialSignupTicket.test:loggedText	src/auth/__tests__/socialSignupTicket.test.tsx:62-62

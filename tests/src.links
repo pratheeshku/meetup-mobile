@@ -1,0 +1,5 @@
+#index-core/1	tests	src.links
+Y	function	src/links/__tests__/linking.test:flush	src/links/__tests__/linking.test.ts:13-13
+Y	function	src/links/__tests__/resolveLink.test:resolve	src/links/__tests__/resolveLink.test.ts:15-15
+Y	function	src/links/__tests__/resolveLink.test:focusedPath	src/links/__tests__/resolveLink.test.ts:18-27
+Y	function	src/links/__tests__/resolveLink.test:counters	src/links/__tests__/resolveLink.test.ts:29-29

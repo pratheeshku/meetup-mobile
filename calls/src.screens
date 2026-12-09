@@ -1,0 +1,4 @@
+#index-core/1	calls	src.screens
+X	calls/src.screens.p01	src/screens/AccountDeletionBlockedScreen:AccountDeletionBlockedScreen	src/screens/ForgotPasswordScreen:ForgotPasswordScreen
+X	calls/src.screens.p02	src/screens/ForgotPasswordScreen:ForgotPasswordScreen	src/screens/StatGamesScreen:StatRow
+X	calls/src.screens.p03	src/screens/TeamDetailScreen:TeamDetailBody	2577

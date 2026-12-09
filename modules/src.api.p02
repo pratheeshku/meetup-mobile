@@ -1,0 +1,253 @@
+#index-core/1	modules	src.api.p02
+D	interface	src/api/groups:RequestOptions	src/api/groups.ts:46-48		
+M	correlationId	string	47
+D	interface	src/api/groups:GroupApiItem	src/api/groups.ts:61-97		Full-contract-audit fix (2026-09-18, see
+M	id	string	62
+M	name	string	63
+M	description	string | null	64
+M	owner_id	string	65
+M	ownerId	string	66
+M	created_at	string	67
+M	createdAt	string	68
+M	last_activity_at	string | null	69
+M	lastActivityAt	string | null	70
+M	logo_url	string | null	71
+M	logoUrl	string | null	72
+M	owner	{ display_name?: string; displayName?: string; nickname?: string; } | null	73
+M	member_count	number | null	78
+M	memberCount	number | null	79
+M	upcoming_game_count	number | null	80
+M	upcomingGameCount	number | null	81
+M	members_preview	Array<{ display_name?: string; displayName?: string; photo_url?: string | null; photoUrl?: string | null; }>	82
+M	membersPreview	Array<{ display_name?: string; displayName?: string; photo_url?: string | null; photoUrl?: string | null; }>	88
+M	current_user_role	GroupRole	94
+M	currentUserRole	GroupRole	95
+M	role	GroupRole	96
+D	interface	src/api/groups:GroupMembershipApiItem	src/api/groups.ts:106-113		`GET /groups/{group_id}/members` — confirmed to exist (the prior
+M	user_id	string	107
+M	role	string	108
+M	joined_at	string	109
+M	user_display_name	string | null	110
+M	user_nickname	string | null	111
+M	user_photo_url	string | null	112
+S	function	src/api/groups:mapGroupMember	src/api/groups.ts:115-124	(raw: GroupMembershipApiItem): GroupMember	
+S	function	src/api/groups:mapGroupApiItem	src/api/groups.ts:136-178	(raw: GroupApiItem, currentUserRole: GroupRole): Group	Proposed Assumption: `current_user_role` is set per the caller's own
+D	interface	src/api/groups:GetGroupsParams	src/api/groups.ts:180-183		
+M	mine	boolean	181
+M	limit	number	182
+S	const	src/api/groups:LEGACY_HOME_GROUPS_CACHE_KEY	src/api/groups.ts:190-190		Group rows used to be cached here in AsyncStorage (24 h) and served when the live call failed.
+S	function	src/api/groups:clearLegacyHomeGroupsCache	src/api/groups.ts:192-198	async (): Promise<void>	
+S	function	src/api/groups:getGroups	src/api/groups.ts:206-228	async (params?: GetGroupsParams, options?: RequestOptions): Promise<GroupsListResponse>	
+D	interface	src/api/groups:GetMyGroupsOptions	src/api/groups.ts:230-232	RequestOptions	
+M	enrich	boolean	231
+S	function	src/api/groups:getMyGroups	src/api/groups.ts:234-279	async (options?: GetMyGroupsOptions): Promise<GroupsListResponse>	
+S	function	src/api/groups:getGroup	src/api/groups.ts:289-304	async (id: string, options?: RequestOptions): Promise<GroupDetail>	`current_user_role` on the returned `GroupDetail` is always `'none'` —
+S	function	src/api/groups:inviteMember	src/api/groups.ts:316-331	async (groupId: string, userId: string, options?: RequestOptions): Promise<InviteMemberResult>	Proposed Assumption — the invite input. The brief's Step 4 describes
+D	interface	src/api/groups:SuggestedMemberApiItem	src/api/groups.ts:340-345		Suggested-member card as returned by the suggestions endpoint
+M	user_id	string	341
+M	display_name	string | null	342
+M	nickname	string | null	343
+M	image_url	string | null	344
+D	interface	src/api/groups:SuggestedMembersApiResponse	src/api/groups.ts:348-350		Wire shape of `GET /groups/{id}/suggested-members`: an object, not an array.
+M	suggestions	SuggestedMemberApiItem[] | null	349
+S	function	src/api/groups:mapSuggestedMember	src/api/groups.ts:352-359	(raw: SuggestedMemberApiItem): SuggestedMember	
+S	const	src/api/groups:MAX_SUGGESTED_MEMBERS	src/api/groups.ts:362-362		Max cards shown in "Suggested members" (DES-MEETUP-FEEDBACK-001 C4).
+S	function	src/api/groups:getSuggestedMembers	src/api/groups.ts:370-380	async (groupId: string, options?: RequestOptions): Promise<SuggestedMember[]>	Suggested members for a newly created group (DES-MEETUP-FEEDBACK-001 C4):
+S	function	src/api/groups:updateMemberRole	src/api/groups.ts:389-400	async (groupId: string, userId: string, role: GroupMemberRole, options?: RequestOptions): Promise<void>	Full-contract-audit fix: the real endpoint is
+S	function	src/api/groups:getGroupMemberCard	src/api/groups.ts:407-416	async (groupId: string, userId: string, options?: RequestOptions): Promise<UserCardOut>	`GET /groups/{group_id}/members/{user_id}/card` (user details menu, AD-1). Called on every
+S	function	src/api/groups:removeMember	src/api/groups.ts:418-426	async (groupId: string, userId: string, options?: RequestOptions): Promise<void>	
+S	function	src/api/groups:createGroup	src/api/groups.ts:434-446	async (input: CreateGroupInput, options?: RequestOptions): Promise<Group>	`POST /groups` (DES §4.4, §7.3; R-030). Request body is the live
+S	function	src/api/groups:joinGroupByInvitation	src/api/groups.ts:453-463	async (token: string, options?: RequestOptions): Promise<GroupInviteJoinResponse>	`POST /groups/invitations/join` (group-invite-existing-accounts AD-1, AD-2). Signed in; the token goes in the
+S	function	src/api/groups:createGroupInvitation	src/api/groups.ts:470-484	async (groupId: string, options?: RequestOptions & { invitedEmail?: string | null }): Promise<GroupInvitationResponse>	`POST /groups/invitations` (DES-MEETUP-ADDENDUM-shareable-links Decision 15, Decision 24).
+S	function	src/api/groups:updateGroup	src/api/groups.ts:489-502	async (groupId: string, input: UpdateGroupInput, options?: RequestOptions): Promise<Group>	`PATCH /groups/{id}` — update name and description.
+S	function	src/api/groups:deleteGroup	src/api/groups.ts:507-514	async (groupId: string, options?: RequestOptions): Promise<void>	`DELETE /groups/{id}` — soft delete group.
+S	function	src/api/groups:transferGroupOwnership	src/api/groups.ts:519-529	async (groupId: string, newOwnerId: string, options?: RequestOptions): Promise<void>	`POST /groups/{id}/transfer-ownership` — transfer group ownership to another member.
+S	function	src/api/groups:uploadGroupLogo	src/api/groups.ts:534-554	async (groupId: string, fileUri: string, fileName: string, fileType: string, options?: RequestOptions): Promise<void>	`POST /groups/{id}/logo` — multipart file upload for group logo.
+S	function	src/api/groups:deleteGroupLogo	src/api/groups.ts:559-566	async (groupId: string, options?: RequestOptions): Promise<void>	`DELETE /groups/{id}/logo` — remove group logo.
+D	interface	src/api/home:BannerItem	src/api/home.ts:21-27		
+M	id	string	22
+M	image_url	string	23
+M	alt_text	string	24
+M	click_url	string | null	25
+M	is_sponsored	boolean	26
+D	interface	src/api/home:BannerFallback	src/api/home.ts:29-34		
+M	image_url	string | null	30
+M	alt_text	string	31
+M	click_url	string | null	32
+M	is_sponsored	boolean	33
+D	interface	src/api/home:HomeBannersResponse	src/api/home.ts:36-40		
+M	interval_seconds	number	37
+M	banners	BannerItem[]	38
+M	fallback	BannerFallback	39
+D	interface	src/api/home:HomeSummaryResponse	src/api/home.ts:42-47		
+M	upcoming_games_this_week	number	43
+M	active_groups	number	44
+M	upcoming_total	number	46
+D	interface	src/api/home:HomeMenuLinks	src/api/home.ts:49-54		
+M	about_url	string | null	50
+M	privacy_url	string | null	51
+M	terms_url	string | null	52
+M	help_url	string | null	53
+D	interface	src/api/home:HomeMenuResponse	src/api/home.ts:56-60		
+M	links	HomeMenuLinks	57
+M	active_groups	number	58
+M	upcoming_games	number	59
+D	interface	src/api/home:RequestOptions	src/api/home.ts:62-64		
+M	correlationId	string	63
+S	const	src/api/home:BANNERS_CACHE_KEY	src/api/home.ts:66-66		
+S	const	src/api/home:MENU_CACHE_KEY	src/api/home.ts:67-67		
+S	const	src/api/home:LEGAL_LINKS_CACHE_KEY	src/api/home.ts:68-68		
+S	const	src/api/home:BANNERS_CACHE_TTL_MS	src/api/home.ts:70-70		
+S	const	src/api/home:MENU_CACHE_TTL_MS	src/api/home.ts:71-71		
+S	const	src/api/home:LEGAL_LINKS_CACHE_TTL_MS	src/api/home.ts:72-72		
+D	interface	src/api/home:CacheEnvelope	src/api/home.ts:74-77		
+M	savedAt	number	75
+M	data	T	76
+S	const	src/api/home:BUNDLED_FALLBACK_BANNER	src/api/home.ts:79-88	HomeBannersResponse	
+S	function	src/api/home:getCachedBanners	src/api/home.ts:90-109	async (): Promise<HomeBannersResponse | null>	
+S	function	src/api/home:setCachedBanners	src/api/home.ts:111-121	async (data: HomeBannersResponse): Promise<void>	
+S	function	src/api/home:getHomeBanners	src/api/home.ts:123-140	async (options?: RequestOptions): Promise<HomeBannersResponse>	
+S	function	src/api/home:getHomeSummary	src/api/home.ts:142-155	async (sports?: string[], options?: RequestOptions): Promise<HomeSummaryResponse>	
+S	function	src/api/home:getCachedMenu	src/api/home.ts:157-176	async (): Promise<HomeMenuResponse | null>	
+S	function	src/api/home:setCachedMenu	src/api/home.ts:178-188	async (data: HomeMenuResponse): Promise<void>	
+S	function	src/api/home:getHomeMenu	src/api/home.ts:190-203	async (options?: RequestOptions): Promise<HomeMenuResponse | null>	
+D	interface	src/api/home:LegalLinksResponse	src/api/home.ts:205-209		
+M	terms_url	string	206
+M	privacy_url	string	207
+M	terms_version	string	208
+S	function	src/api/home:getCachedLegalLinks	src/api/home.ts:211-230	async (): Promise<LegalLinksResponse | null>	
+S	function	src/api/home:setCachedLegalLinks	src/api/home.ts:232-242	async (data: LegalLinksResponse): Promise<void>	
+S	function	src/api/home:getLegalLinks	src/api/home.ts:249-262	async (options?: RequestOptions): Promise<LegalLinksResponse | null>	Public legal links endpoint (DES-MEETUP-ADDENDUM-social-login AD-9).
+S	function	src/api/home:getTermsVersion	src/api/home.ts:269-279	async (options?: RequestOptions): Promise<string>	Helper to get the active terms version:
+D	type	src/api/home:ListItem	src/api/home.ts:286-288	| { kind: "*"; id: string; event: Event } | { kind: "*"; id: string; tournament: Tournament; isInvited: boolean }	One row of a list that holds games and tournaments (priority-changes-nov30 v1.3 AD-13, AD-16): the server sends
+D	type	src/api/home:ListItemWire	src/api/home.ts:290-290	EventApiItem & { kind?: string }	
+S	function	src/api/home:mapListItem	src/api/home.ts:292-304	(raw: ListItemWire, currentUserId?: string): ListItem	
+S	function	src/api/home:gameItem	src/api/home.ts:307-309	(event: Event): ListItem	A game row as a list row (lists that hold games only).
+S	function	src/api/home:listItemKey	src/api/home.ts:312-314	(item: ListItem): string	Stable key for a mixed list: a game and a tournament may share an id.
+D	interface	src/api/home:HomeUpcomingResponse	src/api/home.ts:316-320		
+M	total	number	317
+M	window_days	number	318
+M	items	ListItem[]	319
+D	interface	src/api/home:HomeGamesResponse	src/api/home.ts:323-327		`GET /home/public` (games only).
+M	total	number	324
+M	window_days	number	325
+M	items	Event[]	326
+D	interface	src/api/home:HomeListPageParams	src/api/home.ts:330-336		Optional paging and search of `GET /home/upcoming` and `GET /home/public` (priority-changes-nov30 AD-8).
+M	q	string	332
+M	limit	number	334
+M	cursor	string | null	335
+D	interface	src/api/home:HomeListPage	src/api/home.ts:338-341	HomeUpcomingResponse	
+M	next_cursor	string | null	340
+D	type	src/api/home:HomeGamesKind	src/api/home.ts:343-343	"*" | "*"	
+D	type	src/api/home:HomeListWire	src/api/home.ts:350-350	{ total: number; window_days: number; items: ListItemWire[]; next_cursor?: string | null }	
+M	total	number	350
+M	window_days	number	350
+M	items	ListItemWire[]	350
+M	next_cursor	string | null	350
+S	function	src/api/home:mapHomeList	src/api/home.ts:352-358	(data: HomeListWire, currentUserId?: string): HomeUpcomingResponse	
+S	function	src/api/home:getUpcoming	src/api/home.ts:366-374	async (options?: RequestOptions & { currentUserId?: string }): Promise<HomeUpcomingResponse>	Upcoming (DES-MEETUP-ADDENDUM-closure-report AD-8, DES-MEETUP-ADDENDUM-dashboard AD-20). Server-computed rolling
+S	function	src/api/home:getPublicGames	src/api/home.ts:380-389	async (options?: RequestOptions): Promise<HomeGamesResponse>	`GET /home/public` (priority-changes-nov30 AD-6): open public games in the Upcoming window that the caller has no
+S	function	src/api/home:getHomeGamesPage	src/api/home.ts:396-420	async (kind: HomeGamesKind, params: HomeListPageParams, options?: RequestOptions & { currentUserId?: string }): Promise<HomeListPage>	One page of the Upcoming or Open Games View all list (priority-changes-nov30 AD-7, AD-8). Always sends `limit`, so
+D	type	src/api/home:BrowseType	src/api/home.ts:423-423	"*" | "*" | "*"	`GET /home/browse` type switch (priority-changes-nov30 v1.3 AD-13).
+D	type	src/api/home:BrowseScope	src/api/home.ts:424-424	"*" | "*" | "*"	
+D	interface	src/api/home:BrowseParams	src/api/home.ts:426-436		
+M	type	BrowseType	427
+M	scope	BrowseScope	428
+M	view	"*" | "*"	429
+M	sports	string[]	430
+M	q	string	432
+M	limit	number	434
+M	cursor	string | null	435
+D	interface	src/api/home:BrowsePage	src/api/home.ts:438-447		
+M	items	ListItem[]	439
+M	next_cursor	string | null	441
+M	sports_available	string[] | null	446
+S	function	src/api/home:getBrowsePage	src/api/home.ts:454-490	async (params: BrowseParams, options?: RequestOptions & { currentUserId?: string }): Promise<BrowsePage>	`GET /home/browse` (priority-changes-nov30 v1.3 AD-13, AD-17): one page of the Games list over games and
+S	function	src/api/home:getCourtBooking	src/api/home.ts:497-505	async (options?: RequestOptions): Promise<CourtProvider[]>	`GET /home/court-booking` (tournament-experience AD-T2, te-b1): the active booking providers in order. An empty list
+D	type	src/api/labels:LabelMap	src/api/labels.ts:19-19	Record<string, string>	Flat map of dotted label keys (`"skill_level.beginner"`) to display text.
+D	interface	src/api/labels:LabelsApiResponse	src/api/labels.ts:21-23		
+M	labels	LabelMap	22
+D	interface	src/api/labels:RequestOptions	src/api/labels.ts:25-27		
+M	correlationId	string	26
+S	function	src/api/labels:getLabels	src/api/labels.ts:29-46	async (options?: RequestOptions): Promise<LabelMap>	
+D	type	src/api/loginRouteLog:LoginRouteCause	src/api/loginRouteLog.ts:5-8	| "*" | "*" | "*"	One non-sensitive line per decision that sends the user to the login
+S	function	src/api/loginRouteLog:logRouteToLogin	src/api/loginRouteLog.ts:10-13	(cause: LoginRouteCause, status?: number): void	
+D	interface	src/api/mobileNumber:RequestOptions	src/api/mobileNumber.ts:16-18		
+M	correlationId	string	17
+D	interface	src/api/mobileNumber:MobileConsent	src/api/mobileNumber.ts:20-29		
+M	version	string	21
+M	text	string	22
+M	phone_required	boolean	24
+M	whatsapp_otp_enabled	boolean	26
+M	phone_verification	boolean	28
+D	interface	src/api/mobileNumber:CountryCode	src/api/mobileNumber.ts:31-38		
+M	iso2	string	32
+M	name	string	33
+M	dial_code	string	35
+M	sort_order	number	36
+M	enabled	boolean	37
+S	function	src/api/mobileNumber:getMobileConsent	src/api/mobileNumber.ts:40-51	async (options?: RequestOptions): Promise<MobileConsent>	
+S	function	src/api/mobileNumber:getCountryCodes	src/api/mobileNumber.ts:58-63	async (options?: RequestOptions): Promise<CountryCode[]>	Enabled rows, in the server's `sort_order` (the CSV order is authoritative:
+S	function	src/api/mobileNumber:getOwnMobileNumber	src/api/mobileNumber.ts:69-74	async (options?: RequestOptions): Promise<string | null>	The caller's OWN stored number (`GET /users/me`), to prefill a payee number the organizer then edits (teams-payment<cut>
+D	interface	src/api/mobileNumber:UpdateMobileNumberPayload	src/api/mobileNumber.ts:76-81		
+M	mobile_number	string | null	78
+M	mobile_consent_version	string	80
+S	function	src/api/mobileNumber:updateMobileNumber	src/api/mobileNumber.ts:83-88	async (payload: UpdateMobileNumberPayload, options?: RequestOptions): Promise<void>	
+D	type	src/api/mobileNumber:MobileNumberFailure	src/api/mobileNumber.ts:90-90	"*" | "*" | "*"	
+S	function	src/api/mobileNumber:classifyMobileNumberError	src/api/mobileNumber.ts:97-106	(error: unknown): MobileNumberFailure	Classifies a failed save WITHOUT reading the response body's values:
+D	interface	src/api/notifications:RequestOptions	src/api/notifications.ts:19-21		
+M	correlationId	string	20
+D	interface	src/api/notifications:NotificationPreferencesApiResponse	src/api/notifications.ts:33-35		Full-contract-audit fix (2026-09-18, see
+M	preferences	NotificationPreference[]	34
+S	function	src/api/notifications:getPreferences	src/api/notifications.ts:38-48	async (options?: RequestOptions): Promise<NotificationPreference[]>	`GET /notifications/preferences` (§7.6).
+S	function	src/api/notifications:updatePreference	src/api/notifications.ts:56-66	async (type: NotificationType, enabled: boolean, options?: RequestOptions): Promise<void>	Verified compatible against the live OpenAPI schema: path
+S	function	src/api/notifications:getNotificationHistory	src/api/notifications.ts:73-81	async (cursor?: string): Promise<NotificationHistoryPage>	`GET /notifications/history` — verified against the live OpenAPI schema
+S	function	src/api/notifications:markNotificationRead	src/api/notifications.ts:87-89	async (id: string): Promise<void>	`POST /notifications/{notification_id}/read` — live OpenAPI: `notification_id`
+S	function	src/api/notifications:markNotificationUnread	src/api/notifications.ts:94-96	async (id: string): Promise<void>	`POST /notifications/{notification_id}/unread` — marks a single notification as unread.
+S	function	src/api/notifications:markAllNotificationsRead	src/api/notifications.ts:101-103	async (): Promise<void>	`POST /notifications/read-all` — marks all notifications as read in bulk.
+S	function	src/api/notifications:getUnreadCount	src/api/notifications.ts:106-111	async (): Promise<{ count: number }>	`GET /notifications/unread-count` — live OpenAPI `UnreadCountResponse`.
+D	interface	src/api/onboarding:RequestOptions	src/api/onboarding.ts:12-14		
+M	correlationId	string	13
+D	interface	src/api/onboarding:OnboardingState	src/api/onboarding.ts:16-20		
+M	onboarding_required	boolean	17
+M	has_mobile_number	boolean	19
+D	interface	src/api/onboarding:PrivateUserProfileOnboardingFields	src/api/onboarding.ts:22-25		
+M	onboarding_required	boolean	23
+M	mobile_number	string | null	24
+S	function	src/api/onboarding:getOnboardingState	src/api/onboarding.ts:27-35	async (options?: RequestOptions): Promise<OnboardingState>	
+S	function	src/api/onboarding:completeOnboarding	src/api/onboarding.ts:37-41	async (options?: RequestOptions): Promise<void>	
+D	interface	src/api/phoneOtp:RequestOptions	src/api/phoneOtp.ts:9-11		
+M	correlationId	string	10
+D	interface	src/api/phoneOtp:OtpChallenge	src/api/phoneOtp.ts:13-18		
+M	challenge_id	string	14
+M	expires_in	number	15
+M	resend_after	number	17
+D	interface	src/api/phoneOtp:OtpProof	src/api/phoneOtp.ts:20-24		
+M	phone_proof	string	21
+M	proof_expires_in	number	23
+S	function	src/api/phoneOtp:sendPhoneOtp	src/api/phoneOtp.ts:26-33	async (mobileNumber: string, options?: RequestOptions): Promise<OtpChallenge>	
+S	function	src/api/phoneOtp:verifyPhoneOtp	src/api/phoneOtp.ts:35-45	async (challengeId: string, code: string, options?: RequestOptions): Promise<OtpProof>	
+D	type	src/api/phoneOtp:OtpErrorCode	src/api/phoneOtp.ts:47-47	"*" | "*" | "*" | "*" | "*" | "*"	
+D	interface	src/api/phoneOtp:OtpFailure	src/api/phoneOtp.ts:49-55		
+M	status	number | null	50
+M	code	OtpErrorCode | null	52
+M	retryAfterSeconds	number | null	53
+M	attemptsLeft	number | null	54
+S	function	src/api/phoneOtp:readOtpFailure	src/api/phoneOtp.ts:60-74	(error: unknown): OtpFailure	Reads status and code only (the body may carry `code` at the top or under `detail`); never reads or returns a submi<cut>
+S	function	src/api/places:newSessionToken	src/api/places.ts:13-15	(): string	
+S	function	src/api/places:currentSessionToken	src/api/places.ts:17-25	(explicit?: string): string	
+S	function	src/api/places:logPlacesFailure	src/api/places.ts:28-34	(op: string, error: unknown): void	Never log the key, the URL, the input text or the error object (R-111).
+D	interface	src/api/places:PlacePrediction	src/api/places.ts:36-41		
+M	place_id	string	37
+M	description	string	38
+M	main_text	string	39
+M	secondary_text	string	40
+S	function	src/api/places:fetchPlacePredictions	src/api/places.ts:43-87	async (query: string, apiKey: string | null | undefined, sessionToken?: string): Promise<PlacePrediction[]>	
+D	interface	src/api/places:PlaceDetails	src/api/places.ts:89-95		
+M	place_id	string	90
+M	name	string	91
+M	formatted_address	string	92
+M	lat	number	93
+M	lng	number	94
+S	function	src/api/places:fetchPlaceDetails	src/api/places.ts:97-135	async (placeId: string, apiKey: string | null | undefined, sessionToken?: string): Promise<PlaceDetails | null>	
+S	function	src/api/places:reverseGeocodeCoordinates	src/api/places.ts:137-167	async (lat: number, lng: number, apiKey: string | null | undefined): Promise<PlaceDetails | null>	

@@ -1,0 +1,13 @@
+#index-core/1	modules	src.onboarding
+D	type	src/onboarding/steps:StepFlag	src/onboarding/steps.ts:10-10	"*" | "*"	First-run flow definition (DES-MEETUP-ADDENDUM-profile-onboarding.md AD-4,
+S	const	src/onboarding/steps:NOTIFICATION_STEP	src/onboarding/steps.ts:12-12	StepFlag	
+S	const	src/onboarding/steps:PHOTO_STEP	src/onboarding/steps.ts:13-13	StepFlag	
+D	type	src/onboarding/steps:OnboardingStepId	src/onboarding/steps.ts:15-15	"*" | "*" | "*" | "*"	
+S	const	src/onboarding/steps:ONBOARDING_STEP_ORDER	src/onboarding/steps.ts:18-23	readonly OnboardingStepId[]	The ONE ordered list of steps.
+D	interface	src/onboarding/steps:StepContext	src/onboarding/steps.ts:25-32		
+M	notificationStep	StepFlag	26
+M	photoStep	StepFlag	27
+M	hasMobileNumber	boolean	29
+M	mobileAvailable	boolean	31
+S	const	src/onboarding/steps:DEFAULT_STEP_CONTEXT	src/onboarding/steps.ts:34-37	Pick<StepContext, "*" | "*">	
+S	function	src/onboarding/steps:getActiveSteps	src/onboarding/steps.ts:40-55	(context: StepContext): OnboardingStepId[]	Steps that take part, in `ONBOARDING_STEP_ORDER` order.

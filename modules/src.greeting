@@ -1,0 +1,52 @@
+#index-core/1	modules	src.greeting
+D	interface	src/greeting/fallback:GreetingFallbackSlot	src/greeting/fallback.ts:17-25		ClientFallbackConfig, fallback contract v1 (library AD-17).
+M	key	string	18
+M	start	string	20
+M	end	string	22
+M	unnamed	string	23
+M	named	string	24
+D	interface	src/greeting/fallback:GreetingFallbackConfig	src/greeting/fallback.ts:27-32		
+M	fallback_contract_version	1	28
+M	slots	GreetingFallbackSlot[]	29
+M	max_chars	number	30
+M	client_timeout_ms	number	31
+S	const	src/greeting/fallback:BUILT_IN_FALLBACK_TEXT	src/greeting/fallback.ts:35-35		Built-in literal when no valid configuration was ever received (library D-4, board M9).
+S	const	src/greeting/fallback:FIRST_NAME_MAX	src/greeting/fallback.ts:37-37		First-name cap of the client rule (library AD-17 step 2).
+D	type	src/greeting/fallback:Range	src/greeting/fallback.ts:40-40	readonly [number, number]	
+S	class	src/greeting/fallback:CodePointSet	src/greeting/fallback.ts:42-63		
+S	constructor	src/greeting/fallback:CodePointSet.constructor	src/greeting/fallback.ts:44-46	(ranges: readonly (readonly number[])[])	
+S	method	src/greeting/fallback:CodePointSet.has	src/greeting/fallback.ts:47-62	(cp: number): boolean	
+S	function	src/greeting/fallback:cpOf	src/greeting/fallback.ts:73-73	(ch: string): number	
+S	function	src/greeting/fallback:nfc	src/greeting/fallback.ts:74-74	(text: string): string	
+S	function	src/greeting/fallback:isSafeCut	src/greeting/fallback.ts:77-96	(chars: readonly string[], index: number): boolean	Whether a cut between `chars[index - 1]` and `chars[index]` is safe (library AD-13).
+S	function	src/greeting/fallback:safeTruncate	src/greeting/fallback.ts:99-109	(text: string, limit: number): string	Safe truncation (library AD-13): at most `limit` code points, ellipsis included.
+S	function	src/greeting/fallback:cleanName	src/greeting/fallback.ts:112-139	(raw: string, limit: number = ...): string	Cleaning (library AD-15), in the contract's order; '' when nothing remains.
+S	function	src/greeting/fallback:renderTemplate	src/greeting/fallback.ts:147-175	(template: string, values: Readonly<Record<string, string>>): string | null	Placeholder syntax (library AD-11): `$name`, `${name}`, `$$`. Returns null when the template has a
+S	function	src/greeting/fallback:minutesOf	src/greeting/fallback.ts:179-182	(hhmm: string): number | null	
+S	function	src/greeting/fallback:findSlot	src/greeting/fallback.ts:185-203	(config: GreetingFallbackConfig, minuteOfDay: number): GreetingFallbackSlot | null	The slot whose [start, end) range holds `minuteOfDay`; ranges wrap at midnight.
+S	function	src/greeting/fallback:isNonEmptyString	src/greeting/fallback.ts:205-205	(v: unknown): v is string	
+S	function	src/greeting/fallback:parseFallbackConfig	src/greeting/fallback.ts:208-253	(raw: unknown): GreetingFallbackConfig | null	Validates a `greeting_fallback` value against contract v1; null when it is not a valid config.
+D	interface	src/greeting/fallback:LocalFallback	src/greeting/fallback.ts:255-259		
+M	text	string	256
+M	slot	string | null	258
+S	function	src/greeting/fallback:localFallback	src/greeting/fallback.ts:266-287	(config: GreetingFallbackConfig | null, minuteOfDay: number, firstName: string | null | undefined): LocalFallback	The client rule (library AD-17 step 2): slot from the device's local time, cleaned first name,
+S	function	src/greeting/fallback:deviceMinuteOfDay	src/greeting/fallback.ts:290-292	(now: Date = ...): number	Minute of the day on the device clock (the client rule uses the device's local time).
+S	const	src/greeting/store:GREETING_STORE_KEY	src/greeting/store.ts:14-14		
+D	interface	src/greeting/store:GreetingStoreState	src/greeting/store.ts:16-19		
+M	enabled	boolean | null	17
+M	fallback	GreetingFallbackConfig | null	18
+S	function	src/greeting/store:parseStored	src/greeting/store.ts:27-40	(raw: string | null): GreetingStoreState	
+S	function	src/greeting/store:peekGreetingStore	src/greeting/store.ts:43-45	(): GreetingStoreState | null	The state in memory, or null until the first load has finished.
+S	function	src/greeting/store:loadGreetingStore	src/greeting/store.ts:48-62	(): Promise<GreetingStoreState>	Loads once from the device; later calls return the memory copy.
+S	function	src/greeting/store:commit	src/greeting/store.ts:64-68	(next: GreetingStoreState): void	
+S	function	src/greeting/store:rememberClientConfig	src/greeting/store.ts:71-74	(enabled: boolean, fallback: GreetingFallbackConfig | null): void	From a GET /config/client response (AD-16).
+S	function	src/greeting/store:rememberGreetingDisabled	src/greeting/store.ts:77-83	(): void	From a greeting response with enabled:false (AD-14). Never sets true.
+S	function	src/greeting/store:subscribeGreetingStore	src/greeting/store.ts:85-90	(listener: (state: GreetingStoreState) => void): () => void	
+S	function	src/greeting/store:resetGreetingStoreForTests	src/greeting/store.ts:93-97	(): void	Tests only.
+D	type	src/greeting/styledLine:SegmentKind	src/greeting/styledLine.ts:13-13	"*" | "*" | "*"	Styled greeting wording (DES-MEETUP-ADDENDUM-greeting v1.13 AD-25).
+D	interface	src/greeting/styledLine:Segment	src/greeting/styledLine.ts:15-18		
+M	kind	SegmentKind	16
+M	text	string	17
+S	function	src/greeting/styledLine:unstyled	src/greeting/styledLine.ts:23-25	(text: string): Segment[]	
+S	function	src/greeting/styledLine:parseStyledLine	src/greeting/styledLine.ts:28-74	(text: string): Segment[]	Split a server line into AD-25 segments; a malformed line returns one unstyled plain segment.
+S	function	src/greeting/styledLine:accessibleText	src/greeting/styledLine.ts:77-79	(segments: readonly Segment[]): string	AD-25 accessibility: the accessible name is the segments' text joined (markers removed, emoji kept).

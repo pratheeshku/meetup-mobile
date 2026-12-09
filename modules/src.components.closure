@@ -1,0 +1,27 @@
+#index-core/1	modules	src.components.closure
+D	interface	src/components/closure/ClosureModal:CandidateItem	src/components/closure/ClosureModal.tsx:20-24		
+M	id	string	21
+M	displayName	string	22
+M	photoUrl	string | null	23
+D	interface	src/components/closure/ClosureModal:ClosureModalProps	src/components/closure/ClosureModal.tsx:26-45		
+M	visible	boolean	27
+M	onClose	() => void	28
+M	entityType	"*" | "*"	29
+M	candidates	CandidateItem[]	30
+M	initialOutcome	string | null	31
+M	initialAttendeeIds	string[]	32
+M	initialWinnerId	string | null	33
+M	initialRunnerUpId	string | null	34
+M	expectedVersion	number	35
+M	onSubmit	(payload: { outcome: "*" | "*"; attendeeIds: string[]; winnerId: string | null; runnerUpId: string | null; expectedVersion: number; }) => Promise<void>	36
+M	isSubmitting	boolean	43
+M	error	string | null	44
+S	component	src/components/closure/ClosureModal:ClosureModal	src/components/closure/ClosureModal.tsx:47-301	({ visible, onClose, entityType: _entityType = "*", candidates, initialOutcome, initialAttendeeIds, initialWinnerId, initialRunnerUpId, expectedVersion, onSubmit, isSubmitting = false, error, }: <cut>	
+D	interface	src/components/closure/ClosureSummaryCard:ClosureSummaryCardProps	src/components/closure/ClosureSummaryCard.tsx:10-17		
+M	outcome	string | null	11
+M	winnerName	string | null	12
+M	runnerUpName	string | null	13
+M	canEdit	boolean	14
+M	onEditPress	() => void	15
+M	entityType	"*" | "*"	16
+S	component	src/components/closure/ClosureSummaryCard:ClosureSummaryCard	src/components/closure/ClosureSummaryCard.tsx:19-87	({ outcome, winnerName, runnerUpName, canEdit = false, onEditPress, entityType: _entityType = "*", }: ClosureSummaryCardProps): React.JSX.Element	

@@ -1,0 +1,4 @@
+#index-core/1	tests	src.navigation
+Y	function	src/navigation/__tests__/CreateMenu.test:mount	src/navigation/__tests__/CreateMenu.test.tsx:11-16
+Y	function	src/navigation/__tests__/CreateTabButton.test:renderButton	src/navigation/__tests__/CreateTabButton.test.tsx:39-42
+Y	function	src/navigation/__tests__/OnboardingOverlay.test:shown	src/navigation/__tests__/OnboardingOverlay.test.tsx:29-30

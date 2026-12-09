@@ -1,0 +1,3 @@
+#index-core/1	calls	src.labels
+X	calls/src.labels.p01	src/labels/LabelsContext:LabelsProvider	src/labels/LabelsContext:useT
+X	calls/src.labels.p02	src/labels/LabelsContext:useT	11

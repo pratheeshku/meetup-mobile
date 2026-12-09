@@ -1,0 +1,153 @@
+#index-core/1	modules	src.components.icons.p01
+D	interface	src/components/icons/ActionIcons:ActionIconProps	src/components/icons/ActionIcons.tsx:6-9		
+M	size	number	7
+M	color	string	8
+S	component	src/components/icons/ActionIcons:EditIcon	src/components/icons/ActionIcons.tsx:11-27	({ size = 20, color = colors.white }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:TrashIcon	src/components/icons/ActionIcons.tsx:29-45	({ size = 20, color = colors.white }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:CameraIcon	src/components/icons/ActionIcons.tsx:47-63	({ size = 20, color = colors.white }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:SearchIcon	src/components/icons/ActionIcons.tsx:65-81	({ size = 20, color = colors.textMuted }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:LockIcon	src/components/icons/ActionIcons.tsx:83-99	({ size = 18, color = colors.primary }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:CheckIcon	src/components/icons/ActionIcons.tsx:101-116	({ size = 18, color = colors.success }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:CrossIcon	src/components/icons/ActionIcons.tsx:118-133	({ size = 18, color = colors.error }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:PlusIcon	src/components/icons/ActionIcons.tsx:135-150	({ size = 18, color = colors.white }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:MinusIcon	src/components/icons/ActionIcons.tsx:152-167	({ size = 18, color = colors.white }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:WarningIcon	src/components/icons/ActionIcons.tsx:169-185	({ size = 28, color = colors.white }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:BackArrowIcon	src/components/icons/ActionIcons.tsx:187-202	({ size = 20, color = colors.white }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:CancelledIcon	src/components/icons/ActionIcons.tsx:204-219	({ size = 20, color = colors.white }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:PlayerRemovedIcon	src/components/icons/ActionIcons.tsx:221-234	({ size = 20, color = colors.white }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:OwnerIcon	src/components/icons/ActionIcons.tsx:236-252	({ size = 20, color = colors.white }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:MarkUnreadIcon	src/components/icons/ActionIcons.tsx:254-261	({ size = 20, color = colors.white }: ActionIconProps): React.JSX.Element	
+S	component	src/components/icons/ActionIcons:ChevronRightIcon	src/components/icons/ActionIcons.tsx:264-282	({ size = 18, color = colors.textMuted, }: ActionIconProps): React.JSX.Element	
+D	interface	src/components/icons/DashboardIcons:IconProps	src/components/icons/DashboardIcons.tsx:20-22		
+M	size	number	21
+S	component	src/components/icons/DashboardIcons:Frame	src/components/icons/DashboardIcons.tsx:26-38	({ size = 24, children }: IconProps & { children: React.ReactNode })	
+S	component	src/components/icons/DashboardIcons:BadmintonIcon	src/components/icons/DashboardIcons.tsx:40-56	({ size }: IconProps): React.JSX.Element	
+S	component	src/components/icons/DashboardIcons:BasketballIcon	src/components/icons/DashboardIcons.tsx:58-72	({ size }: IconProps): React.JSX.Element	
+S	component	src/components/icons/DashboardIcons:FootballIcon	src/components/icons/DashboardIcons.tsx:74-90	({ size }: IconProps): React.JSX.Element	
+S	component	src/components/icons/DashboardIcons:TennisIcon	src/components/icons/DashboardIcons.tsx:92-106	({ size }: IconProps): React.JSX.Element	
+S	component	src/components/icons/DashboardIcons:AllSportsIcon	src/components/icons/DashboardIcons.tsx:108-117	({ size }: IconProps): React.JSX.Element	
+S	component	src/components/icons/DashboardIcons:FallbackBallIcon	src/components/icons/DashboardIcons.tsx:119-127	({ size }: IconProps): React.JSX.Element	
+S	component	src/components/icons/DashboardIcons:HomeIcon	src/components/icons/DashboardIcons.tsx:129-146	({ size }: IconProps): React.JSX.Element	
+S	component	src/components/icons/DashboardIcons:GroupsIcon	src/components/icons/DashboardIcons.tsx:148-157	({ size }: IconProps): React.JSX.Element	
+S	component	src/components/icons/DashboardIcons:GamesIcon	src/components/icons/DashboardIcons.tsx:159-173	({ size }: IconProps): React.JSX.Element	
+S	component	src/components/icons/DashboardIcons:CourtIcon	src/components/icons/DashboardIcons.tsx:179-189	({ size }: IconProps): React.JSX.Element	Book court tab icon (DES-MEETUP-ADDENDUM-priority-changes-nov30 AD-5). No board (D-1): a court seen from above with
+S	component	src/components/icons/DashboardIcons:ProfileIcon	src/components/icons/DashboardIcons.tsx:191-198	({ size }: IconProps): React.JSX.Element	
+D	type	src/components/icons/DashboardIcons:IconComponent	src/components/icons/DashboardIcons.tsx:200-200	(props: IconProps) => React.JSX.Element	
+S	const	src/components/icons/DashboardIcons:ICON_GLYPHS	src/components/icons/DashboardIcons.tsx:207-216	Record<string, IconComponent>	Bundled glyphs an admin `icon_key` can select. The 7 below predate the shared
+S	function	src/components/icons/DashboardIcons:sportSlug	src/components/icons/DashboardIcons.tsx:219-221	(slug: string | null | undefined): string	Normalised icon_key / sport key.
+S	function	src/components/icons/DashboardIcons:hasSportIcon	src/components/icons/DashboardIcons.tsx:223-225	(iconKey: string | null | undefined): boolean	
+S	function	src/components/icons/DashboardIcons:glyphFor	src/components/icons/DashboardIcons.tsx:227-234	(iconKey: string | null | undefined): IconComponent	
+S	class	src/components/icons/DashboardIcons:GlyphBoundary	src/components/icons/DashboardIcons.tsx:237-253	extends React.Component< { size?: number; children: React.ReactNode }, { failed: boolean } >	A glyph that throws must not take the row down with it.
+S	method	src/components/icons/DashboardIcons:GlyphBoundary.getDerivedStateFromError	src/components/icons/DashboardIcons.tsx:243-245	(): { failed: boolean }	
+S	method	src/components/icons/DashboardIcons:GlyphBoundary.render	src/components/icons/DashboardIcons.tsx:247-252	(): React.ReactNode	
+S	component	src/components/icons/DashboardIcons:SportIcon	src/components/icons/DashboardIcons.tsx:255-265	({ iconKey, size, }: IconProps & { iconKey?: string | null }): React.JSX.Element	
+S	component	src/components/icons/DashboardIcons:BannerBackground	src/components/icons/DashboardIcons.tsx:272-305	({ width, height, }: { width: number | string; height: number | string; }): React.JSX.Element	Appendix B: banner background, viewBox 0 0 390 208, decorative. Drawn
+D	interface	src/components/icons/GroupViewIcons:GroupViewIconProps	src/components/icons/GroupViewIcons.tsx:5-8		
+M	size	number	6
+M	color	string	7
+S	component	src/components/icons/GroupViewIcons:Frame	src/components/icons/GroupViewIcons.tsx:10-25	({ size = 22, color, children }: GroupViewIconProps & { children: React.ReactNode }): React.JSX.Element	
+S	component	src/components/icons/GroupViewIcons:PencilLineIcon	src/components/icons/GroupViewIcons.tsx:27-34	(props: GroupViewIconProps): React.JSX.Element	
+S	component	src/components/icons/GroupViewIcons:PersonPlusIcon	src/components/icons/GroupViewIcons.tsx:36-44	(props: GroupViewIconProps): React.JSX.Element	
+S	component	src/components/icons/GroupViewIcons:PersonMinusIcon	src/components/icons/GroupViewIcons.tsx:46-54	(props: GroupViewIconProps): React.JSX.Element	
+S	component	src/components/icons/GroupViewIcons:ShieldPlusIcon	src/components/icons/GroupViewIcons.tsx:56-63	(props: GroupViewIconProps): React.JSX.Element	
+S	component	src/components/icons/GroupViewIcons:ShieldMinusIcon	src/components/icons/GroupViewIcons.tsx:65-72	(props: GroupViewIconProps): React.JSX.Element	
+S	component	src/components/icons/GroupViewIcons:ChevronLeftIcon	src/components/icons/GroupViewIcons.tsx:74-80	(props: GroupViewIconProps): React.JSX.Element	
+S	component	src/components/icons/GroupViewIcons:LinkIcon	src/components/icons/GroupViewIcons.tsx:82-89	(props: GroupViewIconProps): React.JSX.Element	
+S	component	src/components/icons/GroupViewIcons:CheckMarkIcon	src/components/icons/GroupViewIcons.tsx:91-97	(props: GroupViewIconProps): React.JSX.Element	
+D	interface	src/components/icons/HomeV2Icons:HomeIconProps	src/components/icons/HomeV2Icons.tsx:17-19		
+M	size	number	18
+S	component	src/components/icons/HomeV2Icons:CalendarIcon	src/components/icons/HomeV2Icons.tsx:25-55	({ size = 40 }: HomeIconProps): React.JSX.Element	Calendar icon in flat filled style matching DashboardIcons.
+S	component	src/components/icons/HomeV2Icons:ClockIcon	src/components/icons/HomeV2Icons.tsx:60-82	({ size = 16 }: HomeIconProps): React.JSX.Element	16px flat coloured clock icon (blue).
+S	component	src/components/icons/HomeV2Icons:MapPinIcon	src/components/icons/HomeV2Icons.tsx:87-105	({ size = 16 }: HomeIconProps): React.JSX.Element	16px flat coloured map pin icon (red-orange).
+S	component	src/components/icons/HomeV2Icons:OwnerCrownIcon	src/components/icons/HomeV2Icons.tsx:111-134	({ size = 16 }: HomeIconProps): React.JSX.Element	16px flat coloured person with a gold crown icon.
+S	component	src/components/icons/HomeV2Icons:PeopleGreenIcon	src/components/icons/HomeV2Icons.tsx:140-163	({ size = 14 }: HomeIconProps): React.JSX.Element	14px flat coloured small people icon (green).
+D	interface	src/components/icons/HomeV2Icons:DrawerIconProps	src/components/icons/HomeV2Icons.tsx:165-168		
+M	size	number	166
+M	color	string	167
+S	component	src/components/icons/HomeV2Icons:CloseIcon	src/components/icons/HomeV2Icons.tsx:173-194	({ size = 18, color = "*" }: DrawerIconProps): React.JSX.Element	18px SVG close icon (✕) for Drawer header. Fixed color.
+S	component	src/components/icons/HomeV2Icons:InfoIcon	src/components/icons/HomeV2Icons.tsx:199-220	({ size = 16, color = "*" }: DrawerIconProps): React.JSX.Element	16px SVG info icon for About section. Fixed color.
+S	component	src/components/icons/HomeV2Icons:ExternalLinkIcon	src/components/icons/HomeV2Icons.tsx:225-254	({ size = 14, color = "*" }: DrawerIconProps): React.JSX.Element	14px SVG external link icon (↗) for external URLs. Fixed color.
+S	component	src/components/icons/HomeV2Icons:ChevronUpIcon	src/components/icons/HomeV2Icons.tsx:259-280	({ size = 14, color = "*" }: DrawerIconProps): React.JSX.Element	14px SVG chevron up icon for expanded drawer sections.
+S	component	src/components/icons/HomeV2Icons:ChevronDownIcon	src/components/icons/HomeV2Icons.tsx:285-306	({ size = 14, color = "*" }: DrawerIconProps): React.JSX.Element	14px SVG chevron down icon for collapsed drawer sections.
+S	component	src/components/icons/HomeV2Icons:BellGoldIcon	src/components/icons/HomeV2Icons.tsx:311-331	({ size = 24 }: HomeIconProps): React.JSX.Element	24px Gold bell icon for Home header.
+D	interface	src/components/icons/ListCardIcons:ListCardIconProps	src/components/icons/ListCardIcons.tsx:9-12		
+M	size	number	10
+M	color	string	11
+S	component	src/components/icons/ListCardIcons:Frame	src/components/icons/ListCardIcons.tsx:14-27	({ size, children }: { size: number; children: React.ReactNode }): React.JSX.Element	
+S	component	src/components/icons/ListCardIcons:ClockLineIcon	src/components/icons/ListCardIcons.tsx:29-36	({ size = 16, color }: ListCardIconProps): React.JSX.Element	
+S	component	src/components/icons/ListCardIcons:GlobeLineIcon	src/components/icons/ListCardIcons.tsx:38-50	({ size = 16, color }: ListCardIconProps): React.JSX.Element	
+S	component	src/components/icons/ListCardIcons:PeopleLineIcon	src/components/icons/ListCardIcons.tsx:52-65	({ size = 16, color }: ListCardIconProps): React.JSX.Element	
+S	component	src/components/icons/ListCardIcons:PinLineIcon	src/components/icons/ListCardIcons.tsx:67-80	({ size = 16, color }: ListCardIconProps): React.JSX.Element	
+S	const	src/components/icons/NotificationIcon:NOTIFICATION_TYPE_MAP	src/components/icons/NotificationIcon.tsx:24-38	Record<string, RegistryIconName>	
+D	interface	src/components/icons/NotificationIcon:NotificationIconProps	src/components/icons/NotificationIcon.tsx:40-46		
+M	type	string	41
+M	read	boolean	42
+M	size	number	43
+M	borderRadius	number	44
+M	style	ViewStyle	45
+S	component	src/components/icons/NotificationIcon:NotificationIcon	src/components/icons/NotificationIcon.tsx:48-67	({ type, read = false, size = 48, borderRadius = 14, style, }: NotificationIconProps): React.JSX.Element	
+D	type	src/components/icons/RegistryIcons:RegistryIconName	src/components/icons/RegistryIcons.tsx:15-40	| "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*"	
+D	interface	src/components/icons/RegistryIcons:GlyphProps	src/components/icons/RegistryIcons.tsx:42-45		
+M	size	number	43
+M	color	string	44
+S	component	src/components/icons/RegistryIcons:CancelledGlyph	src/components/icons/RegistryIcons.tsx:48-63	({ size = 22, color = colors.white }: GlyphProps): React.JSX.Element	1. Cancelled: Calendar with an X mark (red badge).
+S	component	src/components/icons/RegistryIcons:PlayerRemovedGlyph	src/components/icons/RegistryIcons.tsx:66-79	({ size = 22, color = colors.white }: GlyphProps): React.JSX.Element	2. Player Removed: Person bust with minus mark (orange badge).
+S	component	src/components/icons/RegistryIcons:OwnerGlyph	src/components/icons/RegistryIcons.tsx:82-98	({ size = 22, color = colors.white }: GlyphProps): React.JSX.Element	3. Owner: Crown with circular peaks (amber badge).
+S	component	src/components/icons/RegistryIcons:MarkUnreadGlyph	src/components/icons/RegistryIcons.tsx:101-108	({ size = 22, color = colors.white }: GlyphProps): React.JSX.Element	4. Mark Unread: Bullseye circle with centered dot (gray badge).
+S	component	src/components/icons/RegistryIcons:TimeGlyph	src/components/icons/RegistryIcons.tsx:111-124	({ size = 22, color = colors.white }: GlyphProps): React.JSX.Element	Time: Clock with hour & minute hands.
+S	component	src/components/icons/RegistryIcons:PlayersGlyph	src/components/icons/RegistryIcons.tsx:127-145	({ size = 22, color = colors.white }: GlyphProps): React.JSX.Element	Players: Two people avatars.
+S	component	src/components/icons/RegistryIcons:AddGlyph	src/components/icons/RegistryIcons.tsx:148-160	({ size = 22, color = colors.white }: GlyphProps): React.JSX.Element	Add: Plus sign.
+S	component	src/components/icons/RegistryIcons:NotificationsGlyph	src/components/icons/RegistryIcons.tsx:163-175	({ size = 22, color = colors.white }: GlyphProps): React.JSX.Element	Notifications: Bell icon.
+S	const	src/components/icons/RegistryIcons:REGISTRY_CONFIG	src/components/icons/RegistryIcons.tsx:178-285	Record< RegistryIconName, { color: GradientTokenKey; renderGlyph: (props: GlyphProps) => React.JSX.Element; } >	Metadata configuration for each registered icon in image 09
+D	interface	src/components/icons/RegistryIcons:RegistryIconProps	src/components/icons/RegistryIcons.tsx:287-294		
+M	name	RegistryIconName	288
+M	size	number	289
+M	borderRadius	number	290
+M	tileOpacity	number	291
+M	hasShadow	boolean	292
+M	style	ViewStyle	293
+S	component	src/components/icons/RegistryIcons:RegistryIcon	src/components/icons/RegistryIcons.tsx:296-321	({ name, size = 48, borderRadius = 14, tileOpacity = 1, hasShadow = false, style, }: RegistryIconProps): React.JSX.Element	
+S	component	src/components/icons/SharedIcons:HomeIcon	src/components/icons/SharedIcons.tsx:7-17	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:GroupsIcon	src/components/icons/SharedIcons.tsx:19-28	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:GamesIcon	src/components/icons/SharedIcons.tsx:30-41	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:CalendarIcon	src/components/icons/SharedIcons.tsx:43-57	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:ClockIcon	src/components/icons/SharedIcons.tsx:59-67	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:PinIcon	src/components/icons/SharedIcons.tsx:69-76	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:OwnerIcon	src/components/icons/SharedIcons.tsx:78-86	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:PeopleIcon	src/components/icons/SharedIcons.tsx:88-97	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:BellIcon	src/components/icons/SharedIcons.tsx:99-107	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:ProfileIcon	src/components/icons/SharedIcons.tsx:109-116	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:BadmintonIcon	src/components/icons/SharedIcons.tsx:118-128	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:BasketballIcon	src/components/icons/SharedIcons.tsx:130-139	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:FootballIcon	src/components/icons/SharedIcons.tsx:141-152	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:TennisIcon	src/components/icons/SharedIcons.tsx:154-162	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:AllIcon	src/components/icons/SharedIcons.tsx:164-173	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:FallbackIcon	src/components/icons/SharedIcons.tsx:175-183	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:GameIcon	src/components/icons/SharedIcons.tsx:185-196	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:TrophyIcon	src/components/icons/SharedIcons.tsx:198-207	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:ChartDownIcon	src/components/icons/SharedIcons.tsx:209-219	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:ChartBarIcon	src/components/icons/SharedIcons.tsx:221-229	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:MedalIcon	src/components/icons/SharedIcons.tsx:231-241	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:SportMarkerIcon	src/components/icons/SharedIcons.tsx:243-251	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:LockIcon	src/components/icons/SharedIcons.tsx:253-261	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:EyeIcon	src/components/icons/SharedIcons.tsx:263-271	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:StarIcon	src/components/icons/SharedIcons.tsx:273-279	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:ShieldIcon	src/components/icons/SharedIcons.tsx:281-288	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:PersonIcon	src/components/icons/SharedIcons.tsx:290-297	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:GlobeIcon	src/components/icons/SharedIcons.tsx:299-307	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:PhoneIcon	src/components/icons/SharedIcons.tsx:309-317	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:CloseIcon	src/components/icons/SharedIcons.tsx:319-325	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:MailIcon	src/components/icons/SharedIcons.tsx:327-334	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:TargetIcon	src/components/icons/SharedIcons.tsx:336-344	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:LinkIcon	src/components/icons/SharedIcons.tsx:346-353	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:CheckIcon	src/components/icons/SharedIcons.tsx:355-361	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:GearIcon	src/components/icons/SharedIcons.tsx:363-370	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:DoorIcon	src/components/icons/SharedIcons.tsx:372-380	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:BellOffIcon	src/components/icons/SharedIcons.tsx:382-390	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:PartyIcon	src/components/icons/SharedIcons.tsx:392-401	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:ArrowLeftIcon	src/components/icons/SharedIcons.tsx:403-409	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:ArrowRightIcon	src/components/icons/SharedIcons.tsx:411-417	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:VolleyballIcon	src/components/icons/SharedIcons.tsx:419-426	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:SwimmingIcon	src/components/icons/SharedIcons.tsx:428-437	({ size = 24 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:FacebookIcon	src/components/icons/SharedIcons.tsx:439-446	({ size = 18 }: { size?: number })	
+S	component	src/components/icons/SharedIcons:SharedIcon	src/components/icons/SharedIcons.tsx:494-501	({ name, size = 24 }: { name: string; size?: number })	

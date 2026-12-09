@@ -1,0 +1,106 @@
+#index-core/1	modules	src.components.p02
+D	interface	src/components/TeamsDiscoverContent:Props	src/components/TeamsDiscoverContent.tsx:25-29		
+M	onOpenTeam	(teamId: string) => void	26
+M	reloadKey	number	28
+S	component	src/components/TeamsDiscoverContent:TeamsDiscoverContent	src/components/TeamsDiscoverContent.tsx:33-152	({ onOpenTeam, reloadKey }: Props): React.JSX.Element	
+D	interface	src/components/TeamsListContent:Props	src/components/TeamsListContent.tsx:20-31		
+M	onCreateTeam	() => void	22
+M	onOpenTeam	(teamId: string) => void	24
+M	reloadKey	number	26
+M	pending	PendingTeams | null	28
+M	onPendingChanged	() => Promise<void> | void	30
+S	component	src/components/TeamsListContent:TeamsListContent	src/components/TeamsListContent.tsx:33-104	({ onCreateTeam, onOpenTeam, reloadKey, pending, onPendingChanged }: Props): React.JSX.Element	
+D	interface	src/components/TeamsPendingSection:Props	src/components/TeamsPendingSection.tsx:20-24		
+M	pending	PendingTeams	21
+M	onChanged	() => Promise<void> | void	23
+S	component	src/components/TeamsPendingSection:PendingRow	src/components/TeamsPendingSection.tsx:26-73	({ name, sport, sub, primaryLabel, secondaryLabel, busy, onPrimary, onSecondary, testID, }: { name: string; sport: string; sub: string; primaryLabel: string; secondaryLabel: string; busy: boolean<cut>	
+S	component	src/components/TeamsPendingSection:TeamsPendingSection	src/components/TeamsPendingSection.tsx:75-159	({ pending, onChanged }: Props): React.JSX.Element | null	
+D	type	src/components/TeamsSection:Scope	src/components/TeamsSection.tsx:15-15	"*" | "*"	
+D	interface	src/components/TeamsSection:Props	src/components/TeamsSection.tsx:17-25		
+M	onCreateTeam	() => void	18
+M	onOpenTeam	(teamId: string) => void	19
+M	reloadKey	number	21
+M	pending	PendingTeams | null	23
+M	onPendingChanged	() => Promise<void> | void	24
+S	component	src/components/TeamsSection:TeamsSection	src/components/TeamsSection.tsx:27-69	({ onCreateTeam, onOpenTeam, reloadKey, pending, onPendingChanged }: Props): React.JSX.Element	
+D	type	src/components/TextField:FocusHandler	src/components/TextField.tsx:21-21	NonNullable<TextInputProps["*"]>	Derived from `TextInputProps` so the handler signatures track whatever the
+D	type	src/components/TextField:BlurHandler	src/components/TextField.tsx:22-22	NonNullable<TextInputProps["*"]>	
+D	type	src/components/TextField:ContentSizeHandler	src/components/TextField.tsx:24-24	NonNullable<TextInputProps["*"]>	
+D	type	src/components/TextLink:TextLinkTone	src/components/TextLink.tsx:16-16	"*" | "*"	
+D	interface	src/components/TextLink:TextLinkProps	src/components/TextLink.tsx:18-27		
+M	label	string	19
+M	onPress	() => void	20
+M	tone	TextLinkTone	21
+M	loading	boolean	22
+M	disabled	boolean	23
+M	style	StyleProp<ViewStyle>	25
+M	accessibilityLabel	string	26
+S	component	src/components/TextLink:TextLink	src/components/TextLink.tsx:34-68	({ label, onPress, tone = "*", loading = false, disabled = false, style, accessibilityLabel, }: TextLinkProps): React.JSX.Element	
+D	interface	src/components/Toast:ToastProps	src/components/Toast.tsx:12-16		
+M	message	string | null	13
+M	onDismiss	() => void	14
+M	duration	number	15
+S	component	src/components/Toast:Toast	src/components/Toast.tsx:18-67	({ message, onDismiss, duration = 2500, }: ToastProps): React.JSX.Element | null	
+D	interface	src/components/UserAvatar:UserAvatarProps	src/components/UserAvatar.tsx:15-28		
+M	imageUrl	string | null	16
+M	name	string | null	17
+M	size	number	18
+M	accessibilityLabel	string	19
+M	perfScreen	string	21
+M	perfType	string	22
+M	fallback	"*" | "*"	27
+S	function	src/components/UserAvatar:getInitials	src/components/UserAvatar.tsx:30-35	(name: string): string	
+S	function	src/components/UserAvatar:paletteColor	src/components/UserAvatar.tsx:37-41	(name: string): string	
+S	component	src/components/UserAvatar:UserAvatar	src/components/UserAvatar.tsx:43-129	({ imageUrl, name, size = 48, accessibilityLabel, perfScreen, perfType = "*", fallback = "*", }: UserAvatarProps): React.JSX.Element	
+D	type	src/components/UserSearchPicker:UserSearchVariant	src/components/UserSearchPicker.tsx:51-51	"*" | "*"	`classic`: the original boxed list.
+D	type	src/components/UserSearchPicker:SuggestionContext	src/components/UserSearchPicker.tsx:53-53	"*" | "*" | "*"	
+D	interface	src/components/UserSearchPicker:AlreadyInPerson	src/components/UserSearchPicker.tsx:56-63		A person already in the game (invite picker, GV-5): shown last with a status chip, no "+".
+M	id	string	57
+M	displayName	string	58
+M	nickname	string | null	59
+M	photoUrl	string | null	60
+M	statusLabel	string	62
+D	interface	src/components/UserSearchPicker:UserSearchPickerProps	src/components/UserSearchPicker.tsx:71-105		
+M	onSelect	(user: UserSearchResult) => void | Promise<void>	72
+M	onSelectEmail	(email: string) => void | Promise<void>	73
+M	entityLabel	string	74
+M	excludeGroupId	string	75
+M	excludeEventId	string	76
+M	excludeTeamId	string	77
+M	excludeUserIds	string[]	78
+M	placeholder	string	79
+M	disabled	boolean	80
+M	suggestionContext	SuggestionContext	82
+M	refreshToken	number	84
+M	belowInput	React.ReactNode	86
+M	variant	UserSearchVariant	87
+M	selectionMode	"*" | "*"	96
+M	stagedUserIds	string[]	97
+M	onUnstage	(user: UserSearchResult) => void	98
+M	alreadyIn	{ heading: string; people: readonly AlreadyInPerson[] }	100
+M	immediateRow	{ actionLabel: (name: string) => string; sentLabel: string; errorText: (error: unknown) => string | null }	102
+M	availableHeading	string	104
+S	component	src/components/UserSearchPicker:UserSearchPicker	src/components/UserSearchPicker.tsx:107-552	({ onSelect, onSelectEmail, immediateRow, entityLabel, excludeGroupId, excludeEventId, excludeTeamId, excludeUserIds, placeholder, disabled = false, suggestionContext = "*", refreshToken = 0, bel<cut>	
+D	interface	src/components/WipStrip:WipStripProps	src/components/WipStrip.tsx:14-16		
+M	labelKey	LabelKey	15
+S	component	src/components/WipStrip:WipStrip	src/components/WipStrip.tsx:18-36	({ labelKey }: WipStripProps): React.JSX.Element | null	
+D	interface	src/components/WizardFooter:WizardFooterProps	src/components/WizardFooter.tsx:9-19		
+M	onNext	() => void	10
+M	onBack	() => void	11
+M	nextLabel	string	12
+M	backLabel	string	13
+M	nextDisabled	boolean	14
+M	nextLoading	boolean	15
+M	backDisabled	boolean	16
+M	showBack	boolean	17
+M	style	ViewStyle	18
+S	component	src/components/WizardFooter:WizardFooter	src/components/WizardFooter.tsx:21-70	({ onNext, onBack, nextLabel, backLabel, nextDisabled = false, nextLoading = false, backDisabled = false, showBack = false, style, }: WizardFooterProps): React.JSX.Element	
+D	interface	src/components/WizardHeader:WizardHeaderProps	src/components/WizardHeader.tsx:10-17		
+M	title	string	11
+M	currentStep	number	12
+M	totalSteps	number	13
+M	onBack	() => void	14
+M	onClose	() => void	15
+M	stepLabel	string	16
+S	component	src/components/WizardHeader:WizardHeader	src/components/WizardHeader.tsx:19-84	({ title, currentStep, totalSteps, onBack, onClose, stepLabel, }: WizardHeaderProps): React.JSX.Element	
+S	function	src/components/iosPickerTheme:iosPickerThemeProps	src/components/iosPickerTheme.ts:15-20	(): { themeVariant?: "*"; textColor?: string }	

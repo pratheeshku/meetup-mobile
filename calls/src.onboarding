@@ -1,0 +1,3 @@
+#index-core/1	calls	src.onboarding
+I	src/onboarding/steps:getActiveSteps	src/screens/OnboardingScreen:OnboardingScreen	src/screens/OnboardingScreen.tsx:56-187	94
+U	0

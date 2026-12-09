@@ -1,0 +1,14 @@
+#index-core/1	modules	src.components.user
+S	function	src/components/user/UserMenuSheet:actionIcon	src/components/user/UserMenuSheet.tsx:28-39	(icon: ActionIconKey, color: string): React.JSX.Element	
+S	component	src/components/user/UserMenuSheet:UserMenuSheet	src/components/user/UserMenuSheet.tsx:56-216	({ menu, extras, }: { menu: UserMenuApi; /** * Extra rows between the identity and the server's actions: the organizer section of the participants pop-up (fee, payment received, points, * remove;<cut>	
+S	const	src/components/user/UserPressable:USER_LONG_PRESS_MS	src/components/user/UserPressable.tsx:22-22		
+D	interface	src/components/user/UserPressable:UserPressableProps	src/components/user/UserPressable.tsx:24-34		
+M	person	UserIdentity	25
+M	menu	UserMenuApi	26
+M	children	React.ReactNode	27
+M	tap	"*" | "*"	28
+M	longPress	boolean	29
+M	style	StyleProp<ViewStyle>	30
+M	accessibilityLabel	string	32
+M	testID	string	33
+S	component	src/components/user/UserPressable:UserPressable	src/components/user/UserPressable.tsx:36-60	({ person, menu, children, tap = "*", longPress = true, style, accessibilityLabel, testID, }: UserPressableProps): React.JSX.Element	

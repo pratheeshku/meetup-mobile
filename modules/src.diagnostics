@@ -1,0 +1,55 @@
+#index-core/1	modules	src.diagnostics
+D	type	src/diagnostics/perfLog:FlagState	src/diagnostics/perfLog.ts:50-50	boolean | "*"	Three-state to distinguish "not yet resolved" from true/false.
+S	function	src/diagnostics/perfLog:now	src/diagnostics/perfLog.ts:75-81	(): number	Milliseconds since JS bundle start (performance.now() origin).
+S	function	src/diagnostics/perfLog:resolveRuntimeFlag	src/diagnostics/perfLog.ts:91-123	async (): Promise<void>	Called once at app start. Reads the persisted runtime flag and — if it
+S	function	src/diagnostics/perfLog:isPerfEnabled	src/diagnostics/perfLog.ts:126-128	(): boolean	Returns the current effective state. False while the runtime flag is pending.
+S	function	src/diagnostics/perfLog:isPerfCapturing	src/diagnostics/perfLog.ts:134-136	(): boolean	True when an event should be recorded: diagnostics is ON, or the runtime
+S	function	src/diagnostics/perfLog:setRuntimeFlag	src/diagnostics/perfLog.ts:142-154	async (value: boolean): Promise<void>	Persists a new runtime flag value and updates effective state.
+S	function	src/diagnostics/perfLog:_pushToRing	src/diagnostics/perfLog.ts:157-164	(line: string): void	─── Internal write helpers ─────────────────────────────────────────────────
+S	function	src/diagnostics/perfLog:_write	src/diagnostics/perfLog.ts:166-178	(fields: Record<string, unknown>): void	
+S	function	src/diagnostics/perfLog:_bufferStartup	src/diagnostics/perfLog.ts:181-188	(fields: Record<string, unknown>): void	Record one event while the runtime flag is still pending. Does not print.
+S	function	src/diagnostics/perfLog:_pendingCapture	src/diagnostics/perfLog.ts:190-192	(): boolean	
+S	function	src/diagnostics/perfLog:perfLog	src/diagnostics/perfLog.ts:199-209	(ev: string, fields?: Record<string, unknown>): void	Log a single named event with optional extra fields.
+S	function	src/diagnostics/perfLog:toPathTemplate	src/diagnostics/perfLog.ts:217-223	(rawPath: string): string	Path template helper: strips query string and replaces numeric and UUID
+S	function	src/diagnostics/perfLog:imageUrlKey	src/diagnostics/perfLog.ts:229-248	(url: string | undefined | null): string	Image URL anonymiser: returns "host/first16charsOfKey" only.
+S	function	src/diagnostics/perfLog:imageSlot	src/diagnostics/perfLog.ts:250-252	(screen: string, key: string, type: string): string	
+S	function	src/diagnostics/perfLog:perfImageLoadStart	src/diagnostics/perfLog.ts:255-266	(screen: string, url: string | null | undefined, type: string): void	Image load started. No-op when diagnostics is OFF.
+S	function	src/diagnostics/perfLog:perfImageLoad	src/diagnostics/perfLog.ts:269-294	(screen: string, url: string | null | undefined, type: string, width?: number, height?: number): void	Image loaded. Width and height are logged only when the event provides them.
+S	function	src/diagnostics/perfLog:perfImageError	src/diagnostics/perfLog.ts:297-308	(screen: string, url: string | null | undefined, type: string): void	Image failed to load. The URL and any error message are not logged.
+D	interface	src/diagnostics/perfLog:SpanEnd	src/diagnostics/perfLog.ts:311-313		─── Span helpers ───────────────────────────────────────────────────────────
+S	function	src/diagnostics/perfLog:startSpan	src/diagnostics/perfLog.ts:319-341	(name: string, fields?: Record<string, unknown>): SpanEnd	Starts a named span. Returns an `end` function that logs the span with its
+S	function	src/diagnostics/perfLog:_noop	src/diagnostics/perfLog.ts:343-345	(_fields?: Record<string, unknown>): void	
+S	function	src/diagnostics/perfLog:logSessionHeader	src/diagnostics/perfLog.ts:354-381	(apiBaseUrl: string): void	Logs the one-time session header: platform, OS, device, app version, API
+S	function	src/diagnostics/perfLog:startAppStateLogging	src/diagnostics/perfLog.ts:387-399	(): void	Start listening to AppState changes. Idempotent.
+S	function	src/diagnostics/perfLog:stopAppStateLogging	src/diagnostics/perfLog.ts:402-405	(): void	Stop AppState logging (e.g. when diagnostics turns off).
+S	function	src/diagnostics/perfLog:startStallDetector	src/diagnostics/perfLog.ts:415-431	(): void	Start the 50 ms heartbeat stall detector. Only runs when ON.
+S	function	src/diagnostics/perfLog:stopStallDetector	src/diagnostics/perfLog.ts:434-439	(): void	Stop the stall detector.
+S	function	src/diagnostics/perfLog:getRingContents	src/diagnostics/perfLog.ts:446-453	(): string[]	Returns the ring buffer contents in chronological order.
+D	interface	src/diagnostics/perfLog:RequestEntry	src/diagnostics/perfLog.ts:457-464		
+M	path	string	458
+M	method	string	459
+M	token_wait_ms	number	460
+M	network_ms	number	461
+M	total_ms	number	462
+M	status	number	463
+D	interface	src/diagnostics/perfLog:ScreenVisit	src/diagnostics/perfLog.ts:466-477		
+M	name	string	467
+M	tap_to_focus_ms	number	468
+M	first_content_ms	number	469
+M	request_count	number	470
+M	sum_total_ms	number	471
+M	max_total_ms	number	472
+M	sum_token_wait_ms	number	473
+M	max_token_wait_ms	number	474
+M	render_count	number	475
+M	slowest_image_ms	number	476
+D	interface	src/diagnostics/perfLog:StallEntry	src/diagnostics/perfLog.ts:479-482		
+M	t	number	480
+M	drift_ms	number	481
+D	interface	src/diagnostics/perfLog:ImageEntry	src/diagnostics/perfLog.ts:484-489		
+M	key	string	485
+M	load_ms	number	486
+M	width	number	487
+M	height	number	488
+S	function	src/diagnostics/perfLog:buildSummary	src/diagnostics/perfLog.ts:492-751	(): string	Build a human-readable plain-text summary for Share.
+S	function	src/diagnostics/perfLog:shareLog	src/diagnostics/perfLog.ts:755-758	async (): Promise<void>	Share the diagnostic report via React Native's built-in Share sheet.

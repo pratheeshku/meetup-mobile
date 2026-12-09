@@ -1,0 +1,182 @@
+#index-core/1	modules	src.utils.p01
+D	interface	src/utils/apiError:ValidationDetail	src/utils/apiError.ts:12-15		
+M	loc	unknown[]	13
+M	msg	unknown	14
+D	interface	src/utils/apiError:ErrorLike	src/utils/apiError.ts:17-19		
+M	response	{ status?: number; data?: { detail?: unknown } }	18
+S	function	src/utils/apiError:fieldName	src/utils/apiError.ts:21-24	(loc: unknown[] | undefined): string | null	
+S	function	src/utils/apiError:getApiErrorMessage	src/utils/apiError.ts:26-49	(error: unknown, fallback: string): string	
+S	function	src/utils/apiError:isNotFoundError	src/utils/apiError.ts:57-59	(error: unknown): boolean	True for an HTTP 404. The server answers 404 for everything the caller may
+D	type	src/utils/appUpdate:UpdateDecision	src/utils/appUpdate.ts:15-18	| { kind: "*" } | { kind: "*"; storeUrl: string | null } | { kind: "*"; storeUrl: string | null; latestBuild: number }	
+D	interface	src/utils/appUpdate:LaterRecord	src/utils/appUpdate.ts:20-25		
+M	at	number	22
+M	latestBuild	number	24
+S	const	src/utils/appUpdate:NO_UPDATE	src/utils/appUpdate.ts:29-29	UpdateDecision	
+S	function	src/utils/appUpdate:decideUpdate	src/utils/appUpdate.ts:31-53	(policy: PlatformVersionPolicy | null, installed: number | null, later: LaterRecord | null, reminderHours: number, nowMs: number): UpdateDecision	
+S	const	src/utils/appUpdate:LATER_STORAGE_KEY	src/utils/appUpdate.ts:55-55		
+S	function	src/utils/appUpdate:loadLater	src/utils/appUpdate.ts:58-76	async (): Promise<LaterRecord | null>	The stored Later record, or null when none or unreadable. Never rejects.
+S	function	src/utils/appUpdate:saveLater	src/utils/appUpdate.ts:79-85	async (record: LaterRecord): Promise<void>	Records a Later tap. A failed write only means the prompt may come back sooner. Never rejects.
+S	function	src/utils/avatar:getAvatarUrl	src/utils/avatar.ts:24-30	(storageKey: string | null | undefined): string | null	Returns the full display URL for an avatar storage key, or `null` when
+S	function	src/utils/avatarTint:getAvatarTint	src/utils/avatarTint.ts:12-16	(name: string): { bg: string; text: string }	
+S	function	src/utils/avatarTint:getInitials	src/utils/avatarTint.ts:18-24	(name: string): string	
+S	const	src/utils/badgeCount:MAX_BADGE_COUNT	src/utils/badgeCount.ts:5-5		Bell badge display rule (NB-01), shared by every bell placement:
+S	function	src/utils/badgeCount:formatBadgeCount	src/utils/badgeCount.ts:7-13	(count: number): string | null	
+D	interface	src/utils/calendar:CalendarEntry	src/utils/calendar.ts:15-22		
+M	id	string	16
+M	title	string	17
+M	startsAt	string	18
+M	endsAt	string | null	19
+M	location	string | null	20
+M	notes	string | null	21
+D	interface	src/utils/calendar:AddToCalendarNative	src/utils/calendar.ts:26-28		
+M	insert	(title: string, beginMs: number, endMs: number, location: string, description: string): Promise<boolean>	27
+S	function	src/utils/calendar:entryTimes	src/utils/calendar.ts:31-36	(entry: CalendarEntry): { begin: number; end: number }	Start and end in epoch milliseconds; end defaults to start + 2 hours and is never before the start.
+S	function	src/utils/calendar:icsDate	src/utils/calendar.ts:38-40	(ms: number): string	
+S	function	src/utils/calendar:icsText	src/utils/calendar.ts:43-45	(value: string): string	RFC 5545 TEXT escaping: backslash, semicolon, comma and line breaks.
+S	function	src/utils/calendar:buildIcs	src/utils/calendar.ts:48-71	(entry: CalendarEntry, now: Date = ...): string	A one-entry iCalendar file (CRLF line ends). The UID is stable per game so a second save updates, not duplicates.
+S	function	src/utils/calendar:addToCalendar	src/utils/calendar.ts:74-90	async (entry: CalendarEntry): Promise<void>	Opens the calendar's own add screen. Rejects when no calendar app can take the entry.
+D	type	src/utils/committeeInvitation:CommitteeAnswerState	src/utils/committeeInvitation.ts:11-19	| "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*"	
+D	interface	src/utils/committeeInvitation:CommitteeAnswerOutcome	src/utils/committeeInvitation.ts:21-27		
+M	state	CommitteeAnswerState	22
+M	labelKey	LabelKey | null	24
+M	refresh	boolean	26
+D	interface	src/utils/committeeInvitation:ErrorLike	src/utils/committeeInvitation.ts:29-31		
+M	response	{ status?: number; data?: { code?: unknown } }	30
+S	const	src/utils/committeeInvitation:COMMITTEE_ANSWER_DONE	src/utils/committeeInvitation.ts:42-42	CommitteeAnswerOutcome	
+S	function	src/utils/committeeInvitation:committeeAnswerOutcome	src/utils/committeeInvitation.ts:45-51	(error: unknown): CommitteeAnswerOutcome	Unknown codes, network drops and 5xx are `failed`: nothing changed, the buttons stay and can be tried again.
+S	function	src/utils/committeeInvitation:committeeNames	src/utils/committeeInvitation.ts:57-65	(members: readonly CommitteeMember[], unknownName: string, options: { includeInvited?: boolean } = ...): string[]	Names of the people on a committee, organizer first, as the server ordered them. A missing `display_name` shows the
+S	function	src/utils/committeeInvitation:committeeDateRange	src/utils/committeeInvitation.ts:72-90	(startsAt: string | null | undefined, endsAt: string | null | undefined): string	The card's "Dates" value, as the web card shows it: "14 Nov" for a one-day tournament, "14 – 15 Nov" inside one month,
+S	function	src/utils/delay:delay	src/utils/delay.ts:5-22	(ms: number, signal?: AbortSignal): Promise<void>	Wait `ms` milliseconds. If `signal` aborts, the timer is cleared and the
+S	function	src/utils/delay:isAbortError	src/utils/delay.ts:24-30	(error: unknown): boolean	
+S	function	src/utils/delay:abortError	src/utils/delay.ts:32-36	(): Error	
+S	const	src/utils/displayName:DISPLAY_NAME_MAX	src/utils/displayName.ts:8-8		Display name cap (DES-MEETUP-ADDENDUM-greeting v1.7 AD-23): at most 20 characters on every
+S	function	src/utils/displayName:displayNameMaxLength	src/utils/displayName.ts:15-17	(value: string): number	Input limit for a display-name field: 20, or the stored value's length when that is longer,
+S	function	src/utils/displayName:getDisplayName	src/utils/displayName.ts:28-32	(user: { display_name?: string | null; nickname?: string | null } | null | undefined): string	The name used to address the signed-in user (the Home greeting name line,
+S	function	src/utils/displayName:greetingNameFromDisplayName	src/utils/displayName.ts:41-61	(raw: string | null | undefined, limit: number = ...): string	The name the Home greeting's local fallback uses (DES-MEETUP-ADDENDUM-greeting v1.8 AD-16, AD-23):
+S	const	src/utils/fileTransfer:XLSX_MIME	src/utils/fileTransfer.ts:17-17		
+S	function	src/utils/fileTransfer:bytesToBase64	src/utils/fileTransfer.ts:22-33	(bytes: Uint8Array): string	Standard base64 of a byte array (React Native has no `Buffer`).
+D	interface	src/utils/fileTransfer:PickedWorkbook	src/utils/fileTransfer.ts:36-40		What the picker handed back for the filled workbook.
+M	uri	string	37
+M	name	string	38
+M	size	number | null	39
+S	function	src/utils/fileTransfer:pickWorkbook	src/utils/fileTransfer.ts:43-56	async (): Promise<PickedWorkbook | null>	Opens the Files app for one .xlsx. `null` when the person cancels. The picker's own copy is the one uploaded.
+S	function	src/utils/fileTransfer:discardPicked	src/utils/fileTransfer.ts:59-68	async (uri: string): Promise<void>	Deletes the copy the picker made (a `file://` path on iOS; an Android `content://` source is not ours to delete).
+S	function	src/utils/fileTransfer:downloadAndShare	src/utils/fileTransfer.ts:74-83	async (path: string, fileName: string, correlationId: string): Promise<void>	`GET path` as a workbook, written to the app's cache folder and handed to the system: the iOS share sheet (Save to
+D	type	src/utils/fixturesSetup:Json	src/utils/fixturesSetup.ts:11-11	Record<string, unknown>	
+S	function	src/utils/fixturesSetup:isObject	src/utils/fixturesSetup.ts:12-12	(value: unknown): value is Json	
+S	function	src/utils/fixturesSetup:str	src/utils/fixturesSetup.ts:13-13	(value: unknown): string | null	
+S	function	src/utils/fixturesSetup:num	src/utils/fixturesSetup.ts:14-14	(value: unknown, fallback = ...): number	
+S	function	src/utils/fixturesSetup:list	src/utils/fixturesSetup.ts:15-15	(value: unknown): unknown[]	
+S	function	src/utils/fixturesSetup:errLabelKey	src/utils/fixturesSetup.ts:41-46	(code: string | null | undefined): LabelKey	Label of a code, or the generic "could not be accepted" for a code the app has no words for.
+S	function	src/utils/fixturesSetup:readUploadRefusal	src/utils/fixturesSetup.ts:49-70	(error: unknown): UploadRefusal	Reads an axios-shaped refusal: `{detail, code, error_count, errors[]}` or the nested `detail: {code, ...}` form.
+D	interface	src/utils/fixturesSetup:RefusalView	src/utils/fixturesSetup.ts:72-83		
+M	headlineKey	LabelKey | null	74
+M	headlineText	string | null	76
+M	hasRows	boolean	78
+M	fileLevel	UploadRow[]	79
+M	sections	{ sheet: string | null; rows: UploadRow[] }[]	80
+M	more	number	82
+S	function	src/utils/fixturesSetup:refusalView	src/utils/fixturesSetup.ts:86-116	(refusal: UploadRefusal): RefusalView	Groups the rows per sheet and by row number; rows without a row number are file or sheet level.
+S	function	src/utils/fixturesSetup:side	src/utils/fixturesSetup.ts:119-128	(raw: unknown): DraftSide	---- the draft ----------------------------------------------------------------------------------------------------
+S	function	src/utils/fixturesSetup:normaliseDraft	src/utils/fixturesSetup.ts:131-203	(raw: unknown): DraftDetail | null	`GET .../drafts/{id}` as groups and matches. A rest slot (bye) is not a match. Seeds are the draft's own `rank`.
+S	function	src/utils/fixturesSetup:draftPlayerCount	src/utils/fixturesSetup.ts:206-208	(draft: DraftDetail): number	Entrants of the draft, for the "N players" chip.
+D	interface	src/utils/fixturesSetup:DrawChoice	src/utils/fixturesSetup.ts:211-216		---- the draw controls ---------------------------------------------------------------------------------------------
+M	groupCounts	number[]	212
+M	advanceOptions	number[]	213
+M	groupCount	number | null	214
+M	advance	number | null	215
+S	function	src/utils/fixturesSetup:drawChoice	src/utils/fixturesSetup.ts:222-243	(options: GroupOptions | null, draft: Pick<DraftSummary, "*"> | null, pick: { groupCount: number | null; advance: number | null }): DrawChoice	The values the draw controls start on and offer: only what the server allows. A pick that is no longer allowed falls
+S	function	src/utils/fixturesSetup:publicationPending	src/utils/fixturesSetup.ts:246-254	(requests: { action_type: string; status: string; command_payload: Record<string, unknown> }[], draftId: string): { pending: boolean; createdAt: string | null }	True when a publication request for this draft is waiting for a decision (read from the server's request list).
+S	function	src/utils/fixturesSetup:draftSideText	src/utils/fixturesSetup.ts:257-275	(s: DraftSide, names: ReadonlyMap<string, string>, words: { unknown: string; tbd: string; groupPlace: (group: string, place: number) => string; winner: string; loser: string }): string	Text of a side of a draft match: the entrant's name, or the words of the slot. Never an id.
+S	function	src/utils/formatEventDateTime:formatEventDate	src/utils/formatEventDateTime.ts:10-16	(isoString: string): string	Event date/time display formatting.
+S	function	src/utils/formatEventDateTime:formatEventTimeRange	src/utils/formatEventDateTime.ts:24-38	(startsAtIso: string, endsAtIso?: string | null): string	`endsAtIso` may be null/undefined: the backend's `EventResponse.ends_at`
+S	function	src/utils/formatGameTime:validDate	src/utils/formatGameTime.ts:6-9	(iso: string): Date | null	
+S	function	src/utils/formatGameTime:startOfDay	src/utils/formatGameTime.ts:11-13	(date: Date): number	
+S	function	src/utils/formatGameTime:formatDayLabel	src/utils/formatGameTime.ts:16-33	(iso: string, now: number = ..., t: TranslateFn = ...): string	"Today", "Tomorrow", otherwise the short weekday ("Sat").
+S	function	src/utils/formatGameTime:formatTimeOfDay	src/utils/formatGameTime.ts:35-38	(iso: string): string	
+S	function	src/utils/formatGameTime:formatRowDate	src/utils/formatGameTime.ts:41-48	(iso: string): string	"Sat, 6:00 PM" — row date line before the venue.
+S	function	src/utils/formatRelativeTime:startOfLocalDay	src/utils/formatRelativeTime.ts:16-18	(date: Date): number	
+S	function	src/utils/formatRelativeTime:formatRelativeTime	src/utils/formatRelativeTime.ts:20-50	(iso: string, now: Date = ..., t: TranslateFn = ...): string	
+S	const	src/utils/gameDuration:GAME_DURATION_HOURS	src/utils/gameDuration.ts:2-2		Game duration choices for Create Game step 3 (whole hours, 1-8; default 2).
+S	const	src/utils/gameDuration:DEFAULT_GAME_DURATION_HOURS	src/utils/gameDuration.ts:3-3		
+S	function	src/utils/gameDuration:computeEndsAtIso	src/utils/gameDuration.ts:8-10	(starts: Date, hours: number): string	ISO `ends_at` = `starts` + whole hours, as an absolute instant (same UTC form as `starts_at`).
+S	const	src/utils/gameGroups:DEFAULT_MAX_GAME_GROUPS	src/utils/gameGroups.ts:5-5		
+S	function	src/utils/gameGroups:maxGroupsFor	src/utils/gameGroups.ts:8-11	(limits?: Pick<GameLimits, "*"> | null): number	The cap from the API's game limits, else the default (20).
+S	function	src/utils/gameGroups:activityMs	src/utils/gameGroups.ts:13-16	(group: Group): number	
+S	function	src/utils/gameGroups:sortByLastActivity	src/utils/gameGroups.ts:19-27	(groups: readonly Group[]): Group[]	Most recent activity first; groups without a timestamp keep the API order, after the dated ones.
+S	function	src/utils/gameGroups:groupFromGame	src/utils/gameGroups.ts:30-32	(id: string, name: string | undefined): Group	A minimal Group for a game's current group (id + name) that is not in the user's own list.
+S	const	src/utils/gameLists:HOME_SECTION_ROWS	src/utils/gameLists.ts:36-36		Rows a Home section shows before "View all" (AD-14).
+S	const	src/utils/gameLists:HOME_UPCOMING_DEFAULT_ROWS	src/utils/gameLists.ts:42-42		Upcoming rows when GET /home/upcoming failed and Home falls back to the events list: the admin "Games shown"
+D	type	src/utils/gameLists:GameBadge	src/utils/gameLists.ts:44-44	"*" | "*" | "*" | "*" | "*" | "*"	
+D	type	src/utils/gameLists:GamesScope	src/utils/gameLists.ts:45-45	"*" | "*" | "*"	
+S	function	src/utils/gameLists:isOrganiserOf	src/utils/gameLists.ts:48-50	(event: Event, userId: string | undefined): boolean	`is_organiser` is a stub (always false) — also compare ids.
+S	function	src/utils/gameLists:parseMs	src/utils/gameLists.ts:52-57	(value: string | undefined): number	
+S	function	src/utils/gameLists:displayStatusOf	src/utils/gameLists.ts:60-62	(event: Event): GameDisplayStatus	The state the UI shows; hand-built events without `display_status` count as `cancelled` or `active`.
+S	function	src/utils/gameLists:isUpcomingActive	src/utils/gameLists.ts:65-73	(event: Event, now: number): boolean	Future (strictly after `now`), active and not cancelled/completed (AD-14).
+S	function	src/utils/gameLists:compareGames	src/utils/gameLists.ts:76-89	(a: Event, b: Event): number	Earliest start first; ties by creation time; unparseable dates last.
+S	function	src/utils/gameLists:isMyGame	src/utils/gameLists.ts:91-98	(event: Event, userId: string | undefined): boolean	
+S	function	src/utils/gameLists:isOpenGame	src/utils/gameLists.ts:100-109	(event: Event, userId: string | undefined): boolean	
+S	function	src/utils/gameLists:getGameBadge	src/utils/gameLists.ts:115-132	(event: Event, userId: string | undefined): GameBadge | null	One badge per row: Declined > Invited > Hosting > Going > Waitlisted > Open; `null` otherwise. `Invited` is the
+S	function	src/utils/gameLists:sportKey	src/utils/gameLists.ts:135-137	(sport: string | null | undefined): string	Normalised (trimmed, lower-cased) sport identity used by the chips.
+S	function	src/utils/gameLists:matchesSports	src/utils/gameLists.ts:140-142	(event: Event, sportKeys: readonly string[]): boolean	`[]` means "All" (no sport filter).
+D	interface	src/utils/gameLists:GameListOptions	src/utils/gameLists.ts:144-150		
+M	userId	string | undefined	145
+M	sportKeys	readonly string[]	147
+M	now	number	149
+S	function	src/utils/gameLists:select	src/utils/gameLists.ts:152-160	(events: readonly Event[], predicate: (event: Event) => boolean, { sportKeys = [], now = Date.now() }: GameListOptions): Event[]	
+S	function	src/utils/gameLists:selectMyGames	src/utils/gameLists.ts:162-164	(events: readonly Event[], options: GameListOptions): Event[]	
+S	function	src/utils/gameLists:selectOpenGames	src/utils/gameLists.ts:166-168	(events: readonly Event[], options: GameListOptions): Event[]	
+S	function	src/utils/gameLists:selectGames	src/utils/gameLists.ts:171-203	(events: readonly Event[], scope: GamesScope, options: GameListOptions, view: "*" | "*" = ...): Event[]	The Games screen list: My games ∪ Open games by scope (AD-15, AD-21).
+S	function	src/utils/gameLists:selectMyGamesWithHistory	src/utils/gameLists.ts:210-220	(events: readonly Event[], { userId, sportKeys = [], now = Date.now() }: GameListOptions): Event[]	My games with history (Games tab, My games scope): upcoming active games
+S	function	src/utils/gameLists:selectNextGame	src/utils/gameLists.ts:227-229	(events: readonly Event[], options: GameListOptions): Event | null	The next-game card (AD-7): the soonest game the user is registered for
+S	function	src/utils/gameLists:countMyGames	src/utils/gameLists.ts:232-238	(events: readonly Event[], userId: string | undefined, now: number = ...): number	Tile count: the size of the unfiltered My games set (AD-14).
+D	interface	src/utils/gameLists:SportOption	src/utils/gameLists.ts:244-255		
+M	key	string	246
+M	label	string	248
+M	slug	string	250
+M	icon_key	string | null	252
+M	color	string | null	254
+S	function	src/utils/gameLists:getSportOptions	src/utils/gameLists.ts:258-267	(sports: readonly Sport[]): SportOption[]	One option per active admin sport, in the order the API returns them (the admin sports order, AD-17).
+S	function	src/utils/gameLists:toggleSportSelection	src/utils/gameLists.ts:273-283	(selection: readonly string[], tapped: string | null): string[]	Tapping a sport chip toggles it; clearing every sport selects All; tapping
+S	function	src/utils/gameLists:getDefaultSportSelection	src/utils/gameLists.ts:289-302	(skillLevels: readonly SkillLevel[], options: readonly SportOption[]): string[]	The first-render default (AD-9): the sports the user has a skill level
+S	function	src/utils/gameLists:effectiveSportSelection	src/utils/gameLists.ts:309-315	(selection: readonly string[], options: readonly SportOption[]): string[]	Selection actually applied: keys no longer in the admin list (a sport
+S	function	src/utils/gameLists:joinNames	src/utils/gameLists.ts:317-322	(names: readonly string[], t: TranslateFn): string	
+S	function	src/utils/gameLists:filteredEmptyMessage	src/utils/gameLists.ts:325-332	(selection: readonly string[], options: readonly SportOption[], t: TranslateFn = ...): string	Filtered-empty copy (AD-9).
+S	function	src/utils/httpsUrl:toHttpsUrl	src/utils/httpsUrl.ts:7-10	(value: string | null | undefined): string | null	Returns `value` trimmed when it is an `https://` URL with something after
+D	interface	src/utils/imagePicker:PickedImage	src/utils/imagePicker.ts:3-7		
+M	path	string	4
+M	filename	string	5
+M	mime	string	6
+D	interface	src/utils/imagePicker:CropSize	src/utils/imagePicker.ts:10-13		Crop box in pixels. The default is the square avatar crop; a tournament banner is 4:1 (1600 x 400).
+M	width	number	11
+M	height	number	12
+S	function	src/utils/imagePicker:pickImage	src/utils/imagePicker.ts:15-52	async (source: "*" | "*", cropTitle: string, size: CropSize | null = ...): Promise<PickedImage | null>	
+S	function	src/utils/imagePicker:isPickerCancelled	src/utils/imagePicker.ts:54-60	(error: unknown): boolean	
+S	function	src/utils/installedVersion:getInstalledVersionCode	src/utils/installedVersion.ts:19-31	(): number | null	The installed `versionCode`, or `null` if it cannot be read as a positive integer.
+S	function	src/utils/installedVersion:getInstalledIosBuild	src/utils/installedVersion.ts:37-49	(): number | null	The installed iOS build number (`CFBundleVersion`, app-update-prompt AD-1), read with the existing
+S	function	src/utils/installedVersion:getInstalledBuild	src/utils/installedVersion.ts:52-54	(platform: "*" | "*"): number | null	The installed build number for `platform` (Android `versionCode`, iOS `CFBundleVersion`), or `null`.
+S	function	src/utils/inviteEmails:isValidInviteEmail	src/utils/inviteEmails.ts:4-6	(value: string): boolean	
+D	type	src/utils/inviteEmails:AddEmailResult	src/utils/inviteEmails.ts:8-10	| { ok: true; emails: string[] } | { ok: false; reason: "*" | "*" }	
+S	function	src/utils/inviteEmails:addInviteEmail	src/utils/inviteEmails.ts:13-22	(existing: string[], raw: string): AddEmailResult	Adds a trimmed email unless invalid or already present (case-insensitive).
+S	hook	src/utils/labels:useSportDisplayName	src/utils/labels.ts:37-40	(sport: string): string	Resolves a raw `sport` slug to its admin `display_name` from the shared
+S	function	src/utils/labels:__resetSportDisplayNamesCacheForTests	src/utils/labels.ts:43-45	(): void	Test-only: clears the shared sports catalog so each test controls its own fetch.
+S	function	src/utils/labels:stripIconGlyphs	src/utils/labels.ts:53-62	(text: string): string	Removes leading or trailing emoji/pictographs, arrows (← → ↗),
+S	function	src/utils/labels:getEventVisibilityLabel	src/utils/labels.ts:70-83	(visibility: EventVisibility | string | undefined, labels: LabelMap): string	Returns formatted event visibility label (without emojis):
+S	function	src/utils/labels:getEventVisibilityIcon	src/utils/labels.ts:88-101	(visibility: EventVisibility | string | undefined, size = ...): React.ReactElement	Returns the matching shared icon for an event visibility setting.
+S	function	src/utils/labels:EventVisibilityBadge	src/utils/labels.ts:106-136	({ visibility, labels, size = 18, textStyle, }: { visibility: EventVisibility | string | undefined; labels: LabelMap; size?: number; textStyle?: StyleProp<TextStyle>; }): React.ReactElement	Renders the visibility badge with a SharedIcon and localized label.
+S	const	src/utils/localDateTime:LOCAL_DATE_TIME_PLACEHOLDER	src/utils/localDateTime.ts:7-7		Text date-time entry for forms. No date-picker package is installed and
+S	function	src/utils/localDateTime:parseLocalDateTime	src/utils/localDateTime.ts:16-30	(input: string): string | null	Returns the ISO string, or `null` when the text is malformed or names a
+S	const	src/utils/localDateTime:LOCAL_DATE_PLACEHOLDER	src/utils/localDateTime.ts:38-38		Date-only entry (Create Flow Amendment, §4.3 — Tournament Start Date has
+S	function	src/utils/localDateTime:parseLocalDate	src/utils/localDateTime.ts:42-52	(input: string): string | null	
+S	function	src/utils/localDateTime:formatDateOnly	src/utils/localDateTime.ts:55-60	(date: Date): string	"YYYY-MM-DD" for a `Date`, in local time (no UTC conversion).
+S	function	src/utils/localDateTime:formatLocalDateTime	src/utils/localDateTime.ts:63-68	(date: Date): string	"YYYY-MM-DD HH:mm" for a `Date`, in local time.
+S	function	src/utils/localDateTime:localDateTimeToDate	src/utils/localDateTime.ts:71-85	(input: string): Date | null	Converts "YYYY-MM-DD HH:mm" to local `Date`, or `null` if malformed.
+S	function	src/utils/localDateTime:localDateToDate	src/utils/localDateTime.ts:88-98	(input: string): Date | null	Converts "YYYY-MM-DD" to local `Date` (midnight), or `null` if malformed.
+D	type	src/utils/localDateTime:QuickDate	src/utils/localDateTime.ts:100-100	"*" | "*" | "*" | "*"	
+S	function	src/utils/localDateTime:quickDate	src/utils/localDateTime.ts:109-122	(which: QuickDate): string	Same day-of-week math as the web app's quick-select chips
+S	function	src/utils/localDateTime:applyQuickDate	src/utils/localDateTime.ts:130-134	(current: string, dateStr: string): string	Replaces the date portion of a "YYYY-MM-DD HH:mm" string with `dateStr`,
+D	interface	src/utils/logSafeError:ErrorLike	src/utils/logSafeError.ts:9-13		Reduces a caught error to a short, log-safe tag (R-111).
+M	name	unknown	10
+M	code	unknown	11
+M	response	{ status?: unknown }	12
+S	function	src/utils/logSafeError:describeError	src/utils/logSafeError.ts:15-22	(error: unknown): string	

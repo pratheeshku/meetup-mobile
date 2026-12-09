@@ -1,0 +1,229 @@
+#index-core/1	modules	src.hooks
+S	const	src/hooks/useAccessibilityFocus:focusRingStyle	src/hooks/useAccessibilityFocus.ts:13-13		The visible focus ring (theme tokens only).
+S	hook	src/hooks/useAccessibilityFocus:useAccessibilityFocus	src/hooks/useAccessibilityFocus.ts:15-39	(token: number | undefined): { ref: React.RefObject<View | null>; ringed: boolean; clear: () => void; }	
+S	hook	src/hooks/useAccessibilityFocus:useTextFocus	src/hooks/useAccessibilityFocus.ts:42-50	(token: number | undefined): React.RefObject<TextInput | null>	Focus of a text field on a wizard step change (te-a4): a new non-zero `token` calls `focus()` so the keyboard opens.
+D	interface	src/hooks/useAppShare:AppShare	src/hooks/useAppShare.ts:24-33		
+M	sheetVisible	boolean	25
+M	toastMessage	string | null	26
+M	clearToast	() => void	27
+M	open	() => void	28
+M	close	() => void	29
+M	shareViaSystem	() => Promise<void>	30
+M	shareViaWhatsApp	() => Promise<void>	31
+M	copyLink	() => void	32
+S	hook	src/hooks/useAppShare:useSharer	src/hooks/useAppShare.ts:36-45	(): { name: string; id: string }	The sharer's display name and id; blank when there is no auth provider (the name placeholder is then blank).
+S	hook	src/hooks/useAppShare:useAppShare	src/hooks/useAppShare.ts:56-135	(groupId?: string | null, target?: ShareTarget): AppShare	The share text is the admin-label GameOn SG invite message (see `utils/shareInvite`), then a blank
+D	interface	src/hooks/useAppUpdate:AppUpdateState	src/hooks/useAppUpdate.ts:23-28		
+M	decision	UpdateDecision	24
+M	platform	UpdatePlatform	25
+M	dismissPrompt	() => void	27
+S	function	src/hooks/useAppUpdate:currentPlatform	src/hooks/useAppUpdate.ts:30-32	(): UpdatePlatform	
+S	function	src/hooks/useAppUpdate:keyboardOpen	src/hooks/useAppUpdate.ts:34-40	(): boolean	
+S	hook	src/hooks/useAppUpdate:useAppUpdate	src/hooks/useAppUpdate.ts:42-110	(): AppUpdateState	
+D	interface	src/hooks/useCommitteeInvitationResponse:CommitteeInvitationResponse	src/hooks/useCommitteeInvitationResponse.ts:18-22		
+M	busy	"*" | "*" | null	19
+M	error	LabelKey | null	20
+M	respond	(accept: boolean) => Promise<CommitteeAnswerOutcome | null>	21
+S	hook	src/hooks/useCommitteeInvitationResponse:useCommitteeInvitationResponse	src/hooks/useCommitteeInvitationResponse.ts:24-68	(tournamentId: string, refresh: (correlationId: string) => Promise<void>): CommitteeInvitationResponse	
+D	type	src/hooks/useFieldChain:ChainProps	src/hooks/useFieldChain.ts:19-21	Pick<TextInputProps, "*" | "*" | "*"> & { ref: (node: TextInput | null) => void; }	
+D	interface	src/hooks/useFieldChain:FieldChain	src/hooks/useFieldChain.ts:23-27		
+M	ref	(name: string) => (node: TextInput | null) => void	24
+M	props	(name: string) => ChainProps	25
+M	focus	(name: string) => void	26
+S	hook	src/hooks/useFieldChain:useFieldChain	src/hooks/useFieldChain.ts:29-71	(order: readonly string[]): FieldChain	
+D	interface	src/hooks/useGameFeeJoin:GameFeeTarget	src/hooks/useGameFeeJoin.tsx:21-25		
+M	name	string	22
+M	feeCents	number	23
+M	currency	string	24
+S	function	src/hooks/useGameFeeJoin:gameFeeTarget	src/hooks/useGameFeeJoin.tsx:28-32	(event: Pick<Event, "*" | "*" | "*">): GameFeeTarget | null	The fee a game asks of a joining player: whole cents above 0 with a currency to show it in. Null for a free game or<cut>
+D	type	src/hooks/useGameFeeJoin:Phase	src/hooks/useGameFeeJoin.tsx:34-37	| { kind: "*" } | { kind: "*"; notice: string | null } | { kind: "*"; failure: RegistrationFailure | null; payment: RegistrationPaymentInfo | null; waitlisted: boolean }	
+D	interface	src/hooks/useGameFeeJoin:Options	src/hooks/useGameFeeJoin.tsx:39-45		
+M	join	(acceptedFeeCents: number, correlationId: string) => Promise<void>	41
+M	reload	(correlationId: string) => Promise<Event | void>	43
+M	onNotFound	() => void	44
+D	interface	src/hooks/useGameFeeJoin:GameFeeJoin	src/hooks/useGameFeeJoin.tsx:47-51		
+M	begin	(target: GameFeeTarget) => void	48
+M	element	React.JSX.Element | null	50
+S	hook	src/hooks/useGameFeeJoin:useGameFeeJoin	src/hooks/useGameFeeJoin.tsx:53-157	(options: Options): GameFeeJoin	
+S	const	src/hooks/useHomeGreeting:CLIENT_WAIT_MS	src/hooks/useHomeGreeting.ts:47-47		v1.12 AD-15, D-9: how long the client waits for the server line before drawing the local fallback
+S	const	src/hooks/useHomeGreeting:EVENT_RETRY_DELAY_MS	src/hooks/useHomeGreeting.ts:49-49		Wait before the single event retry (section 4.10: "dropped after one retry").
+S	const	src/hooks/useHomeGreeting:CLIENT_FALLBACK_REASON_TIMEOUT	src/hooks/useHomeGreeting.ts:51-51		fallback_reason of a client_fallback `shown` (library §4.5 names `timeout`; G-3 for the rest).
+S	const	src/hooks/useHomeGreeting:CLIENT_FALLBACK_REASON_FAILED	src/hooks/useHomeGreeting.ts:52-52		
+D	type	src/hooks/useHomeGreeting:GreetingTap	src/hooks/useHomeGreeting.ts:55-58	| { kind: "*"; id: string } | { kind: "*"; id: string } | { kind: "*" }	Where a tap goes (AD-17). Only a server line with a known action has one.
+D	type	src/hooks/useHomeGreeting:GreetingView	src/hooks/useHomeGreeting.ts:66-69	| { mode: "*" } | { mode: "*" } | { mode: "*"; text: string; tap: GreetingTap | null; source: "*" | "*" }	`static`: today's welcome (switch off). `holding`: switch on, waiting up to CLIENT_WAIT_MS for the
+S	function	src/hooks/useHomeGreeting:tapFor	src/hooks/useHomeGreeting.ts:72-86	(action: GreetingAction): GreetingTap | null	AD-17 tap mapping; anything else (none, unknown type, unknown target or destination) is not tappable.
+S	function	src/hooks/useHomeGreeting:isOn	src/hooks/useHomeGreeting.ts:88-88	(state: GreetingStoreState | null): boolean	
+S	function	src/hooks/useHomeGreeting:sendEvent	src/hooks/useHomeGreeting.ts:90-104	(event: GreetingEvent): void	
+D	interface	src/hooks/useHomeGreeting:Options	src/hooks/useHomeGreeting.ts:106-111		
+M	firstName	string | null	108
+M	onOpen	(tap: GreetingTap) => void	110
+S	hook	src/hooks/useHomeGreeting:useHomeGreeting	src/hooks/useHomeGreeting.ts:113-295	({ firstName, onOpen }: Options): { view: GreetingView; refresh: (correlationId?: string) => void; press: () => void; }	
+S	hook	src/hooks/useKeyboardOverlap:useKeyboardOverlap	src/hooks/useKeyboardOverlap.ts:22-62	(containerRef: RefObject<View | null>, enabled: boolean): { overlap: number; remeasure: () => void }	
+D	type	src/hooks/useMobileNumberConfig:MobileNumberConfig	src/hooks/useMobileNumberConfig.ts:16-27	| { status: "*" } | { status: "*" } | { status: "*"; consent: MobileConsent; countries: CountryCode[]; /** First row of the server list. */ defaultCountry: CountryCode; /** Refetches the consent <cut>	
+S	hook	src/hooks/useMobileNumberConfig:useMobileNumberConfig	src/hooks/useMobileNumberConfig.ts:30-89	(reloadKey = ...): MobileNumberConfig	`reloadKey`: a new value reads the consent text and the country list again (a sign-up that found the number require<cut>
+D	type	src/hooks/useMobileNumberSave:ReadyConfig	src/hooks/useMobileNumberSave.ts:21-21	Extract<MobileNumberConfig, { status: "*" }>	
+D	interface	src/hooks/useMobileNumberSave:MobileNumberSave	src/hooks/useMobileNumberSave.ts:23-33		
+M	isSaving	boolean	24
+M	error	string | null	25
+M	needsReconfirm	boolean	27
+M	save	(e164: string) => Promise<boolean>	29
+M	clear	() => Promise<boolean>	30
+M	resetError	() => void	32
+S	hook	src/hooks/useMobileNumberSave:useMobileNumberSave	src/hooks/useMobileNumberSave.ts:35-86	(config: ReadyConfig): MobileNumberSave	
+S	const	src/hooks/useOnboardingRequired:ONBOARDING_CHECK_TIMEOUT_MS	src/hooks/useOnboardingRequired.ts:13-13		
+D	interface	src/hooks/useOnboardingRequired:OnboardingCheck	src/hooks/useOnboardingRequired.ts:15-19		
+M	required	boolean	17
+M	hasMobileNumber	boolean	18
+S	hook	src/hooks/useOnboardingRequired:useOnboardingRequired	src/hooks/useOnboardingRequired.ts:24-54	(userId: string | null | undefined): OnboardingCheck | null	`null` while checking.
+D	interface	src/hooks/usePagedList:Page	src/hooks/usePagedList.ts:23-26		
+M	items	T[]	24
+M	next_cursor	string | null	25
+D	type	src/hooks/usePagedList:FetchPage	src/hooks/usePagedList.ts:28-28	(cursor: string | null, correlationId: string, limit: number) => Promise<P>	
+D	interface	src/hooks/usePagedList:PagedList	src/hooks/usePagedList.ts:30-45		
+M	items	T[] | null	32
+M	lastPage	P | null	34
+M	error	boolean	36
+M	loadingFirst	boolean	37
+M	loadingMore	boolean	38
+M	moreError	boolean	39
+M	refreshing	boolean	40
+M	hasMore	boolean	41
+M	reload	(fresh?: boolean) => Promise<void>	42
+M	refresh	() => Promise<void>	43
+M	loadMore	() => Promise<void>	44
+S	hook	src/hooks/usePagedList:usePagedList	src/hooks/usePagedList.ts:47-147	<T, P extends Page<T> = Page<T>>(fetchPage: FetchPage<T, P>): PagedList<T, P>	
+D	interface	src/hooks/usePagedList:LookAheadProps	src/hooks/usePagedList.ts:151-156		
+M	onViewableItemsChanged	(info: { viewableItems: ViewToken[] }) => void	152
+M	viewabilityConfig	typeof VIEWABILITY_CONFIG	153
+M	onEndReached	() => void	154
+M	onEndReachedThreshold	number	155
+S	hook	src/hooks/usePagedList:usePagedListLookAhead	src/hooks/usePagedList.ts:162-207	<T, P extends Page<T>>(list: PagedList<T, P>): LookAheadProps	FlatList props for the v1.3 look-ahead (AD-8): spread them on the list that shows `list.items`. The end-reached
+S	function	src/hooks/usePerfScreen:recordNavChange	src/hooks/usePerfScreen.ts:21-27	(routeName: string): void	Called by RootNavigator.onStateChange to record the nav event time.
+S	hook	src/hooks/usePerfScreen:usePerfRender	src/hooks/usePerfScreen.ts:34-59	(screenName: string): void	Counts how many times the screen component re-renders during a visit and
+S	hook	src/hooks/usePerfScreen:usePerfScreen	src/hooks/usePerfScreen.ts:70-101	(screenName: string, isLoading: boolean): void	Logs screen timing on focus:
+D	type	src/hooks/usePhoneVerification:BeginResult	src/hooks/usePhoneVerification.ts:28-28	{ kind: "*" } | { kind: "*" } | { kind: "*"; message: string }	
+D	interface	src/hooks/usePhoneVerification:PhoneVerification	src/hooks/usePhoneVerification.ts:30-53		
+M	step	boolean	32
+M	target	string	34
+M	code	string	35
+M	setCode	(value: string) => void	36
+M	cooldown	number	37
+M	isVerifying	boolean	38
+M	isResending	boolean	39
+M	error	string | null	40
+M	info	string | null	41
+M	retryError	string | null	42
+M	retryAction	(() => Promise<void>) | null	43
+M	focusSignal	number	44
+M	begin	(e164: string) => Promise<BeginResult>	45
+M	verify	() => Promise<void>	46
+M	resend	() => Promise<void>	47
+M	leaveStep	() => void	48
+M	back	() => void	49
+M	proofFor	(e164: string) => string | null	51
+M	clearProof	() => void	52
+S	hook	src/hooks/usePhoneVerification:usePhoneVerification	src/hooks/usePhoneVerification.ts:55-312	(onVerified: (proof: string) => void): PhoneVerification	
+D	interface	src/hooks/useRefetchOnFocus:FocusNavigation	src/hooks/useRefetchOnFocus.ts:13-16		
+M	addListener	(event: "*", callback: () => void) => () => void	14
+M	isFocused	() => boolean	15
+S	hook	src/hooks/useRefetchOnFocus:useRefetchOnFocus	src/hooks/useRefetchOnFocus.ts:18-50	(navigation: FocusNavigation | undefined, load: () => void, key?: string | number): void	
+D	interface	src/hooks/useResource:ResourceOptions	src/hooks/useResource.ts:21-25		
+M	correlationId	string	22
+M	resourceName	string	24
+D	type	src/hooks/useResource:ResourceStatus	src/hooks/useResource.ts:27-27	"*" | "*" | "*"	
+D	interface	src/hooks/useResource:LoadOptions	src/hooks/useResource.ts:29-36		
+M	fresh	boolean	35
+D	interface	src/hooks/useResource:Resource	src/hooks/useResource.ts:38-42		
+M	status	ResourceStatus	39
+M	data	T | undefined	40
+M	load	(correlationId?: string, options?: LoadOptions) => Promise<void>	41
+D	interface	src/hooks/useResource:State	src/hooks/useResource.ts:44-47		
+M	status	ResourceStatus	45
+M	data	T | undefined	46
+S	function	src/hooks/useResource:deepEqual	src/hooks/useResource.ts:49-84	(a: unknown, b: unknown): boolean	
+S	hook	src/hooks/useResource:useResource	src/hooks/useResource.ts:86-139	<T>(fetcher: (options: ResourceOptions) => Promise<T>, resourceName?: string): Resource<T>	
+D	interface	src/hooks/useSportFilter:SportFilter	src/hooks/useSportFilter.ts:27-34		
+M	options	SportOption[]	28
+M	isLoading	boolean	30
+M	selected	string[]	32
+M	toggle	(key: string | null) => void	33
+S	hook	src/hooks/useSportFilter:useSportFilter	src/hooks/useSportFilter.ts:36-73	(sports: Resource<Sport[]>, skillLevels: SkillLevel[] | undefined, profileSettled: boolean): SportFilter	
+D	type	src/hooks/useStatusShare:Capturable	src/hooks/useStatusShare.ts:28-28	Parameters<typeof captureRef>[0]	
+D	interface	src/hooks/useStatusShare:StatusShare	src/hooks/useStatusShare.ts:30-34		
+M	sharing	boolean	31
+M	error	string | null	32
+M	share	() => Promise<void>	33
+S	function	src/hooks/useStatusShare:isDismissal	src/hooks/useStatusShare.ts:41-44	(e: unknown): boolean	
+S	function	src/hooks/useStatusShare:installedWhatsApp	src/hooks/useStatusShare.ts:46-58	async (): Promise<string | null>	
+S	hook	src/hooks/useStatusShare:useSharerId	src/hooks/useStatusShare.ts:61-70	(): string	The signed-in user's id for the link's `ref`; blank without an auth provider.
+S	hook	src/hooks/useStatusShare:useStatusShare	src/hooks/useStatusShare.ts:72-123	(target: RefObject<unknown>, title: string, linkTarget: ShareTarget | null): StatusShare	
+D	interface	src/hooks/useTournamentRegistration:RegistrationTarget	src/hooks/useTournamentRegistration.tsx:35-46		
+M	tournamentId	string	36
+M	name	string	37
+M	sport	string	39
+M	mode	TournamentParticipationMode | null	40
+M	feeCents	number | null	42
+M	currency	string | null	43
+M	feeReadable	boolean	45
+S	function	src/hooks/useTournamentRegistration:registrationTargetFor	src/hooks/useTournamentRegistration.tsx:49-61	(tournament: Tournament): RegistrationTarget	The sheet's input from a loaded tournament. A fee above 0 with no currency cannot be shown, so it cannot be confirmed.
+D	type	src/hooks/useTournamentRegistration:Phase	src/hooks/useTournamentRegistration.tsx:63-67	| { kind: "*" } | { kind: "*"; notice: string | null } | { kind: "*" } | { kind: "*"; failure: RegistrationFailure | null; payment: RegistrationPaymentInfo | null }	
+D	interface	src/hooks/useTournamentRegistration:Options	src/hooks/useTournamentRegistration.tsx:69-79		
+M	onRegistered	(correlationId: string) => Promise<Tournament | void>	74
+M	onNotFound	() => void	75
+M	onOpenSkillLevels	() => void	76
+M	onCreateTeam	() => void	78
+D	interface	src/hooks/useTournamentRegistration:TournamentRegistration	src/hooks/useTournamentRegistration.tsx:81-85		
+M	start	(target: RegistrationTarget) => void	82
+M	element	React.JSX.Element | null	84
+S	hook	src/hooks/useTournamentRegistration:useTournamentRegistration	src/hooks/useTournamentRegistration.tsx:87-283	(options: Options): TournamentRegistration	
+D	type	src/hooks/useUnavailableScreen:Navigation	src/hooks/useUnavailableScreen.ts:16-16	Parameters<typeof closeUnavailableScreen>[0]	
+D	interface	src/hooks/useUnavailableScreen:UnavailableScreen	src/hooks/useUnavailableScreen.ts:18-22		
+M	onNotFound	() => void	19
+M	markOwnAction	() => void	20
+M	reset	() => void	21
+S	hook	src/hooks/useUnavailableScreen:useUnavailableScreen	src/hooks/useUnavailableScreen.ts:24-52	(navigation: Navigation): UnavailableScreen	
+S	function	src/hooks/useUnreadCount:readOnce	src/hooks/useUnreadCount.ts:28-38	async (): Promise<void>	
+S	function	src/hooks/useUnreadCount:run	src/hooks/useUnreadCount.ts:40-49	async (): Promise<void>	
+S	function	src/hooks/useUnreadCount:refreshUnreadCount	src/hooks/useUnreadCount.ts:51-58	(): Promise<void>	
+S	function	src/hooks/useUnreadCount:resetUnreadCount	src/hooks/useUnreadCount.ts:60-63	(): void	
+S	hook	src/hooks/useUnreadCount:useUnreadBadgeCount	src/hooks/useUnreadCount.ts:65-67	(): number	
+S	const	src/hooks/useUserMenu:CARD_TIMEOUT_MS	src/hooks/useUserMenu.ts:41-41		A card that has not answered by now counts as failed (fail closed).
+D	type	src/hooks/useUserMenu:UserMenuMode	src/hooks/useUserMenu.ts:43-43	"*" | "*" | "*"	
+D	type	src/hooks/useUserMenu:CardStatus	src/hooks/useUserMenu.ts:44-44	"*" | "*" | "*" | "*"	
+D	type	src/hooks/useUserMenu:ActionIconKey	src/hooks/useUserMenu.ts:45-45	"*" | "*" | "*" | "*"	
+D	interface	src/hooks/useUserMenu:ActionDef	src/hooks/useUserMenu.ts:47-56		
+M	labelKey	LabelKey	48
+M	confirmBodyKey	LabelKey	49
+M	icon	ActionIconKey	50
+M	tone	"*" | "*"	51
+M	confirm	boolean	53
+M	context	"*" | "*"	54
+M	run	(contextId: string, userId: string, correlationId: string) => Promise<unknown>	55
+D	interface	src/hooks/useUserMenu:MenuAction	src/hooks/useUserMenu.ts:107-112		
+M	key	UserActionKey	108
+M	label	string	109
+M	icon	ActionIconKey	110
+M	tone	"*" | "*"	111
+D	interface	src/hooks/useUserMenu:UseUserMenuOptions	src/hooks/useUserMenu.ts:114-120		
+M	context	UserMenuContext	115
+M	currentUserId	string | null	117
+M	onChanged	() => void	119
+D	interface	src/hooks/useUserMenu:UserMenuApi	src/hooks/useUserMenu.ts:122-142		
+M	mode	UserMenuMode	123
+M	isOpen	boolean	124
+M	person	UserIdentity | null	125
+M	card	UserCardOut | null	126
+M	cardStatus	CardStatus	127
+M	actions	MenuAction[]	128
+M	confirmAction	MenuAction | null	129
+M	confirmBody	string	130
+M	busy	boolean	131
+M	notice	string | null	132
+M	clearNotice	() => void	133
+M	openDetails	(person: UserIdentity) => void	135
+M	openMenu	(person: UserIdentity) => void	137
+M	runAction	(key: UserActionKey) => void	138
+M	confirmYes	() => void	139
+M	confirmCancel	() => void	140
+M	close	() => void	141
+S	hook	src/hooks/useUserMenu:useUserMenu	src/hooks/useUserMenu.ts:144-357	({ context, currentUserId, onChanged, }: UseUserMenuOptions): UserMenuApi	

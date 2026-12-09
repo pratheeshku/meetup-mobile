@@ -1,0 +1,339 @@
+#index-core/1	modules	src.types.p03
+D	type	src/types/tournamentTabs:EntryResultType	src/types/tournamentTabs.ts:8-8	"*" | "*" | "*"	
+D	interface	src/types/tournamentTabs:MatchResultBody	src/types/tournamentTabs.ts:11-18		Body of `POST .../matches/{id}/result` and, without `client_request_id` and `reason`, of `.../result/preview`. No w<cut>
+M	result_type	EntryResultType	12
+M	sets	ScoringSet[]	13
+M	advancing_side	"*" | "*" | null	14
+M	expected_version	number	15
+M	client_request_id	string	16
+M	reason	string	17
+D	interface	src/types/tournamentTabs:AdvancedSlot	src/types/tournamentTabs.ts:21-28		A knockout slot the saved score filled, replaced or opened (names, never ids).
+M	match_id	string | null	22
+M	fixture_id	string	23
+M	side	"*" | "*"	24
+M	name	string | null	25
+M	registration_id	string | null	26
+M	change	string	27
+D	interface	src/types/tournamentTabs:QualifiedEntry	src/types/tournamentTabs.ts:30-35		
+M	group_key	string	31
+M	place	number	32
+M	registration_id	string	33
+M	name	string	34
+D	interface	src/types/tournamentTabs:MatchEntryResponse	src/types/tournamentTabs.ts:38-46		The entry response (AD-S13): what the screen re-renders from.
+M	outcome	string	39
+M	match	ScoringMatch | null	40
+M	standings_delta	ScoringGroup[]	41
+M	advanced	AdvancedSlot[]	42
+M	qualified	QualifiedEntry[]	43
+M	changed_matches	ScoringMatch[]	44
+M	bracket_version	number	45
+D	type	src/types/tournamentTabs:BlockedBy	src/types/tournamentTabs.ts:48-51	| { code: "*"; detail: string } | { code: "*"; detail: string; matches: { match_id: string | null; stage: string; round_number: number }[] } | { code: string; detail: string }	
+D	interface	src/types/tournamentTabs:MatchPreview	src/types/tournamentTabs.ts:54-60		`POST .../result/preview`: the impact box. Writes nothing.
+M	was	ScoringMatch | null	55
+M	will_be	ScoringMatch | null	56
+M	standings_delta	ScoringGroup[]	57
+M	advanced	AdvancedSlot[]	58
+M	blocked_by	BlockedBy[]	59
+D	interface	src/types/tournamentTabs:ResultRefusal	src/types/tournamentTabs.ts:63-72		A coded refusal of the result routes (422 and 409).
+M	status	number	64
+M	code	string | null	65
+M	issueCodes	string[]	67
+M	needsApproval	boolean	69
+M	currentMatch	ScoringMatch | null	71
+D	interface	src/types/tournamentTabs:ApprovalRequest	src/types/tournamentTabs.ts:75-85		One row of `GET /tournaments/{id}/committee/actions` (ids are used to decide, never shown).
+M	id	string	76
+M	action_type	string	77
+M	command_payload	Record<string, unknown>	78
+M	consequence_description	string	79
+M	initiator_user_id	string	80
+M	approver_user_id	string | null	81
+M	status	string	82
+M	created_at	string	83
+M	resolved_at	string | null	84
+D	interface	src/types/tournamentTabs:MediaItem	src/types/tournamentTabs.ts:87-97		
+M	id	string	88
+M	kind	"*" | "*"	89
+M	url	string	90
+M	content_type	string | null	91
+M	size_bytes	number | null	92
+M	created_at	string	93
+M	uploaded_by	string | null	95
+M	can_remove	boolean	96
+D	interface	src/types/tournamentTabs:MediaPage	src/types/tournamentTabs.ts:99-102		
+M	items	MediaItem[]	100
+M	total	number	101
+D	interface	src/types/tournamentTabs:ParticipantRow	src/types/tournamentTabs.ts:105-122		A stored registration as the Participants tab needs it.
+M	id	string	106
+M	user_id	string | null	107
+M	name	string	109
+M	registered_at	string	110
+M	team_id	string | null	112
+M	payment_received_at	string | null	114
+M	effective_fee_cents	number | null	115
+M	points	string | null	117
+M	payment_exempt	boolean	119
+M	team_player_count	number | null	120
+M	team_captain_name	string | null	121
+D	interface	src/types/tournamentTabs:UploadRow	src/types/tournamentTabs.ts:125-131		A coded refusal of an upload (422 `POINTS_UPLOAD_INVALID`, `RESULTS_UPLOAD_INVALID`, file codes) or of a setup call.
+M	sheet	string | null	126
+M	row	number | null	127
+M	column	string | null	128
+M	code	string	129
+M	matchId	string | null	130
+D	interface	src/types/tournamentTabs:UploadRefusal	src/types/tournamentTabs.ts:133-139		
+M	status	number	134
+M	code	string | null	135
+M	detail	string	136
+M	errorCount	number	137
+M	rows	UploadRow[]	138
+D	interface	src/types/tournamentTabs:PointsAccepted	src/types/tournamentTabs.ts:141-145		
+M	entrants	number	142
+M	rated	number	143
+M	unrated	number	144
+D	interface	src/types/tournamentTabs:ResultsUploadSummary	src/types/tournamentTabs.ts:147-151		
+M	posted	number	148
+M	corrected	number	149
+M	unchanged	number	150
+D	interface	src/types/tournamentTabs:DraftSide	src/types/tournamentTabs.ts:153-158		
+M	kind	"*" | "*" | "*" | "*" | "*"	154
+M	entrantId	string | null	155
+M	group	string | null	156
+M	place	number | null	157
+D	interface	src/types/tournamentTabs:DraftMatch	src/types/tournamentTabs.ts:160-169		
+M	knockout	boolean	161
+M	round	number	162
+M	ordinal	number	163
+M	group	string	164
+M	start	string | null	165
+M	court	string | null	166
+M	a	DraftSide	167
+M	b	DraftSide	168
+D	interface	src/types/tournamentTabs:DraftDetail	src/types/tournamentTabs.ts:172-193		`GET .../drafts/{id}`: registration ids only; names are filled in at the screen from the participants it loads.
+M	draftId	string	173
+M	version	number	174
+M	status	string	175
+M	payloadHash	string	176
+M	groups	number | null	177
+M	advance	number | null	178
+M	matchCount	number	179
+M	groupList	{ key: string; members: { entrantId: string; seed: number | null }[] }[]	181
+M	groupMatches	number	182
+M	knockoutMatches	number	183
+M	matches	DraftMatch[]	184
+M	excludedUnpaid	number | null	186
+M	shuffleIndex	number | null	191
+M	shuffleTotal	number | null	192
+D	interface	src/types/tournamentTabs:ShuffleResult	src/types/tournamentTabs.ts:196-199		The answer of `POST /tournaments/{id}/fixtures/shuffle`: the new draft and, when the server sends it, `shuffle {ind<cut>
+M	draft	DraftDetail | null	197
+M	shuffle	{ index: number; total: number } | null	198
+D	type	src/types/tournamentWizard:WizardOverrideField	src/types/tournamentWizard.ts:10-10	"*" | "*" | "*" | "*"	The only fields a template can let the organizer change (`OVERRIDABLE_FIELDS`).
+D	interface	src/types/tournamentWizard:WizardTemplateOverride	src/types/tournamentWizard.ts:12-16		
+M	field	string	13
+M	min	number	14
+M	max	number	15
+D	interface	src/types/tournamentWizard:WizardGroupStageOption	src/types/tournamentWizard.ts:18-22		
+M	groups	number | null	19
+M	qualify_per_group	number | null	20
+M	qualifiers	number	21
+D	interface	src/types/tournamentWizard:WizardTemplate	src/types/tournamentWizard.ts:24-39		
+M	id	string	25
+M	slug	string	26
+M	version	number	27
+M	display_name	string	28
+M	format	{ algorithm: string | null; scoring: string | null; group_stage_options: WizardGroupStageOption[]; entrants_min: number | null; entrants_max: number | null; team_size_min: number | null; team_siz<cut>	29
+D	interface	src/types/tournamentWizard:WizardLimits	src/types/tournamentWizard.ts:41-46		
+M	audience_group_cap	number	42
+M	committee_max	number	43
+M	min_gap_hours	number	45
+D	interface	src/types/tournamentWizard:WizardTemplatesResponse	src/types/tournamentWizard.ts:49-53		`GET /tournaments/v2/templates`. `{ templates: [] }` alone while the v2 flag is off.
+M	templates	WizardTemplate[]	50
+M	limits	WizardLimits	51
+M	home_timezone	string	52
+D	type	src/types/tournamentWizard:WizardVisibility	src/types/tournamentWizard.ts:55-55	"*" | "*" | "*"	
+D	type	src/types/tournamentWizard:WizardParticipation	src/types/tournamentWizard.ts:56-56	"*" | "*"	
+D	interface	src/types/tournamentWizard:WizardCreateBody	src/types/tournamentWizard.ts:59-84		`POST /tournaments/v2/create` body. `extra="forbid"` on the server: send nothing else.
+M	client_request_id	string	60
+M	template_id	string	62
+M	overrides	Partial<Record<WizardOverrideField, number>>	64
+M	title	string	65
+M	sport	string	66
+M	description	string	67
+M	participation_mode	WizardParticipation	68
+M	visibility	WizardVisibility	69
+M	venue_id	string	70
+M	others	OthersVenueInput	71
+M	venue_name	string	72
+M	venue_address	string	73
+M	venue_detail	string	75
+M	starts_at	string	76
+M	ends_at	string	77
+M	registration_closes_at	string	78
+M	registration_hard_block_at	string	79
+M	registration_fee_cents	number	81
+M	group_ids	string[]	82
+M	committee_member_ids	string[]	83
+D	interface	src/types/tournamentWizard:WizardCommitteeRow	src/types/tournamentWizard.ts:86-91		
+M	user_id	string	87
+M	display_name	string	88
+M	status	string	89
+M	is_organizer	boolean	90
+D	interface	src/types/tournamentWizard:WizardCreateResult	src/types/tournamentWizard.ts:94-111		201 (new) or 200 (replay of the same `client_request_id`): the stored tournament read back.
+M	id	string	95
+M	client_request_id	string | null	96
+M	title	string	97
+M	sport	string	98
+M	participation_mode	WizardParticipation	99
+M	visibility	WizardVisibility	100
+M	groups	{ id: string; name: string }[]	101
+M	template	{ id: string; slug: string; version: number; display_name: string } | null	102
+M	registration_opens_at	string	103
+M	registration_closes_at	string	104
+M	registration_hard_block_at	string	105
+M	starts_at	string	106
+M	ends_at	string	107
+M	venue_detail	string | null	109
+M	committee	WizardCommitteeRow[]	110
+D	interface	src/types/tournamentWizard:WizardRejection	src/types/tournamentWizard.ts:114-122		Rejection body: `{detail, code, field?, reason?, step?, group_id?, user_id?}` (`CreateRejected.body`).
+M	detail	unknown	115
+M	code	string	116
+M	field	string	117
+M	reason	string	118
+M	step	number	119
+M	group_id	string	120
+M	user_id	string	121
+D	type	src/types/user:SkillLevelValue	src/types/user.ts:21-21	"*" | "*" | "*"	Canonical User/profile domain types (DES-MEETUP-MOBILE.md §3.10,
+D	interface	src/types/user:SkillLevel	src/types/user.ts:34-38		`updated_at` (ADDENDUM-MOBILE-SPORTS-FILTER-PRESELECT-001 §3): the
+M	sport	string	35
+M	skill_level	SkillLevelValue	36
+M	updated_at	string	37
+D	interface	src/types/user:UserProfile	src/types/user.ts:76-103		Full-contract-audit findings (2026-09-18, see
+M	id	string	77
+M	email	string	78
+M	nickname	string	79
+M	display_name	string	80
+M	role	"*" | "*" | "*"	85
+M	avatar_url	string | null	88
+M	is_admin	boolean	89
+M	created_at	string	90
+M	skill_levels	SkillLevel[]	91
+M	mobile_number	string | null	97
+M	cover_url	string | null	102
+D	interface	src/types/user:UpdateProfilePayload	src/types/user.ts:113-115		Body of `PATCH /users/me` (live `UserUpdate` schema: `{ display_name?,
+M	display_name	string	114
+D	interface	src/types/user:UserSearchResult	src/types/user.ts:127-141		`GET /users/search` response item (`UserSearchResult(UserProfile)`,
+M	id	string	128
+M	display_name	string	129
+M	nickname	string	130
+M	pending	boolean	131
+M	image_url	string | null	133
+M	in_my_groups	boolean	135
+M	shared_group	string | null	137
+M	shared_group_count	number	138
+M	has_group_info	boolean	140
+D	interface	src/types/userMenu:AllowedAction	src/types/userMenu.ts:5-9		User details menu contract (DES-MEETUP-ADDENDUM-user-details-menu.md AD-2).
+M	key	string	7
+M	requires_approval	boolean	8
+D	interface	src/types/userMenu:UserCardOut	src/types/userMenu.ts:11-19		
+M	user_id	string	12
+M	display_name	string	13
+M	nickname	string | null	14
+M	photo_url	string | null	15
+M	is_self	boolean	16
+M	relation	string	17
+M	allowed_actions	AllowedAction[]	18
+D	interface	src/types/userMenu:UserBadge	src/types/userMenu.ts:22-26		Response or role badge a host row passes to the combined user pop-up (game-view-redesign AD-7).
+M	label	string	24
+M	tone	"*" | "*" | "*" | "*" | "*"	25
+D	interface	src/types/userMenu:UserIdentity	src/types/userMenu.ts:29-42		What a row already knows about a person: enough to show the pop-up identity with no request.
+M	userId	string | null	31
+M	displayName	string	32
+M	nickname	string | null	38
+M	photoUrl	string | null	39
+M	badge	UserBadge | null	41
+D	type	src/types/userMenu:UserMenuContextType	src/types/userMenu.ts:44-44	"*" | "*" | "*" | "*"	
+D	interface	src/types/userMenu:UserMenuContext	src/types/userMenu.ts:46-49		
+M	type	UserMenuContextType	47
+M	id	string	48
+S	const	src/types/userMenu:USER_ACTION_KEYS	src/types/userMenu.ts:52-58		The v1 action keys (AD-2, AD-3).
+D	type	src/types/userMenu:UserActionKey	src/types/userMenu.ts:59-59	(typeof USER_ACTION_KEYS)[number]	
+D	interface	src/types/venue:VenueItem	src/types/venue.ts:6-23		Venue domain and catalog types (DES-MEETUP-ADDENDUM-VENUE-CATALOGUE §4, §5).
+M	id	string	7
+M	provider	string	8
+M	provider_venue_key	string	9
+M	name	string	10
+M	block	string | null	11
+M	street	string | null	12
+M	postal_code	string | null	13
+M	lat	number | null	14
+M	lng	number | null	15
+M	facilities	string[] | null	16
+M	operating_hours	string | Record<string, unknown> | null	17
+M	info_url	string | null	18
+M	booking_url	string | null	19
+M	status	"*" | "*"	20
+M	source	string	22
+D	interface	src/types/venue:VenueSnapshot	src/types/venue.ts:25-41		
+M	schema_version	number	26
+M	name	string	27
+M	block	string | null	28
+M	street	string | null	29
+M	postal_code	string | null	30
+M	lat	number | null	31
+M	lng	number | null	32
+M	source	"*" | "*" | string	33
+M	facility_types	string[] | null	34
+M	operating_hours	string | Record<string, unknown> | null	35
+M	info_url	string | null	36
+M	captured_at	string	37
+M	geocoding_status	"*" | "*" | "*" | null	38
+M	geocoded_at	string | null	39
+M	address	string | null	40
+D	interface	src/types/venue:OthersVenueInput	src/types/venue.ts:43-50		
+M	name	string	44
+M	postal_code	string	46
+M	facilities	string[]	47
+M	operating_hours	string	48
+M	info_url	string	49
+D	interface	src/types/venue:VenueImage	src/types/venue.ts:52-65		
+M	id	string	53
+M	venue_id	string	54
+M	game_id	string | null	55
+M	tournament_id	string | null	56
+M	url	string	57
+M	content_type	string	58
+M	bytes	number	59
+M	sha256	string	60
+M	origin	"*" | "*"	61
+M	uploaded_by	string	62
+M	status	"*" | "*" | "*"	63
+M	created_at	string	64
+D	interface	src/types/venue:VenueDetail	src/types/venue.ts:67-70		
+M	venue	VenueItem	68
+M	images	VenueImage[]	69
+D	interface	src/types/venue:VenuesListResponse	src/types/venue.ts:72-75		
+M	items	VenueItem[]	73
+M	next_cursor	string | null	74
+D	interface	src/types/venue:PostalLookupResponse	src/types/venue.ts:77-86		
+M	postal_code	string	78
+M	name	string | null	79
+M	block	string | null	80
+M	street	string | null	81
+M	address	string | null	82
+M	lat	number | null	83
+M	lng	number | null	84
+M	geocoding_status	"*" | "*" | "*" | null	85
+S	const	src/types/venue:VENUE_ORGANIZER_PHOTOS_ENABLED	src/types/venue.ts:92-92		Feature flag constant to hide organizer venue photo upload, delete, and report
+D	interface	src/types/venue:SavedVenue	src/types/venue.ts:98-110		A venue the organizer typed as Others on an earlier game, kept in their own list
+M	id	string	99
+M	name	string	100
+M	postal_code	string | null	101
+M	address	string | null	102
+M	lat	number | null	103
+M	lng	number | null	104
+M	geocoding_status	"*" | "*" | "*" | null	105
+M	facilities	string[] | null	106
+M	operating_hours	string | Record<string, unknown> | null	107
+M	info_url	string | null	108
+M	last_used_at	string | null	109
+D	interface	src/types/venue:SavedVenuesResponse	src/types/venue.ts:112-114		
+M	items	SavedVenue[]	113

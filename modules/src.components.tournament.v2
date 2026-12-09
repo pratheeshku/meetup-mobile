@@ -1,0 +1,142 @@
+#index-core/1	modules	src.components.tournament.v2
+S	component	src/components/tournament/v2/LockedPreview:LockedPreview	src/components/tournament/v2/LockedPreview.tsx:18-44	({ unlocks }: { unlocks: string | null | undefined }): React.JSX.Element	
+S	component	src/components/tournament/v2/PeopleSheet:PeopleSheet	src/components/tournament/v2/PeopleSheet.tsx:19-60	({ title, people, onClose, }: { title: string; people: readonly TournamentPerson[]; onClose: () => void; }): React.JSX.Element	
+S	component	src/components/tournament/v2/StatusStrip:StatusStrip	src/components/tournament/v2/StatusStrip.tsx:35-79	({ model, tone, scrim, testID = "*", }: { model: StripModel; tone: BannerTone; /** 0 to 60 percent, from the server. */ scrim: number; testID?: string; }): React.JSX.Element	
+S	component	src/components/tournament/v2/StatusStrip:StagePoint	src/components/tournament/v2/StatusStrip.tsx:81-108	({ stage, state, ink }: { stage: StageKey; state: StageState; ink: string }): React.JSX.Element	
+D	interface	src/components/tournament/v2/TournamentDetailV2:TournamentDetailV2Props	src/components/tournament/v2/TournamentDetailV2.tsx:48-76		
+M	tournament	Tournament	49
+M	scoring	TournamentScoringState | null	51
+M	registeredCount	number	52
+M	registrations	TournamentRegistration[]	53
+M	closure	TournamentClosureResponse | null	54
+M	sportLabel	string	55
+M	viewerId	string | undefined	56
+M	isOrganiser	boolean	57
+M	isCommittee	boolean	58
+M	focused	boolean	60
+M	register	RegisterAction	61
+M	onEdit	(() => void) | null	63
+M	secondary	{ label: string; loading: boolean; onPress: () => void } | null	64
+M	notice	string | null	65
+M	cancel	{ visible: boolean; loading: boolean; error: string | null; onPress: () => void }	66
+M	banners	React.ReactNode	68
+M	invitePanel	React.ReactNode	69
+M	responses	React.ReactNode	71
+M	onChanged	() => void	73
+M	captureRef	React.Ref<View>	75
+S	component	src/components/tournament/v2/TournamentDetailV2:TournamentDetailV2	src/components/tournament/v2/TournamentDetailV2.tsx:78-307	(props: TournamentDetailV2Props): React.JSX.Element	
+D	type	src/components/tournament/v2/TournamentHeader:RegisterAction	src/components/tournament/v2/TournamentHeader.tsx:31-34	| { kind: "*"; loading: boolean; onPress: () => void } | { kind: "*" } | null	
+S	component	src/components/tournament/v2/TournamentHeader:Banner	src/components/tournament/v2/TournamentHeader.tsx:36-47	({ url, children }: { url: string | null | undefined; children: React.ReactNode }): React.JSX.Element	
+S	component	src/components/tournament/v2/TournamentHeader:TournamentHeader	src/components/tournament/v2/TournamentHeader.tsx:49-196	({ title, metaLine, bannerUrl, logoUrl, tone, scrim, strip, full, register, organizer, committee, onOpenOrganizer, onOpenCommittee, }: { title: string; metaLine: string; bannerUrl: string | null <cut>	
+S	component	src/components/tournament/v2/TournamentOverview:Block	src/components/tournament/v2/TournamentOverview.tsx:41-47	({ children, testID, style }: { children: React.ReactNode; testID?: string; style?: object }): React.JSX.Element	
+S	component	src/components/tournament/v2/TournamentOverview:RegisteredCount	src/components/tournament/v2/TournamentOverview.tsx:50-60	({ count }: { count: number | null }): React.JSX.Element | null	Participant view (AD-1): the server's count and no cap, no spots left, no bar. Hidden while the count is unknown.
+S	component	src/components/tournament/v2/TournamentOverview:Progress	src/components/tournament/v2/TournamentOverview.tsx:62-73	({ count, max }: { count: number; max: number }): React.JSX.Element	
+D	interface	src/components/tournament/v2/TournamentOverview:OverviewProps	src/components/tournament/v2/TournamentOverview.tsx:75-98		
+M	kind	OverviewKind	76
+M	tournament	Tournament	77
+M	registeredCount	number	79
+M	closure	TournamentClosureResponse | null	80
+M	tabs	TournamentTabs	81
+M	isCommittee	boolean	83
+M	isOrganiser	boolean	84
+M	onSelectTab	(key: TournamentTabKey) => void	85
+M	onOpenClosure	() => void	86
+M	invitePanel	React.ReactNode	88
+M	secondary	{ label: string; loading: boolean; onPress: () => void } | null	90
+M	notice	string | null	91
+M	cancel	{ visible: boolean; loading: boolean; error: string | null; onPress: () => void }	92
+M	courtProviders	CourtProvider[] | null	93
+M	onEdit	(() => void) | null	95
+M	banner	{ visible: boolean; loading: boolean; error: string | null; onPress: () => void }	97
+S	component	src/components/tournament/v2/TournamentOverview:TournamentOverview	src/components/tournament/v2/TournamentOverview.tsx:100-485	(props: OverviewProps): React.JSX.Element	
+S	const	src/components/tournament/v2/TournamentTabs:TAB_ACTIVE_HEIGHT	src/components/tournament/v2/TournamentTabs.tsx:19-19		
+S	const	src/components/tournament/v2/TournamentTabs:TAB_IDLE_HEIGHT	src/components/tournament/v2/TournamentTabs.tsx:20-20		
+S	function	src/components/tournament/v2/TournamentTabs:tabLabelKey	src/components/tournament/v2/TournamentTabs.tsx:23-25	(key: TournamentTabKey): LabelKey	
+S	component	src/components/tournament/v2/TournamentTabs:TournamentTabs	src/components/tournament/v2/TournamentTabs.tsx:27-89	({ entries, selected, onSelect, }: { entries: TabEntry[]; selected: TournamentTabKey; onSelect: (key: TournamentTabKey) => void; }): React.JSX.Element	
+D	interface	src/components/tournament/v2/tabs/ApprovalsTab:ApprovalsTabProps	src/components/tournament/v2/tabs/ApprovalsTab.tsx:32-40		
+M	tournament	Tournament	33
+M	board	StandingsBoard	34
+M	viewerId	string | undefined	35
+M	names	ReadonlyMap<string, string>	37
+M	onDecided	() => void	39
+S	component	src/components/tournament/v2/tabs/ApprovalsTab:ApprovalsTab	src/components/tournament/v2/tabs/ApprovalsTab.tsx:42-259	(props: ApprovalsTabProps): React.JSX.Element	
+S	function	src/components/tournament/v2/tabs/ApprovalsTab:approvalErrorKey	src/components/tournament/v2/tabs/ApprovalsTab.tsx:262-278	(error: unknown)	Label of a refused decision, from the server's refusal (own request, a later match already has a result, out of date).
+D	interface	src/components/tournament/v2/tabs/CloseSheet:CloseSheetProps	src/components/tournament/v2/tabs/CloseSheet.tsx:46-52		
+M	tournamentId	string	47
+M	closure	TournamentClosureResponse	48
+M	onClose	() => void	49
+M	onSaved	() => void	51
+S	component	src/components/tournament/v2/tabs/CloseSheet:CloseSheet	src/components/tournament/v2/tabs/CloseSheet.tsx:54-208	(props: CloseSheetProps): React.JSX.Element	
+D	interface	src/components/tournament/v2/tabs/FixturesSetup:FixturesSetupProps	src/components/tournament/v2/tabs/FixturesSetup.tsx:48-62		
+M	tournamentId	string	49
+M	fileStem	string	51
+M	teamMode	boolean	53
+M	setup	CommitteeSetup | null	55
+M	phase	string | null	57
+M	names	ReadonlyMap<string, string>	59
+M	onChanged	() => void	61
+D	type	src/components/tournament/v2/tabs/FixturesSetup:Note	src/components/tournament/v2/tabs/FixturesSetup.tsx:64-64	{ ok: boolean; text?: string; refusal?: UploadRefusal } | null	
+S	component	src/components/tournament/v2/tabs/FixturesSetup:Step	src/components/tournament/v2/tabs/FixturesSetup.tsx:66-77	({ n, done, title }: { n: number; done?: boolean; title: string }): React.JSX.Element	
+S	component	src/components/tournament/v2/tabs/FixturesSetup:Choice	src/components/tournament/v2/tabs/FixturesSetup.tsx:79-108	({ options, value, label, onPick, testID, }: { options: number[]; value: number | null; label: (n: number) => string; onPick: (n: number) => void; testID: string; }): React.JSX.Element	
+S	component	src/components/tournament/v2/tabs/FixturesSetup:FixturesSetup	src/components/tournament/v2/tabs/FixturesSetup.tsx:110-417	(props: FixturesSetupProps): React.JSX.Element	
+D	interface	src/components/tournament/v2/tabs/FixturesTab:FixturesTabProps	src/components/tournament/v2/tabs/FixturesTab.tsx:47-66		
+M	tournamentId	string	48
+M	board	StandingsBoard	49
+M	fixturesPublished	boolean	50
+M	isCommittee	boolean	52
+M	resultsLocked	boolean	54
+M	onSentForApproval	() => void	56
+M	setup	CommitteeSetup | null	58
+M	phase	string | null	59
+M	names	ReadonlyMap<string, string>	60
+M	fileStem	string	61
+M	teamMode	boolean	63
+M	onChanged	() => void	65
+S	component	src/components/tournament/v2/tabs/FixturesTab:FixturesTab	src/components/tournament/v2/tabs/FixturesTab.tsx:68-267	(props: FixturesTabProps): React.JSX.Element	
+S	component	src/components/tournament/v2/tabs/KnockoutBracket:KnockoutBracket	src/components/tournament/v2/tabs/KnockoutBracket.tsx:23-84	({ view, justSet, onScore, }: { view: TournamentStandingsView; justSet: Set<string>; /** Enter score or Edit score for the committee; null hides the button. */ onScore: ((match: ScoringMatch) => <cut>	
+S	component	src/components/tournament/v2/tabs/MediaTab:MediaTab	src/components/tournament/v2/tabs/MediaTab.tsx:27-155	({ tournamentId, canAdd }: { tournamentId: string; canAdd: boolean }): React.JSX.Element	
+D	interface	src/components/tournament/v2/tabs/ParticipantsTab:ParticipantsTabProps	src/components/tournament/v2/tabs/ParticipantsTab.tsx:64-84		
+M	tournament	Tournament	65
+M	registrations	TournamentRegistration[]	66
+M	isCommittee	boolean	67
+M	phase	string | null	69
+M	pointsApplicable	boolean	74
+M	invitePanel	React.ReactNode	79
+M	responses	React.ReactNode	81
+M	onChanged	() => void	83
+D	type	src/components/tournament/v2/tabs/ParticipantsTab:Details	src/components/tournament/v2/tabs/ParticipantsTab.tsx:86-86	{ id: string } | null	
+S	component	src/components/tournament/v2/tabs/ParticipantsTab:ParticipantsTab	src/components/tournament/v2/tabs/ParticipantsTab.tsx:88-621	(props: ParticipantsTabProps): React.JSX.Element	
+S	component	src/components/tournament/v2/tabs/RefusalList:RefusalList	src/components/tournament/v2/tabs/RefusalList.tsx:17-58	({ refusal, matchName, }: { refusal: UploadRefusal; /** The players of a match named by a row ("*"), from the board; null when unknown. */ matchName?: (matchId: string) => string | null; }): Reac<cut>	
+S	component	src/components/tournament/v2/tabs/ResultsFileCard:ResultsFileCard	src/components/tournament/v2/tabs/ResultsFileCard.tsx:25-134	(props: { tournamentId: string; fileStem: string; /** Matches of the board, to name the players of a refused row. */ matches: ScoringMatch[]; /** The upload was saved: the host reloads the board <cut>	
+S	component	src/components/tournament/v2/tabs/ResultsTab:Podium	src/components/tournament/v2/tabs/ResultsTab.tsx:31-43	({ label, person, first }: { label: string; person: TournamentClosurePerson | null | undefined; first?: boolean }): React.JSX.Element	
+S	component	src/components/tournament/v2/tabs/ResultsTab:ResultsTab	src/components/tournament/v2/tabs/ResultsTab.tsx:45-181	(props: { tournament: Tournament; closure: TournamentClosureResponse | null; registeredCount: number; board: StandingsBoard; /** The organizer or an active committee member (UX only). */ isCommit<cut>	
+S	component	src/components/tournament/v2/tabs/ResultsTab:Stat	src/components/tournament/v2/tabs/ResultsTab.tsx:183-190	({ value, label }: { value: string; label: string }): React.JSX.Element	
+S	component	src/components/tournament/v2/tabs/ReviewFixturesSheet:ReviewFixturesSheet	src/components/tournament/v2/tabs/ReviewFixturesSheet.tsx:25-112	(props: { tournamentId: string; draftId: string; /** "*", built from the request. */ requestedBy: string; names: ReadonlyMap<string, string>; busy: boolean; onApprove: () => void; onReject: () =><cut>	
+D	interface	src/components/tournament/v2/tabs/ScoreSheet:ScoreSheetProps	src/components/tournament/v2/tabs/ScoreSheet.tsx:49-62		
+M	tournamentId	string	50
+M	match	ScoringMatch	51
+M	group	string | null	53
+M	view	TournamentStandingsView | null	54
+M	onClose	() => void	55
+M	onSaved	(entry: MatchEntryResponse) => void	57
+M	onSentForApproval	() => void	59
+M	onStale	(current: ScoringMatch | null) => void	61
+S	component	src/components/tournament/v2/tabs/ScoreSheet:ScoreSheet	src/components/tournament/v2/tabs/ScoreSheet.tsx:64-376	(props: ScoreSheetProps): React.JSX.Element	
+S	component	src/components/tournament/v2/tabs/StandingsTab:StandingsTab	src/components/tournament/v2/tabs/StandingsTab.tsx:20-72	({ board, isCommittee }: { board: StandingsBoard; isCommittee: boolean }): React.JSX.Element	
+S	component	src/components/tournament/v2/tabs/WorkbookPicker:WorkbookPicker	src/components/tournament/v2/tabs/WorkbookPicker.tsx:15-41	({ file, onChange, testID, }: { file: PickedWorkbook; onChange: () => void; testID?: string; }): React.JSX.Element	
+S	function	src/components/tournament/v2/tabs/matchLabels:roundOf	src/components/tournament/v2/tabs/matchLabels.ts:10-14	(match: ScoringMatch, view: TournamentStandingsView | null): ScoringMatch[]	
+S	function	src/components/tournament/v2/tabs/matchLabels:knockoutName	src/components/tournament/v2/tabs/matchLabels.ts:17-26	(match: ScoringMatch, view: TournamentStandingsView | null, t: TranslateFn): string	"Semi-final 1", "Final", "Round of 16 3": the round, then the position inside it unless the round has one match.
+S	function	src/components/tournament/v2/tabs/matchLabels:matchById	src/components/tournament/v2/tabs/matchLabels.ts:28-30	(view: TournamentStandingsView | null, matchId: string): ScoringMatch | null	
+S	function	src/components/tournament/v2/tabs/matchLabels:slotText	src/components/tournament/v2/tabs/matchLabels.ts:33-47	(side: ScoringSide, view: TournamentStandingsView | null, t: TranslateFn): string	The name of a side, or the words of its slot ("Group B, place 2", "Winner Semi-final 1").
+S	component	src/components/tournament/v2/tabs/parts:TabCard	src/components/tournament/v2/tabs/parts.tsx:13-27	({ children, style, testID, }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; testID?: string; }): React.JSX.Element	
+S	component	src/components/tournament/v2/tabs/parts:CardHead	src/components/tournament/v2/tabs/parts.tsx:29-42	({ title, badge }: { title: string; badge?: string | null }): React.JSX.Element	
+S	component	src/components/tournament/v2/tabs/parts:CommitteeNote	src/components/tournament/v2/tabs/parts.tsx:45-53	({ text, testID }: { text: string; testID?: string }): React.JSX.Element	The purple "Committee only" note of the boards: a text tag plus the sentence (state is carried by the words).
+S	component	src/components/tournament/v2/tabs/parts:Chip	src/components/tournament/v2/tabs/parts.tsx:55-67	({ label, tone = "*", }: { label: string; tone?: "*" | "*" | "*" | "*" | "*"; }): React.JSX.Element	
+S	component	src/components/tournament/v2/tabs/parts:EmptyLine	src/components/tournament/v2/tabs/parts.tsx:69-71	({ text }: { text: string }): React.JSX.Element	
+D	interface	src/components/tournament/v2/tabs/useStandingsBoard:StandingsBoard	src/components/tournament/v2/tabs/useStandingsBoard.ts:17-25		
+M	view	TournamentStandingsView | null	18
+M	status	"*" | "*" | "*"	19
+M	justSet	Set<string>	21
+M	reload	() => Promise<void>	22
+M	accept	(entry: MatchEntryResponse) => void	24
+S	hook	src/components/tournament/v2/tabs/useStandingsBoard:useStandingsBoard	src/components/tournament/v2/tabs/useStandingsBoard.ts:27-102	(options: { tournamentId: string; /** The board is read only while a tab that shows it is open. */ enabled: boolean; /** The open tab keeps itself current (Fixtures, Standings). */ poll: boolean;<cut>	

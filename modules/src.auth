@@ -1,0 +1,74 @@
+#index-core/1	modules	src.auth
+D	interface	src/auth/AuthContext:AuthContextValue	src/auth/AuthContext.tsx:67-107		
+M	user	UserProfile | null	68
+M	isLoading	boolean	69
+M	sessionExpired	boolean	75
+M	signInWithGoogle	() => Promise<SocialOutcome>	77
+M	signInWithApple	() => Promise<SocialOutcome>	78
+M	pendingSignup	PendingSignup | null	83
+M	completeSignup	(mobileNumber: string, consentVersion: string, mobileVerification?: string) => Promise<void>	85
+M	cancelPendingSignup	() => void	87
+M	signInWithEmail	(email: string, password: string) => Promise<void>	88
+M	signOut	() => Promise<void>	89
+M	sessionCheckPendingRetry	boolean	95
+M	sessionCheckFailure	SessionCheckFailure	97
+M	retrySessionCheck	() => void	99
+M	updateUser	(patch: Partial<UserProfile>) => void	106
+D	type	src/auth/AuthContext:SocialOutcome	src/auth/AuthContext.tsx:109-109	"*" | "*"	
+D	type	src/auth/AuthContext:PendingSignup	src/auth/AuthContext.tsx:110-110	Pick<SignupRequiredResponse, "*" | "*">	
+S	const	src/auth/AuthContext:AuthContext	src/auth/AuthContext.tsx:112-112		
+D	type	src/auth/AuthContext:RestoreOutcome	src/auth/AuthContext.tsx:114-118	| { kind: "*" } | { kind: "*" } | { kind: "*" } | { kind: "*"; error: unknown }	
+S	function	src/auth/AuthContext:readAppState	src/auth/AuthContext.tsx:120-132	(): AppStateStatus	
+S	component	src/auth/AuthContext:AuthProvider	src/auth/AuthContext.tsx:138-525	({ children }: { children: React.ReactNode }): React.JSX.Element	
+S	hook	src/auth/AuthContext:useAuth	src/auth/AuthContext.tsx:527-533	(): AuthContextValue	
+S	class	src/auth/appleAuth:AppleSignInCancelledError	src/auth/appleAuth.ts:22-27	extends Error	
+S	constructor	src/auth/appleAuth:AppleSignInCancelledError.constructor	src/auth/appleAuth.ts:23-26	()	
+S	function	src/auth/appleAuth:isAppleSignInAvailable	src/auth/appleAuth.ts:29-31	(): boolean	
+S	function	src/auth/appleAuth:signIn	src/auth/appleAuth.ts:33-112	async (): Promise<SocialSignInResult>	
+D	interface	src/auth/emailAuth:SignupParams	src/auth/emailAuth.ts:16-30		
+M	email	string	17
+M	password	string	18
+M	display_name	string	19
+M	nickname	string	20
+M	terms_version	string	21
+M	mobile_number	string	26
+M	mobile_consent_version	string	27
+M	mobile_verification	string	29
+S	function	src/auth/emailAuth:login	src/auth/emailAuth.ts:33-37	async (email: string, password: string): Promise<UserProfile>	Signs in with email/password (R-012) and stores the returned tokens.
+S	function	src/auth/emailAuth:signup	src/auth/emailAuth.ts:48-69	async (params: SignupParams): Promise<void>	Signs up a new account (DES-MEETUP-ADDENDUM-email-auth AD-5, D1).
+S	function	src/auth/emailAuth:completeSignup	src/auth/emailAuth.ts:76-92	async (params: { ticket: string; mobile_number: string; mobile_consent_version: string; mobile_verification?: string; }): Promise<UserProfile>	`POST /auth/complete-signup` (NE-01, AD-3): turns a social `signup_ticket` and the person's number into an account <cut>
+S	function	src/auth/emailAuth:verifyEmail	src/auth/emailAuth.ts:98-100	async (email: string, code: string): Promise<void>	Completes email verification with the 6-digit code.
+S	function	src/auth/emailAuth:resendVerification	src/auth/emailAuth.ts:106-108	async (email: string): Promise<void>	Resends a verification code for an unverified account.
+D	interface	src/auth/emailAuth:PasswordResetRequestResponse	src/auth/emailAuth.ts:110-113		
+M	detail	string	111
+M	code	string	112
+S	function	src/auth/emailAuth:requestPasswordReset	src/auth/emailAuth.ts:120-128	async (email: string): Promise<PasswordResetRequestResponse | undefined>	Requests a password reset link sent to the user's email.
+S	function	src/auth/emailAuth:resetPasswordWithToken	src/auth/emailAuth.ts:135-137	async (token: string, newPassword: string): Promise<void>	`POST /auth/reset-password-with-token` (email-auth AD-3, deep-links AD-7). 200 `Password updated`;
+S	function	src/auth/googleAuth:configureGoogleSignIn	src/auth/googleAuth.ts:63-76	(): void	Configures the native Google Sign-In module. Idempotent — safe to call
+S	function	src/auth/googleAuth:_resetGoogleSignInConfiguredForTesting	src/auth/googleAuth.ts:78-80	(): void	
+S	class	src/auth/googleAuth:GoogleSignInCancelledError	src/auth/googleAuth.ts:87-92	extends Error	Thrown when the user dismisses the native account picker. Distinct
+S	constructor	src/auth/googleAuth:GoogleSignInCancelledError.constructor	src/auth/googleAuth.ts:88-91	()	
+S	function	src/auth/googleAuth:signIn	src/auth/googleAuth.ts:99-145	async (): Promise<SocialSignInResult>	Signs the user in with Google (R-010) and converges onto the same
+S	function	src/auth/googleAuth:withTimeout	src/auth/googleAuth.ts:160-174	<T>(promise: Promise<T>, ms: number): Promise<T>	Rejects if `promise` has not settled within `ms`. Needed for
+S	function	src/auth/googleAuth:signOut	src/auth/googleAuth.ts:189-217	async (): Promise<void>	Signs the user out (R-013), regardless of which method they originally
+S	function	src/auth/googleSupport:isGoogleSignInAvailable	src/auth/googleSupport.ts:4-6	(): boolean	Google sign-in is offered on both Android and iOS (DES-MEETUP-ADDENDUM-social-login AD-8).
+S	const	src/auth/messages:SESSION_EXPIRED_MESSAGE	src/auth/messages.ts:12-12		Label key (resolve with `t(...)`).
+D	type	src/auth/sessionRestore:SessionCheckFailure	src/auth/sessionRestore.ts:15-15	"*" | "*" | "*"	
+S	const	src/auth/sessionRestore:SESSION_RESTORE_MAX_ATTEMPTS	src/auth/sessionRestore.ts:18-18		Includes the first try.
+S	const	src/auth/sessionRestore:SESSION_RESTORE_BACKOFF_MS	src/auth/sessionRestore.ts:21-21		Wait before attempt 2, then before attempt 3.
+S	function	src/auth/sessionRestore:restoreFailureOf	src/auth/sessionRestore.ts:29-41	(error: unknown): unknown	The interceptor keeps the session when a refresh fails for a transient
+S	function	src/auth/sessionRestore:isTransientRestoreFailure	src/auth/sessionRestore.ts:44-48	(error: unknown): boolean	Network, timeout, HTTP 5xx, or HTTP 429. Anything else is not auto-retried.
+S	function	src/auth/sessionRestore:sessionCheckFailureKind	src/auth/sessionRestore.ts:51-59	(error: unknown): SessionCheckFailure	Label-facing bucket for the splash retry state. Unknown failures use the generic server copy.
+D	interface	src/auth/types:AuthResponse	src/auth/types.ts:33-43		Shared response shape for the three endpoints that establish a session:
+M	access_token	string	34
+M	refresh_token	string	35
+M	user	UserProfile	36
+M	joined_group_id	string | null	42
+D	interface	src/auth/types:SignupRequiredResponse	src/auth/types.ts:49-55		`POST /auth/oauth/{provider}/callback` for a NEW person while `phone_required_enabled` is on (NE-01, AD-3): HTTP 20<cut>
+M	signup_required	true	50
+M	signup_ticket	string	51
+M	expires_in	number	52
+M	email	string	53
+M	display_name	string	54
+S	function	src/auth/types:isSignupRequired	src/auth/types.ts:57-64	(data: unknown): data is SignupRequiredResponse	
+D	type	src/auth/types:SocialSignInResult	src/auth/types.ts:67-67	{ kind: "*"; user: UserProfile } | { kind: "*"; signup: SignupRequiredResponse }	What a social sign-in step hands to the caller: a session, or the need to complete the account first.

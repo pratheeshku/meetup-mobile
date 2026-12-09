@@ -1,0 +1,4 @@
+#index-core/1	tests	__tests__
+Y	function	__tests__/AppForceUpdate.test:servePolicy	__tests__/AppForceUpdate.test.tsx:33-48
+Y	function	__tests__/AppForceUpdate.test:mountApp	__tests__/AppForceUpdate.test.tsx:50-55
+Y	function	__tests__/AppForceUpdate.test:root	__tests__/AppForceUpdate.test.tsx:56-56

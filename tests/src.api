@@ -1,0 +1,12 @@
+#index-core/1	tests	src.api
+Y	function	src/api/__tests__/cookies.test:loadWith	src/api/__tests__/cookies.test.ts:10-23
+Y	function	src/api/__tests__/nov24Enhancements.test:rawEvent	src/api/__tests__/nov24Enhancements.test.ts:16-31
+Y	function	src/api/__tests__/pagedLists.test:raw	src/api/__tests__/pagedLists.test.ts:21-27
+Y	function	src/api/__tests__/pagedLists.test:rawTournament	src/api/__tests__/pagedLists.test.ts:29-34
+Y	function	src/api/__tests__/pagedLists.test:kinds	src/api/__tests__/pagedLists.test.ts:36-36
+Y	function	src/api/__tests__/refresh.test:serverWithValidToken	src/api/__tests__/refresh.test.ts:30-39
+Y	function	src/api/__tests__/refresh.test:logged	src/api/__tests__/refresh.test.ts:41-43
+Y	function	src/api/__tests__/refresh.test:until	src/api/__tests__/refresh.test.ts:45-52
+Y	function	src/api/__tests__/versionPolicy.test:serve	src/api/__tests__/versionPolicy.test.ts:22-24
+Y	function	src/api/__tests__/versionPolicy.test:logged	src/api/__tests__/versionPolicy.test.ts:25-25
+Y	function	src/api/__tests__/versionPolicy.test:android	src/api/__tests__/versionPolicy.test.ts:66-66

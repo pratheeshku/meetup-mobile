@@ -1,0 +1,9 @@
+#index-core/1	modules	src.attribution
+D	interface	src/attribution/installReferrer:AttributionFields	src/attribution/installReferrer.ts:10-12		
+M	attribution_code	string	11
+D	interface	src/attribution/installReferrer:InstallReferrerNative	src/attribution/installReferrer.ts:18-20		
+M	getAttributionCode	(): Promise<string | null>	19
+S	function	src/attribution/installReferrer:readInstallReferrerOnce	src/attribution/installReferrer.ts:26-49	async (): Promise<void>	Reads the referrer once per app process (Android only). Never throws and never logs.
+S	function	src/attribution/installReferrer:getAttributionFields	src/attribution/installReferrer.ts:52-54	(): AttributionFields	`{ attribution_code }` when a code is held, otherwise `{}` (the request body is then exactly as before).
+S	function	src/attribution/installReferrer:clearAttributionCode	src/attribution/installReferrer.ts:57-59	(): void	Forgets the code once an account-creation call has carried it.
+S	function	src/attribution/installReferrer:_resetAttributionForTesting	src/attribution/installReferrer.ts:62-65	(): void	Test helper.

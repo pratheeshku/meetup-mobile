@@ -1,0 +1,2 @@
+#index-core/1	modules	src.components.paging
+S	component	src/components/paging/PagedListFooter:PagedListFooter	src/components/paging/PagedListFooter.tsx:13-46	({ loadingMore, moreError, onRetry, errorKey = "*", }: { loadingMore: boolean; moreError: boolean; onRetry: () => void; /** The error text (lists over games and tournaments use "*", v1.3 AD-13). <cut>	

@@ -1,0 +1,112 @@
+#index-core/1	modules	src.notifications
+S	const	src/notifications/channels:PLAN_CHANNEL_ID	src/notifications/channels.ts:15-15		
+S	function	src/notifications/channels:createNotificationChannels	src/notifications/channels.ts:18-27	async (): Promise<void>	Channels are an Android concept; a no-op elsewhere.
+S	function	src/notifications/deviceId:getDeviceId	src/notifications/deviceId.ts:37-53	(): Promise<string>	Resolves the stable device id to send with every push-token registration.
+S	function	src/notifications/deviceId:__resetDeviceIdCacheForTests	src/notifications/deviceId.ts:56-58	(): void	Test-only: clears the memoized value so each test starts fresh.
+S	const	src/notifications/eventNotificationHandler:EVENT_NOTIFICATION_TYPES	src/notifications/eventNotificationHandler.ts:87-91		The notification types delivered data-only and rendered locally by this file.
+D	type	src/notifications/eventNotificationHandler:EventHandlerNotificationType	src/notifications/eventNotificationHandler.ts:93-93	(typeof EVENT_NOTIFICATION_TYPES)[number]	
+S	function	src/notifications/eventNotificationHandler:isEventNotificationType	src/notifications/eventNotificationHandler.ts:95-100	(value: unknown): value is EventHandlerNotificationType	
+S	function	src/notifications/eventNotificationHandler:displayEventNotification	src/notifications/eventNotificationHandler.ts:120-147	async (data: Record<string, string>): Promise<void>	Builds and shows the notification from an FCM `data` payload.
+S	function	src/notifications/eventNotificationHandler:toEventPayload	src/notifications/eventNotificationHandler.ts:154-167	(notification: Notification | undefined): PushNotificationPayload | null	Extracts a `PushNotificationPayload` from a notify-kit notification's
+S	function	src/notifications/eventNotificationHandler:handleEventNotificationEvent	src/notifications/eventNotificationHandler.ts:184-208	async ({ type, detail }: Event): Promise<void>	Notification events shared by the background and foreground listeners.
+S	function	src/notifications/eventNotificationHandler:registerEventForegroundHandler	src/notifications/eventNotificationHandler.ts:215-217	(): () => void	Registers the foreground event handler (app active when a button or the
+S	function	src/notifications/eventNotificationHandler:getInitialEventNotification	src/notifications/eventNotificationHandler.ts:226-236	async (): Promise<PushNotificationPayload | null>	Quit-state launch: when the app was started by pressing Join/View or the
+S	function	src/notifications/fcm:hasNotificationPermission	src/notifications/fcm.ts:58-68	async (): Promise<boolean>	Whether notifications may be shown, without prompting. API 26–32 have no
+S	function	src/notifications/fcm:requestPermission	src/notifications/fcm.ts:78-91	async (): Promise<boolean>	Requests notification permission.
+S	function	src/notifications/fcm:buildUserAgent	src/notifications/fcm.ts:105-107	(): string	Proposed Assumption (Implementation Report #2): the exact `userAgent`
+S	const	src/notifications/fcm:PUSH_ACTIONS_VERSION	src/notifications/fcm.ts:117-117		Push actions capability (DES-MEETUP-ADDENDUM-push-actions AD-3): this build
+S	function	src/notifications/fcm:registerDeviceToken	src/notifications/fcm.ts:135-144	async (deviceToken: string): Promise<void>	`POST /notifications/mobile-subscriptions` — body verified against the
+S	function	src/notifications/fcm:fetchFcmToken	src/notifications/fcm.ts:147-149	async (): Promise<string>	Reads the current FCM registration token without registering it.
+S	function	src/notifications/fcm:getToken	src/notifications/fcm.ts:155-159	async (): Promise<string>	Retrieves the current FCM registration token and registers it with the
+S	function	src/notifications/fcm:deregisterDeviceToken	src/notifications/fcm.ts:174-183	async (config?: { correlationId?: string; /** Per-request axios timeout in ms (sign-out passes a short one). */ timeout?: number; }): Promise<void>	De-registers the current device's FCM token (R-030, R-077, §5.2).
+S	function	src/notifications/fcm:onTokenRefresh	src/notifications/fcm.ts:191-202	(onRegistered?: (token: string) => void): () => void	Silently re-registers the device token whenever FCM rotates it (R-075).
+S	function	src/notifications/fcm:isKnownNotificationType	src/notifications/fcm.ts:204-206	(value: unknown): value is NotificationType	
+S	function	src/notifications/fcm:extractPushPayload	src/notifications/fcm.ts:220-237	(remoteMessage: RemoteMessage): PushNotificationPayload | null	Extracts a typed `PushNotificationPayload` from a raw FCM
+S	function	src/notifications/fcm:toStringRecord	src/notifications/fcm.ts:244-252	(data: RemoteMessage["*"]): Record<string, string>	Narrows an FCM `data` map (values typed `string | object`) to the
+S	function	src/notifications/fcm:onMessage	src/notifications/fcm.ts:274-326	(): () => void	Foreground message handler (§3.6, §4.8; R-073). Shows the in-app
+S	function	src/notifications/fcm:registerBackgroundMessageHandler	src/notifications/fcm.ts:357-395	(): void	Registers the FCM background message handler (§3.6 "Background/killed
+S	function	src/notifications/fcm:onNotificationOpenedApp	src/notifications/fcm.ts:405-414	(handler: (payload: PushNotificationPayload) => void): () => void	Background-state notification tap handler (§3.6, §4.8; R-073): fires
+S	function	src/notifications/fcm:getInitialNotification	src/notifications/fcm.ts:424-430	async (): Promise<PushNotificationPayload | null>	Quit-state notification tap handler (§3.6, §4.8; R-073): the app was
+S	function	src/notifications/iosDeviceId:getOrCreateKeychainDeviceId	src/notifications/iosDeviceId.ts:22-37	async (): Promise<string>	
+D	type	src/notifications/notificationBannerStore:Listener	src/notifications/notificationBannerStore.ts:32-32	() => void	
+S	function	src/notifications/notificationBannerStore:emit	src/notifications/notificationBannerStore.ts:37-39	(): void	
+S	function	src/notifications/notificationBannerStore:showBanner	src/notifications/notificationBannerStore.ts:41-44	(payload: PushNotificationPayload): void	
+S	function	src/notifications/notificationBannerStore:dismissBanner	src/notifications/notificationBannerStore.ts:46-52	(): void	
+S	function	src/notifications/notificationBannerStore:getBannerState	src/notifications/notificationBannerStore.ts:54-56	(): PushNotificationPayload | null	
+S	function	src/notifications/notificationBannerStore:subscribeToBanner	src/notifications/notificationBannerStore.ts:58-61	(listener: Listener): () => void	
+S	function	src/notifications/notificationEventDispatcher:dispatchNotificationEvent	src/notifications/notificationEventDispatcher.ts:28-47	async (event: Event): Promise<void>	
+S	function	src/notifications/notificationEventDispatcher:registerNotificationBackgroundDispatcher	src/notifications/notificationEventDispatcher.ts:50-52	(): void	Call once, at top level in `index.js`.
+D	type	src/notifications/notificationRouting:NotificationTarget	src/notifications/notificationRouting.ts:27-37	| { tab: "*"; screen: "*" } | { tab: "*"; screen: "*"; params: { eventId: string } } | { tab: "*"; screen: "*"; params?: { section: "*" } } | { tab: "*"; screen: "*"; params: { groupId: string } <cut>	Where a given notification type navigates to. Expressed as a tab +
+S	function	src/notifications/notificationRouting:resolveNotificationTarget	src/notifications/notificationRouting.ts:47-171	(notificationType: NotificationType, entityId: string, options?: { openRegistration?: boolean }): NotificationTarget	Resolves a notification type + entity id to a concrete navigation
+S	const	src/notifications/notificationRouting:navigationRef	src/notifications/notificationRouting.ts:187-187		Root navigation ref (§3.1, §3.9), shared by `RootNavigator` (attached to
+S	function	src/notifications/notificationRouting:navigateToNotificationTarget	src/notifications/notificationRouting.ts:202-241	(target: NotificationTarget): void	Navigates to a resolved notification target via the root ref.
+S	const	src/notifications/participantHandler:PARTICIPANT_NOTIFICATION_TYPES	src/notifications/participantHandler.ts:46-49		The two notification types delivered data-only and rendered locally.
+D	type	src/notifications/participantHandler:ParticipantNotificationType	src/notifications/participantHandler.ts:51-51	(typeof PARTICIPANT_NOTIFICATION_TYPES)[number]	
+S	function	src/notifications/participantHandler:isParticipantNotificationType	src/notifications/participantHandler.ts:53-60	(value: unknown): value is ParticipantNotificationType	
+S	function	src/notifications/participantHandler:displayParticipantNotification	src/notifications/participantHandler.ts:74-97	async (data: Record<string, string>): Promise<void>	Builds and shows the participant notification from an FCM `data` payload.
+S	function	src/notifications/participantHandler:toParticipantPayload	src/notifications/participantHandler.ts:104-119	(notification: Notification | undefined): PushNotificationPayload | null	Extracts a participant `PushNotificationPayload` from a notify-kit
+S	function	src/notifications/participantHandler:handleParticipantNotificationEvent	src/notifications/participantHandler.ts:132-158	async ({ type, detail }: Event): Promise<void>	Notification events shared by the background and foreground listeners.
+S	function	src/notifications/participantHandler:registerParticipantForegroundHandler	src/notifications/participantHandler.ts:165-167	(): () => void	Registers the foreground event handler (app active when a button or the
+S	function	src/notifications/participantHandler:getInitialParticipantNotification	src/notifications/participantHandler.ts:176-186	async (): Promise<PushNotificationPayload | null>	Quit-state launch: when the app was started by pressing View or the body of
+S	function	src/notifications/platformOptions:platformNotificationOptions	src/notifications/platformOptions.ts:16-25	(): { ios?: NotificationIOS }	
+S	const	src/notifications/pushActions:IOS_ACTIONS_REQUIRE_AUTH	src/notifications/pushActions.ts:47-47		When true, Accept and Leave group require device authentication (Face ID /
+S	const	src/notifications/pushActions:PUSH_ACTION_TYPES	src/notifications/pushActions.ts:49-53		
+D	type	src/notifications/pushActions:PushActionType	src/notifications/pushActions.ts:55-55	(typeof PUSH_ACTION_TYPES)[number]	
+S	const	src/notifications/pushActions:ACCEPT_ACTION_ID	src/notifications/pushActions.ts:57-57		
+S	const	src/notifications/pushActions:LEAVE_ACTION_ID	src/notifications/pushActions.ts:58-58		
+S	const	src/notifications/pushActions:IGNORE_ACTION_ID	src/notifications/pushActions.ts:59-59		
+S	const	src/notifications/pushActions:DECLINE_ACTION_ID	src/notifications/pushActions.ts:60-60		
+S	const	src/notifications/pushActions:REGISTER_ACTION_ID	src/notifications/pushActions.ts:61-61		
+D	type	src/notifications/pushActions:PrimaryActionId	src/notifications/pushActions.ts:64-64	typeof ACCEPT_ACTION_ID | typeof LEAVE_ACTION_ID | typeof REGISTER_ACTION_ID	
+D	type	src/notifications/pushActions:SecondaryActionId	src/notifications/pushActions.ts:65-65	typeof DECLINE_ACTION_ID | typeof IGNORE_ACTION_ID	
+D	interface	src/notifications/pushActions:ActionScope	src/notifications/pushActions.ts:67-76		
+M	primary	PrimaryActionId	69
+M	primaryLabel	LabelKey	70
+M	secondary	SecondaryActionId	72
+M	secondaryLabel	LabelKey	73
+M	iosCategory	string	75
+S	const	src/notifications/pushActions:PUSH_ACTION_SCOPE	src/notifications/pushActions.ts:79-101	Record<PushActionType, ActionScope>	AD-1 scope table. Keep identical to the backend's `ACTION_TYPE_IOS_CATEGORY`.
+S	const	src/notifications/pushActions:REGISTER_MODE_DIRECT	src/notifications/pushActions.ts:108-108		Tournament invitation with the Register button (tournament-registration AD-3, D-7). The server decides per notifica<cut>
+S	const	src/notifications/pushActions:REGISTER_MODE_OPEN_APP	src/notifications/pushActions.ts:109-109		
+S	const	src/notifications/pushActions:IOS_CATEGORY_TOURNAMENT_REGISTER	src/notifications/pushActions.ts:111-111		iOS categories for the two modes. They come from the server in `aps.category`; the app only registers them.
+S	const	src/notifications/pushActions:IOS_CATEGORY_TOURNAMENT_CONFIRM	src/notifications/pushActions.ts:112-112		
+S	const	src/notifications/pushActions:IOS_CATEGORY_GAME_CONFIRM	src/notifications/pushActions.ts:114-114		iOS category of a game invitation whose Accept would join a game with a fee (teams-payments AD-8): Accept opens the<cut>
+S	function	src/notifications/pushActions:registerModeOf	src/notifications/pushActions.ts:131-138	(data: Record<string, string>): typeof REGISTER_MODE_DIRECT | typeof REGISTER_MODE_OPEN_APP | null	`direct`, `open_app`, or null (absent or unknown). Tournament and game invitations carry it (teams-payments AD-8).
+S	function	src/notifications/pushActions:scopeFor	src/notifications/pushActions.ts:141-148	(type: PushActionType, data: Record<string, string>): ActionScope	The buttons of one notification: Register + Decline for a tournament invitation with a `register_mode`, else the ty<cut>
+S	function	src/notifications/pushActions:isPushActionType	src/notifications/pushActions.ts:150-152	(value: unknown): value is PushActionType	
+S	function	src/notifications/pushActions:describeNotificationEvent	src/notifications/pushActions.ts:170-185	(event: Event): Record<string, unknown>	Shape-only description of a notify-kit event for diagnostics: event type,
+S	function	src/notifications/pushActions:displayPushActionNotification	src/notifications/pushActions.ts:197-227	async (data: Record<string, string>): Promise<void>	Android: renders a data-only push locally with the action buttons. `title`
+S	function	src/notifications/pushActions:registerPushActionCategories	src/notifications/pushActions.ts:235-288	async (): Promise<void>	iOS: registers the three categories (`invite_game`, `invite_tournament`,
+D	interface	src/notifications/pushActions:CallContext	src/notifications/pushActions.ts:292-296		
+M	correlationId	string	293
+M	headers	{ Authorization: string }	295
+D	interface	src/notifications/pushActions:HttpErrorLike	src/notifications/pushActions.ts:298-300		
+M	response	{ status?: number; data?: { detail?: unknown } }	299
+S	function	src/notifications/pushActions:statusOf	src/notifications/pushActions.ts:302-305	(error: unknown): number | null	
+S	function	src/notifications/pushActions:detailOf	src/notifications/pushActions.ts:307-310	(error: unknown): string	
+S	function	src/notifications/pushActions:acceptGame	src/notifications/pushActions.ts:313-349	async (eventId: string, ctx: CallContext): Promise<string>	`POST /events/{id}/invitations/respond` `{accept: true}` → result text.
+S	function	src/notifications/pushActions:acceptTournament	src/notifications/pushActions.ts:352-369	async (tournamentId: string, ctx: CallContext): Promise<string>	`POST /tournaments/{id}/invitations/respond` `{accept: true}` → result text.
+S	function	src/notifications/pushActions:registerTournamentDirect	src/notifications/pushActions.ts:375-392	async (tournamentId: string, ctx: CallContext): Promise<string>	`POST /tournaments/{id}/registrations` with no body (direct mode is a free tournament) → result text. One attempt, <cut>
+S	function	src/notifications/pushActions:leaveGroup	src/notifications/pushActions.ts:399-431	async (groupId: string, ctx: CallContext): Promise<string>	`DELETE /groups/{group_id}/members/{user_id}` with the caller's own id
+S	function	src/notifications/pushActions:declineGame	src/notifications/pushActions.ts:434-448	async (eventId: string, ctx: CallContext): Promise<string>	`POST /events/{id}/invitations/respond` `{accept: false}` → result text (DR-08).
+S	function	src/notifications/pushActions:declineTournamentInvite	src/notifications/pushActions.ts:451-465	async (tournamentId: string, ctx: CallContext): Promise<string>	`POST /tournaments/{id}/invitations/respond` `{accept: false}` → result text (DR-08).
+S	function	src/notifications/pushActions:dataOf	src/notifications/pushActions.ts:469-477	(notification: Notification | undefined): Record<string, string>	
+S	function	src/notifications/pushActions:showResult	src/notifications/pushActions.ts:479-493	async (notificationId: string, type: PushActionType, entityId: string, text: string): Promise<void>	
+S	function	src/notifications/pushActions:runDeclineAction	src/notifications/pushActions.ts:495-520	async (type: PushActionType, notificationId: string, entityId: string): Promise<void>	
+S	function	src/notifications/pushActions:runPrimaryAction	src/notifications/pushActions.ts:522-549	async (type: PushActionType, notificationId: string, entityId: string, registered = ...): Promise<void>	
+S	function	src/notifications/pushActions:runIgnore	src/notifications/pushActions.ts:552-568	async (notificationId: string, deliveryId: string): Promise<void>	Clears the tray entry first, then marks the delivery read, best effort.
+S	function	src/notifications/pushActions:handlePushActionEvent	src/notifications/pushActions.ts:578-640	async (event: Event): Promise<void>	Press handling for the three action types and their result notifications.
+S	function	src/notifications/pushActions:opensApp	src/notifications/pushActions.ts:643-648	(type: PushActionType, actionId: string | undefined, data: Record<string, string>): boolean	True when this press must open the app instead of calling the server: the fee is confirmed on screen (tournament AD<cut>
+S	function	src/notifications/pushActions:registerPushActionForegroundHandler	src/notifications/pushActions.ts:651-653	(): () => void	Foreground presses (app active). Returns the unsubscribe function.
+S	function	src/notifications/pushActions:getInitialPushActionNotification	src/notifications/pushActions.ts:659-678	async (): Promise<PushNotificationPayload | null>	Quit-state launch from a body tap on one of these notifications (or on a
+S	const	src/notifications/pushRegistration:RATIONALE_SHOWN_KEY	src/notifications/pushRegistration.ts:42-42		Device-level (not per-account): the OS permission is per-app.
+S	function	src/notifications/pushRegistration:showRationale	src/notifications/pushRegistration.ts:44-54	(): Promise<void>	
+S	function	src/notifications/pushRegistration:ensureNotificationPermission	src/notifications/pushRegistration.ts:60-77	async (): Promise<boolean>	Resolves `true` when notifications are permitted. Prompts (rationale, then
+S	function	src/notifications/pushRegistration:startPushRegistration	src/notifications/pushRegistration.ts:83-149	(): () => void	Starts push registration for the current session. Returns `stop`, which is
+D	type	src/notifications/unreadCountStore:Listener	src/notifications/unreadCountStore.ts:12-12	() => void	Unread-notification badge count (bell in the Home header).
+S	function	src/notifications/unreadCountStore:emit	src/notifications/unreadCountStore.ts:17-19	(): void	
+S	function	src/notifications/unreadCountStore:getUnreadBadgeCount	src/notifications/unreadCountStore.ts:21-23	(): number	
+S	function	src/notifications/unreadCountStore:setUnreadBadgeCount	src/notifications/unreadCountStore.ts:25-31	(next: number): void	
+S	function	src/notifications/unreadCountStore:adjustUnreadBadgeCount	src/notifications/unreadCountStore.ts:37-39	(delta: number): void	Immediate adjustment after a mark action (NB-03): the caller then reconciles with the server
+S	function	src/notifications/unreadCountStore:clearUnreadBadgeCount	src/notifications/unreadCountStore.ts:42-45	(): void	Sign-out / account switch (NB-04).
+S	function	src/notifications/unreadCountStore:subscribeToUnreadBadgeCount	src/notifications/unreadCountStore.ts:47-50	(listener: Listener): () => void	

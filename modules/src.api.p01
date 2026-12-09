@@ -1,0 +1,210 @@
+#index-core/1	modules	src.api.p01
+D	type	src/api/authEvents:AuthEvent	src/api/authEvents.ts:11-11	"*"	Minimal internal pub/sub for auth lifecycle events.
+D	type	src/api/authEvents:Listener	src/api/authEvents.ts:13-13	() => void	
+S	class	src/api/authEvents:AuthEventEmitter	src/api/authEvents.ts:15-28		
+S	method	src/api/authEvents:AuthEventEmitter.on	src/api/authEvents.ts:20-23	(event: AuthEvent, listener: Listener): () => void	
+S	method	src/api/authEvents:AuthEventEmitter.emit	src/api/authEvents.ts:25-27	(event: AuthEvent): void	
+S	const	src/api/authEvents:authEvents	src/api/authEvents.ts:30-30		
+D	interface	src/api/client:RefreshResponse	src/api/client.ts:72-74		`POST /auth/refresh` response; `access_token` is null when the cookie is missing.
+M	access_token	string | null	73
+S	class	src/api/client:SessionEndedError	src/api/client.ts:82-90	extends Error	The refresh proved the session is over: the backend has no session for this
+S	constructor	src/api/client:SessionEndedError.constructor	src/api/client.ts:85-89	(reason: "*" | "*")	
+S	function	src/api/client:contentLengthBytes	src/api/client.ts:99-106	(raw: unknown): number | null	content-length only. Missing or non-numeric → null. Never reads the body.
+S	const	src/api/client:apiClient	src/api/client.ts:108-112		
+S	const	src/api/client:refreshClient	src/api/client.ts:118-122		A bare instance with no interceptors, used only for the refresh call
+S	function	src/api/client:fetchNewAccessToken	src/api/client.ts:182-214	(): Promise<string>	
+S	function	src/api/client:refreshAccessToken	src/api/client.ts:222-241	(): Promise<string>	Obtains a fresh access token via `POST /auth/refresh` (no body; the cookie
+S	function	src/api/client:refreshAccessTokenForAction	src/api/client.ts:250-261	async (): Promise<string>	Same refresh as `refreshAccessToken`, for a push-notification action running
+S	function	src/api/client:endSession	src/api/client.ts:272-287	(): Promise<void>	Ends the session locally: clears stored tokens and the cookie jar, then
+D	interface	src/api/config:GameLimits	src/api/config.ts:5-10		
+M	players_min	number	6
+M	players_max	number	7
+M	max_groups_per_game	number	9
+D	interface	src/api/config:ClientConfig	src/api/config.ts:12-35		
+M	google_maps_api_key	string | null	13
+M	venue_catalogue_enabled	boolean	14
+M	tournament_fee_enabled	boolean	16
+M	tournament_fee_currency	string | null	17
+M	tournament_fee_max_cents	number | null	18
+M	game_fee_enabled	boolean	20
+M	game_fee_currency	string | null	21
+M	game_fee_max_cents	number | null	22
+M	tournament_default_entrants_max	number | null	24
+M	tournament_default_team_size	number | null	25
+M	android_store_url	string	27
+M	ios_store_url	string	28
+M	link_base_url	string | null	33
+M	app_links_enabled	boolean	34
+S	function	src/api/config:positiveInt	src/api/config.ts:52-54	(value: unknown): number | null	
+S	function	src/api/config:getGameLimits	src/api/config.ts:56-63	async (): Promise<GameLimits>	
+S	function	src/api/config:getClientConfig	src/api/config.ts:65-96	async (): Promise<ClientConfig>	
+D	interface	src/api/cookies:CookieClearingNetworking	src/api/cookies.ts:18-20		
+M	clearCookies	(callback: (removed: boolean) => void) => void	19
+S	function	src/api/cookies:clearCookieJar	src/api/cookies.ts:36-56	(): Promise<boolean>	Removes ALL cookies from the app's shared cookie store (not just ours — the
+S	function	src/api/correlationId:generateCorrelationId	src/api/correlationId.ts:18-20	(): string	
+S	function	src/api/correlationId:withCorrelationId	src/api/correlationId.ts:27-32	async <T>(fn: (correlationId: string) => Promise<T>): Promise<T>	Runs `fn` with a single correlation ID, passed as the first argument.
+D	interface	src/api/events:GetEventsParams	src/api/events.ts:42-54		
+M	sport	string	43
+M	sports	string	44
+M	mine	boolean	45
+M	upcoming	boolean	46
+M	history	boolean	48
+M	view	"*" | "*"	50
+M	limit	number	51
+M	page	number	52
+M	page_size	number	53
+D	interface	src/api/events:RequestOptions	src/api/events.ts:56-58		
+M	correlationId	string	57
+D	interface	src/api/events:EventApiItem	src/api/events.ts:87-130		Root cause fix (HomeScreen crash `Cannot read property 'length' of
+M	id	string	88
+M	banner_url	string | null	90
+M	organizer_id	string	91
+M	sport	string	92
+M	title	string	93
+M	description	string | null	94
+M	visibility	string	95
+M	capacity	number	96
+M	starts_at	string	97
+M	ends_at	string | null	98
+M	estimated_cost_cents	number | null	99
+M	estimated_cost_currency	string | null	100
+M	allow_waitlist	boolean	101
+M	recurrence_rule_id	string | null	102
+M	series	Partial<EventSeries> | null	104
+M	status	string	105
+M	display_status	string | null	106
+M	lifecycle_status	string | null	107
+M	closure_outcome	string | null	108
+M	venue_name	string | null	109
+M	venue_address	string | null	110
+M	organizer_nickname	string | null	111
+M	organizer_display_name	string | null	112
+M	going_count	number	113
+M	user_rsvp_status	string | null	114
+M	skill_level_requirement	string | null	115
+M	created_at	string	116
+M	players_preview	Array<{ display_name: string; photo_url: string | null }>	117
+M	group_name	string | null	118
+M	group_id	string | null	119
+M	group_ids	string[] | null	120
+M	group_names	string[] | null	121
+M	my_declined	boolean | null	122
+M	is_invited	boolean | null	124
+M	registration_fee_cents	number | null	126
+M	registration_fee_currency	string | null	127
+M	payment_contact_number	string | null	128
+M	my_participation	Partial<EventMyParticipation> | null	129
+S	function	src/api/events:normaliseMyParticipation	src/api/events.ts:132-146	(raw: Partial<EventMyParticipation> | null | undefined): EventMyParticipation | null	
+S	function	src/api/events:resolveDisplayStatus	src/api/events.ts:175-180	(raw: string | null | undefined, status: string): GameDisplayStatus	Server value when valid; else active/cancelled from `status` — `completed` is never derived.
+S	function	src/api/events:resolveLifecycleStatus	src/api/events.ts:182-200	(raw: EventApiItem): LifecycleStatus	
+S	function	src/api/events:normaliseSeries	src/api/events.ts:203-217	(raw: Partial<EventSeries> | null | undefined): EventSeries | null	`series` as sent: null without a rule id; a missing number stays null (never counted or defaulted).
+S	function	src/api/events:mapEventApiItem	src/api/events.ts:219-266	(raw: EventApiItem): Event	
+S	function	src/api/events:getEvents	src/api/events.ts:268-283	async (params?: GetEventsParams, options?: RequestOptions): Promise<EventsListResponse>	
+D	type	src/api/events:PagedEventsScope	src/api/events.ts:286-286	"*" | "*" | "*"	Games list scope of `GET /events/paged` (priority-changes-nov30 AD-8); the server owns each definition.
+D	interface	src/api/events:GetEventsPagedParams	src/api/events.ts:288-297		
+M	scope	PagedEventsScope	289
+M	view	"*" | "*"	290
+M	sports	readonly string[]	292
+M	limit	number	294
+M	cursor	string | null	296
+D	interface	src/api/events:PagedEvents	src/api/events.ts:299-303		
+M	items	Event[]	300
+M	next_cursor	string | null	302
+S	function	src/api/events:getEventsPaged	src/api/events.ts:309-328	async (params: GetEventsPagedParams, options?: RequestOptions): Promise<PagedEvents>	`GET /events/paged` (priority-changes-nov30 AD-8): one page of the Games list. The server applies scope, view and
+S	function	src/api/events:getEvent	src/api/events.ts:330-335	async (id: string, options?: RequestOptions): Promise<Event>	
+S	function	src/api/events:createEvent	src/api/events.ts:343-351	async (input: CreateEventInput, options?: RequestOptions): Promise<Event>	`POST /events` (Create Flow Amendment, §4.3; `EventCreate` schema). Body
+S	function	src/api/events:rsvpEvent	src/api/events.ts:363-374	async (id: string, options?: RequestOptions & { acceptedFeeCents?: number | null }): Promise<void>	RSVP and withdraw share ONE endpoint: `POST /events/{id}/rsvp` with body
+S	function	src/api/events:withdrawEvent	src/api/events.ts:377-383	async (id: string, options?: RequestOptions): Promise<void>	Leave an event: same `POST /events/{id}/rsvp` endpoint as `rsvpEvent`, `action: "withdrawn"`.
+S	function	src/api/events:cancelEvent	src/api/events.ts:389-399	async (id: string, reason: string, options?: RequestOptions): Promise<void>	Cancel an event: calls `POST /events/{id}/cancel` with `{ reason }`.
+S	function	src/api/events:updateEvent	src/api/events.ts:409-453	async (id: string, input: UpdateEventInput, options?: RequestOptions): Promise<Event>	Partial update for an owned event: calls `PATCH /events/{id}` (§5.9 Event Edit Lifecycle).
+S	function	src/api/events:inviteGroupToEvent	src/api/events.ts:459-470	async (eventId: string, groupId: string, options?: RequestOptions): Promise<EventInvitation[]>	Invite group members to an event: calls `POST /events/{id}/invite-group`.
+S	function	src/api/events:inviteUserToEvent	src/api/events.ts:476-487	async (eventId: string, userId: string, options?: RequestOptions): Promise<EventInvitation>	Invite an individual user to an event: calls `POST /events/{id}/invite-user`.
+S	function	src/api/events:inviteEmailToEvent	src/api/events.ts:494-505	async (eventId: string, email: string, options?: RequestOptions): Promise<EventInvitation>	Invite an email address to an event: calls `POST /events/{id}/invite-email`.
+S	function	src/api/events:getEventPlayerCard	src/api/events.ts:515-524	async (eventId: string, userId: string, options?: RequestOptions): Promise<UserCardOut>	`GET /events/{event_id}/players/{user_id}/card` (user details menu, AD-1). Called on every open
+S	function	src/api/events:removeEventPlayer	src/api/events.ts:531-544	async (eventId: string, userId: string, options?: RequestOptions & { reason?: string }): Promise<import("*").EventParticipant>	`DELETE /events/{event_id}/participants/{user_id}` (existing backend endpoint, organizer only,
+S	function	src/api/events:getEventParticipants	src/api/events.ts:546-555	async (eventId: string, options?: RequestOptions): Promise<import("*").EventParticipant[]>	
+S	function	src/api/events:getEventClosure	src/api/events.ts:561-569	async (eventId: string, options?: RequestOptions): Promise<ClosureResponse>	Fetch game closure report (DES-MEETUP-ADDENDUM-closure-report AD-2).
+S	function	src/api/events:putEventClosure	src/api/events.ts:575-584	async (eventId: string, payload: EventClosurePut, options?: RequestOptions): Promise<ClosureResponse>	Submit or update game closure report (DES-MEETUP-ADDENDUM-closure-report AD-2).
+S	function	src/api/events:respondToEventInvitation	src/api/events.ts:587-599	async (id: string, accept: boolean, options?: RequestOptions & { acceptedFeeCents?: number | null }): Promise<{ participation_status?: string | null }>	`POST /events/{id}/invitations/respond` `{ accept }` (the invitee only).
+S	function	src/api/events:gameSummary	src/api/events.ts:601-616	(raw: Partial<RegistrationSummary> | null | undefined): RegistrationSummary	
+S	function	src/api/events:getGamePaymentSummary	src/api/events.ts:619-622	async (id: string, options?: RequestOptions): Promise<RegistrationSummary>	`GET /events/{id}/payments/summary` (organizer only): every figure is the server's (teams-payments AD-9, v1.2 game <cut>
+S	function	src/api/events:setGameParticipantPayment	src/api/events.ts:625-637	async (id: string, userId: string, received: boolean, options?: RequestOptions): Promise<{ payment_received_at: string | null; summary: RegistrationSummary }>	`PUT /events/{id}/participants/{user_id}/payment` `{received}`: idempotent set; the answer carries the fresh summary.
+S	function	src/api/events:declineEvent	src/api/events.ts:640-650	async (id: string, options?: RequestOptions): Promise<DeclineAck>	`POST /events/{id}/decline` (DES-MEETUP-ADDENDUM-decline-response AD-3).
+S	function	src/api/events:getEventInvitations	src/api/events.ts:653-661	async (eventId: string, options?: RequestOptions): Promise<EventInvitation[]>	`GET /events/{id}/invitations`. Organizer only.
+S	function	src/api/events:getEventResponses	src/api/events.ts:664-672	async (id: string, options?: RequestOptions): Promise<ResponsesResponse>	`GET /events/{id}/responses` (DES-MEETUP-ADDENDUM-decline-response AD-5). Organizer only.
+S	function	src/api/events:remindEventInvitee	src/api/events.ts:681-692	async (id: string, userId: string, options?: RequestOptions): Promise<ReminderAck>	`POST /events/{id}/reminders` with `{"user_id"}` (DES-MEETUP-ADDENDUM-invite-reminder v1.0.2). Organizer only.
+S	function	src/api/events:leaveEventSeries	src/api/events.ts:695-700	async (id: string, options?: RequestOptions): Promise<{ gamesLeft: number | null }>	`POST /events/{id}/series/leave` (AD-8): the member is withdrawn from every future game. The organizer is refused (<cut>
+S	function	src/api/events:updateEventSeries	src/api/events.ts:706-712	async (id: string, body: { start_time?: string; duration_minutes?: number }, options?: RequestOptions): Promise<void>	`PATCH /events/{id}/series` (AD-8, A21): "this and the following". The body is only `start_time` (a local `HH:MM`; <cut>
+S	function	src/api/events:cancelEventSeries	src/api/events.ts:715-717	async (id: string, reason: string, options?: RequestOptions): Promise<void>	`POST /events/{id}/series/cancel` (AD-8): cancels this and the following games; the rule goes inactive. Same `{ rea<cut>
+S	function	src/api/events:uploadEventBanner	src/api/events.ts:725-737	async (id: string, file: { uri: string; name: string; type: string }, options?: RequestOptions): Promise<{ banner_url: string | null }>	Game banner (DES-MEETUP-ADDENDUM-nov24-enhancements NV-03, AD-5). `PUT /events/{id}/banner` takes one multipart
+S	function	src/api/events:deleteEventBanner	src/api/events.ts:740-745	async (id: string, options?: RequestOptions): Promise<{ banner_url: null }>	`DELETE /events/{id}/banner`: removes the game's banner. Answers `{banner_url: null}`.
+S	const	src/api/greeting:GREETING_APP_ID	src/api/greeting.ts:20-20		Library `app_id` for GameOn SG events. Not sent by the server to clients; fixed here (report: gap G-2).
+S	const	src/api/greeting:GREETING_LOCALE	src/api/greeting.ts:21-21		
+S	const	src/api/greeting:MAX_EVENTS_PER_CALL	src/api/greeting.ts:23-23		AD-21: at most 10 events per call.
+D	type	src/api/greeting:GreetingClient	src/api/greeting.ts:28-28	"*" | "*"	
+S	function	src/api/greeting:greetingClient	src/api/greeting.ts:30-32	(): GreetingClient	
+D	interface	src/api/greeting:GreetingAction	src/api/greeting.ts:35-40		Library §4.3 `action`; unknown types are treated as `none` by the caller.
+M	type	string	36
+M	target_type	string	37
+M	target_id	string	38
+M	destination	string	39
+D	interface	src/api/greeting:GreetingItem	src/api/greeting.ts:42-48		
+M	rank	number	43
+M	situation_key	string	44
+M	text	string	45
+M	action	GreetingAction	46
+M	variant_id	string | null	47
+D	interface	src/api/greeting:ServerGreeting	src/api/greeting.ts:51-60		Response contract v1 fields the app uses (unknown fields ignored, P14).
+M	greeting_id	string	52
+M	locale	string	53
+M	slot	string | null	54
+M	catalogue_version	number | null	55
+M	priority_version	string | null	56
+M	fallback_reason	string | null	57
+M	item	GreetingItem	59
+D	type	src/api/greeting:GreetingFetchResult	src/api/greeting.ts:62-62	{ kind: "*" } | { kind: "*"; greeting: ServerGreeting }	
+S	class	src/api/greeting:MalformedGreetingError	src/api/greeting.ts:65-70	extends Error	Thrown for a response that is neither `enabled:false` nor a valid contract v1 greeting.
+S	constructor	src/api/greeting:MalformedGreetingError.constructor	src/api/greeting.ts:66-69	()	
+S	function	src/api/greeting:str	src/api/greeting.ts:72-72	(v: unknown): string | undefined	
+S	function	src/api/greeting:nullableStr	src/api/greeting.ts:73-73	(v: unknown): string | null	
+S	function	src/api/greeting:nullableInt	src/api/greeting.ts:74-74	(v: unknown): number | null	
+S	function	src/api/greeting:parseItem	src/api/greeting.ts:76-97	(raw: unknown): GreetingItem | null	
+S	function	src/api/greeting:parseGreetingResponse	src/api/greeting.ts:100-128	(data: unknown): GreetingFetchResult	Parses a GET /home/greeting body. Exported for tests.
+S	function	src/api/greeting:deviceTimeZone	src/api/greeting.ts:134-141	(): string | undefined	The device's IANA zone through the built-in Intl (AD-10, OI-8). Undefined when the runtime does
+S	function	src/api/greeting:fetchHomeGreeting	src/api/greeting.ts:147-157	async (options?: { timeZone?: string; correlationId?: string; }): Promise<GreetingFetchResult>	GET /home/greeting. Rejects on any transport or shape failure; never retried.
+D	interface	src/api/greeting:ShownFields	src/api/greeting.ts:160-174		Library event schema v1 `fields` of greeting.shown.
+M	greeting_id	string | null	161
+M	app_id	string	162
+M	source	"*" | "*"	163
+M	situation_key	string	164
+M	rank	number	165
+M	variant_id	string | null	166
+M	catalogue_version	number | null	167
+M	priority_version	string | null	168
+M	action_type	string	169
+M	target_type	string | null	170
+M	slot	string | null	171
+M	locale	string	172
+M	fallback_reason	string | null	173
+D	interface	src/api/greeting:TappedFields	src/api/greeting.ts:177-186		Library event schema v1 `fields` of greeting.tapped.
+M	greeting_id	string | null	178
+M	app_id	string	179
+M	situation_key	string	180
+M	rank	number	181
+M	variant_id	string | null	182
+M	action_type	string	183
+M	target_type	string | null	184
+M	destination	string | null	185
+D	type	src/api/greeting:GreetingEvent	src/api/greeting.ts:188-190	| { event: "*"; fields: ShownFields } | { event: "*"; fields: TappedFields }	
+D	interface	src/api/greeting:GreetingEventEnvelope	src/api/greeting.ts:196-202		One event on the wire: the library event (event, event_schema_version, fields) plus the two
+M	id	string	197
+M	client	GreetingClient	198
+M	event	GreetingEvent["*"]	199
+M	event_schema_version	1	200
+M	fields	ShownFields | TappedFields	201
+S	function	src/api/greeting:toEnvelope	src/api/greeting.ts:204-212	(event: GreetingEvent, id: string = ...): GreetingEventEnvelope	
+S	function	src/api/greeting:postGreetingEvents	src/api/greeting.ts:215-227	async (envelopes: readonly GreetingEventEnvelope[], options?: { correlationId?: string }): Promise<void>	POST /home/greeting/events. The caller decides about the single retry (AD-21, section 4.10).
+D	interface	src/api/greeting:GreetingClientConfig	src/api/greeting.ts:230-235		The greeting part of a GET /config/client body (AD-13, AD-16, section 4.4).
+M	enabled	boolean	232
+M	fallback	GreetingFallbackConfig | null	234
+S	function	src/api/greeting:readGreetingClientConfig	src/api/greeting.ts:237-243	(data: unknown): GreetingClientConfig	

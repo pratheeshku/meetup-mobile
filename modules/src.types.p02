@@ -1,0 +1,343 @@
+#index-core/1	modules	src.types.p02
+D	type	src/types/tournament:TournamentStatus	src/types/tournament.ts:25-25	"*" | "*" | "*" | "*"	Proposed Assumption: not specified anywhere for Tournaments. Reused
+D	type	src/types/tournament:TournamentInviteAccess	src/types/tournament.ts:32-32	"*" | "*" | "*"	`GET /tournaments/{id}` `my_invite_access` (tournament-lifecycle addendum
+D	type	src/types/tournament:TournamentInvitationStatus	src/types/tournament.ts:35-35	"*" | "*"	`GET /tournaments/{id}` `my_invitation_status`: the caller's own invitation only.
+D	interface	src/types/tournament:TournamentInvitation	src/types/tournament.ts:38-45		Subset of `TournamentInvitationResponse` the app reads (mirrors `event_invitations`).
+M	id	string	39
+M	status	string	40
+M	invitee_user_id	string | null	41
+M	invited_email	string | null	42
+M	source_group_id	string | null	44
+D	type	src/types/tournament:TournamentRegistrationStatus	src/types/tournament.ts:48-48	"*" | "*" | "*"	Brief's literal enum.
+D	type	src/types/tournament:FixtureStatus	src/types/tournament.ts:55-55	"*" | "*" | "*" | "*"	Proposed Assumption: not specified anywhere for fixtures. A
+D	interface	src/types/tournament:TournamentAudienceGroup	src/types/tournament.ts:77-80		One audience group of a tournament row (`groups: [{id, name}]`, AD-7).
+M	id	string	78
+M	name	string	79
+D	interface	src/types/tournament:Tournament	src/types/tournament.ts:82-177		
+M	id	string	83
+M	name	string	84
+M	description	string	85
+M	sport	string	86
+M	organiser_id	string	87
+M	organiser_nickname	string	88
+M	format	string	92
+M	status	TournamentStatus	93
+M	registration_open	boolean	95
+M	participant_count	number | null	97
+M	is_full	boolean	99
+M	max_participants	number	100
+M	starts_at	string	101
+M	ends_at	string | null	102
+M	registration_closes_at	string | null	103
+M	created_at	string	104
+M	current_user_registration_status	TournamentRegistrationStatus | null	106
+M	is_organiser	boolean	107
+M	group_name	string | null	110
+M	visibility	TournamentVisibility	111
+M	my_invite_access	TournamentInviteAccess	112
+M	my_invitation_status	TournamentInvitationStatus | null	113
+M	my_committee_invitation	"*" | null	118
+M	venue_name	string | null	119
+M	venue_label	string | null	120
+M	venue_detail	string | null	122
+M	venue_id	string | null	123
+M	venue_snapshot	VenueSnapshot | null	124
+M	lifecycle_status	LifecycleStatus	126
+M	closure_outcome	string | null	128
+M	my_declined	boolean	130
+M	participation_mode	TournamentParticipationMode | null	132
+M	team_size	number | null	134
+M	schedule_published_at	string | null	136
+M	banner_url	string | null	141
+M	logo_url	string | null	142
+M	banner_tone	BannerTone | null	144
+M	banner_scrim	number | null	146
+M	has_custom_banner	boolean | null	148
+M	lifecycle_version	number | null	150
+M	registration_opened_at	string | null	152
+M	registration_hard_block_at	string | null	153
+M	roster_frozen_at	string | null	154
+M	format_rules	TournamentFormatRules | null	156
+M	registration_fee_cents	number | null	158
+M	registration_fee_currency	string | null	159
+M	venue_address	string | null	161
+M	venue_lat	number | null	162
+M	venue_lng	number | null	163
+M	venue_place_id	string | null	164
+M	audience_groups	TournamentAudienceGroup[]	165
+M	payment_contact_number	string | null	170
+M	my_registration	TournamentMyRegistration | null	172
+M	organizer	TournamentPerson | null	174
+M	committee	TournamentPerson[]	176
+D	interface	src/types/tournament:TournamentEditBody	src/types/tournament.ts:184-202		`PATCH /tournaments/{id}` body of Edit tournament (AD-3, `TournamentUpdate`): changed fields only. Dates are ISO UT<cut>
+M	title	string	185
+M	description	string	186
+M	starts_at	string	187
+M	ends_at	string	188
+M	registration_closes_at	string	189
+M	registration_hard_block_at	string	190
+M	venue_id	string	191
+M	others	OthersVenueInput	192
+M	venue_name	string	193
+M	venue_address	string	194
+M	registrants_may_withdraw	boolean	195
+M	capacity	number	197
+M	sport	string	199
+M	participation_mode	TournamentParticipationMode	200
+M	team_size	number	201
+D	interface	src/types/tournament:TournamentMyRegistration	src/types/tournament.ts:205-218		`GET /tournaments/{id}` `my_registration`: what the Payment card needs (teams-payments AD-9).
+M	registration_id	string	206
+M	status	string	207
+M	fee_cents_at_registration	number | null	209
+M	effective_fee_cents	number | null	211
+M	payment_received_at	string | null	213
+M	payment_exempt	boolean	215
+M	payment_contact_number	string | null	217
+D	type	src/types/tournament:BannerTone	src/types/tournament.ts:220-220	"*" | "*"	
+D	interface	src/types/tournament:TournamentFormatRules	src/types/tournament.ts:222-229		
+M	elimination	string | null	223
+M	sets_best_of	number | null	224
+M	points_to_win	number | null	225
+M	courts	number | null	226
+M	min_participants	number | null	227
+M	max_participants	number | null	228
+D	interface	src/types/tournament:TournamentPerson	src/types/tournament.ts:232-237		Header chip data (AD-T6): names and picture only. Never an email or a number.
+M	user_id	string	233
+M	display_name	string	234
+M	nickname	string | null	235
+M	avatar_url	string | null	236
+D	interface	src/types/tournament:TournamentImages	src/types/tournament.ts:240-246		`PUT` and `DELETE /tournaments/{id}/banner` and `/logo`: the new effective values.
+M	banner_url	string | null	241
+M	logo_url	string | null	242
+M	banner_tone	BannerTone | null	243
+M	banner_scrim	number | null	244
+M	has_custom_banner	boolean	245
+D	type	src/types/tournament:TournamentImageKind	src/types/tournament.ts:248-248	"*" | "*"	
+D	interface	src/types/tournament:CourtProvider	src/types/tournament.ts:251-259		`GET /home/court-booking` item (AD-T2). `booking_url` is https only; opened in the system browser.
+M	id	string	252
+M	name	string	253
+M	description	string | null	254
+M	booking_url	string	255
+M	logo_url	string | null	256
+M	logo_display	"*" | "*"	258
+D	interface	src/types/tournament:TournamentFixture	src/types/tournament.ts:261-276		
+M	id	string	262
+M	home_team	string	263
+M	away_team	string	264
+M	scheduled_at	string	265
+M	home_score	number | null	269
+M	away_score	number | null	270
+M	status	FixtureStatus	271
+M	round	string	275
+D	interface	src/types/tournament:TournamentRegistration	src/types/tournament.ts:278-310		
+M	id	string	279
+M	user_id	string | null	287
+M	nickname	string	288
+M	registered_at	string	289
+M	status	TournamentRegistrationStatus	296
+M	team_id	string | null	298
+M	payment_received_at	string | null	303
+M	effective_fee_cents	number | null	304
+M	points	string | null	306
+M	payment_exempt	boolean	307
+M	team_player_count	number | null	308
+M	team_captain_name	string | null	309
+D	interface	src/types/tournament:RegistrationSummary	src/types/tournament.ts:313-324		`GET /tournaments/{id}/registrations/summary` (teams-payments AD-9): every figure is the server's; the client never<cut>
+M	payments_enabled	boolean	314
+M	registered	number	315
+M	paid	number	316
+M	unpaid	number	317
+M	exempt	number	318
+M	collected_cents	number	319
+M	currency	string	320
+M	fee_cents	number | null	321
+M	excluded_from_fixtures	number	322
+M	points_locked	boolean	323
+D	interface	src/types/tournament:RegistrationPaymentResult	src/types/tournament.ts:327-333		`PUT .../registrations/{id}/payment`: the entrant's state and the FRESH summary.
+M	registration_id	string	328
+M	payment_received_at	string | null	329
+M	effective_fee_cents	number | null	330
+M	summary	RegistrationSummary	331
+M	draft_exists	boolean	332
+D	interface	src/types/tournament:RegistrationRoster	src/types/tournament.ts:336-344		`GET .../registrations/{id}/roster`: names only when the server allows (organizer, committee, roster members, the r<cut>
+M	registration_id	string	337
+M	team_id	string | null	338
+M	team_name	string | null	339
+M	sport	string	340
+M	captain_name	string | null	341
+M	player_count	number	342
+M	players	Array<{ user_id: string; display_name: string | null; is_captain: boolean }> | null	343
+D	interface	src/types/tournament:TournamentsListResponse	src/types/tournament.ts:346-351		
+M	items	Tournament[]	347
+M	total	number	348
+M	page	number	349
+M	page_size	number	350
+D	type	src/types/tournament:TournamentFormat	src/types/tournament.ts:373-373	"*" | "*"	Values confirmed against `tournaments/schemas.py`
+D	type	src/types/tournament:TournamentParticipationMode	src/types/tournament.ts:374-374	"*" | "*"	
+D	type	src/types/tournament:TournamentVisibility	src/types/tournament.ts:386-386	"*" | "*" | "*"	`TournamentCreate.visibility` (`tournaments/schemas.py`): documented via
+D	interface	src/types/tournament:CreateTournamentInput	src/types/tournament.ts:406-423		`POST /tournaments` request body, a subset of the live `TournamentCreate`
+M	title	string	407
+M	sport	string	408
+M	description	string	409
+M	visibility	TournamentVisibility	410
+M	group_id	string	411
+M	participation_mode	TournamentParticipationMode	412
+M	format	TournamentFormat	413
+M	capacity	number	415
+M	starts_at	string	417
+M	registration_closes_at	string	419
+M	venue_name	string	420
+M	venue_id	string	421
+M	others	OthersVenueInput	422
+D	interface	src/types/tournament:TournamentClosurePerson	src/types/tournament.ts:425-433		
+M	user_id	string | null	426
+M	display_name	string	427
+M	photo_url	string | null	428
+M	registration_id	string | null	429
+M	kind	string | null	430
+M	members	{ user_id: string; display_name: string; photo_url?: string | null }[]	432
+D	interface	src/types/tournament:TournamentClosureResponse	src/types/tournament.ts:435-455		
+M	can_close	boolean	436
+M	outcome	"*" | "*" | null	437
+M	version	number	438
+M	winner	TournamentClosurePerson | null	439
+M	runner_up	TournamentClosurePerson | null	440
+M	third_place	TournamentClosurePerson | null	442
+M	star	TournamentClosurePerson | null	443
+M	comments	string | null	444
+M	closed_at	string | null	445
+M	updated_at	string | null	446
+M	attendees	TournamentClosurePerson[] | null	447
+M	candidates	TournamentClosurePerson[] | null	448
+M	prefill	{ winner?: TournamentClosurePerson | null; runner_up?: TournamentClosurePerson | null; attendees?: TournamentClosurePerson[] | null; } | null	450
+D	interface	src/types/tournament:TournamentClosurePut	src/types/tournament.ts:457-467		
+M	outcome	"*" | "*"	458
+M	attendee_registration_ids	string[]	459
+M	winner_registration_id	string | null	460
+M	runner_up_registration_id	string | null	461
+M	third_place_registration_id	string | null	463
+M	star_user_id	string | null	464
+M	comments	string | null	465
+M	expected_version	number	466
+D	interface	src/types/tournament:CommitteeInvitationSummary	src/types/tournament.ts:470-479		`GET /tournaments/{id}/committee/invitation`: what an accept card can show. Readable only by the invited user.
+M	tournament_id	string	471
+M	status	string	472
+M	title	string	473
+M	sport	string	474
+M	starts_at	string	475
+M	ends_at	string | null	476
+M	organizer_name	string	478
+D	interface	src/types/tournament:CommitteeInvitationAck	src/types/tournament.ts:482-485		Answer of accept and decline: the caller's committee status afterwards (`active` or `removed`).
+M	tournament_id	string	483
+M	status	"*" | "*" | string	484
+D	interface	src/types/tournament:CommitteeMember	src/types/tournament.ts:491-496		One row of `GET /tournaments/{id}/committee/members`. `display_name` is the name to show; ids are never shown.
+M	user_id	string	492
+M	display_name	string | null	493
+M	status	"*" | "*" | "*" | string	494
+M	is_organizer	boolean	495
+D	type	src/types/tournamentScoring:ScoringMatchStage	src/types/tournamentScoring.ts:11-17	| "*" | "*" | "*" | "*" | "*" | "*"	Match-scoring read model (DES-MEETUP-ADDENDUM-match-scoring v1.2 §4;
+D	type	src/types/tournamentScoring:ScoringMatchStatus	src/types/tournamentScoring.ts:19-19	"*" | "*" | "*" | "*"	
+D	type	src/types/tournamentScoring:ScoringResultType	src/types/tournamentScoring.ts:21-21	"*" | "*" | "*"	
+D	type	src/types/tournamentScoring:ScoringPlaceholder	src/types/tournamentScoring.ts:24-24	"*" | "*" | "*"	`group_place`, `winner` or `loser` when the slot has no registration yet.
+D	type	src/types/tournamentScoring:ScoringPlaceholderDetail	src/types/tournamentScoring.ts:30-32	| { type: "*"; group: string; place: number } | { type: "*" | "*"; match_id: string | null }	Where an unresolved slot comes from (ms-s5): a group place, or the winner / loser of a feeder match.
+D	interface	src/types/tournamentScoring:ScoringSide	src/types/tournamentScoring.ts:34-42		
+M	registration_id	string | null	35
+M	name	string | null	36
+M	placeholder	ScoringPlaceholder | null	37
+M	placeholder_detail	ScoringPlaceholderDetail | null	39
+M	is_mine	boolean	41
+D	interface	src/types/tournamentScoring:TournamentScoringState	src/types/tournamentScoring.ts:45-63		`GET /tournaments/{id}/scoring/state` (ms-s5): only the fields the app reads.
+M	enabled	boolean	46
+M	applicable	boolean	47
+M	registration_phase	string | null	49
+M	fixtures_published	boolean	50
+M	any_result_posted	boolean	51
+M	tabs	TournamentTabs | null	56
+M	live_poll_seconds	number | null	58
+M	is_committee	boolean	60
+M	committee	CommitteeSetup | null	62
+D	interface	src/types/tournamentScoring:PointsOnFile	src/types/tournamentScoring.ts:65-71		
+M	entrants	number	66
+M	rated	number	67
+M	unrated	number	68
+M	locked	boolean	69
+M	uploaded_at	string | null	70
+D	interface	src/types/tournamentScoring:DraftSummary	src/types/tournamentScoring.ts:73-82		
+M	draft_id	string	74
+M	version	number	75
+M	status	string	77
+M	payload_hash	string	78
+M	groups	number | null	79
+M	advance_per_group	number | null	80
+M	created_at	string | null	81
+D	interface	src/types/tournamentScoring:GroupOptions	src/types/tournamentScoring.ts:85-89		`allowed` and `advance_per_group_allowed` are the server's: nothing is hard-coded on the device.
+M	suggested	number | null	86
+M	allowed	number[]	87
+M	advance_per_group_allowed	number[]	88
+D	interface	src/types/tournamentScoring:CommitteeSetup	src/types/tournamentScoring.ts:91-95		
+M	points	PointsOnFile | null	92
+M	latest_draft	DraftSummary | null	93
+M	group_options	GroupOptions | null	94
+D	type	src/types/tournamentScoring:TournamentTabKey	src/types/tournamentScoring.ts:97-97	"*" | "*" | "*" | "*" | "*" | "*" | "*"	
+D	type	src/types/tournamentScoring:TabUnlockCode	src/types/tournamentScoring.ts:100-100	"*" | "*" | "*" | "*"	Why a locked tab is locked; the unlock message comes from labels.
+D	interface	src/types/tournamentScoring:TournamentTabState	src/types/tournamentScoring.ts:102-110		
+M	state	"*" | "*"	103
+M	unlocks	TabUnlockCode | string	105
+M	badge	number	107
+M	read_only	boolean	109
+D	type	src/types/tournamentScoring:TournamentTabs	src/types/tournamentScoring.ts:113-113	Partial<Record<TournamentTabKey, TournamentTabState>>	`approvals` is present only for the organizer and active committee members (the server decides).
+D	interface	src/types/tournamentScoring:ScoringSet	src/types/tournamentScoring.ts:115-118		
+M	a	number	116
+M	b	number	117
+D	interface	src/types/tournamentScoring:ScoringResult	src/types/tournamentScoring.ts:120-125		
+M	result_type	ScoringResultType	121
+M	sets	ScoringSet[]	122
+M	advancing_side	"*" | "*" | null	123
+M	version	number	124
+D	interface	src/types/tournamentScoring:ScoringMatch	src/types/tournamentScoring.ts:127-142		
+M	fixture_id	string	128
+M	match_id	string	129
+M	stage	ScoringMatchStage | string	131
+M	round_number	number	132
+M	fixture_order	number	133
+M	status	ScoringMatchStatus | string	134
+M	scheduled_at	string | null	136
+M	court	string | null	137
+M	side_a	ScoringSide	138
+M	side_b	ScoringSide	139
+M	winner_registration_id	string | null	140
+M	result	ScoringResult | null	141
+D	interface	src/types/tournamentScoring:ScoringTableRow	src/types/tournamentScoring.ts:144-163		
+M	rank	number	145
+M	tied	boolean	146
+M	registration_id	string	147
+M	name	string	148
+M	played	number	149
+M	won	number	150
+M	lost	number	151
+M	sets_for	number	152
+M	sets_against	number	153
+M	set_diff	number	154
+M	points_for	number	155
+M	points_against	number	156
+M	point_diff	number	157
+M	qualifies	boolean | null	162
+D	interface	src/types/tournamentScoring:ScoringGroup	src/types/tournamentScoring.ts:165-179		
+M	group_key	string	166
+M	complete	boolean	167
+M	provisional	boolean	168
+M	unresolved_tie	boolean	169
+M	needs_override	boolean	170
+M	adjusted_by_committee	boolean	171
+M	qualifiers_resolved	boolean	172
+M	matches_total	number	173
+M	matches_played	number	174
+M	advance_per_group	number	176
+M	table	ScoringTableRow[]	177
+M	matches	ScoringMatch[]	178
+D	interface	src/types/tournamentScoring:TournamentStandingsView	src/types/tournamentScoring.ts:181-188		
+M	tournament_id	string	182
+M	published	boolean	183
+M	groups	ScoringGroup[]	184
+M	knockout	ScoringMatch[]	185
+M	tiebreakers	string[]	187

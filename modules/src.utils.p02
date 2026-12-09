@@ -1,0 +1,190 @@
+#index-core/1	modules	src.utils.p02
+D	interface	src/utils/mapsUrl:MapsUrlInput	src/utils/mapsUrl.ts:10-16		"Open in Google Maps" link (DES-MEETUP-ADDENDUM-game-view-redesign AD-5). Built on the client from
+M	lat	number | null	11
+M	lng	number | null	12
+M	placeId	string | null	13
+M	name	string | null	14
+M	address	string | null	15
+S	function	src/utils/mapsUrl:buildGoogleMapsUrl	src/utils/mapsUrl.ts:20-47	({ lat, lng, placeId, name, address, }: MapsUrlInput): string | null	
+S	function	src/utils/money:formatMoney	src/utils/money.ts:5-13	(cents: number, currency: string): string	The one place a fee is turned into text (DES-MEETUP-ADDENDUM-tournament-registration AD-4). The amount arrives as w<cut>
+S	function	src/utils/money:hasFee	src/utils/money.ts:16-18	(cents: number | null | undefined): cents is number	True for a fee that asks for something: whole cents above zero. Null, zero and anything else read as free.
+D	type	src/utils/money:ParsedAmount	src/utils/money.ts:21-21	{ valid: true; cents: number | null } | { valid: false }	`{ valid: true, cents: null }` for an empty field (no fee); `{ valid: false }` for anything that is not a plain amount.
+S	function	src/utils/money:parseAmountToCents	src/utils/money.ts:28-39	(text: string): ParsedAmount	An amount typed in the config currency (for example "15", "15.5", "15.00") to whole cents (1500, 1550, 1500), for t<cut>
+S	function	src/utils/money:centsToAmountText	src/utils/money.ts:42-44	(cents: number): string	Stored whole cents shown as an editable amount ("15.00").
+S	const	src/utils/networkError:RATE_LIMIT_MESSAGE	src/utils/networkError.ts:4-4		Label keys (resolve with `t(...)`): rate-limit / server / network error copy.
+S	const	src/utils/networkError:SERVER_ERROR_MESSAGE	src/utils/networkError.ts:5-5		
+S	const	src/utils/networkError:NETWORK_ERROR_MESSAGE	src/utils/networkError.ts:6-6		
+S	function	src/utils/networkError:isNetworkError	src/utils/networkError.ts:14-34	(error: unknown): boolean	Checks whether an error indicates the server was unreachable (network down,
+S	function	src/utils/networkError:getHttpStatus	src/utils/networkError.ts:37-42	(error: unknown): number | undefined	Returns the HTTP status code from an error, if present.
+S	function	src/utils/networkError:isRateLimitError	src/utils/networkError.ts:45-47	(error: unknown): boolean	Checks whether the error is HTTP 429 Too Many Requests.
+S	function	src/utils/networkError:isServerError	src/utils/networkError.ts:50-53	(error: unknown): boolean	Checks whether the error is a 5xx server error (500-599).
+D	type	src/utils/notificationDateUtils:NotificationGroup	src/utils/notificationDateUtils.ts:29-29	"*" | "*" | "*"	
+S	function	src/utils/notificationDateUtils:getNotificationGroup	src/utils/notificationDateUtils.ts:31-51	(iso: string, now: Date = ...): NotificationGroup	
+S	function	src/utils/notificationDateUtils:formatNotificationCardTime	src/utils/notificationDateUtils.ts:53-88	(iso: string, now: Date = ...): string	
+S	function	src/utils/openLink:openLink	src/utils/openLink.ts:8-14	async (url: string, failureTitle: string): Promise<void>	Opens a configured link in the system handler. Opened without a capability
+S	function	src/utils/openUpdateLink:openUpdateLink	src/utils/openUpdateLink.ts:14-35	async (platform: UpdatePlatform, storeUrl: string | null): Promise<void>	
+S	const	src/utils/paging:FIRST_PAGE_SIZE	src/utils/paging.ts:7-7		Rows asked for on the first page of a paged list.
+S	const	src/utils/paging:NEXT_PAGE_SIZE	src/utils/paging.ts:10-10		Rows asked for on each later page.
+S	const	src/utils/paging:LOOK_AHEAD_ROWS	src/utils/paging.ts:13-13		The next page is requested once this many loaded rows, or fewer, remain below the visible part of the list.
+S	function	src/utils/paging:pageLimit	src/utils/paging.ts:16-18	(cursor: string | null): number	The `limit` for a page: the first page (no cursor) is larger than the pages after it.
+S	function	src/utils/paging:shouldLookAhead	src/utils/paging.ts:21-26	(loadedRows: number, lastVisibleIndex: number): boolean	True when the next page should be requested now: `lastVisibleIndex` is the last row on screen (-1 when unknown).
+D	type	src/utils/participants:PaymentFilter	src/utils/participants.ts:8-8	"*" | "*" | "*"	
+D	type	src/utils/participants:PaymentState	src/utils/participants.ts:11-11	"*" | "*" | "*"	`exempt` = the organizer's own entry (no payment); `paid` = the organizer confirmed; else `unpaid`.
+S	function	src/utils/participants:paymentStateOf	src/utils/participants.ts:13-18	(row: Pick<ParticipantRow, "*" | "*">): PaymentState	
+S	function	src/utils/participants:filterByPayment	src/utils/participants.ts:21-27	<T extends Pick<ParticipantRow, "*" | "*">>(rows: T[], filter: PaymentFilter): T[]	All, Paid, Unpaid. The organizer's own entry shows under All only.
+D	type	src/utils/participants:ParsedPoints	src/utils/participants.ts:29-29	{ valid: true; value: number | null } | { valid: false }	
+S	function	src/utils/participants:parsePointsInput	src/utils/participants.ts:32-42	(text: string): ParsedPoints	What the points box holds as a request value: empty = unrated (null); a plain number with up to six decimals; anyth<cut>
+S	function	src/utils/participants:pointsText	src/utils/participants.ts:45-50	(points: string | null | undefined): string	The points box shows the server's text, trimmed of trailing zeros ("1450.000000" -> "1450"); null reads as empty.
+S	function	src/utils/participants:sanitizePointsTyping	src/utils/participants.ts:53-57	(text: string): string	Keeps digits and one dot while typing.
+S	function	src/utils/phoneNumber:nationalDigits	src/utils/phoneNumber.ts:16-18	(input: string): string	Digits only: spaces, dashes, brackets and a stray leading "+" are dropped.
+S	function	src/utils/phoneNumber:dialDigits	src/utils/phoneNumber.ts:20-22	(country: CountryCode): string	
+S	function	src/utils/phoneNumber:safeParse	src/utils/phoneNumber.ts:24-30	(input: string, iso2?: string)	
+S	function	src/utils/phoneNumber:buildE164	src/utils/phoneNumber.ts:37-48	(country: CountryCode, national: string): string | null	E.164 for `country` + `national`, or `null` when empty or not even
+D	interface	src/utils/phoneNumber:SplitNumber	src/utils/phoneNumber.ts:50-54		
+M	country	CountryCode	51
+M	national	string	53
+S	function	src/utils/phoneNumber:splitE164	src/utils/phoneNumber.ts:70-98	(e164: string, countries: readonly CountryCode[]): SplitNumber | null	Preselects the country for a stored E.164 number from its dial code
+S	function	src/utils/phoneNumber:countryLabel	src/utils/phoneNumber.ts:101-103	(country: CountryCode): string	"SG +65" — ISO code and dial code, no emoji flags (AD-9).
+S	function	src/utils/phoneNumber:formatPayeeNumber	src/utils/phoneNumber.ts:106-108	(e164: string): string	An E.164 payee number for display ("+65 9123 4567"); the stored text when it cannot be parsed. Never logged.
+S	const	src/utils/playStoreUrl:PLAY_STORE_FALLBACK_URL	src/utils/playStoreUrl.ts:23-24		Play Store page for this app (`applicationId` org.duckdns.meetups).
+S	const	src/utils/playStoreUrl:PLAY_STORE_STAGING_FALLBACK_URL	src/utils/playStoreUrl.ts:27-27		Play Store page for the staging app (`applicationId` from config/appConfig.json).
+S	function	src/utils/playStoreUrl:playStoreFallbackUrl	src/utils/playStoreUrl.ts:30-32	(): string	The built-in Play page for this build's own app id: staging builds use the staging id (app-update-prompt AD-10).
+S	function	src/utils/playStoreUrl:hasControlCharacter	src/utils/playStoreUrl.ts:42-50	(value: string): boolean	
+S	function	src/utils/playStoreUrl:isAllowedStoreUrl	src/utils/playStoreUrl.ts:53-60	(candidate: unknown): candidate is string	`true` if `candidate` is an https URL on exactly `play.google.com`.
+S	function	src/utils/playStoreUrl:resolveStoreUrl	src/utils/playStoreUrl.ts:63-65	(candidate: unknown): string	`candidate` if it is allowed, otherwise the Play Store page for this app.
+S	function	src/utils/playStoreUrl:isAllowedIosStoreUrl	src/utils/playStoreUrl.ts:71-78	(candidate: unknown): candidate is string	`true` if `candidate` is an https URL on exactly `apps.apple.com` or `testflight.apple.com`.
+S	const	src/utils/playStoreUrl:APP_STORE_FALLBACK_URL	src/utils/playStoreUrl.ts:81-81		App Store page of the production app (Apple ID 6818480691, bundle org.duckdns.meetups; AD-10 built-in page).
+S	function	src/utils/playStoreUrl:appStoreFallbackUrl	src/utils/playStoreUrl.ts:87-89	(): string | null	The built-in App Store page for this build's own app (AD-10). The staging iOS app is on TestFlight, which has no
+S	function	src/utils/playStoreUrl:storeFallbackUrl	src/utils/playStoreUrl.ts:92-94	(platform: "*" | "*"): string | null	The built-in store page for this build's own app id on `platform`, or null when there is none (staging iOS).
+S	function	src/utils/playStoreUrl:resolveUpdateUrl	src/utils/playStoreUrl.ts:100-105	(platform: "*" | "*", candidate: unknown): string | null	The link the Update button opens for `platform`: the update link when it passes the allow-list, else this build's
+D	type	src/utils/refusal:KnownCode	src/utils/refusal.ts:80-80	keyof typeof CODE_LABELS	
+D	interface	src/utils/refusal:Refusal	src/utils/refusal.ts:87-98		
+M	code	string | null	89
+M	status	number | null	90
+M	labelKey	LabelKey	91
+M	labelParams	Record<string, string | number>	93
+M	currentFeeCents	number | null	95
+M	isSystemFault	boolean	97
+D	interface	src/utils/refusal:ErrorLike	src/utils/refusal.ts:100-105		
+M	response	{ status?: number; data?: { code?: unknown; registration_fee_cents?: unknown; min?: unknown; max?: unknown }; }	101
+S	function	src/utils/refusal:isKnown	src/utils/refusal.ts:107-109	(code: string): code is KnownCode	
+S	function	src/utils/refusal:sizeRange	src/utils/refusal.ts:111-121	(min: unknown, max: unknown): string | null	
+S	function	src/utils/refusal:classifyRefusal	src/utils/refusal.ts:127-157	(error: unknown, generic: LabelKey = ...): Refusal	The label to show for a failed call. `generic` is the label for a system fault (default: the registration one, "Cou<cut>
+S	function	src/utils/refusal:refusalText	src/utils/refusal.ts:160-167	(error: unknown, t: (key: LabelKey, params?: Record<string, string | number>) => string, generic: LabelKey = ...): string	The label text of a refusal, for screens that show one line.
+D	type	src/utils/registration:Translate	src/utils/registration.ts:13-13	(key: LabelKey, params?: Record<string, string | number>) => string	
+D	interface	src/utils/registration:RegistrationFailure	src/utils/registration.ts:15-29		
+M	code	string | null	17
+M	labelKey	LabelKey	18
+M	labelParams	Record<string, string | number>	20
+M	currentFeeCents	number | null	22
+M	canRetry	boolean	24
+M	skillLevelLink	boolean	26
+M	chooseTeamLink	boolean	28
+S	function	src/utils/registration:classifyRegistrationError	src/utils/registration.ts:32-43	(error: unknown): RegistrationFailure	The refusal of `POST /tournaments/{id}/registrations`: one label per code (teams-payments AD-1), the generic text f<cut>
+S	function	src/utils/registration:feeLineFor	src/utils/registration.ts:46-57	(t: Translate, feeCents: number | null | undefined, currency: string | null | undefined, mode: TournamentParticipationMode | null | undefined): string	The fee line: "Free registration", or the per-player or per-team text with the amount formatted from cents and currency.
+S	function	src/utils/registration:teamsForSport	src/utils/registration.ts:60-63	<T extends { sport: string }>(teams: readonly T[], sport: string): T[]	The caller's teams for one tournament: same sport (case-insensitive), in the server's order.
+S	const	src/utils/registration:TEAM_EMPTY_FAILURE	src/utils/registration.ts:66-73	RegistrationFailure	Shown in the result pop-up when a team tournament is opened by someone with no team for its sport (no request is made).
+D	type	src/utils/reminderError:ReminderOutcome	src/utils/reminderError.ts:16-20	| { kind: "*" } | { kind: "*" } | { kind: "*"; reason: "*" | "*" | "*" | "*"; retryAfterSeconds?: number } | { kind: "*" }	
+D	interface	src/utils/reminderError:ErrorBody	src/utils/reminderError.ts:22-26		
+M	code	unknown	23
+M	retry_after_seconds	unknown	24
+M	detail	unknown	25
+S	function	src/utils/reminderError:field	src/utils/reminderError.ts:28-37	(body: ErrorBody | undefined, key: "*" | "*"): unknown	
+S	function	src/utils/reminderError:parseReminderError	src/utils/reminderError.ts:39-69	(error: unknown): ReminderOutcome	
+S	function	src/utils/reminderError:applyReminderAck	src/utils/reminderError.ts:75-94	(responses: ResponsesResponse | null, userId: string, ack: ReminderAck): ResponsesResponse | null	Copies a 200 from `POST .../reminders` onto that person's Pending row (`last_reminded_at`, `reminder_count`),
+D	type	src/utils/repeatWeekly:RepeatEnd	src/utils/repeatWeekly.ts:9-9	"*" | "*"	
+D	interface	src/utils/repeatWeekly:RepeatState	src/utils/repeatWeekly.ts:11-20		
+M	on	boolean	12
+M	every	string	14
+M	end	RepeatEnd | null	15
+M	count	string	17
+M	endDate	string	19
+S	const	src/utils/repeatWeekly:INITIAL_REPEAT	src/utils/repeatWeekly.ts:22-22	RepeatState	
+S	function	src/utils/repeatWeekly:repeatProblem	src/utils/repeatWeekly.ts:27-41	(state: RepeatState): LabelKey | null	The label of the first thing wrong with the control, or null. Off is always valid.
+S	function	src/utils/repeatWeekly:repeatFields	src/utils/repeatWeekly.ts:44-55	(state: RepeatState): Pick<CreateEventInput, "*" | "*" | "*" | "*">	The recurrence fields of `POST /events`: weekly, the interval and exactly one end rule. Empty when the control is off.
+D	interface	src/utils/responseGroups:GameResponseGroups	src/utils/responseGroups.ts:19-23		
+M	accepted	ResponsePerson[]	20
+M	declined	ResponsePerson[]	21
+M	pending	ResponsePerson[]	22
+D	interface	src/utils/responseGroups:TournamentResponseGroups	src/utils/responseGroups.ts:25-30		
+M	registered	ResponsePerson[]	26
+M	acceptedNotRegistered	ResponsePerson[]	27
+M	declined	ResponsePerson[]	28
+M	pending	ResponsePerson[]	29
+S	function	src/utils/responseGroups:groupGameResponses	src/utils/responseGroups.ts:33-49	(responses: ResponsesResponse, organizerId: string | null | undefined): GameResponseGroups	The organizer goes first; everyone else keeps the server's order.
+S	function	src/utils/responseGroups:isActiveRegistration	src/utils/responseGroups.ts:52-56	(registration: TournamentRegistration): boolean	A registration that still counts (the list can carry withdrawn rows). Not the Registered rule: see `isRegisteredReg<cut>
+S	function	src/utils/responseGroups:isRegisteredRegistration	src/utils/responseGroups.ts:59-63	(registration: TournamentRegistration): boolean	The one rule for "registered", same as the backend `registered_count`: status is `registered`.
+S	function	src/utils/responseGroups:registeredCount	src/utils/responseGroups.ts:66-68	(registrations: readonly TournamentRegistration[]): number	The header numerator ("x of y registered"): the length of the Registered list, by the same rule.
+S	function	src/utils/responseGroups:groupTournamentResponses	src/utils/responseGroups.ts:70-101	(responses: ResponsesResponse, registrations: readonly TournamentRegistration[]): TournamentResponseGroups	
+D	interface	src/utils/responseGroups:InvitedPeople	src/utils/responseGroups.ts:103-107		
+M	accepted	ResponsePerson[]	104
+M	declined	ResponsePerson[]	105
+M	pending	ResponsePerson[]	106
+S	function	src/utils/responseGroups:invitedPeople	src/utils/responseGroups.ts:116-122	(responses: ResponsesResponse, organizerId?: string | null): InvitedPeople	People of the Invited sheet (GV-3) and the Share status picture (priority-changes-nov30 AD-4), by response.
+D	type	src/utils/seriesDisplay:Translate	src/utils/seriesDisplay.ts:9-9	(key: LabelKey, params?: Record<string, string | number>) => string	
+S	function	src/utils/seriesDisplay:formatSeriesDate	src/utils/seriesDisplay.ts:12-15	(value: string): string	A server calendar date ("YYYY-MM-DD") for display; the text itself when it cannot be read.
+S	function	src/utils/seriesDisplay:seriesChipText	src/utils/seriesDisplay.ts:18-25	(series: EventSeries, t: Translate): string | null	"Weekly · {index} of {total}", or "Weekly · game {index}" when the server sent no total; null when it sent no index.
+S	function	src/utils/seriesDisplay:seriesLineText	src/utils/seriesDisplay.ts:28-37	(series: EventSeries, t: Translate): string	"Repeats weekly" or "Repeats every n weeks", then "Ends after N games" or "Ends on {date}" when the rule has an end.
+D	interface	src/utils/shareInvite:StoreUrls	src/utils/shareInvite.ts:11-14		
+M	android	string | null	12
+M	ios	string | null	13
+S	function	src/utils/shareInvite:rawLabel	src/utils/shareInvite.ts:17-20	(labels: LabelMap | null | undefined, key: string): string	A raw label value, or '' when the label is missing or blank (no bundled fallback on purpose).
+S	function	src/utils/shareInvite:buildInviteMessage	src/utils/shareInvite.ts:26-41	(labels: LabelMap | null | undefined, name: string, urls?: StoreUrls): string	The invite message, or '' when `share.invite_message` is missing/empty.
+S	function	src/utils/shareInvite:buildShareText	src/utils/shareInvite.ts:47-58	(labels: LabelMap | null | undefined, name: string, urls?: StoreUrls, link?: string | null): string	The text to share: the invite message, then (group invite only) a blank line and the
+S	const	src/utils/shareLink:SHARE_PATH	src/utils/shareLink.ts:17-17		
+S	function	src/utils/shareLink:getShareUrl	src/utils/shareLink.ts:20-22	(): string	The app share URL: API base URL + `/public/share`.
+S	function	src/utils/shareLink:shareGeneric	src/utils/shareLink.ts:29-31	async ({ message }: { message: string }): Promise<void>	System share sheet via React Native core `Share.share`. The URL is part of
+S	function	src/utils/shareLink:shareToWhatsApp	src/utils/shareLink.ts:37-53	async (message: string): Promise<void>	WhatsApp share via Linking: `whatsapp://send?text=<encoded>` with fallback
+S	function	src/utils/shareLink:copyTextToClipboard	src/utils/shareLink.ts:56-58	(text: string): void	Copies text to the system clipboard via React Native core `Clipboard.setString`.
+S	function	src/utils/shareLink:copyLinkToClipboard	src/utils/shareLink.ts:61-63	(url: string): void	Copies the share URL to the system clipboard.
+S	function	src/utils/shuffle:pickRandom	src/utils/shuffle.ts:5-14	<T>(items: readonly T[], count: number, random: () => number = ...): T[]	Random pick for the Home My groups panel (DES-MEETUP-ADDENDUM-priority1-nov23 P1-02): a Fisher-Yates shuffle of a
+S	const	src/utils/skillRequirement:SKILL_REQUIREMENT_OPTIONS	src/utils/skillRequirement.ts:11-16	readonly EventSkillLevel[]	Pill order: row 1 = All levels, Beginner; row 2 = Intermediate, Advanced.
+S	const	src/utils/skillRequirement:DEFAULT_SKILL_REQUIREMENT	src/utils/skillRequirement.ts:18-18	EventSkillLevel	
+S	function	src/utils/skillRequirement:skillRequirementLabelKey	src/utils/skillRequirement.ts:20-35	(level: EventSkillLevel): LabelKey	
+S	function	src/utils/skillRequirement:toSkillRequirement	src/utils/skillRequirement.ts:38-45	(raw: string | null | undefined, fallback: EventSkillLevel = ...): EventSkillLevel	Narrow an API string to a known level; null/unknown → `fallback`.
+S	const	src/utils/supportInfo:HEALTH_TIMEOUT_MS	src/utils/supportInfo.ts:11-11		
+S	function	src/utils/supportInfo:safe	src/utils/supportInfo.ts:16-22	(read: () => unknown): string	Runs a DeviceInfo read; any error or empty value gives "unknown".
+S	function	src/utils/supportInfo:clean	src/utils/supportInfo.ts:25-31	(value: unknown): string	One-line, trimmed, length-limited text; anything else is "unknown".
+S	function	src/utils/supportInfo:getAppVersion	src/utils/supportInfo.ts:33-38	(): { version: string; build: string }	
+S	function	src/utils/supportInfo:fetchServerVersion	src/utils/supportInfo.ts:41-59	async (): Promise<string>	`GET {API base}/health`, best effort, 3 s. Resolves "unknown" on any failure or missing field.
+S	function	src/utils/supportInfo:buildSupportText	src/utils/supportInfo.ts:61-86	async (now: Date = ...): Promise<string>	
+S	function	src/utils/supportLink:toSupportLink	src/utils/supportLink.ts:12-19	(value: string | null | undefined): string | null	Turns the configured support contact into something `Linking.openURL` can
+D	type	src/utils/teamViewer:TeamViewerState	src/utils/teamViewer.ts:8-8	"*" | "*" | "*" | "*"	
+S	function	src/utils/teamViewer:viewerStateFromRoster	src/utils/teamViewer.ts:10-25	(roster: readonly TeamMembership[] | null, userId: string | undefined): TeamViewerState	
+S	function	src/utils/teamViewer:memberName	src/utils/teamViewer.ts:28-30	(row: Pick<TeamMembership, "*" | "*">): string	The name a roster row shows: display name, else nickname, else empty (never an id).
+D	interface	src/utils/tournamentEdit:TournamentEditForm	src/utils/tournamentEdit.ts:22-43		
+M	title	string	23
+M	description	string	24
+M	startsAt	string	25
+M	endsAt	string	26
+M	closesAt	string	27
+M	hardBlockAt	string	28
+M	venue	WizardVenue | null	30
+M	venueName	string	32
+M	venueAddress	string	33
+M	venueTouched	boolean	35
+M	sport	string	37
+M	participation	TournamentParticipationMode	38
+M	teamSize	number	39
+M	capacity	number	40
+M	mayWithdraw	boolean	42
+S	function	src/utils/tournamentEdit:isoToLocalInput	src/utils/tournamentEdit.ts:46-52	(iso: string | null | undefined): string	An ISO instant as the picker's local "YYYY-MM-DD HH:mm"; '' when absent or unreadable.
+S	function	src/utils/tournamentEdit:initialEditForm	src/utils/tournamentEdit.ts:54-81	(tournament: Tournament): TournamentEditForm	
+S	function	src/utils/tournamentEdit:registeredCountOf	src/utils/tournamentEdit.ts:87-89	(tournament: Tournament): number	Registered entrants (the server's `registered_count`). Sport, who plays and players per team lock at the first regi<cut>
+D	interface	src/utils/tournamentEdit:EditPlan	src/utils/tournamentEdit.ts:98-110		
+M	body	TournamentEditBody	99
+M	changedDates	DateField[]	101
+M	placeChanged	boolean	103
+M	structureChanged	boolean	105
+M	hasChanges	boolean	107
+M	pastDate	DateField | null	109
+S	function	src/utils/tournamentEdit:planEdit	src/utils/tournamentEdit.ts:117-190	(tournament: Tournament, form: TournamentEditForm, options: { catalogueEnabled: boolean; now: Date }): EditPlan	The request for what changed, the way the web builds it (`submitEditTournamentV2`): a date is sent only when it dif<cut>
+S	function	src/utils/tournamentEdit:fixturesExist	src/utils/tournamentEdit.ts:193-195	(tournament: Tournament): boolean	The generated fixtures exist (a draft or a published set): the same facts the web reads (`schedule_draft`, `published`).
+S	function	src/utils/tournamentEdit:editResetsFixtures	src/utils/tournamentEdit.ts:198-204	(tournament: Tournament, plan: EditPlan): boolean	True when the edit moves a fixture input (start, end, venue, or a block date): the server resets the fixtures and t<cut>
+S	function	src/utils/tournamentEdit:canOfferEdit	src/utils/tournamentEdit.ts:207-216	(tournament: Tournament, isOrganiser: boolean, now: Date): boolean	The edit entry is offered to the organizer of a version 2 tournament that has not started (AD-3; UX only, the serve<cut>
+D	interface	src/utils/tournamentEdit:EditErrorLabel	src/utils/tournamentEdit.ts:218-221		
+M	key	LabelKey	219
+M	params	Record<string, string | number>	220
+D	interface	src/utils/tournamentEdit:ErrorLike	src/utils/tournamentEdit.ts:223-225		
+M	response	{ status?: number; data?: { code?: unknown; reason?: unknown; field?: unknown } }	224
+S	function	src/utils/tournamentEdit:editErrorLabel	src/utils/tournamentEdit.ts:233-257	(error: unknown, startLabel: string, options: { registered?: number; hints?: WizardRangeHints } = ...): EditErrorLabel	The label of a refused edit. `TOURNAMENT_DATES_INVALID` uses its `reason` and `field` (DATE_IN_PAST included) throu<cut>

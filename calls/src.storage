@@ -1,0 +1,19 @@
+#index-core/1	calls	src.storage
+O	src/storage/tokens:getAccessToken	src/diagnostics/perfLog:perfLog	src/diagnostics/perfLog.ts:199-209	147
+O	src/storage/tokens:getAccessToken	src/diagnostics/perfLog:startSpan	src/diagnostics/perfLog.ts:319-341	161
+O	src/storage/tokens:getAccessToken	src/storage/tokens:publishRead	src/storage/tokens.ts:69-75	180
+O	src/storage/tokens:logKeychainReady	src/diagnostics/perfLog:perfLog	src/diagnostics/perfLog.ts:199-209	226
+O	src/storage/tokens:saveTokens	src/diagnostics/perfLog:startSpan	src/diagnostics/perfLog.ts:319-341	95
+O	src/storage/tokens:saveTokens	src/storage/tokens:logStorageBacking	src/storage/tokens.ts:45-51	118,120
+I	src/storage/tokens:clearTokens	src/api/client:endSession	src/api/client.ts:272-287	276
+I	src/storage/tokens:clearTokens	src/auth/googleAuth:signOut	src/auth/googleAuth.ts:189-217	212
+I	src/storage/tokens:getAccessToken	src/auth/AuthContext:AuthProvider	src/auth/AuthContext.tsx:138-525	176
+I	src/storage/tokens:logStorageBacking	src/storage/tokens:saveTokens	src/storage/tokens.ts:87-143	118,120
+I	src/storage/tokens:publishRead	src/storage/tokens:getAccessToken	src/storage/tokens.ts:145-196	180
+I	src/storage/tokens:saveTokens	src/api/client:refreshAccessToken	src/api/client.ts:222-241	229
+I	src/storage/tokens:saveTokens	src/api/client:refreshAccessTokenForAction	src/api/client.ts:250-261	255
+I	src/storage/tokens:saveTokens	src/auth/appleAuth:signIn	src/auth/appleAuth.ts:33-112	105
+I	src/storage/tokens:saveTokens	src/auth/emailAuth:completeSignup	src/auth/emailAuth.ts:76-92	88
+I	src/storage/tokens:saveTokens	src/auth/emailAuth:login	src/auth/emailAuth.ts:33-37	35
+I	src/storage/tokens:saveTokens	src/auth/googleAuth:signIn	src/auth/googleAuth.ts:99-145	142
+U	10

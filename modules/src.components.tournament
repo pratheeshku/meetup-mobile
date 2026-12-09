@@ -1,0 +1,5 @@
+#index-core/1	modules	src.components.tournament
+X	modules/src.components.tournament.p01	src/components/tournament/CommitteeInvitationCard.tsx	src/components/tournament/TournamentInvitePanel.tsx
+X	modules/src.components.tournament.participants	src/components/tournament/participants/AddTeamSheet.tsx	src/components/tournament/participants/parts.tsx
+X	modules/src.components.tournament.v2	src/components/tournament/v2/LockedPreview.tsx	src/components/tournament/v2/tabs/useStandingsBoard.ts
+X	modules/src.components.tournament.wizard	src/components/tournament/wizard/BasicsStep.tsx	src/components/tournament/wizard/parts.tsx

@@ -1,0 +1,325 @@
+#index-core/1	modules	src.components.p01
+S	component	src/components/AccessNoticeToast:AccessNoticeToast	src/components/AccessNoticeToast.tsx:16-25	(): React.JSX.Element	
+D	interface	src/components/AddRemoveControl:CommonProps	src/components/AddRemoveControl.tsx:34-43		
+M	name	string	36
+M	disabled	boolean	37
+M	testID	string	38
+M	accessibilityLabelOverride	string	40
+M	sentStatus	string | null	42
+D	type	src/components/AddRemoveControl:AddRemoveControlProps	src/components/AddRemoveControl.tsx:45-64	CommonProps & ( | { mode: "*"; staged: boolean; onStage: () => void; onUnstage: () => void; } | { mode: "*"; /** Resolve = the server confirmed; reject = failed. */ onSend: () => Promise<unknown><cut>	
+S	component	src/components/AddRemoveControl:AddRemoveControl	src/components/AddRemoveControl.tsx:66-174	(props: AddRemoveControlProps): React.JSX.Element	
+S	component	src/components/AddRemoveControl:AddEntryButton	src/components/AddRemoveControl.tsx:181-213	({ label, onPress, disabled = false, testID, focusToken, }: { label: string; onPress: () => void; disabled?: boolean; testID?: string; /** A new non-zero value moves focus here (ring and screen r<cut>	Entry button that opens a picker: "+" only. The accessible label is the
+S	component	src/components/AddRemoveControl:AddEntryRow	src/components/AddRemoveControl.tsx:216-238	({ title, label, onPress, disabled = false, testID, focusToken, }: { title: string; /** Accessible name; keeps the word "*" (defaults to the title). */ label?: string; onPress: () => void; disabl<cut>	A list row that opens a picker: visible title on the left, "+" on the right.
+D	interface	src/components/AddRemoveControl:GroupInviteRow	src/components/AddRemoveControl.tsx:249-255		A group row of the invite picker. `logo_url` is what the group feeds already return.
+M	id	string	250
+M	name	string	251
+M	logo_url	string | null	252
+M	member_count	number | null	254
+S	component	src/components/AddRemoveControl:GroupInviteList	src/components/AddRemoveControl.tsx:259-351	({ groups, selectedIds, onToggle, disabled = false, alreadyIds = [], alreadyLabel, sectionLabels, disabledIds = [], showMemberCount = false, }: { groups: readonly GroupInviteRow[]; selectedIds: r<cut>	
+S	component	src/components/AppUpdatePrompt:AppUpdatePrompt	src/components/AppUpdatePrompt.tsx:16-49	({ visible, platform, storeUrl, onLater, }: { visible: boolean; platform: UpdatePlatform; storeUrl: string | null; onLater: () => void; }): React.JSX.Element	
+D	type	src/components/Badge:BadgeVariant	src/components/Badge.tsx:17-17	"*" | "*" | "*" | "*" | "*"	
+D	interface	src/components/Badge:BadgeProps	src/components/Badge.tsx:19-24		
+M	label	string	20
+M	variant	BadgeVariant	21
+M	style	StyleProp<ViewStyle>	23
+D	interface	src/components/Badge:BadgeColors	src/components/Badge.tsx:26-30		
+M	background	string	27
+M	text	string	28
+M	border	string	29
+S	component	src/components/Badge:Badge	src/components/Badge.tsx:60-78	({ label, variant = "*", style, }: BadgeProps): React.JSX.Element	
+D	type	src/components/Button:ButtonVariant	src/components/Button.tsx:33-33	"*" | "*" | "*" | "*"	
+D	type	src/components/Button:ButtonSize	src/components/Button.tsx:34-34	"*" | "*"	
+D	interface	src/components/Button:ButtonProps	src/components/Button.tsx:36-47		
+M	label	string	37
+M	onPress	() => void	38
+M	variant	ButtonVariant	39
+M	size	ButtonSize	40
+M	loading	boolean	41
+M	disabled	boolean	42
+M	style	StyleProp<ViewStyle>	44
+M	accessibilityLabel	string	45
+M	testID	string	46
+D	interface	src/components/Button:VariantStyle	src/components/Button.tsx:49-55		
+M	background	string	50
+M	border	string	51
+M	text	string	52
+M	pressedBackground	string	54
+S	component	src/components/Button:Button	src/components/Button.tsx:90-141	({ label, onPress, variant = "*", size = "*", loading = false, disabled = false, style, accessibilityLabel, testID, }: ButtonProps): React.JSX.Element	
+D	interface	src/components/Card:CardProps	src/components/Card.tsx:13-19		
+M	children	React.ReactNode	14
+M	onPress	() => void	15
+M	style	StyleProp<ViewStyle>	16
+M	accessibilityLabel	string	17
+M	testID	string	18
+S	component	src/components/Card:Card	src/components/Card.tsx:21-43	({ children, onPress, style, accessibilityLabel, testID, }: CardProps): React.JSX.Element	
+D	interface	src/components/DateTimePickerField:DateTimePickerFieldProps	src/components/DateTimePickerField.tsx:44-55		
+M	value	string	45
+M	onChange	(value: string) => void	46
+M	mode	"*" | "*"	47
+M	placeholder	string	48
+M	accessibilityLabel	string	49
+M	testID	string	50
+M	disabled	boolean	51
+M	style	StyleProp<ViewStyle>	52
+M	focusToken	number	54
+S	component	src/components/DateTimePickerField:DateTimePickerField	src/components/DateTimePickerField.tsx:57-235	({ value, onChange, mode, placeholder, accessibilityLabel, testID, disabled = false, style, focusToken, }: DateTimePickerFieldProps): React.JSX.Element	
+D	interface	src/components/DropdownField:DropdownOption	src/components/DropdownField.tsx:39-42		
+M	value	string	40
+M	label	string	41
+D	interface	src/components/DropdownField:DropdownFieldProps	src/components/DropdownField.tsx:44-52		
+M	options	DropdownOption[]	45
+M	value	string | null	46
+M	onChange	(value: string) => void	47
+M	placeholder	string	48
+M	accessibilityLabel	string	49
+M	disabled	boolean	50
+M	style	StyleProp<ViewStyle>	51
+S	component	src/components/DropdownField:DropdownField	src/components/DropdownField.tsx:54-151	({ options, value, onChange, placeholder, accessibilityLabel, disabled = false, style, }: DropdownFieldProps): React.JSX.Element	
+D	interface	src/components/EmptyState:EmptyStateProps	src/components/EmptyState.tsx:15-22		
+M	title	string	16
+M	subtitle	string	17
+M	icon	React.ReactNode	19
+M	actionLabel	string	20
+M	onAction	() => void	21
+S	component	src/components/EmptyState:EmptyState	src/components/EmptyState.tsx:24-47	({ title, subtitle, icon, actionLabel, onAction, }: EmptyStateProps): React.JSX.Element	
+D	interface	src/components/ErrorView:ErrorViewProps	src/components/ErrorView.tsx:12-16		
+M	message	string	13
+M	onRetry	() => void	14
+M	retryLabel	string	15
+S	component	src/components/ErrorView:ErrorView	src/components/ErrorView.tsx:18-32	({ message, onRetry, retryLabel, }: ErrorViewProps): React.JSX.Element	
+D	interface	src/components/EventCard:EventCardProps	src/components/EventCard.tsx:28-32		
+M	event	Event	29
+M	onPress	() => void	30
+M	currentUserId	string	31
+S	hook	src/components/EventCard:useOptionalUser	src/components/EventCard.tsx:34-41	(): { id: string } | null	
+S	function	src/components/EventCard:formatCardDate	src/components/EventCard.tsx:44-54	(isoString: string): string	Formats "Sun, 9:00 AM" or similar for the card subtitle
+S	function	src/components/EventCard:getEventStatusLabel	src/components/EventCard.tsx:57-83	(event: Event, currentUserId?: string, t: TranslateFn = ...): string	Derives the top-right status label
+S	function	src/components/EventCard:getEventActionLabel	src/components/EventCard.tsx:86-105	(event: Event, currentUserId?: string, t: TranslateFn = ...): string	Derives the right-aligned action link
+S	function	src/components/EventCard:getStatusTextColor	src/components/EventCard.tsx:108-112	(status: string, t: TranslateFn): string	Returns status text color
+S	component	src/components/EventCard:EventCard	src/components/EventCard.tsx:114-217	({ event, onPress, currentUserId, }: EventCardProps): React.JSX.Element	
+S	component	src/components/ForceUpdateGate:ForceUpdateGate	src/components/ForceUpdateGate.tsx:16-34	({ children, }: { children: React.ReactNode; }): React.JSX.Element	
+S	const	src/components/GameBannerField:GAME_BANNER_CROP	src/components/GameBannerField.tsx:23-23		
+S	component	src/components/GameBannerField:GameBannerField	src/components/GameBannerField.tsx:25-111	({ previewUri, onPick, onRemove, disabled = false, }: { /** What the box shows: the newly picked picture, else the game's current banner, else nothing. */ previewUri: string | null; onPick: (imag<cut>	
+D	interface	src/components/GameFeeFields:GameFeeConfig	src/components/GameFeeFields.tsx:19-22		
+M	currency	string | null	20
+M	maxCents	number | null	21
+S	function	src/components/GameFeeFields:parseGameFee	src/components/GameFeeFields.tsx:25-37	(text: string, config: GameFeeConfig | null): { valid: boolean; cents: number | null }	`{valid, cents}` of the typed fee against the server cap; empty is valid and free.
+D	interface	src/components/GameFeeFields:Props	src/components/GameFeeFields.tsx:39-50		
+M	config	GameFeeConfig	40
+M	amount	string	41
+M	onAmount	(text: string) => void	42
+M	initialNumber	string | null	44
+M	onNumber	(e164: string | null) => void	45
+M	warning	string | null	47
+M	numberError	string | null	48
+M	testID	string	49
+S	component	src/components/GameFeeFields:GameFeeFields	src/components/GameFeeFields.tsx:52-90	(props: Props): React.JSX.Element	
+S	component	src/components/GamePaymentsPanel:GamePaymentsPanel	src/components/GamePaymentsPanel.tsx:26-157	(props: { eventId: string; eventTitle: string; organizerId: string; participants: EventParticipant[]; }): React.JSX.Element | null	
+S	component	src/components/GamePreviewCard:Row	src/components/GamePreviewCard.tsx:15-22	({ label, value }: { label: string; value: string }): React.JSX.Element	
+S	component	src/components/GamePreviewCard:GamePreviewCard	src/components/GamePreviewCard.tsx:24-49	({ preview }: { preview: PublicEventPreview }): React.JSX.Element	
+S	component	src/components/GameStatusPill:GameStatusPill	src/components/GameStatusPill.tsx:19-30	({ status }: { status: GameDisplayStatus }): React.JSX.Element	
+D	interface	src/components/GroupCard:GroupCardProps	src/components/GroupCard.tsx:21-25		
+M	group	Group	22
+M	onPress	() => void	23
+M	currentUserId	string	24
+S	const	src/components/GroupCard:ROLE_BADGE_LABEL_KEY	src/components/GroupCard.tsx:27-32	Record<GroupRole, LabelKey>	
+S	const	src/components/GroupCard:ROLE_BADGE_VARIANT	src/components/GroupCard.tsx:34-39	Record<GroupRole, "*" | "*">	
+S	const	src/components/GroupCard:ROLE_PILL_BACKGROUND	src/components/GroupCard.tsx:41-44	Record<"*" | "*", string>	
+S	function	src/components/GroupCard:getRolePillColor	src/components/GroupCard.tsx:46-49	(role: GroupRole): string	
+S	component	src/components/GroupCard:GroupCard	src/components/GroupCard.tsx:51-117	({ group, onPress, currentUserId }: GroupCardProps): React.JSX.Element	
+D	interface	src/components/GroupMultiSelect:GroupMultiSelectProps	src/components/GroupMultiSelect.tsx:18-25		
+M	groups	Group[]	19
+M	selectedIds	string[]	20
+M	onChange	(ids: string[]) => void	21
+M	max	number	22
+M	showRequired	boolean	24
+S	component	src/components/GroupMultiSelect:GroupMultiSelect	src/components/GroupMultiSelect.tsx:27-119	({ groups, selectedIds, onChange, max, showRequired = true, }: GroupMultiSelectProps): React.JSX.Element	
+S	const	src/components/GroupNamesRow:MAX_VISIBLE_GROUP_NAMES	src/components/GroupNamesRow.tsx:14-14		
+D	interface	src/components/GroupNamesRow:GroupNamesRowProps	src/components/GroupNamesRow.tsx:17-19		
+M	names	string[]	18
+S	component	src/components/GroupNamesRow:GroupNamesRow	src/components/GroupNamesRow.tsx:21-48	({ names }: GroupNamesRowProps): React.JSX.Element | null	
+D	interface	src/components/HeaderAddButton:HeaderAddButtonProps	src/components/HeaderAddButton.tsx:11-14		
+M	label	string	12
+M	onPress	() => void	13
+S	component	src/components/HeaderAddButton:HeaderAddButton	src/components/HeaderAddButton.tsx:16-29	({ label, onPress }: HeaderAddButtonProps): React.JSX.Element	
+S	function	src/components/HeaderAddButton:headerAddButton	src/components/HeaderAddButton.tsx:39-41	(label: string, onPress: () => void): () => React.JSX.Element	Builds a `headerRight` render function. React Navigation calls
+D	interface	src/components/IconBadge:IconBadgeProps	src/components/IconBadge.tsx:7-13		
+M	color	GradientTokenKey	8
+M	size	number	9
+M	borderRadius	number	10
+M	style	ViewStyle	11
+M	children	React.ReactNode	12
+S	component	src/components/IconBadge:IconBadge	src/components/IconBadge.tsx:15-39	({ color = "*", size = 48, borderRadius = radius.lg, style, children, }: IconBadgeProps): React.JSX.Element	
+D	interface	src/components/InlineError:InlineErrorProps	src/components/InlineError.tsx:9-14		
+M	message	string	10
+M	onRetry	() => void	11
+M	retryLabel	string	12
+M	style	StyleProp<ViewStyle>	13
+S	component	src/components/InlineError:InlineError	src/components/InlineError.tsx:16-37	({ message, onRetry, retryLabel, style, }: InlineErrorProps): React.JSX.Element	
+S	const	src/components/KeyboardAwareScreen:FOCUS_MARGIN	src/components/KeyboardAwareScreen.tsx:47-47		Space kept between a focused field and the edge of the visible area.
+S	function	src/components/KeyboardAwareScreen:computeScrollDelta	src/components/KeyboardAwareScreen.tsx:55-73	({ fieldTop, fieldBottom, viewportHeight, margin = FOCUS_MARGIN, }: { fieldTop: number; fieldBottom: number; viewportHeight: number; margin?: number; }): number	How far to scroll (positive = down) so a field whose top/bottom edges sit at
+D	interface	src/components/KeyboardAwareScreen:KeyboardAwareScroll	src/components/KeyboardAwareScreen.tsx:75-80		
+M	scrollIntoView	(input: TextInput | null) => void	77
+M	clearFocus	(input: TextInput | null) => void	79
+S	hook	src/components/KeyboardAwareScreen:useKeyboardAwareScroll	src/components/KeyboardAwareScreen.tsx:85-87	(): KeyboardAwareScroll | null	`null` outside a `KeyboardAwareScreen`, so `TextField` also works standalone.
+D	interface	src/components/KeyboardAwareScreen:Props	src/components/KeyboardAwareScreen.tsx:89-96		
+M	children	React.ReactNode	90
+M	contentContainerStyle	StyleProp<ViewStyle>	92
+M	testID	string	93
+M	scrollToTopKey	string | number	95
+S	component	src/components/KeyboardAwareScreen:KeyboardAwareScreen	src/components/KeyboardAwareScreen.tsx:98-219	({ children, contentContainerStyle, testID, scrollToTopKey, }: Props): React.JSX.Element	
+D	interface	src/components/LifecycleStatusChip:Props	src/components/LifecycleStatusChip.tsx:13-18		
+M	status	LifecycleStatus | "*"	14
+M	closureOutcome	string | null	15
+M	outcome	string | null	16
+M	testID	string	17
+S	function	src/components/LifecycleStatusChip:getLifecycleStatusText	src/components/LifecycleStatusChip.tsx:20-38	(status: LifecycleStatus | "*" = ..., closureOutcome?: string | null, t: TranslateFn = ...): string	
+S	component	src/components/LifecycleStatusChip:LifecycleStatusChip	src/components/LifecycleStatusChip.tsx:40-73	({ status = "*", closureOutcome, outcome, testID, }: Props): React.JSX.Element	
+D	interface	src/components/LoadingView:LoadingViewProps	src/components/LoadingView.tsx:14-17		
+M	message	string	15
+M	showLogo	boolean	16
+S	component	src/components/LoadingView:LoadingView	src/components/LoadingView.tsx:19-41	({ message, showLogo = false }: LoadingViewProps): React.JSX.Element	
+D	interface	src/components/MobileNumberCard:MobileNumberCardProps	src/components/MobileNumberCard.tsx:21-26		
+M	storedNumber	string | null | undefined	23
+M	onSaved	(mobileNumber: string | null) => void	25
+S	component	src/components/MobileNumberCard:MobileNumberCard	src/components/MobileNumberCard.tsx:28-37	({ storedNumber, onSaved, }: MobileNumberCardProps): React.JSX.Element | null	
+S	component	src/components/MobileNumberCard:ReadyCard	src/components/MobileNumberCard.tsx:39-144	({ config, storedNumber, onSaved, }: MobileNumberCardProps & { config: Extract<MobileNumberConfig, { status: "*" }>; }): React.JSX.Element	
+D	interface	src/components/MobileNumberInput:MobileNumberChange	src/components/MobileNumberInput.tsx:26-30		
+M	e164	string | null	27
+M	isEmpty	boolean	29
+D	interface	src/components/MobileNumberInput:MobileNumberInputProps	src/components/MobileNumberInput.tsx:32-41		
+M	countries	readonly CountryCode[]	33
+M	consentText	string	35
+M	initialValue	string | null	37
+M	onChange	(change: MobileNumberChange) => void	38
+M	error	string | null	40
+S	component	src/components/MobileNumberInput:MobileNumberInput	src/components/MobileNumberInput.tsx:43-114	({ countries, consentText, initialValue, onChange, error, }: MobileNumberInputProps): React.JSX.Element	
+S	component	src/components/NotificationBanner:NotificationBanner	src/components/NotificationBanner.tsx:45-145	(): React.JSX.Element | null	
+S	function	src/components/NotificationCard:getActionStateLabel	src/components/NotificationCard.tsx:42-48	(state: string | null | undefined, t: TranslateFn): string | null	
+D	interface	src/components/NotificationCard:NotificationCardProps	src/components/NotificationCard.tsx:50-58		
+M	item	NotificationHistoryItem	51
+M	onPress	(item: NotificationHistoryItem) => void	52
+M	onToggleRead	(item: NotificationHistoryItem) => void	53
+M	isOpen	boolean	54
+M	onOpen	(id: string) => void	55
+M	onClose	(id: string) => void	56
+M	now	Date	57
+S	component	src/components/NotificationCard:NotificationCard	src/components/NotificationCard.tsx:60-254	({ item, onPress, onToggleRead, isOpen = false, onOpen, onClose, now, }: NotificationCardProps): React.JSX.Element	
+D	interface	src/components/NotificationPreferencesList:NotificationPreferencesListProps	src/components/NotificationPreferencesList.tsx:78-85		
+M	showPermissionBanner	boolean	84
+S	component	src/components/NotificationPreferencesList:NotificationPreferencesList	src/components/NotificationPreferencesList.tsx:87-220	({ showPermissionBanner = false, }: NotificationPreferencesListProps): React.JSX.Element	
+D	interface	src/components/NumberField:NumberFieldProps	src/components/NumberField.tsx:8-22		
+M	label	string	9
+M	value	number | string | null | undefined	10
+M	onChangeValue	(value: number | null, isValid: boolean) => void	11
+M	min	number	12
+M	max	number	13
+M	placeholder	string	14
+M	error	string	15
+M	helperText	string	16
+M	disabled	boolean	17
+M	autoFocus	boolean	18
+M	showStepper	boolean	19
+M	style	ViewStyle	20
+M	testID	string	21
+S	component	src/components/NumberField:NumberField	src/components/NumberField.tsx:24-195	({ label, value, onChangeValue, min, max, placeholder = "*", error: customError, helperText, disabled = false, autoFocus = false, showStepper = false, style, testID, }: NumberFieldProps): React.J<cut>	
+D	interface	src/components/OptionChips:ChipOption	src/components/OptionChips.tsx:13-18		
+M	value	T	14
+M	label	string	15
+M	color	string	16
+M	icon	React.ReactNode	17
+D	interface	src/components/OptionChips:OptionChipsProps	src/components/OptionChips.tsx:20-32		
+M	options	ChipOption<T>[]	21
+M	value	T | readonly T[] | null	22
+M	onChange	(value: T) => void	23
+M	disabled	boolean	24
+M	selectedColor	string	31
+S	component	src/components/OptionChips:OptionChips	src/components/OptionChips.tsx:34-84	<T extends string>({ options, value, onChange, disabled = false, selectedColor, }: OptionChipsProps<T>): React.JSX.Element	
+D	interface	src/components/PayeeNumberField:PayeeNumberFieldProps	src/components/PayeeNumberField.tsx:21-28		
+M	initialValue	string | null	23
+M	kind	"*" | "*"	24
+M	onChange	(change: MobileNumberChange) => void	25
+M	error	string | null	26
+M	testID	string	27
+D	type	src/components/PayeeNumberField:Loaded	src/components/PayeeNumberField.tsx:30-30	{ status: "*" } | { status: "*" } | { status: "*"; countries: CountryCode[]; initial: string | null }	
+S	component	src/components/PayeeNumberField:PayeeNumberField	src/components/PayeeNumberField.tsx:32-91	({ initialValue, kind, onChange, error, testID }: PayeeNumberFieldProps): React.JSX.Element | null	
+D	interface	src/components/PersonNames:PersonNamesProps	src/components/PersonNames.tsx:12-19		
+M	displayName	string	13
+M	nickname	string | null	14
+M	large	boolean	16
+M	centered	boolean	17
+M	nameStyle	StyleProp<TextStyle>	18
+S	component	src/components/PersonNames:PersonNames	src/components/PersonNames.tsx:21-44	({ displayName, nickname, large = false, centered = false, nameStyle, }: PersonNamesProps): React.JSX.Element	
+D	interface	src/components/ProfileStatsStrip:ProfileStatsStripProps	src/components/ProfileStatsStrip.tsx:20-29		
+M	gamesPlayed	number | null	21
+M	gamesHosted	number | null	22
+M	groupsCount	number | null	23
+M	gamesWon	number | null	24
+M	onPressPlayed	() => void	25
+M	onPressWon	() => void	26
+M	onPressHosted	() => void	27
+M	onPressGroups	() => void	28
+S	function	src/components/ProfileStatsStrip:count	src/components/ProfileStatsStrip.tsx:37-38	(value: number | null | undefined): number	
+D	interface	src/components/ProfileStatsStrip:CellProps	src/components/ProfileStatsStrip.tsx:40-48		
+M	testID	string	41
+M	badge	"*" | "*" | "*" | "*"	42
+M	glyph	React.ReactNode	43
+M	value	number	44
+M	valueColor	string	45
+M	label	string	46
+M	onPress	() => void	47
+S	component	src/components/ProfileStatsStrip:Cell	src/components/ProfileStatsStrip.tsx:50-95	({ testID, badge, glyph, value, valueColor, label, onPress }: CellProps): React.JSX.Element	
+S	component	src/components/ProfileStatsStrip:Divider	src/components/ProfileStatsStrip.tsx:97-97	(): React.JSX.Element	
+S	component	src/components/ProfileStatsStrip:ProfileStatsStrip	src/components/ProfileStatsStrip.tsx:99-154	({ gamesPlayed, gamesHosted, groupsCount, gamesWon, onPressPlayed, onPressWon, onPressHosted, onPressGroups, }: ProfileStatsStripProps): React.JSX.Element	
+D	interface	src/components/RepeatWeeklyControl:RepeatWeeklyControlProps	src/components/RepeatWeeklyControl.tsx:17-25		
+M	state	RepeatState	18
+M	onChange	(next: RepeatState) => void	19
+M	weekday	string	21
+M	error	string | null	23
+M	disabled	boolean	24
+S	component	src/components/RepeatWeeklyControl:RepeatWeeklyControl	src/components/RepeatWeeklyControl.tsx:27-113	({ state, onChange, weekday, error, disabled }: RepeatWeeklyControlProps): React.JSX.Element	
+D	type	src/components/ScreenContainer:ScreenEdge	src/components/ScreenContainer.tsx:10-10	"*" | "*" | "*"	
+D	interface	src/components/ScreenContainer:ScreenContainerProps	src/components/ScreenContainer.tsx:12-19		
+M	edges	ScreenEdge	13
+M	children	React.ReactNode	14
+M	style	StyleProp<ViewStyle>	15
+M	fill	boolean	17
+M	pointerEvents	"*" | "*" | "*" | "*"	18
+S	function	src/components/ScreenContainer:toEdges	src/components/ScreenContainer.tsx:21-26	(edges: ScreenEdge): Edge[]	
+S	component	src/components/ScreenContainer:ScreenContainer	src/components/ScreenContainer.tsx:28-44	({ edges, children, style, fill = true, pointerEvents, }: ScreenContainerProps): React.JSX.Element	
+D	interface	src/components/SegmentedSwitch:SegmentedSwitchProps	src/components/SegmentedSwitch.tsx:16-25		
+M	options	ReadonlyArray<{ value: T; label: string; shortLabel?: string; badge?: number; badgeLabel?: string }>	17
+M	value	T	18
+M	onChange	(value: T) => void	19
+M	compact	boolean	20
+M	focusToken	number	22
+M	disabled	boolean	24
+S	component	src/components/SegmentedSwitch:SegmentedSwitch	src/components/SegmentedSwitch.tsx:27-77	<T extends string>({ options, value, onChange, compact = false, focusToken, disabled = false, }: SegmentedSwitchProps<T>): React.JSX.Element	
+D	interface	src/components/SelectableCard:SelectableCardProps	src/components/SelectableCard.tsx:8-20		
+M	title	string	9
+M	subtitle	string	10
+M	leading	React.ReactNode	11
+M	selected	boolean	12
+M	onPress	() => void	13
+M	disabled	boolean	14
+M	style	ViewStyle	15
+M	testID	string	16
+M	accessibilityLabel	string	17
+M	focusToken	number	19
+S	component	src/components/SelectableCard:SelectableCard	src/components/SelectableCard.tsx:22-72	({ title, subtitle, leading, selected, onPress, disabled = false, style, testID, accessibilityLabel, focusToken, }: SelectableCardProps): React.JSX.Element	
+D	interface	src/components/SessionCheckRetry:SessionCheckRetryProps	src/components/SessionCheckRetry.tsx:22-25		
+M	failure	SessionCheckFailure	23
+M	onRetry	() => void	24
+S	component	src/components/SessionCheckRetry:SessionCheckRetry	src/components/SessionCheckRetry.tsx:27-47	({ failure, onRetry, }: SessionCheckRetryProps): React.JSX.Element	
+D	interface	src/components/ShareActionSheet:ShareActionSheetProps	src/components/ShareActionSheet.tsx:22-29		
+M	visible	boolean	23
+M	title	string	24
+M	onShareGeneric	() => void	25
+M	onShareWhatsApp	() => void	26
+M	onCopyLink	() => void	27
+M	onClose	() => void	28
+S	component	src/components/ShareActionSheet:ShareActionSheet	src/components/ShareActionSheet.tsx:31-117	({ visible, title, onShareGeneric, onShareWhatsApp, onCopyLink, onClose, }: ShareActionSheetProps): React.JSX.Element	
+D	interface	src/components/SkillRequirementPicker:SkillRequirementPickerProps	src/components/SkillRequirementPicker.tsx:14-17		
+M	value	EventSkillLevel	15
+M	onChange	(value: EventSkillLevel) => void	16
+S	component	src/components/SkillRequirementPicker:SkillRequirementPicker	src/components/SkillRequirementPicker.tsx:19-50	({ value, onChange, }: SkillRequirementPickerProps): React.JSX.Element	

@@ -1,0 +1,6 @@
+#index-core/1	calls	src.utils
+X	calls/src.utils.p01	src/utils/apiError:getApiErrorMessage	src/utils/tournamentTabs:readResultRefusal
+X	calls/src.utils.p02	src/utils/tournamentTabs:readResultRefusal	src/utils/httpsUrl:toHttpsUrl
+X	calls/src.utils.p03	src/utils/httpsUrl:toHttpsUrl	src/utils/refusal:sizeRange
+X	calls/src.utils.p04	src/utils/registration:classifyRegistrationError	src/utils/tournamentTabs:list
+X	calls/src.utils.p05	src/utils/tournamentTabs:list	86

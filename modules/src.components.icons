@@ -1,0 +1,3 @@
+#index-core/1	modules	src.components.icons
+X	modules/src.components.icons.p01	src/components/icons/ActionIcons.tsx	src/components/icons/SharedIcons.tsx
+X	modules/src.components.icons.p02	src/components/icons/sportGlyphs.tsx	src/components/icons/sportGlyphs.tsx

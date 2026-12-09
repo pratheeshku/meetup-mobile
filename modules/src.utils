@@ -1,0 +1,5 @@
+#index-core/1	modules	src.utils
+X	modules/src.utils.p01	src/utils/apiError.ts	src/utils/logSafeError.ts
+X	modules/src.utils.p02	src/utils/mapsUrl.ts	src/utils/tournamentEdit.ts
+X	modules/src.utils.p03	src/utils/tournamentExperience.ts	src/utils/tournamentTabs.ts
+X	modules/src.utils.p04	src/utils/tournamentWizard.ts	src/utils/tournamentWizard.ts

@@ -1,0 +1,130 @@
+#index-core/1	modules	src.navigation
+D	type	src/navigation/CreateMenu:CreateTarget	src/navigation/CreateMenu.tsx:29-29	"*" | "*"	
+S	const	src/navigation/CreateMenu:CREATE_MENU_ITEMS	src/navigation/CreateMenu.tsx:31-34	ReadonlyArray<{ target: CreateTarget; emoji: string; labelKey: LabelKey }>	
+D	interface	src/navigation/CreateMenu:CreateMenuProps	src/navigation/CreateMenu.tsx:36-40		
+M	visible	boolean	37
+M	onSelect	(target: CreateTarget) => void	38
+M	onClose	() => void	39
+S	component	src/navigation/CreateMenu:CreateMenu	src/navigation/CreateMenu.tsx:42-89	({ visible, onSelect, onClose }: CreateMenuProps): React.JSX.Element	
+S	component	src/navigation/CreateTabButton:CreateTabButton	src/navigation/CreateTabButton.tsx:42-44	(props: BottomTabBarButtonProps): React.JSX.Element	`tabBarButton` for the `Create` tab. Only `style` (carries the tab item's
+S	function	src/navigation/CreateTabButton:navigateToCreate	src/navigation/CreateTabButton.tsx:51-63	(navigation: BottomTabNavigationProp<AppTabParamList>, target: CreateTarget): void	Opens the create screen for `target`. `initial: false` keeps the tab's list
+S	component	src/navigation/CreateTabButton:CreateFab	src/navigation/CreateTabButton.tsx:65-105	({ style, testID, }: { style: BottomTabBarButtonProps["*"]; testID: BottomTabBarButtonProps["*"]; }): React.JSX.Element	
+S	component	src/navigation/CreateTabButton:CreateTabScreen	src/navigation/CreateTabButton.tsx:108-110	(): null	Required by the tab navigator; never rendered because the button never selects the tab.
+S	component	src/navigation/OnboardingOverlay:OnboardingOverlay	src/navigation/OnboardingOverlay.tsx:14-24	({ userId }: { userId: string }): React.JSX.Element | null	
+D	type	src/navigation/RootNavigator:AppRootParamList	src/navigation/RootNavigator.tsx:163-168	{ Tabs: undefined; Completion: undefined; /** Deep-links AD-7: a signed-in device can open the reset screen; it is signed out on success. */ ResetPassword: undefined; }	
+M	Tabs	undefined	164
+M	Completion	undefined	165
+M	ResetPassword	undefined	167
+S	function	src/navigation/RootNavigator:tabScreenOptions	src/navigation/RootNavigator.tsx:194-210	({ route, }: { route: { name: keyof AppTabParamList }; }): BottomTabNavigationOptions	
+S	component	src/navigation/RootNavigator:AuthStack	src/navigation/RootNavigator.tsx:212-260	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:HomeStack	src/navigation/RootNavigator.tsx:262-314	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:BookCourtStack	src/navigation/RootNavigator.tsx:317-328	(): React.JSX.Element	priority-changes-nov30 AD-5: the Book court tab.
+S	component	src/navigation/RootNavigator:GroupsStack	src/navigation/RootNavigator.tsx:337-379	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:TournamentsStack	src/navigation/RootNavigator.tsx:381-407	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:ProfileStack	src/navigation/RootNavigator.tsx:409-455	(): React.JSX.Element	
+S	function	src/navigation/RootNavigator:homeTabListeners	src/navigation/RootNavigator.tsx:457-465	({ navigation, }: { navigation: { navigate: (route: string, params?: unknown) => void }; })	
+S	component	src/navigation/RootNavigator:AppStack	src/navigation/RootNavigator.tsx:467-500	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:AppRoot	src/navigation/RootNavigator.tsx:502-519	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:RootNavigator	src/navigation/RootNavigator.tsx:521-703	(): React.JSX.Element	
+D	type	src/navigation/accessNotice:Listener	src/navigation/accessNotice.ts:15-15	() => void	
+S	function	src/navigation/accessNotice:emit	src/navigation/accessNotice.ts:20-22	(): void	
+S	function	src/navigation/accessNotice:isAccessNoticeShowing	src/navigation/accessNotice.ts:25-27	(): boolean	True while the notice is waiting to be shown or on screen.
+S	function	src/navigation/accessNotice:subscribeToAccessNotice	src/navigation/accessNotice.ts:29-32	(listener: Listener): () => void	
+S	function	src/navigation/accessNotice:clearAccessNotice	src/navigation/accessNotice.ts:34-39	(): void	
+S	function	src/navigation/accessNotice:showAccessNotice	src/navigation/accessNotice.ts:42-47	(): void	Shows the notice once: a second call while it is still showing does nothing.
+D	type	src/navigation/accessNotice:ClosableNavigation	src/navigation/accessNotice.ts:49-49	Pick<NavigationProp<ParamListBase>, "*" | "*">	
+S	function	src/navigation/accessNotice:closeUnavailableScreen	src/navigation/accessNotice.ts:56-61	(navigation: ClosableNavigation | undefined): void	Closes a detail screen whose target now returns 404 and shows the neutral
+S	function	src/navigation/accessNotice:closeScreenQuietly	src/navigation/accessNotice.ts:68-72	(navigation: ClosableNavigation | undefined): void	Closes a detail screen after the user's OWN successful action made the next fetch 404
+S	function	src/navigation/goToDashboard:goToDashboard	src/navigation/goToDashboard.ts:15-24	(successMessage: string): void	
+D	interface	src/navigation/groupCreateDraft:GroupCreateDraft	src/navigation/groupCreateDraft.ts:7-12		In-memory summary of a group that was just created (step 1).
+M	groupId	string	8
+M	name	string	9
+M	description	string	10
+M	logoAdded	boolean	11
+S	function	src/navigation/groupCreateDraft:rememberGroupCreateDraft	src/navigation/groupCreateDraft.ts:16-18	(next: GroupCreateDraft): void	
+S	function	src/navigation/groupCreateDraft:readGroupCreateDraft	src/navigation/groupCreateDraft.ts:20-25	(groupId: string): GroupCreateDraft | null	
+S	function	src/navigation/groupCreateDraft:clearGroupCreateDraft	src/navigation/groupCreateDraft.ts:27-29	(): void	
+D	type	src/navigation/showCompletion:CompletionFlow	src/navigation/showCompletion.ts:17-34	| "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*" | "*"	
+D	type	src/navigation/showCompletion:CompletionPrimary	src/navigation/showCompletion.ts:36-36	"*" | "*" | "*" | "*" | "*"	
+D	type	src/navigation/showCompletion:CompletionSecondaryButton	src/navigation/showCompletion.ts:38-38	"*" | "*" | "*"	
+D	interface	src/navigation/showCompletion:CompletionRow	src/navigation/showCompletion.ts:40-43		
+M	label	string	41
+M	value	string	42
+D	interface	src/navigation/showCompletion:CompletionSecondary	src/navigation/showCompletion.ts:45-48		
+M	button	CompletionSecondaryButton	46
+M	id	string	47
+D	interface	src/navigation/showCompletion:CompletionRequest	src/navigation/showCompletion.ts:50-59		
+M	flow	CompletionFlow	51
+M	rows	CompletionRow[]	52
+M	primary	CompletionPrimary	53
+M	secondary	CompletionSecondary	54
+M	onPrimary	() => void	56
+M	notice	string	58
+D	type	src/navigation/showCompletion:Action	src/navigation/showCompletion.ts:61-63	| { button: CompletionPrimary } | { button: CompletionSecondaryButton; id?: string }	
+S	function	src/navigation/showCompletion:emit	src/navigation/showCompletion.ts:73-75	(): void	
+S	function	src/navigation/showCompletion:subscribeCompletion	src/navigation/showCompletion.ts:77-82	(listener: () => void): () => void	
+S	function	src/navigation/showCompletion:peekCompletion	src/navigation/showCompletion.ts:84-86	(): CompletionRequest | null	
+S	function	src/navigation/showCompletion:showCompletion	src/navigation/showCompletion.ts:88-98	(request: CompletionRequest): void	
+S	function	src/navigation/showCompletion:claimAuthHandoff	src/navigation/showCompletion.ts:101-108	(): CompletionRequest | null	First Auth-stack mount after deletion. Later reads return the same claim.
+S	function	src/navigation/showCompletion:clearCompletion	src/navigation/showCompletion.ts:110-116	(): void	
+S	function	src/navigation/showCompletion:dismissCompletionRoute	src/navigation/showCompletion.ts:118-129	(): void	
+S	function	src/navigation/showCompletion:openGame	src/navigation/showCompletion.ts:136-152	(eventId: string): void	`pop: true` unwinds to a screen already in that stack (same as
+S	function	src/navigation/showCompletion:openGroup	src/navigation/showCompletion.ts:154-170	(groupId: string): void	
+S	function	src/navigation/showCompletion:goToTarget	src/navigation/showCompletion.ts:172-244	(flow: CompletionFlow, action: Action): void	
+S	function	src/navigation/showCompletion:leaveCompletion	src/navigation/showCompletion.ts:250-289	(request: CompletionRequest, which: "*" | "*"): void	Hardware back and both buttons call this. The form stack underneath is
+D	type	src/navigation/tabIcons:IconTabName	src/navigation/tabIcons.tsx:28-28	Exclude<keyof AppTabParamList, "*">	`Create` is excluded: the center action button draws its own "+" glyph.
+S	const	src/navigation/tabIcons:TAB_ICONS	src/navigation/tabIcons.tsx:30-36	Record<IconTabName, (props: IconProps) => React.JSX.Element>	
+S	const	src/navigation/tabIcons:TAB_LABEL_KEYS	src/navigation/tabIcons.tsx:39-45	Record<IconTabName, LabelKey>	Label key per tab ("Tournaments" route is the "Games" tab).
+S	component	src/navigation/tabIcons:TabIcon	src/navigation/tabIcons.tsx:47-50	({ name }: { name: IconTabName }): React.JSX.Element	
+S	component	src/navigation/tabIcons:TabLabel	src/navigation/tabIcons.tsx:52-65	({ name, focused, }: { name: IconTabName; focused: boolean; }): React.JSX.Element	
+D	type	src/navigation/types:AuthStackParamList	src/navigation/types.ts:10-25	{ Login: { successMessage?: string; email?: string } | undefined; Register: undefined; /** NE-01: a new social sign-in gives its mobile number here. The ticket stays in AuthContext memory, never <cut>	Auth Stack route params (§4.2 — Sign In, Register, Verify, Forgot Password).
+M	Login	{ successMessage?: string; email?: string } | undefined	11
+M	Register	undefined	12
+M	CompleteAccount	undefined	14
+M	Verify	{ email: string; explanation?: string }	15
+M	ForgotPassword	{ email?: string } | undefined	16
+M	Completion	undefined	18
+M	ResetPassword	undefined	20
+M	GamePreview	undefined	22
+M	GroupInvite	undefined	24
+D	type	src/navigation/types:HomeStackParamList	src/navigation/types.ts:42-58	{ EventsList: { refreshKey?: number; successMessage?: string } | undefined; EventDetail: { eventId: string }; /** Deep-links AD-8: a game link for a signed-in person. Opens the game, or the publi<cut>	Home tab's nested stack route params (§4.3 — Events feed, Event Detail,
+M	EventsList	{ refreshKey?: number; successMessage?: string } | undefined	43
+M	EventDetail	{ eventId: string }	44
+M	GameLink	{ eventId: string; ref?: string }	46
+M	CreateGame	undefined	47
+M	TournamentWizard	{ templates: WizardTemplatesResponse }	52
+M	NotificationHistory	undefined	53
+M	StatGames	{ stat: "*" | "*" | "*" }	55
+M	HomeGamesList	{ kind: "*" | "*" }	57
+D	type	src/navigation/types:BookCourtStackParamList	src/navigation/types.ts:61-63	{ BookCourtHome: undefined; }	priority-changes-nov30 AD-5: the Book court tab (the court booking cards, full page).
+M	BookCourtHome	undefined	62
+D	type	src/navigation/types:GroupsStackParamList	src/navigation/types.ts:70-84	{ /** "*": opens with the Tournament teams list selected (teams-payments AD-4, AD-15). */ GroupsList: { refreshKey?: number; section?: "*" | "*" } | undefined; GroupDetail: { groupId: string }; /<cut>	Groups tab's nested stack route params (§4.4 — Groups list, Group Detail,
+M	GroupsList	{ refreshKey?: number; section?: "*" | "*" } | undefined	72
+M	GroupDetail	{ groupId: string }	73
+M	GroupInviteJoin	undefined	75
+M	EditGroup	{ groupId: string }	76
+M	CreateGroup	{ kind?: "*" | "*" } | undefined	78
+M	InviteMembers	{ groupId: string }	80
+M	TournamentTeams	undefined	81
+M	TeamDetail	{ teamId: string }	83
+D	type	src/navigation/types:TournamentsStackParamList	src/navigation/types.ts:106-124	{ TournamentsList: | { refreshKey?: number; scope?: GamesScope; entryKey?: number; /** Names the Games or Tournaments type (kept for existing entry points). */ segment?: "*" | "*"; /** priority-c<cut>	Games tab's nested stack route params (§4.5 — Tournaments list,
+M	TournamentsList	| { refreshKey?: number; scope?: GamesScope; entryKey?: number; /** Names the Games or Tournaments type (kept for existing entry points). */ segment?: "*" | "*"; /** priority-changes-nov30 v1.3 A<cut>	107
+M	TournamentDetail	{ tournamentId: string; openRegistration?: boolean }	119
+M	TournamentEdit	{ tournamentId: string }	121
+M	TournamentScoring	{ tournamentId: string }	123
+D	type	src/navigation/types:ProfileStackParamList	src/navigation/types.ts:130-145	{ ProfileHome: undefined; EditProfile: undefined; EditSkillLevels: undefined; Settings: undefined; NotificationPreferences: undefined; AccountDeletionBlocked: { groups?: OwnedGroupInfo[]; notice?<cut>	Profile tab's nested stack route params (§4.8 — Profile,
+M	ProfileHome	undefined	131
+M	EditProfile	undefined	132
+M	EditSkillLevels	undefined	133
+M	Settings	undefined	134
+M	NotificationPreferences	undefined	135
+M	AccountDeletionBlocked	{ groups?: OwnedGroupInfo[]; notice?: string; }	136
+M	TransferGroupOwnership	{ groupId: string; groupName: string; }	140
+M	AccountDeletionCode	undefined	144
+D	type	src/navigation/types:AppTabParamList	src/navigation/types.ts:161-173	{ Home: NavigatorScreenParams<HomeStackParamList>; /** priority-changes-nov30 AD-5: the second bottom-bar item. */ BookCourt: NavigatorScreenParams<BookCourtStackParamList>; /** * Groups keeps it<cut>	Top-level authenticated tab param list (§3.1, §4.8). Each tab wraps a
+M	Home	NavigatorScreenParams<HomeStackParamList>	162
+M	BookCourt	NavigatorScreenParams<BookCourtStackParamList>	164
+M	Groups	NavigatorScreenParams<GroupsStackParamList>	169
+M	Create	undefined	170
+M	Tournaments	NavigatorScreenParams<TournamentsStackParamList>	171
+M	Profile	NavigatorScreenParams<ProfileStackParamList>	172

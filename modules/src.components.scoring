@@ -1,0 +1,16 @@
+#index-core/1	modules	src.components.scoring
+D	interface	src/components/scoring/GroupTable:Props	src/components/scoring/GroupTable.tsx:18-20		
+M	group	ScoringGroup	19
+S	component	src/components/scoring/GroupTable:GroupTable	src/components/scoring/GroupTable.tsx:22-82	({ group }: Props): React.JSX.Element	
+S	function	src/components/scoring/ScoringMatchCard:stageRef	src/components/scoring/ScoringMatchCard.tsx:37-56	(match: ScoringMatch, t: TranslateFn, mainRoundSize?: number): string	Short stage reference, e.g. QF1, SF2, Final. `main` rounds carry their size (R16) from the caller.
+S	function	src/components/scoring/ScoringMatchCard:formatWhen	src/components/scoring/ScoringMatchCard.tsx:58-64	(iso: string): string	
+S	function	src/components/scoring/ScoringMatchCard:sideName	src/components/scoring/ScoringMatchCard.tsx:71-93	(side: ScoringSide, t: TranslateFn, refLabel?: (matchId: string) => string | null): string	The name of one side, in this order: "You" for the signed-in user's own side (the backend's `is_mine`), the
+D	interface	src/components/scoring/ScoringMatchCard:Props	src/components/scoring/ScoringMatchCard.tsx:95-101		
+M	match	ScoringMatch	96
+M	mainRoundSize	number	98
+M	refLabel	(matchId: string) => string | null	100
+S	component	src/components/scoring/ScoringMatchCard:ScoringMatchCard	src/components/scoring/ScoringMatchCard.tsx:103-168	({ match, mainRoundSize, refLabel, }: Props): React.JSX.Element	
+D	interface	src/components/scoring/TournamentScoringEntry:Props	src/components/scoring/TournamentScoringEntry.tsx:15-18		
+M	tournamentId	string	16
+M	onOpen	() => void	17
+S	component	src/components/scoring/TournamentScoringEntry:TournamentScoringEntry	src/components/scoring/TournamentScoringEntry.tsx:20-57	({ tournamentId, onOpen, }: Props): React.JSX.Element | null	
