@@ -37,3 +37,14 @@ api (Axios client, correlation IDs, auth event bus) · auth · storage (Keychain
 | Build or change Accept, Decline, Join or Withdraw on a game or tournament, the Declined state, the organizer response list, or the invitation push buttons | docs/DES-MEETUP-ADDENDUM-decline-response.md (approved 2026-10-20; the source of truth) |
 | Check what a requirement or design says | docs/INDEX.md |
 | Need a doc's amendment history | docs/CHANGELOG-DOCS.md |
+
+## Code index (use before opening source)
+This repository has a generated index of its code on the `code-index` branch.
+1. Refresh the local copy: `mkdir -p .code-index && git fetch -q origin code-index && git archive FETCH_HEAD | tar -x -C .code-index`
+2. Read `.code-index/STAMP`. Files changed since that commit are not covered: read source for those.
+3. Find the symbol, table or route by searching `.code-index/` by its path. The folder is
+   git-ignored, so search tools skip it unless given the path, for example
+   `grep -rn "<name>" .code-index/`. With no name to search, start at `.code-index/INDEX.md`.
+4. Open only the file and line range the index gives. Do not read a source file of more than
+   150 lines in full before checking the index.
+5. Never edit `.code-index/` or the `code-index` branch. CI rebuilds it after every merge to main.
