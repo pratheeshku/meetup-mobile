@@ -90,6 +90,8 @@ const BARE_TEXT_INPUT_FILES = [
   // priority-changes-nov30 AD-5 / AD-7: the same one search box at the top of a list (Book court, Home View all lists).
   'src/screens/BookCourtScreen.tsx',
   'src/screens/HomeGamesListScreen.tsx',
+  // priority-changes-nov30 v1.3: the Games list search box sits in the list header (FlatList); the keyboard never covers it.
+  'src/screens/GamesScreen.tsx',
 ];
 
 const files = sourceFiles('src');
