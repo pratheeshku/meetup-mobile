@@ -57,8 +57,8 @@ Y	function	src/components/__tests__/TeamsPending.test:press	src/components/__tes
 Y	function	src/components/__tests__/UserSearchPicker.test:searchInput	src/components/__tests__/UserSearchPicker.test.tsx:22-26
 Y	function	src/components/__tests__/UserSearchPicker.test:type	src/components/__tests__/UserSearchPicker.test.tsx:28-32
 Y	function	src/components/__tests__/UserSearchPicker.test:settle	src/components/__tests__/UserSearchPicker.test.tsx:35-39
-Y	function	src/components/__tests__/addRemoveGlyphStatic.test:walk	src/components/__tests__/addRemoveGlyphStatic.test.ts:32-44
-Y	function	src/components/__tests__/addRemoveGlyphStatic.test:drawsOwnGlyph	src/components/__tests__/addRemoveGlyphStatic.test.ts:47-53
+Y	function	src/components/__tests__/addRemoveGlyphStatic.test:walk	src/components/__tests__/addRemoveGlyphStatic.test.ts:33-45
+Y	function	src/components/__tests__/addRemoveGlyphStatic.test:drawsOwnGlyph	src/components/__tests__/addRemoveGlyphStatic.test.ts:48-54
 Y	function	src/components/__tests__/inviteControlsStatic.test:walk	src/components/__tests__/inviteControlsStatic.test.ts:30-41
 Y	function	src/components/__tests__/inviteControlsStatic.test:jsxTagOf	src/components/__tests__/inviteControlsStatic.test.ts:43-51
 Y	function	src/components/__tests__/inviteControlsStatic.test:violationsIn	src/components/__tests__/inviteControlsStatic.test.ts:53-93
