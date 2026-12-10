@@ -1,7 +1,7 @@
 format=1
-index_core=1.0.1
+index_core=1.0.2
 mode=ci
 source_commit=2789178a33a6da04727fd601c2e2804f908dc67b
 dirty=false
-built_at=2026-12-10T02:04:19Z
+built_at=2026-12-10T02:27:14Z
 app=meetup-mobile
