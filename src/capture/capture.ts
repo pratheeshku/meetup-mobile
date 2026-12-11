@@ -2,7 +2,7 @@
  * capture-core in the app (DES-MEETUP-ADDENDUM-capture-onboarding v1.0).
  *
  * The one place the app talks to `@pratheeshku/capture-core-rn` 1.1.1 (CO-08):
- * - `startCapture` reads the `capture` values of `GET /config/client` (CO-09). An empty or
+ * - `startCapture` reads the `capture` values of `GET /public/capture-config` (CO-09 v1.1). An empty or
  *   missing write key (or collector address) leaves the SDK unstarted and every call below
  *   becomes a no-op for the rest of the run (AD-4: capture never stops the app).
  * - `identifyAccount` / `resetAccount` (CO-02): the account ID is `users.id` as a string,
@@ -29,7 +29,7 @@ import {
   track,
 } from '@pratheeshku/capture-core-rn';
 
-/** The `capture` object of `GET /config/client` (backend task 1.2). Empty strings when unset. */
+/** The `capture` object of `GET /public/capture-config` (backend task 1.2). Empty strings when unset. */
 export interface CaptureSettings {
   app_site_id: string;
   write_key: string;
@@ -88,7 +88,7 @@ function text(value: unknown): string {
 }
 
 /**
- * Start the SDK once, from the `capture` values of `GET /config/client` (CO-09). Returns
+ * Start the SDK once, from the `capture` values of `GET /public/capture-config` (CO-09 v1.1). Returns
  * true when capture runs. A later call changes nothing (the SDK ignores a second init).
  */
 export function startCapture(settings: Partial<CaptureSettings> | null | undefined): boolean {

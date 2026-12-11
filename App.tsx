@@ -9,7 +9,7 @@ import { StatusBar, useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { CaptureRoot } from '@pratheeshku/capture-core-rn';
 
-import { getClientConfig } from './src/api/config';
+import { getCaptureConfig } from './src/api/captureConfig';
 import { startCapture } from './src/capture/capture';
 
 import { AuthProvider } from './src/auth/AuthContext';
@@ -20,10 +20,11 @@ import RootNavigator from './src/navigation/RootNavigator';
 function App(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
 
-  // capture-onboarding CO-09: the app's capture-core values come from GET /config/client at
-  // start; an empty or missing write key leaves the SDK unstarted (getClientConfig never throws).
+  // capture-onboarding CO-09 (v1.1): the app's capture-core values come from the public
+  // GET /public/capture-config at start, before sign-in; an empty or missing write key leaves the
+  // SDK unstarted (getCaptureConfig never throws).
   useEffect(() => {
-    getClientConfig().then(config => startCapture(config.capture));
+    getCaptureConfig().then(startCapture);
   }, []);
 
   return (

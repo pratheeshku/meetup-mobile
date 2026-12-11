@@ -1,7 +1,7 @@
 /**
  * capture-onboarding (task 3.1): the app's one adapter to @pratheeshku/capture-core-rn
  * (mocked centrally in jest.setup.js; no event leaves the test).
- * CO-09 start from GET /config/client values, CO-02 identify/reset, CO-03 attribute rules,
+ * CO-09 start from GET /public/capture-config values, CO-02 identify/reset, CO-03 attribute rules,
  * CO-04 notification_type only, CO-11/AD-6 consent through the SDK only, CO-13 no free text.
  */
 import { TurboModuleRegistry } from 'react-native';

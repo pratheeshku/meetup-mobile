@@ -78,8 +78,6 @@ describe('getClientConfig & getGameLimits', () => {
       tournament_default_team_size: null,
       android_store_url: '',
       ios_store_url: '',
-      // capture-onboarding CO-09: capture stays off when the config cannot be read.
-      capture: { app_site_id: '', write_key: '', collector_url: '' },
     });
   });
 
@@ -137,27 +135,5 @@ describe('getClientConfig & getGameLimits', () => {
     mockedGet.mockRejectedValueOnce(new Error('offline'));
     await getClientConfig();
     expect(peekGreetingStore()).toEqual({ enabled: false, fallback });
-  });
-
-  it('capture-onboarding CO-09: reads capture.app_site_id, write_key and collector_url (fake values)', async () => {
-    mockedGet.mockResolvedValueOnce({
-      data: { capture: { app_site_id: ' site-not-real ', write_key: 'test-write-key-not-real', collector_url: 'https://collector.invalid' } },
-    });
-    const config = await getClientConfig();
-    expect(config.capture).toEqual({
-      app_site_id: 'site-not-real',
-      write_key: 'test-write-key-not-real',
-      collector_url: 'https://collector.invalid',
-    });
-  });
-
-  it('capture-onboarding CO-09: a missing or malformed capture object reads as empty strings (capture off)', async () => {
-    const empty = { app_site_id: '', write_key: '', collector_url: '' };
-    mockedGet.mockResolvedValueOnce({ data: {} });
-    expect((await getClientConfig()).capture).toEqual(empty);
-    mockedGet.mockResolvedValueOnce({ data: { capture: { write_key: 42 } } });
-    expect((await getClientConfig()).capture).toEqual(empty);
-    mockedGet.mockRejectedValueOnce(new Error('offline'));
-    expect((await getClientConfig()).capture).toEqual(empty);
   });
 });

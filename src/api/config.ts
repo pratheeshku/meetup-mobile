@@ -1,7 +1,6 @@
 import { apiClient } from './client';
 import { readGreetingClientConfig } from './greeting';
 import { rememberClientConfig } from '../greeting/store';
-import type { CaptureSettings } from '../capture/capture';
 
 export interface GameLimits {
   players_min: number;
@@ -33,22 +32,6 @@ export interface ClientConfig {
    */
   link_base_url?: string | null;
   app_links_enabled?: boolean;
-  /**
-   * capture-onboarding CO-09 (backend task 1.2, additive): the app site's capture-core values. Empty strings when the
-   * server sends none, or an older server sends no `capture` object (capture then stays off).
-   */
-  capture: CaptureSettings;
-}
-
-const NO_CAPTURE: CaptureSettings = { app_site_id: '', write_key: '', collector_url: '' };
-
-function readCapture(value: unknown): CaptureSettings {
-  if (typeof value !== 'object' || value === null) {
-    return { ...NO_CAPTURE };
-  }
-  const raw = value as Record<string, unknown>;
-  const str = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
-  return { app_site_id: str(raw.app_site_id), write_key: str(raw.write_key), collector_url: str(raw.collector_url) };
 }
 
 const CLIENT_CONFIG_DEFAULTS: ClientConfig = {
@@ -64,7 +47,6 @@ const CLIENT_CONFIG_DEFAULTS: ClientConfig = {
   tournament_default_team_size: null,
   android_store_url: '',
   ios_store_url: '',
-  capture: NO_CAPTURE,
 };
 
 function positiveInt(value: unknown): number | null {
@@ -107,9 +89,8 @@ export async function getClientConfig(): Promise<ClientConfig> {
       link_base_url:
         typeof data?.link_base_url === 'string' && data.link_base_url.trim() ? data.link_base_url.trim() : null,
       app_links_enabled: data?.app_links_enabled === true,
-      capture: readCapture((data as { capture?: unknown } | undefined)?.capture),
     };
   } catch {
-    return { ...CLIENT_CONFIG_DEFAULTS, capture: { ...NO_CAPTURE } };
+    return { ...CLIENT_CONFIG_DEFAULTS };
   }
 }
