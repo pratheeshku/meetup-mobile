@@ -20,7 +20,7 @@ beforeEach(() => {
 
 describe('createLinking', () => {
   it('claims only https and this build\'s link host (production in tests)', () => {
-    expect(createLinking(() => false).prefixes).toEqual(['https://meetupaws.duckdns.org']);
+    expect(createLinking(() => false).prefixes).toEqual(['https://gameonsg.alsha.com.sg']);
   });
 
   it('getStateFromPath uses the sign-in state at the moment of the call (closed or open app)', () => {
@@ -35,7 +35,7 @@ describe('createLinking', () => {
   });
 
   describe('closed app (cold start)', () => {
-    const OWN = `https://meetupaws.duckdns.org/l/reset#token=${RESET}`;
+    const OWN = `https://gameonsg.alsha.com.sg/l/reset#token=${RESET}`;
     const subscribeWith = (linking: ReturnType<typeof createLinking>, listener: (url: string) => void): void => {
       jest.spyOn(Linking, 'addEventListener').mockReturnValue({ remove: jest.fn() } as never);
       linking.subscribe!(listener);
@@ -49,8 +49,8 @@ describe('createLinking', () => {
     it.each([
       ['another host', `https://example.org/l/game/${ID}`],
       ['the staging host in a production build', `https://meetupstg.duckdns.org/l/game/${ID}`],
-      ['this host but not /l/', 'https://meetupaws.duckdns.org/privacy'],
-      ['http', `http://meetupaws.duckdns.org/l/game/${ID}`],
+      ['this host but not /l/', 'https://gameonsg.alsha.com.sg/privacy'],
+      ['http', `http://gameonsg.alsha.com.sg/l/game/${ID}`],
       ['a custom scheme', `gameonsg://l/game/${ID}`],
     ])('a launch URL on %s resolves at once, without waiting for the check, and is never delivered', async (_n, url) => {
       jest.spyOn(Linking, 'getInitialURL').mockResolvedValue(url);
@@ -118,13 +118,13 @@ describe('createLinking', () => {
     const listener = jest.fn();
     const unsubscribe = createLinking(() => true).subscribe!(listener);
 
-    handler!({ url: `https://meetupaws.duckdns.org/l/game/${ID}` });
+    handler!({ url: `https://gameonsg.alsha.com.sg/l/game/${ID}` });
     await flush();
     expect(listener).not.toHaveBeenCalled();
 
     reportUpdatePolicy(false);
     await flush();
-    expect(listener).toHaveBeenCalledWith(`https://meetupaws.duckdns.org/l/game/${ID}`);
+    expect(listener).toHaveBeenCalledWith(`https://gameonsg.alsha.com.sg/l/game/${ID}`);
     (unsubscribe as () => void)();
     expect(remove).toHaveBeenCalled();
   });
@@ -138,7 +138,7 @@ describe('createLinking', () => {
     const listener = jest.fn();
     createLinking(() => true).subscribe!(listener);
     reportUpdatePolicy(true);
-    handler!({ url: `https://meetupaws.duckdns.org/l/game/${ID}` });
+    handler!({ url: `https://gameonsg.alsha.com.sg/l/game/${ID}` });
     await flush();
     expect(listener).not.toHaveBeenCalled();
   });

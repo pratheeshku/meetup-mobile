@@ -31,8 +31,8 @@ export interface EnvironmentOverrides {
 
 // Production defaults. The API host follows docs/ENVIRONMENTS.md and the iOS config
 // (OI-18, Task 3.3); the avatar bucket default is unchanged from the former config/env.ts literal.
-export const PRODUCTION_API_BASE_URL = 'https://meetupaws.duckdns.org';
-export const PRODUCTION_AVATAR_BUCKET_BASE_URL = 'https://meetup.hel1.your-objectstorage.com';
+export const PRODUCTION_API_BASE_URL = 'https://gameonsg.alsha.com.sg';
+export const PRODUCTION_AVATAR_BUCKET_BASE_URL = 'https://gameonsg.alsha.com.sg/media';
 
 /**
  * Resolves the values for `appEnv`. `overrides` (the optional `.env`
@@ -68,13 +68,14 @@ export function selectEnvironment(
   throw new Error(`Unknown APP_ENV "${appEnv}" (expected "production" or "staging")`);
 }
 
-// Hosts the app already accepted for in-app https links in production, kept so
-// production does not narrow. Staging accepts only its own API host.
-export const PRODUCTION_LINK_HOSTS = ['meetups.duckdns.org', 'meetupaws.duckdns.org'];
+// Extra hosts accepted for in-app https links in production. None since the move to
+// gameonsg.alsha.com.sg (HOME-HOSTING OI-2: the old names are not kept); the API host
+// is always accepted. Staging accepts only its own API host.
+export const PRODUCTION_LINK_HOSTS: string[] = [];
 
 /**
  * Hostnames accepted for in-app https links: the host of `apiBaseUrl`, plus the
- * legacy production hosts when `appEnv` is production (or unset). Unknown
+ * extra production hosts (currently none) when `appEnv` is production (or unset). Unknown
  * `appEnv` throws, as in `selectEnvironment`.
  */
 export function getAllowedLinkHosts(appEnv: string | null | undefined, apiBaseUrl: string): string[] {

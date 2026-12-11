@@ -1,17 +1,17 @@
 {
   "displayName": "GameOn SG",
   "appName": "GameOn SG",
-  "privacyPolicyUrl": "https://meetupaws.duckdns.org/privacy",
-  "termsOfUseUrl": "https://meetupaws.duckdns.org/terms",
-  "linkHost": "meetupaws.duckdns.org",
+  "privacyPolicyUrl": "https://gameonsg.alsha.com.sg/privacy",
+  "termsOfUseUrl": "https://gameonsg.alsha.com.sg/terms",
+  "linkHost": "gameonsg.alsha.com.sg",
   "terms_version": "2026-10-10",
   "supportContact": "pratheeshknow@gmail.com",
   "reportFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSepcUYvSlC8C6YRJN9-eBVaZTzjMjeJS245kGY_OmQdiyQUcg/viewform",
   "ios": {
     "marketingVersion": "1.14",
     "buildNumber": "69",
-    "apiBaseUrl": "https://meetupaws.duckdns.org",
-    "avatarBucketBaseUrl": "https://meetup-prod-mediabucket-0vfp2elpzttk.s3.ap-southeast-1.amazonaws.com"
+    "apiBaseUrl": "https://gameonsg.alsha.com.sg",
+    "avatarBucketBaseUrl": "https://gameonsg.alsha.com.sg/media"
   },
   "labelsCacheTtlSeconds": 300,
   "environments": {
