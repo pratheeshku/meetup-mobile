@@ -15,6 +15,7 @@
   "dependencies": {
     "@d11/react-native-fast-image": "^8.13.0",
     "@invertase/react-native-apple-authentication": "^2.5.1",
+    "@pratheeshku/capture-core-rn": "file:vendor/pratheeshku-capture-core-rn-1.1.1.tgz",
     "@react-native-async-storage/async-storage": "^3.1.1",
     "@react-native-community/datetimepicker": "^9.2.1",
     "@react-native-community/geolocation": "^3.4.0",

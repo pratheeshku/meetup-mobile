@@ -27,6 +27,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { apiClient } from './client';
+import { trackGroupJoinedByInvite } from '../capture/capture';
 import type { UserCardOut } from '../types/userMenu';
 import type {
   CreateGroupInput,
@@ -459,6 +460,10 @@ export async function joinGroupByInvitation(
     { token },
     { correlationId: options?.correlationId },
   );
+  // capture-onboarding CO-03: a real join only (not `already_member`), after the server's 2xx.
+  if (data?.outcome === 'joined') {
+    trackGroupJoinedByInvite(data.group_id);
+  }
   return data;
 }
 

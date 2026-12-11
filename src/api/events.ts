@@ -16,6 +16,7 @@
  * fallback.
  */
 import { apiClient } from './client';
+import { trackKeyAction } from '../capture/capture';
 import type { RegistrationSummary } from '../types/tournament';
 import type { UserCardOut } from '../types/userMenu';
 import type {
@@ -347,7 +348,10 @@ export async function createEvent(
   const { data } = await apiClient.post<EventApiItem>('/events', input, {
     correlationId: options?.correlationId,
   });
-  return mapEventApiItem(data);
+  const event = mapEventApiItem(data);
+  // capture-onboarding CO-03: only after the server's 2xx (axios throws on anything else).
+  trackKeyAction('game.created', { game_id: String(event.id) });
+  return event;
 }
 
 /**
@@ -366,11 +370,18 @@ export async function rsvpEvent(
 ): Promise<void> {
   // teams-payments AD-8: a game with a fee needs the fee the person saw and confirmed; a free game sends none (old apps keep working).
   const fee = options?.acceptedFeeCents;
-  await apiClient.post(
+  const response = await apiClient.post<{ status?: string } | undefined>(
     `/events/${id}/rsvp`,
     typeof fee === 'number' ? { action: 'going', accepted_fee_cents: fee } : { action: 'going' },
     { correlationId: options?.correlationId },
   );
+  // CO-03: the participant's status in the answer is `going` or `waitlisted`.
+  trackKeyAction('game.joined', { game_id: id, status: joinedStatus(response?.data?.status) });
+}
+
+/** The server's participant status after a join: `waitlisted`, else `going` (as the server itself maps it). */
+function joinedStatus(status: unknown): 'going' | 'waitlisted' {
+  return status === 'waitlisted' ? 'waitlisted' : 'going';
 }
 
 /** Leave an event: same `POST /events/{id}/rsvp` endpoint as `rsvpEvent`, `action: "withdrawn"`. */
@@ -380,6 +391,7 @@ export async function withdrawEvent(id: string, options?: RequestOptions): Promi
     { action: 'withdrawn' },
     { correlationId: options?.correlationId },
   );
+  trackKeyAction('game.left', { game_id: id });
 }
 
 /**
@@ -595,6 +607,12 @@ export async function respondToEventInvitation(
     accept && typeof fee === 'number' ? { accept, accepted_fee_cents: fee } : { accept },
     { correlationId: options?.correlationId },
   );
+  // CO-03: accepting a game invitation is joining (invitation-response AD-3); refusing it is declining.
+  if (accept) {
+    trackKeyAction('game.joined', { game_id: id, status: joinedStatus(data?.participation_status) });
+  } else {
+    trackKeyAction('game.declined', { game_id: id });
+  }
   return data;
 }
 
@@ -646,6 +664,7 @@ export async function declineEvent(
     {},
     { correlationId: options?.correlationId },
   );
+  trackKeyAction('game.declined', { game_id: id });
   return data;
 }
 

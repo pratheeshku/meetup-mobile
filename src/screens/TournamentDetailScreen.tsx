@@ -112,6 +112,7 @@ import { useSportDisplayName } from '../utils/labels';
 import { formatDayTime } from '../components/tournament/wizard/RegistrationStep';
 import type { TournamentsStackParamList } from '../navigation/types';
 import { useT } from '../labels/LabelsContext';
+import { trackKeyAction } from '../capture/capture';
 
 type Props = NativeStackScreenProps<TournamentsStackParamList, 'TournamentDetail'>;
 
@@ -519,6 +520,8 @@ export default function TournamentDetailScreen({ navigation, route }: Props): Re
     try {
       await withCorrelationId(async correlationId => {
         await withdrawFromTournament(tournamentId, myRegistration.id, { correlationId });
+        // capture-onboarding CO-03: the person's own withdrawal, after the server's 2xx.
+        trackKeyAction('tournament.withdrawn', { tournament_id: tournamentId });
         // The user's own action: a 404 on the refetch below closes the screen quietly.
         unavailable.markOwnAction();
         const [tournamentData, registrationsData] = await Promise.all([

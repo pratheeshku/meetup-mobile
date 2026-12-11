@@ -4,7 +4,8 @@
  * Controls:
  * - NOTIFICATIONS: Push notifications switch, Email notifications switch, Notifications row (per-type preferences)
  * - HELP: Contact support, Report a problem
- * - ABOUT: Privacy policy, Terms and conditions
+ * - ABOUT: Do not collect usage analytics switch with the privacy line (capture-onboarding CO-11; shown only while
+ *   capture runs), Privacy policy, Terms and conditions
  * - DANGER ZONE: Delete account card linking to Phase 1 deletion flow
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -50,6 +51,7 @@ import LoadingView from '../components/LoadingView';
 import ScreenContainer from '../components/ScreenContainer';
 import Toast from '../components/Toast';
 import { useT } from '../labels/LabelsContext';
+import { isAnalyticsOptedOut, setAnalyticsOptOut, useCaptureOn } from '../capture/capture';
 import {
   borderWidth,
   colors,
@@ -69,6 +71,17 @@ export default function SettingsScreen({ navigation }: Props): React.JSX.Element
   const [isLoading, setIsLoading] = useState(true);
   const [isRequestingDeletion, setIsRequestingDeletion] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  // CO-11, AD-6: the switch shows the decision the SDK stored; the app keeps none of its own.
+  const captureOn = useCaptureOn();
+  const [analyticsOptedOut, setAnalyticsOptedOut] = useState(() => isAnalyticsOptedOut());
+  useEffect(() => {
+    setAnalyticsOptedOut(isAnalyticsOptedOut());
+  }, [captureOn]);
+
+  const handleToggleAnalytics = (value: boolean): void => {
+    setAnalyticsOptOut(value);
+    setAnalyticsOptedOut(value);
+  };
 
   const reportFormUrl = toHttpsUrl(appConfig.reportFormUrl);
   const privacyPolicyUrl = toHttpsUrl(getPrivacyPolicyUrl());
@@ -289,6 +302,29 @@ export default function SettingsScreen({ navigation }: Props): React.JSX.Element
         <View style={styles.section}>
           <Text style={styles.sectionHeader}>{t('mob.settings.section_about')}</Text>
           <View style={styles.card}>
+            {/* capture-onboarding CO-11: the same row, switch and text styles as the notification switches above. */}
+            {captureOn ? (
+              <>
+                <View style={styles.row}>
+                  <IconBadge color="teal" size={40} borderRadius={12}>
+                    <ShieldIcon size={20} />
+                  </IconBadge>
+                  <View style={styles.dangerTextCol}>
+                    <Text style={styles.rowTitle}>{t('mob.settings.analytics_opt_out')}</Text>
+                    <Text style={styles.dangerSubtitle}>{t('mob.settings.analytics_notice')}</Text>
+                  </View>
+                  <Switch
+                    value={analyticsOptedOut}
+                    onValueChange={handleToggleAnalytics}
+                    trackColor={{ false: colors.border, true: colors.primary }}
+                    thumbColor={colors.white}
+                    accessibilityLabel={t('mob.settings.analytics_opt_out')}
+                    testID="settings-analytics-opt-out"
+                  />
+                </View>
+                <View style={styles.divider} />
+              </>
+            ) : null}
             {privacyPolicyUrl ? (
               <>
                 <Pressable

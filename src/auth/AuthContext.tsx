@@ -63,6 +63,8 @@ import { resetUnreadCount } from '../hooks/useUnreadCount';
 import type { UserProfile } from '../types/user';
 import { perfLog, startSpan, logSessionHeader } from '../diagnostics/perfLog';
 import { ENV } from '../../config/env';
+import { identifyAccount, resetAccount, trackKeyAction } from '../capture/capture';
+import type { SignInMethod } from '../capture/capture';
 
 interface AuthContextValue {
   user: UserProfile | null;
@@ -266,6 +268,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
         }
         meSpan({ result: 'ok' });
         setSessionExpired(false);
+        // capture-onboarding CO-02: a stored session was restored.
+        identifyAccount(data.id);
         setUser(data);
         // ── Perf: session restore done → log session header ──────────────
         perfLog('boot_session_restore_done', { first: !hadLoggedSessionHeader });
@@ -360,6 +364,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       if (hadSessionRef.current) {
         hadSessionRef.current = false;
         setSessionExpired(true);
+        // CO-02: the session ended, so a shared device does not mix two people.
+        resetAccount();
       }
       setUser(null);
       // A definitive end leaves the splash retry state and shows login.
@@ -402,6 +408,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
 
   // Common tail of every successful sign-in: a session now exists.
   const establishSession = useCallback((profile: UserProfile) => {
+    // CO-02: identify first, so the key action recorded next carries the account ID.
+    identifyAccount(profile.id);
     hadSessionRef.current = true;
     setSessionExpired(false);
     setUser(profile);
@@ -409,21 +417,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
 
   // NE-01: the single-use ticket lives in a ref (never state, props, route params or storage); the state holds only what the screen shows.
   const signupTicketRef = useRef<string | null>(null);
+  // CO-03: which provider started the pending sign-up (`account.signed_up` {method}).
+  const signupMethodRef = useRef<SignInMethod | null>(null);
   const [pendingSignup, setPendingSignup] = useState<PendingSignup | null>(null);
   const cancelPendingSignup = useCallback(() => {
     signupTicketRef.current = null;
+    signupMethodRef.current = null;
     setPendingSignup(null);
   }, []);
 
   const finishSocial = useCallback(
-    (result: SocialSignInResult): SocialOutcome => {
+    (result: SocialSignInResult, method: SignInMethod): SocialOutcome => {
       if (result.kind === 'signup_required') {
         signupTicketRef.current = result.signup.signup_ticket;
+        signupMethodRef.current = method;
         setPendingSignup({ email: result.signup.email, display_name: result.signup.display_name });
         return 'signup_required';
       }
       cancelPendingSignup();
       establishSession(result.user);
+      // CO-03: the server answered 2xx with a session.
+      trackKeyAction('account.signed_in', { method });
       return 'signed_in';
     },
     [establishSession, cancelPendingSignup],
@@ -431,17 +445,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
 
   const signInWithGoogle = useCallback(async (): Promise<SocialOutcome> => {
     setSessionExpired(false);
-    return finishSocial(await googleSignIn());
+    return finishSocial(await googleSignIn(), 'google');
   }, [finishSocial]);
 
   const signInWithApple = useCallback(async (): Promise<SocialOutcome> => {
     setSessionExpired(false);
-    return finishSocial(await appleSignIn());
+    return finishSocial(await appleSignIn(), 'apple');
   }, [finishSocial]);
 
   const completeSignup = useCallback(
     async (mobileNumber: string, consentVersion: string, mobileVerification?: string): Promise<void> => {
       const ticket = signupTicketRef.current;
+      const method = signupMethodRef.current;
       if (!ticket) {
         throw new Error('no pending sign-up');
       }
@@ -454,6 +469,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       });
       cancelPendingSignup();
       establishSession(profile);
+      // CO-03: the account was created (POST /auth/complete-signup answered 2xx).
+      if (method) {
+        trackKeyAction('account.signed_up', { method });
+      }
     },
     [establishSession, cancelPendingSignup],
   );
@@ -462,6 +481,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     async (email: string, password: string) => {
       setSessionExpired(false);
       establishSession(await emailLogin(email, password));
+      trackKeyAction('account.signed_in', { method: 'email' });
     },
     [establishSession],
   );
@@ -477,6 +497,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
       await sharedSignOut();
     } finally {
       // Local state always clears, even if a local step of sign-out failed.
+      // CO-02: sign-out and account deletion (which signs out) start a new anonymous ID.
+      resetAccount();
       setSessionExpired(false);
       setUser(null);
     }
