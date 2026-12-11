@@ -1,0 +1,42 @@
+@pratheeshku/capture-core-rn 1.1.1 (capture-core React Native SDK and its native module) -- provenance and rebuild instructions
+
+Source repo:   https://github.com/pratheeshku/sadhana (private)
+Subdirectory:  libs/capture-core/rn
+Release tag:   capture-core-v1.1.1
+Commit:        f412c4c231385febd4bfb88eee3800ed46c96fa5   (the commit the tag points at)
+Design:        libs/capture-core/docs/capture-core-design-v0.5.md (DES-CAPTURE-CORE-001 v0.5: section 4.3, AD-08 to AD-12,
+               AD-15) and capture-core-design-v0.5-addendum-native-module.md; adopted by
+               ~/meetup/docs/DES-MEETUP-ADDENDUM-capture-onboarding.md v1.0 (CO-08, task 3.1)
+
+Files and sha256:
+  vendor/pratheeshku-capture-core-rn-1.1.1.tgz          49a1d0a6889ff039ce374edbabe276af9f7512ca5a19f21c66e7efa3cde7fe04
+  npm integrity (package-lock.json):                     sha512-hPa0QEcE5+INvLr4uTIDUY60Up2s8CpF4m7Xi+KR8qNb7wSgpaIO76KrpKIbvYbim6c+rWh252V9pDB32KXRMA==
+
+Obtained by building from the tag: the tag has no GitHub Release, and the package is published only to sadhana's private
+GitHub Packages registry (no credentials in CI or on build machines).
+Built on 2026-12-11 (Node 22.23.5, npm 10.9.9) from a copy of the tag's libs/capture-core/rn, three times (twice from one
+copy, once from a fresh copy), with byte-identical results (npm pack writes fixed file times and modes):
+    cp -a libs/capture-core/rn /tmp/<scratch>/rn && cd /tmp/<scratch>/rn
+    npm ci && npm run build && npm pack          (prepack runs `npm run build` = tsc -p tsconfig.build.json)
+The package has no runtime dependencies. Peers: react ^19.2.3, react-native 0.86.x (this app: 19.2.3 and 0.86.3).
+The tarball holds dist/ (CommonJS + .d.ts), src/ (Metro reads it through the "react-native" field), the native module
+(android/build.gradle, android/CMakeLists.txt, android/src/main, common/, ios/, CaptureCoreRn.podspec) and
+react-native.config.js. Nothing vendored here is ever edited.
+
+Native module: autolinked (new architecture only; android/gradle.properties has newArchEnabled=true).
+  Android: CaptureCorePackage through react-native.config.js; codegen spec CaptureCoreRnSpec; CMake builds
+           libcapturecore.so with the app's NDK (android/build.gradle ext: compile/target 36, min 26, NDK 27.1.12297006).
+  iOS:     pod CaptureCoreRn from the package's podspec (needs `pod install`; minimum iOS 15.1).
+The capture-core README marks the module UNBUILT before its first Android and iOS builds (capture-core OI-11, task 4.1).
+
+Why vendored: the package is on no public registry, and CI and the owner's Mac have no credentials for the private
+sadhana registry (same reason as the backend's vendored sadhana wheels, ~/meetup/vendor/*.SOURCE.txt).
+
+package.json: "@pratheeshku/capture-core-rn": "file:vendor/pratheeshku-capture-core-rn-1.1.1.tgz"
+
+Check (any machine):
+    cd vendor && sha256sum -c pratheeshku-capture-core-rn-1.1.1.tgz.sha256
+
+To upgrade: rebuild from the new tag as above, replace the tarball and its .sha256 here, run
+`npm install ./vendor/<new tarball>` (updates package.json and package-lock.json), run `pod install` in ios/ and commit
+Podfile.lock, and update this file (new tag, commit, sha256, integrity).

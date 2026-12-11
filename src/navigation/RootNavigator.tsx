@@ -159,6 +159,7 @@ import { useT } from '../labels/LabelsContext';
 import ScreenContainer from '../components/ScreenContainer';
 import { perfLog, isPerfCapturing } from '../diagnostics/perfLog';
 import { recordNavChange } from '../hooks/usePerfScreen';
+import { captureNavigationState, trackNotification } from '../capture/capture';
 
 type AppRootParamList = {
   Tabs: undefined;
@@ -580,6 +581,10 @@ export default function RootNavigator(): React.JSX.Element {
       (await getInitialParticipantNotification()) ??
       (await getInitialEventNotification()) ??
       (await getInitialPushActionNotification());
+    // capture-onboarding CO-04: the person opened the app by tapping this push (type only).
+    if (payload) {
+      trackNotification('notification.opened', payload.notification_type);
+    }
     // Known limitation (consistent with §3.9's own "unauthenticated deep
     // links" note, which this codebase hasn't built the
     // `pendingDestination` mechanism for either): a quit-state tap that
@@ -601,8 +606,12 @@ export default function RootNavigator(): React.JSX.Element {
   // message can arrive. (The FCM background handler is registered at top
   // level in `index.js`, not here.)
   useEffect(() => {
-    const unsubscribeMessage = onMessage();
+    // capture-onboarding CO-04: received (foreground) and opened (tap from the background), type only.
+    const unsubscribeMessage = onMessage(notificationType =>
+      trackNotification('notification.received', notificationType),
+    );
     const unsubscribeOpenedApp = onNotificationOpenedApp(payload => {
+      trackNotification('notification.opened', payload.notification_type);
       navigateToNotificationTarget(
         resolveNotificationTarget(payload.notification_type, payload.entity_id),
       );
@@ -671,10 +680,14 @@ export default function RootNavigator(): React.JSX.Element {
         linking={linking}
         onReady={() => {
           perfLog('boot_nav_ready');
+          // capture-onboarding CO-08: the first screen (onStateChange does not fire for it).
+          captureNavigationState(navigationRef.getRootState());
           handleInitialNotification();
           resumePendingLink();
         }}
         onStateChange={state => {
+          // CO-08: screens are route names only (CO-13: no personal data).
+          captureNavigationState(state);
           if (!isPerfCapturing() || !state) {
             return;
           }

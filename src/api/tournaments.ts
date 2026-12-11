@@ -20,6 +20,7 @@
  * an endpoint the design itself specifies, not inventing one.
  */
 import { apiClient } from './client';
+import { trackKeyAction } from '../capture/capture';
 import type { VenueSnapshot } from '../types/venue';
 import type { TournamentScoringState, TournamentStandingsView } from '../types/tournamentScoring';
 import { normaliseScoringState, normaliseStandings } from '../utils/tournamentScoring';
@@ -324,6 +325,8 @@ export async function registerForTournament(
     Object.keys(body).length > 0 ? body : undefined,
     { correlationId: options?.correlationId },
   );
+  // capture-onboarding CO-03: only after the server's 2xx (axios throws on anything else).
+  trackKeyAction('tournament.registered', { tournament_id: id });
 }
 
 /**

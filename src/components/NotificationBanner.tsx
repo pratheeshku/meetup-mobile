@@ -36,6 +36,7 @@ import {
 } from '../notifications/notificationRouting';
 import { colors, radius, shadows, spacing, typography } from '../theme/tokens';
 import { useT } from '../labels/LabelsContext';
+import { trackNotification } from '../capture/capture';
 
 const AUTO_DISMISS_MS = 4000;
 // A swipe of at least this many px (in any horizontal or upward direction)
@@ -101,6 +102,8 @@ export default function NotificationBanner(): React.JSX.Element | null {
   }
 
   const handlePress = (): void => {
+    // capture-onboarding CO-04: the person tapped a push shown in the app (type only).
+    trackNotification('notification.opened', banner.notification_type);
     const target = resolveNotificationTarget(
       banner.notification_type,
       banner.entity_id,

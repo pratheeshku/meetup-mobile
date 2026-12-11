@@ -592,6 +592,10 @@ export const DEFAULT_LABELS = {
   'mob.settings.contact_support': 'Contact support',
   'mob.settings.report_problem': 'Report a problem or content',
   'mob.settings.section_about': 'ABOUT',
+  // capture-onboarding CO-11 (new, not seeded: listed in the report).
+  'mob.settings.analytics_opt_out': 'Do not collect usage analytics',
+  'mob.settings.analytics_notice':
+    'GameOn SG records how the app is used and any errors, linked to your account ID (not your name, email or phone), to fix problems you report. It is stored in Singapore. To opt out, turn on Do not collect usage analytics.',
   'mob.settings.privacy_policy': 'Privacy policy',
   'mob.settings.terms_conditions': 'Terms and conditions',
   'mob.settings.section_danger': 'DANGER ZONE',
