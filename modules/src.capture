@@ -1,0 +1,36 @@
+#index-core/1	modules	src.capture
+D	interface	src/capture/capture:CaptureSettings	src/capture/capture.ts:33-37		The `capture` object of `GET /public/capture-config` (backend task 1.2). Empty strings when unset.
+M	app_site_id	string	34
+M	write_key	string	35
+M	collector_url	string	36
+D	type	src/capture/capture:SignInMethod	src/capture/capture.ts:39-39	"*" | "*" | "*" | "*"	
+D	interface	src/capture/capture:KeyActions	src/capture/capture.ts:42-52		CO-03: key action name -> its attributes.
+M	'account.signed_up'	{ method: SignInMethod }	43
+M	'account.signed_in'	{ method: SignInMethod }	44
+M	'game.created'	{ game_id: string }	45
+M	'game.joined'	{ game_id: string; status: "*" | "*" }	46
+M	'game.left'	{ game_id: string }	47
+M	'game.declined'	{ game_id: string }	48
+M	'tournament.registered'	{ tournament_id: string }	49
+M	'tournament.withdrawn'	{ tournament_id: string }	50
+M	'group.joined'	{ group_id: string; via: "*" | "*" }	51
+D	type	src/capture/capture:State	src/capture/capture.ts:54-54	"*" | "*" | "*"	
+S	function	src/capture/capture:safely	src/capture/capture.ts:73-79	(call: () => void): void	AD-4: capture never stops the app, so an SDK failure is swallowed here.
+S	function	src/capture/capture:setState	src/capture/capture.ts:81-84	(next: State): void	
+S	function	src/capture/capture:text	src/capture/capture.ts:86-88	(value: unknown): string	
+S	function	src/capture/capture:startCapture	src/capture/capture.ts:94-122	(settings: Partial<CaptureSettings> | null | undefined): boolean	Start the SDK once, from the `capture` values of `GET /public/capture-config` (CO-09 v1.1). Returns
+S	function	src/capture/capture:isCaptureOn	src/capture/capture.ts:124-126	(): boolean	
+S	function	src/capture/capture:subscribe	src/capture/capture.ts:128-133	(listener: () => void): () => void	
+S	hook	src/capture/capture:useCaptureOn	src/capture/capture.ts:136-138	(): boolean	True once capture runs (the Settings switch and privacy line are shown only then).
+S	function	src/capture/capture:identifyAccount	src/capture/capture.ts:141-151	(userId: unknown): void	CO-02: a session exists for this account (`users.id`). Repeats for the same ID are skipped.
+S	function	src/capture/capture:resetAccount	src/capture/capture.ts:154-160	(): void	CO-02: sign-out, account deletion or an ended session: new anonymous ID, no user ID.
+S	function	src/capture/capture:cleanAttributes	src/capture/capture.ts:162-178	(attributes: Record<string, string>): Record<string, string> | null	
+S	function	src/capture/capture:trackKeyAction	src/capture/capture.ts:181-189	<K extends keyof KeyActions>(name: K, attributes: KeyActions[K]): void	CO-03: record a key action. Call only after the server's 2xx, never on attempt.
+S	function	src/capture/capture:trackGroupJoinedByInvite	src/capture/capture.ts:192-196	(groupId: unknown): void	CO-03: the server joined the person to a group through an invitation (`group.joined` {via: invite}).
+S	function	src/capture/capture:trackNotification	src/capture/capture.ts:199-207	(name: "*" | "*", notificationType: unknown): void	CO-04: a push arrived (`notification.received`) or the person tapped it (`notification.opened`).
+S	function	src/capture/capture:captureNavigationState	src/capture/capture.ts:210-215	(navigationState: unknown): void	CO-08: screens from the root `NavigationContainer` state (route names only).
+D	interface	src/capture/capture:CaptureStoreModule	src/capture/capture.ts:217-219		
+M	getItem	(key: string): string | null	218
+S	function	src/capture/capture:isAnalyticsOptedOut	src/capture/capture.ts:222-232	(): boolean	The decision the SDK stored on this device (AD-6): true when the person turned capture off.
+S	function	src/capture/capture:setAnalyticsOptOut	src/capture/capture.ts:239-254	(optOut: boolean): void	CO-11, AD-6: the "Do not collect usage analytics" switch. On: consent denied (the SDK
+S	function	src/capture/capture:_resetCaptureForTests	src/capture/capture.ts:257-262	(): void	Tests only: back to the state of a fresh app start.

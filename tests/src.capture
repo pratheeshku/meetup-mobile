@@ -1,0 +1,4 @@
+#index-core/1	tests	src.capture
+Y	function	src/capture/__tests__/captureFlows.test:mount	src/capture/__tests__/captureFlows.test.tsx:55-63
+Y	function	src/capture/__tests__/captureFlows.test:sdkCalls	src/capture/__tests__/captureFlows.test.tsx:66-76
+Y	function	src/capture/__tests__/captureFlows.test:expectNoPersonalData	src/capture/__tests__/captureFlows.test.tsx:79-84

@@ -194,7 +194,7 @@ M	initialValue	string | null	37
 M	onChange	(change: MobileNumberChange) => void	38
 M	error	string | null	40
 S	component	src/components/MobileNumberInput:MobileNumberInput	src/components/MobileNumberInput.tsx:43-114	({ countries, consentText, initialValue, onChange, error, }: MobileNumberInputProps): React.JSX.Element	
-S	component	src/components/NotificationBanner:NotificationBanner	src/components/NotificationBanner.tsx:45-145	(): React.JSX.Element | null	
+S	component	src/components/NotificationBanner:NotificationBanner	src/components/NotificationBanner.tsx:46-148	(): React.JSX.Element | null	
 S	function	src/components/NotificationCard:getActionStateLabel	src/components/NotificationCard.tsx:42-48	(state: string | null | undefined, t: TranslateFn): string | null	
 D	interface	src/components/NotificationCard:NotificationCardProps	src/components/NotificationCard.tsx:50-58		
 M	item	NotificationHistoryItem	51

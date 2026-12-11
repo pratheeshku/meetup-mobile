@@ -1,4 +1,5 @@
 #index-core/1	deps	deps.p01
+P	npm	sadhana	@pratheeshku/capture-core-rn	1.1.1	package-lock.json
 P	npm	third	@babel/code-frame	7.29.7	package-lock.json
 P	npm	third	@babel/compat-data	7.29.7	package-lock.json
 P	npm	third	@babel/core	7.29.7	package-lock.json
@@ -386,4 +387,3 @@ P	npm	third	color-convert	1.9.3	package-lock.json
 P	npm	third	color-convert	2.0.1	package-lock.json
 P	npm	third	color-name	1.1.3	package-lock.json
 P	npm	third	color-name	1.1.4	package-lock.json
-P	npm	third	color-string	1.9.1	package-lock.json

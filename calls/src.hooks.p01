@@ -1,7 +1,7 @@
 #index-core/1	calls	src.hooks.p01
 O	src/hooks/useAppShare:useAppShare	src/api/config:getClientConfig	src/api/config.ts:65-96	76
 O	src/hooks/useAppShare:useAppShare	src/api/correlationId:withCorrelationId	src/api/correlationId.ts:27-32	96
-O	src/hooks/useAppShare:useAppShare	src/api/groups:createGroupInvitation	src/api/groups.ts:470-484	97
+O	src/hooks/useAppShare:useAppShare	src/api/groups:createGroupInvitation	src/api/groups.ts:475-489	97
 O	src/hooks/useAppShare:useAppShare	src/hooks/useAppShare:useSharer	src/hooks/useAppShare.ts:36-45	59
 O	src/hooks/useAppShare:useAppShare	src/labels/LabelsContext:useLabels	src/labels/LabelsContext.tsx:128-130	58
 O	src/hooks/useAppShare:useAppShare	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	57
@@ -12,7 +12,7 @@ O	src/hooks/useAppShare:useAppShare	src/utils/shareLink:copyLinkToClipboard	src/
 O	src/hooks/useAppShare:useAppShare	src/utils/shareLink:getShareUrl	src/utils/shareLink.ts:20-22	119
 O	src/hooks/useAppShare:useAppShare	src/utils/shareLink:shareGeneric	src/utils/shareLink.ts:29-31	107
 O	src/hooks/useAppShare:useAppShare	src/utils/shareLink:shareToWhatsApp	src/utils/shareLink.ts:37-53	115
-O	src/hooks/useAppShare:useSharer	src/auth/AuthContext:useAuth	src/auth/AuthContext.tsx:527-533	40
+O	src/hooks/useAppShare:useSharer	src/auth/AuthContext:useAuth	src/auth/AuthContext.tsx:549-555	40
 O	src/hooks/useAppUpdate:useAppUpdate	src/api/versionPolicy:fetchVersionPolicy	src/api/versionPolicy.ts:137-155	56
 O	src/hooks/useAppUpdate:useAppUpdate	src/diagnostics/perfLog:perfLog	src/diagnostics/perfLog.ts:199-209	74,104
 O	src/hooks/useAppUpdate:useAppUpdate	src/hooks/useAppUpdate:currentPlatform	src/hooks/useAppUpdate.ts:30-32	43
@@ -23,7 +23,7 @@ O	src/hooks/useAppUpdate:useAppUpdate	src/utils/appUpdate:loadLater	src/utils/ap
 O	src/hooks/useAppUpdate:useAppUpdate	src/utils/appUpdate:saveLater	src/utils/appUpdate.ts:79-85	105
 O	src/hooks/useAppUpdate:useAppUpdate	src/utils/installedVersion:getInstalledBuild	src/utils/installedVersion.ts:52-54	63
 O	src/hooks/useCommitteeInvitationResponse:useCommitteeInvitationResponse	src/api/correlationId:withCorrelationId	src/api/correlationId.ts:27-32	42
-O	src/hooks/useCommitteeInvitationResponse:useCommitteeInvitationResponse	src/api/tournaments:respondToCommitteeInvitation	src/api/tournaments.ts:747-758	45
+O	src/hooks/useCommitteeInvitationResponse:useCommitteeInvitationResponse	src/api/tournaments:respondToCommitteeInvitation	src/api/tournaments.ts:750-761	45
 O	src/hooks/useCommitteeInvitationResponse:useCommitteeInvitationResponse	src/utils/committeeInvitation:committeeAnswerOutcome	src/utils/committeeInvitation.ts:45-51	47
 O	src/hooks/useGameFeeJoin:gameFeeTarget	src/utils/money:hasFee	src/utils/money.ts:16-18	31
 O	src/hooks/useGameFeeJoin:useGameFeeJoin	src/api/correlationId:withCorrelationId	src/api/correlationId.ts:27-32	79
@@ -84,7 +84,7 @@ O	src/hooks/useSportFilter:useSportFilter	src/utils/gameLists:effectiveSportSele
 O	src/hooks/useSportFilter:useSportFilter	src/utils/gameLists:getDefaultSportSelection	src/utils/gameLists.ts:289-302	51
 O	src/hooks/useSportFilter:useSportFilter	src/utils/gameLists:getSportOptions	src/utils/gameLists.ts:258-267	42
 O	src/hooks/useSportFilter:useSportFilter	src/utils/gameLists:toggleSportSelection	src/utils/gameLists.ts:273-283	56
-O	src/hooks/useStatusShare:useSharerId	src/auth/AuthContext:useAuth	src/auth/AuthContext.tsx:527-533	65
+O	src/hooks/useStatusShare:useSharerId	src/auth/AuthContext:useAuth	src/auth/AuthContext.tsx:549-555	65
 O	src/hooks/useStatusShare:useStatusShare	src/api/config:getClientConfig	src/api/config.ts:65-96	86
 O	src/hooks/useStatusShare:useStatusShare	src/hooks/useStatusShare:installedWhatsApp	src/hooks/useStatusShare.ts:46-58	103
 O	src/hooks/useStatusShare:useStatusShare	src/hooks/useStatusShare:isDismissal	src/hooks/useStatusShare.ts:41-44	113
@@ -95,7 +95,7 @@ O	src/hooks/useStatusShare:useStatusShare	src/links/shareLinks:buildShareLink	sr
 O	src/hooks/useTournamentRegistration:registrationTargetFor	src/utils/money:hasFee	src/utils/money.ts:16-18	59
 O	src/hooks/useTournamentRegistration:useTournamentRegistration	src/api/correlationId:withCorrelationId	src/api/correlationId.ts:27-32	118,151
 O	src/hooks/useTournamentRegistration:useTournamentRegistration	src/api/teams:getMyTeams	src/api/teams.ts:58-63	118
-O	src/hooks/useTournamentRegistration:useTournamentRegistration	src/api/tournaments:registerForTournament	src/api/tournaments.ts:309-327	152
+O	src/hooks/useTournamentRegistration:useTournamentRegistration	src/api/tournaments:registerForTournament	src/api/tournaments.ts:310-330	152
 O	src/hooks/useTournamentRegistration:useTournamentRegistration	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	88
 O	src/hooks/useTournamentRegistration:useTournamentRegistration	src/utils/apiError:isNotFoundError	src/utils/apiError.ts:57-59	130,168,186
 O	src/hooks/useTournamentRegistration:useTournamentRegistration	src/utils/labels:useSportDisplayName	src/utils/labels.ts:37-40	98
@@ -111,8 +111,8 @@ O	src/hooks/useUnreadCount:refreshUnreadCount	src/hooks/useUnreadCount:run	src/h
 O	src/hooks/useUnreadCount:resetUnreadCount	src/notifications/unreadCountStore:clearUnreadBadgeCount	src/notifications/unreadCountStore.ts:42-45	62
 O	src/hooks/useUnreadCount:run	src/hooks/useUnreadCount:readOnce	src/hooks/useUnreadCount.ts:28-38	44
 O	src/hooks/useUserMenu:useUserMenu	src/api/correlationId:generateCorrelationId	src/api/correlationId.ts:18-20	208,285
-O	src/hooks/useUserMenu:useUserMenu	src/api/events:getEventPlayerCard	src/api/events.ts:515-524	215
-O	src/hooks/useUserMenu:useUserMenu	src/api/groups:getGroupMemberCard	src/api/groups.ts:407-416	214
+O	src/hooks/useUserMenu:useUserMenu	src/api/events:getEventPlayerCard	src/api/events.ts:527-536	215
+O	src/hooks/useUserMenu:useUserMenu	src/api/groups:getGroupMemberCard	src/api/groups.ts:408-417	214
 O	src/hooks/useUserMenu:useUserMenu	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	149
 O	src/hooks/useUserMenu:useUserMenu	src/navigation/accessNotice:showAccessNotice	src/navigation/accessNotice.ts:42-47	236,294
 O	src/hooks/useUserMenu:useUserMenu	src/utils/apiError:getApiErrorMessage	src/utils/apiError.ts:26-49	296
@@ -135,7 +135,7 @@ I	src/hooks/useAppShare:useSharer	src/hooks/useAppShare:useAppShare	src/hooks/us
 I	src/hooks/useAppUpdate:currentPlatform	src/hooks/useAppUpdate:useAppUpdate	src/hooks/useAppUpdate.ts:42-110	43
 I	src/hooks/useAppUpdate:keyboardOpen	src/hooks/useAppUpdate:useAppUpdate	src/hooks/useAppUpdate.ts:42-110	70
 I	src/hooks/useAppUpdate:useAppUpdate	src/components/ForceUpdateGate:ForceUpdateGate	src/components/ForceUpdateGate.tsx:16-34	21
-I	src/hooks/useCommitteeInvitationResponse:useCommitteeInvitationResponse	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	398
+I	src/hooks/useCommitteeInvitationResponse:useCommitteeInvitationResponse	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	399
 I	src/hooks/useFieldChain:useFieldChain	src/components/auth/VerificationCodeForm:VerificationCodeForm	src/components/auth/VerificationCodeForm.tsx:46-104	47
 I	src/hooks/useFieldChain:useFieldChain	src/screens/CreateGroupScreen:CreateGroupScreen	src/screens/CreateGroupScreen.tsx:56-358	103,104
 I	src/hooks/useFieldChain:useFieldChain	src/screens/ForgotPasswordScreen:ForgotPasswordScreen	src/screens/ForgotPasswordScreen.tsx:46-238	62
@@ -162,7 +162,7 @@ I	src/hooks/usePagedList:usePagedList	src/screens/GamesScreen:GamesScreen	src/sc
 I	src/hooks/usePagedList:usePagedList	src/screens/HomeGamesListScreen:HomeGamesListScreen	src/screens/HomeGamesListScreen.tsx:50-177	77
 I	src/hooks/usePagedList:usePagedListLookAhead	src/screens/GamesScreen:GamesScreen	src/screens/GamesScreen.tsx:139-403	216
 I	src/hooks/usePagedList:usePagedListLookAhead	src/screens/HomeGamesListScreen:HomeGamesListScreen	src/screens/HomeGamesListScreen.tsx:50-177	79
-I	src/hooks/usePerfScreen:recordNavChange	src/navigation/RootNavigator:RootNavigator	src/navigation/RootNavigator.tsx:521-703	693
+I	src/hooks/usePerfScreen:recordNavChange	src/navigation/RootNavigator:RootNavigator	src/navigation/RootNavigator.tsx:522-716	706
 I	src/hooks/usePerfScreen:usePerfRender	src/screens/GamesScreen:GamesScreen	src/screens/GamesScreen.tsx:139-403	256
 I	src/hooks/usePerfScreen:usePerfRender	src/screens/HomeScreen:HomeScreen	src/screens/HomeScreen.tsx:108-732	170
 I	src/hooks/usePerfScreen:usePerfRender	src/screens/ProfileScreen:ProfileScreen	src/screens/ProfileScreen.tsx:176-603	204
@@ -178,7 +178,7 @@ I	src/hooks/useRefetchOnFocus:useRefetchOnFocus	src/screens/GroupDetailScreen:Gr
 I	src/hooks/useRefetchOnFocus:useRefetchOnFocus	src/screens/GroupsScreen:GroupsListBody	src/screens/GroupsScreen.tsx:46-236	92
 I	src/hooks/useRefetchOnFocus:useRefetchOnFocus	src/screens/HomeScreen:HomeScreen	src/screens/HomeScreen.tsx:108-732	424
 I	src/hooks/useRefetchOnFocus:useRefetchOnFocus	src/screens/NotificationHistoryScreen:NotificationHistoryScreen	src/screens/NotificationHistoryScreen.tsx:128-704	175
-I	src/hooks/useRefetchOnFocus:useRefetchOnFocus	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	359
+I	src/hooks/useRefetchOnFocus:useRefetchOnFocus	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	360
 I	src/hooks/useRefetchOnFocus:useRefetchOnFocus	src/screens/TournamentScoringScreen:TournamentScoringScreen	src/screens/TournamentScoringScreen.tsx:48-259	76
 I	src/hooks/useResource:deepEqual	src/hooks/useResource:deepEqual	src/hooks/useResource.ts:49-84	64,79
 I	src/hooks/useResource:deepEqual	src/hooks/useResource:useResource	src/hooks/useResource.ts:86-139	116
@@ -189,8 +189,8 @@ I	src/hooks/useStatusShare:installedWhatsApp	src/hooks/useStatusShare:useStatusS
 I	src/hooks/useStatusShare:isDismissal	src/hooks/useStatusShare:useStatusShare	src/hooks/useStatusShare.ts:72-123	113
 I	src/hooks/useStatusShare:useSharerId	src/hooks/useStatusShare:useStatusShare	src/hooks/useStatusShare.ts:72-123	74
 I	src/hooks/useStatusShare:useStatusShare	src/screens/EventDetailScreen:EventDetailScreen	src/screens/EventDetailScreen.tsx:168-2211	1120
-I	src/hooks/useStatusShare:useStatusShare	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	698
-I	src/hooks/useTournamentRegistration:registrationTargetFor	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	480
-I	src/hooks/useTournamentRegistration:useTournamentRegistration	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	454
+I	src/hooks/useStatusShare:useStatusShare	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	701
+I	src/hooks/useTournamentRegistration:registrationTargetFor	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	481
+I	src/hooks/useTournamentRegistration:useTournamentRegistration	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	455
 I	src/hooks/useUnavailableScreen:useUnavailableScreen	src/screens/EventDetailScreen:EventDetailScreen	src/screens/EventDetailScreen.tsx:168-2211	178
 I	src/hooks/useUnavailableScreen:useUnavailableScreen	src/screens/GroupDetailScreen:GroupDetailScreen	src/screens/GroupDetailScreen.tsx:94-626	125

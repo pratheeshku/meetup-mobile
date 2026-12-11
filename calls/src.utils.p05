@@ -6,10 +6,10 @@ I	src/utils/tournamentTabs:matchesFor	src/components/tournament/v2/tabs/Fixtures
 I	src/utils/tournamentTabs:matchesFor	src/components/tournament/v2/tabs/ResultsTab:ResultsTab	src/components/tournament/v2/tabs/ResultsTab.tsx:45-181	118
 I	src/utils/tournamentTabs:mediaErrorKey	src/components/tournament/v2/tabs/MediaTab:MediaTab	src/components/tournament/v2/tabs/MediaTab.tsx:27-155	70
 I	src/utils/tournamentTabs:mediaErrorMessage	src/components/tournament/v2/tabs/MediaTab:MediaTab	src/components/tournament/v2/tabs/MediaTab.tsx:27-155	71
-I	src/utils/tournamentTabs:normaliseApprovals	src/api/tournaments:getCommitteeActions	src/api/tournaments.ts:886-891	890
-I	src/utils/tournamentTabs:normaliseEntryResponse	src/api/tournaments:postMatchResult	src/api/tournaments.ts:849-859	858
-I	src/utils/tournamentTabs:normaliseMediaPage	src/api/tournaments:getTournamentMedia	src/api/tournaments.ts:937-947	946
-I	src/utils/tournamentTabs:normalisePreview	src/api/tournaments:previewMatchResult	src/api/tournaments.ts:831-841	840
+I	src/utils/tournamentTabs:normaliseApprovals	src/api/tournaments:getCommitteeActions	src/api/tournaments.ts:889-894	893
+I	src/utils/tournamentTabs:normaliseEntryResponse	src/api/tournaments:postMatchResult	src/api/tournaments.ts:852-862	861
+I	src/utils/tournamentTabs:normaliseMediaPage	src/api/tournaments:getTournamentMedia	src/api/tournaments.ts:940-950	949
+I	src/utils/tournamentTabs:normalisePreview	src/api/tournaments:previewMatchResult	src/api/tournaments.ts:834-844	843
 I	src/utils/tournamentTabs:participantRole	src/components/tournament/v2/tabs/ParticipantsTab:ParticipantsTab	src/components/tournament/v2/tabs/ParticipantsTab.tsx:88-621	256,422
 I	src/utils/tournamentTabs:participantRows	src/components/tournament/v2/tabs/ParticipantsTab:ParticipantsTab	src/components/tournament/v2/tabs/ParticipantsTab.tsx:88-621	149
 I	src/utils/tournamentTabs:playedCount	src/components/tournament/v2/tabs/FixturesTab:FixturesTab	src/components/tournament/v2/tabs/FixturesTab.tsx:68-267	78
@@ -44,7 +44,7 @@ I	src/utils/tournamentTabs:str	src/utils/tournamentTabs:normaliseMediaPage	src/u
 I	src/utils/tournamentTabs:str	src/utils/tournamentTabs:normalisePreview	src/utils/tournamentTabs.ts:71-94	81,82,86,87
 I	src/utils/tournamentTabs:str	src/utils/tournamentTabs:readResultRefusal	src/utils/tournamentTabs.ts:413-426	417,422
 I	src/utils/tournamentTabs:tiebreakKeys	src/components/tournament/v2/tabs/StandingsTab:StandingsTab	src/components/tournament/v2/tabs/StandingsTab.tsx:20-72	35
-I	src/utils/tournamentTabs:usesV2Page	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	802
+I	src/utils/tournamentTabs:usesV2Page	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	805
 I	src/utils/tournamentTabs:winnerSide	src/components/tournament/v2/tabs/FixturesTab:FixturesTab	src/components/tournament/v2/tabs/FixturesTab.tsx:68-267	125
 I	src/utils/tournamentTabs:winnerSide	src/components/tournament/v2/tabs/ScoreSheet:ScoreSheet	src/components/tournament/v2/tabs/ScoreSheet.tsx:64-376	176
 I	src/utils/tournamentTabs:winnerSide	src/utils/tournamentTabs:impactOf	src/utils/tournamentTabs.ts:463-516	493

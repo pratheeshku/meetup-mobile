@@ -1,4 +1,5 @@
 #index-core/1	imports	imports
+E	src.api	src.capture	4
 E	src.api	src.diagnostics	1
 E	src.api	src.greeting	2
 E	src.api	src.storage	1
@@ -6,6 +7,7 @@ E	src.api	src.types	19
 E	src.api	src.utils	9
 E	src.auth	src.api	9
 E	src.auth	src.attribution	3
+E	src.auth	src.capture	5
 E	src.auth	src.diagnostics	1
 E	src.auth	src.hooks	1
 E	src.auth	src.links	4
@@ -15,6 +17,7 @@ E	src.auth	src.types	3
 E	src.auth	src.utils	4
 E	src.components	src.api	68
 E	src.components	src.auth	3
+E	src.components	src.capture	1
 E	src.components	src.diagnostics	4
 E	src.components	src.greeting	1
 E	src.components	src.hooks	29
@@ -43,6 +46,7 @@ E	src.links	src.diagnostics	1
 E	src.navigation	src.api	1
 E	src.navigation	src.attribution	1
 E	src.navigation	src.auth	1
+E	src.navigation	src.capture	1
 E	src.navigation	src.components	10
 E	src.navigation	src.diagnostics	1
 E	src.navigation	src.hooks	2
@@ -54,6 +58,7 @@ E	src.navigation	src.theme	6
 E	src.navigation	src.types	1
 E	src.navigation	src.utils	2
 E	src.notifications	src.api	3
+E	src.notifications	src.capture	1
 E	src.notifications	src.diagnostics	2
 E	src.notifications	src.hooks	1
 E	src.notifications	src.labels	6
@@ -62,6 +67,7 @@ E	src.notifications	src.types	7
 E	src.notifications	src.utils	3
 E	src.screens	src.api	87
 E	src.screens	src.auth	29
+E	src.screens	src.capture	2
 E	src.screens	src.components	327
 E	src.screens	src.diagnostics	2
 E	src.screens	src.hooks	47

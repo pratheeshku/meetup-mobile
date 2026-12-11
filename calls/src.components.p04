@@ -1,4 +1,5 @@
 #index-core/1	calls	src.components.p04
+O	src/components/tournament/wizard/ReviewStep:day	src/utils/tournamentWizard:toDate	src/utils/tournamentWizard.ts:259-261	12
 O	src/components/tournament/wizard/VisibilityStep:VisibilityStep	src/components/tournament/wizard/parts:tokenFor	src/components/tournament/wizard/parts.tsx:45-47	67,81
 O	src/components/tournament/wizard/VisibilityStep:VisibilityStep	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	46
 O	src/components/tournament/wizard/VisibilityStep:VisibilityStep	src/utils/tournamentWizard:groupCapReached	src/utils/tournamentWizard.ts:496-498	52
@@ -85,7 +86,7 @@ I	src/components/skills/levels:levelTint	src/components/skills/LevelDots:LevelDo
 I	src/components/skills/levels:levelTint	src/components/skills/LevelPill:LevelPill	src/components/skills/LevelPill.tsx:10-19	12
 I	src/components/skills/levels:levelTint	src/components/skills/LevelSegmentedControl:LevelSegmentedControl	src/components/skills/LevelSegmentedControl.tsx:24-64	35
 I	src/components/tournament/FeeEditSheet:feeMaxLabel	src/components/tournament/FeeEditSheet:FeeEditSheet	src/components/tournament/FeeEditSheet.tsx:76-209	94,129
-I	src/components/tournament/TournamentCloseButton:tournamentCloseButton	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	495
+I	src/components/tournament/TournamentCloseButton:tournamentCloseButton	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	496
 I	src/components/tournament/v2/TournamentTabs:tabLabelKey	src/components/tournament/v2/TournamentTabs:TournamentTabs	src/components/tournament/v2/TournamentTabs.tsx:27-89	49
 I	src/components/tournament/v2/tabs/ApprovalsTab:approvalErrorKey	src/components/tournament/v2/tabs/ApprovalsTab:ApprovalsTab	src/components/tournament/v2/tabs/ApprovalsTab.tsx:42-259	107
 I	src/components/tournament/v2/tabs/matchLabels:knockoutName	src/components/tournament/v2/tabs/FixturesTab:FixturesTab	src/components/tournament/v2/tabs/FixturesTab.tsx:68-267	129
@@ -107,7 +108,7 @@ I	src/components/tournament/wizard/RegistrationStep:formatDayTime	src/components
 I	src/components/tournament/wizard/RegistrationStep:formatDayTime	src/components/tournament/wizard/CreatedView:day	src/components/tournament/wizard/CreatedView.tsx:22-24	23
 I	src/components/tournament/wizard/RegistrationStep:formatDayTime	src/components/tournament/wizard/RegistrationStep:RegistrationStep	src/components/tournament/wizard/RegistrationStep.tsx:35-186	66,176,177
 I	src/components/tournament/wizard/RegistrationStep:formatDayTime	src/components/tournament/wizard/ReviewStep:day	src/components/tournament/wizard/ReviewStep.tsx:11-14	13
-I	src/components/tournament/wizard/RegistrationStep:formatDayTime	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	678
+I	src/components/tournament/wizard/RegistrationStep:formatDayTime	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	681
 I	src/components/tournament/wizard/RegistrationStep:formatDayTime	src/screens/TournamentEditScreen:TournamentEditScreen	src/screens/TournamentEditScreen.tsx:56-413	152
 I	src/components/tournament/wizard/RegistrationStep:formatDayTime	src/screens/TournamentWizardScreen:TournamentWizardScreen	src/screens/TournamentWizardScreen.tsx:79-560	296
 I	src/components/tournament/wizard/RegistrationStep:shortDay	src/components/tournament/wizard/RegistrationStep:RegistrationStep	src/components/tournament/wizard/RegistrationStep.tsx:35-186	180

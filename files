@@ -47,3 +47,5 @@ F	scripts/requirements-play-upload.txt
 F	src/greeting/contract/client-fallback-examples-v1.json
 F	src/greeting/contract/unicode-table-v1.json
 F	tsconfig.json
+F	vendor/pratheeshku-capture-core-rn-1.1.1.tgz.sha256
+F	vendor/pratheeshku-capture-core-rn.SOURCE.txt

@@ -12,6 +12,6 @@ S	function	src/labels/LabelsContext:getLabel	src/labels/LabelsContext.tsx:154-16
 S	hook	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	(): TranslateFn	`const t = useT(); t('mob.login.title')` — resolves by key with bundled default.
 S	function	src/labels/LabelsContext:currentT	src/labels/LabelsContext.tsx:176-176	(key, params)	Translator over the most recent labels (bundled defaults until the provider has loaded).
 S	function	src/labels/LabelsContext:bundledT	src/labels/LabelsContext.tsx:179-179	(key, params)	Translator over the bundled defaults only — default for pure helpers called without a `t`.
-S	const	src/labels/defaultLabels:DEFAULT_LABELS	src/labels/defaultLabels.ts:11-2228		Bundled default text for every customer-facing string in the app
+S	const	src/labels/defaultLabels:DEFAULT_LABELS	src/labels/defaultLabels.ts:11-2232		Bundled default text for every customer-facing string in the app
 D	type	src/labels/fallbackLabels:LabelKey	src/labels/fallbackLabels.ts:144-144	keyof typeof ALL_LABELS	Every label key the app resolves; `t()` only accepts these.
 S	const	src/labels/fallbackLabels:FALLBACK_LABELS	src/labels/fallbackLabels.ts:147-147	LabelMap	Bundled default per key (DES-MEETUP-FEEDBACK-001 AD-7).

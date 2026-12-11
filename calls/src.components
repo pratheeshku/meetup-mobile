@@ -1,5 +1,5 @@
 #index-core/1	calls	src.components
 X	calls/src.components.p01	src/components/AccessNoticeToast:AccessNoticeToast	src/components/home/UnifiedCard:UnifiedGameCard
 X	calls/src.components.p02	src/components/home/UnifiedCard:UnifiedGameCard	src/components/tournament/v2/TournamentTabs:TournamentTabs
-X	calls/src.components.p03	src/components/tournament/v2/tabs/ApprovalsTab:ApprovalsTab	src/components/tournament/wizard/ReviewStep:day
-X	calls/src.components.p04	src/components/tournament/wizard/VisibilityStep:VisibilityStep	2347
+X	calls/src.components.p03	src/components/tournament/v2/TournamentTabs:TournamentTabs	src/components/tournament/wizard/ReviewStep:day
+X	calls/src.components.p04	src/components/tournament/wizard/ReviewStep:day	2347

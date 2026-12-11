@@ -1,7 +1,8 @@
 #index-core/1	tests	src
-X	tests/src.api	src/api/__tests__/committeeInvitationApi.test.ts	src/api/__tests__/versionPolicy.test.ts
+X	tests/src.api	src/api/__tests__/captureConfig.test.ts	src/api/__tests__/versionPolicy.test.ts
 X	tests/src.attribution	src/attribution/__tests__/installReferrer.test.ts	src/attribution/__tests__/installReferrer.test.ts
 X	tests/src.auth	src/auth/__tests__/AuthContext.push.test.tsx	src/auth/__tests__/socialSignupTicket.test.tsx
+X	tests/src.capture	src/capture/__tests__/capture.test.ts	src/capture/__tests__/captureNotificationsSettings.test.tsx
 X	tests/src.components	src/components/__tests__/AddRemoveControl.test.tsx	src/components/venue/__tests__/VenueRowAddress.test.tsx
 X	tests/src.greeting	src/greeting/__tests__/fallback.test.ts	src/greeting/__tests__/styledLine.test.ts
 X	tests/src.hooks	src/hooks/__tests__/useAppShare.test.tsx	src/hooks/__tests__/useUnreadCount.test.ts

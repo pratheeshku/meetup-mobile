@@ -53,8 +53,8 @@ I	src/utils/apiError:getApiErrorMessage	src/screens/EditGroupScreen:EditGroupScr
 I	src/utils/apiError:getApiErrorMessage	src/screens/EditProfileScreen:EditProfileScreen	src/screens/EditProfileScreen.tsx:114-591	367
 I	src/utils/apiError:getApiErrorMessage	src/screens/EditSkillLevelsScreen:EditSkillLevelsScreen	src/screens/EditSkillLevelsScreen.tsx:95-245	148,156,172
 I	src/utils/apiError:getApiErrorMessage	src/screens/EventDetailScreen:EventDetailScreen	src/screens/EventDetailScreen.tsx:168-2211	798,835,890,1003,1110,2098
-I	src/utils/apiError:getApiErrorMessage	src/screens/SettingsScreen:SettingsScreen	src/screens/SettingsScreen.tsx:64-369	148
-I	src/utils/apiError:getApiErrorMessage	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	658
+I	src/utils/apiError:getApiErrorMessage	src/screens/SettingsScreen:SettingsScreen	src/screens/SettingsScreen.tsx:66-405	161
+I	src/utils/apiError:getApiErrorMessage	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	661
 I	src/utils/apiError:getApiErrorMessage	src/screens/TransferGroupOwnershipScreen:TransferGroupOwnershipScreen	src/screens/TransferGroupOwnershipScreen.tsx:53-251	104,121
 I	src/utils/apiError:isNotFoundError	src/components/groups/DeleteGroupSheet:DeleteGroupSheet	src/components/groups/DeleteGroupSheet.tsx:28-140	55
 I	src/utils/apiError:isNotFoundError	src/components/tournament/TournamentInvitationBanner:TournamentInvitationBanner	src/components/tournament/TournamentInvitationBanner.tsx:35-122	70
@@ -63,7 +63,7 @@ I	src/utils/apiError:isNotFoundError	src/hooks/useTournamentRegistration:useTour
 I	src/utils/apiError:isNotFoundError	src/hooks/useUserMenu:useUserMenu	src/hooks/useUserMenu.ts:144-357	234,293
 I	src/utils/apiError:isNotFoundError	src/screens/EventDetailScreen:EventDetailScreen	src/screens/EventDetailScreen.tsx:168-2211	305,780,831,880,910,994,1020
 I	src/utils/apiError:isNotFoundError	src/screens/GroupDetailScreen:GroupDetailScreen	src/screens/GroupDetailScreen.tsx:94-626	138,282
-I	src/utils/apiError:isNotFoundError	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	319,385,532,563,685
+I	src/utils/apiError:isNotFoundError	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	320,386,535,566,688
 I	src/utils/appUpdate:decideUpdate	src/hooks/useAppUpdate:useAppUpdate	src/hooks/useAppUpdate.ts:42-110	67
 I	src/utils/appUpdate:loadLater	src/hooks/useAppUpdate:useAppUpdate	src/hooks/useAppUpdate.ts:42-110	57
 I	src/utils/appUpdate:saveLater	src/hooks/useAppUpdate:useAppUpdate	src/hooks/useAppUpdate.ts:42-110	105
@@ -80,11 +80,11 @@ I	src/utils/calendar:entryTimes	src/utils/calendar:buildIcs	src/utils/calendar.t
 I	src/utils/calendar:icsDate	src/utils/calendar:buildIcs	src/utils/calendar.ts:48-71	58,59,60
 I	src/utils/calendar:icsText	src/utils/calendar:buildIcs	src/utils/calendar.ts:48-71	61,64,67
 I	src/utils/committeeInvitation:committeeAnswerOutcome	src/hooks/useCommitteeInvitationResponse:useCommitteeInvitationResponse	src/hooks/useCommitteeInvitationResponse.ts:24-68	47
-I	src/utils/committeeInvitation:committeeAnswerOutcome	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	256
+I	src/utils/committeeInvitation:committeeAnswerOutcome	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	257
 I	src/utils/committeeInvitation:committeeDateRange	src/components/tournament/CommitteeInvitationCard:CommitteeInvitationCard	src/components/tournament/CommitteeInvitationCard.tsx:37-132	56
 I	src/utils/delay:abortError	src/utils/delay:delay	src/utils/delay.ts:5-22	8,14
-I	src/utils/delay:delay	src/auth/AuthContext:AuthProvider	src/auth/AuthContext.tsx:138-525	337
-I	src/utils/delay:isAbortError	src/auth/AuthContext:AuthProvider	src/auth/AuthContext.tsx:138-525	300,339
+I	src/utils/delay:delay	src/auth/AuthContext:AuthProvider	src/auth/AuthContext.tsx:140-547	341
+I	src/utils/delay:isAbortError	src/auth/AuthContext:AuthProvider	src/auth/AuthContext.tsx:140-547	304,343
 I	src/utils/displayName:displayNameMaxLength	src/screens/EditProfileScreen:EditProfileScreen	src/screens/EditProfileScreen.tsx:114-591	504
 I	src/utils/displayName:getDisplayName	src/components/home/DrawerMenu:DrawerMenu	src/components/home/DrawerMenu.tsx:156-653	173
 I	src/utils/displayName:getDisplayName	src/screens/EditProfileScreen:EditProfileScreen	src/screens/EditProfileScreen.tsx:114-591	392
@@ -105,9 +105,9 @@ I	src/utils/fixturesSetup:isObject	src/utils/fixturesSetup:readUploadRefusal	src
 I	src/utils/fixturesSetup:isObject	src/utils/fixturesSetup:side	src/utils/fixturesSetup.ts:119-128	120
 I	src/utils/fixturesSetup:list	src/utils/fixturesSetup:normaliseDraft	src/utils/fixturesSetup.ts:131-203	138,146,158,164
 I	src/utils/fixturesSetup:list	src/utils/fixturesSetup:readUploadRefusal	src/utils/fixturesSetup.ts:49-70	54
-I	src/utils/fixturesSetup:normaliseDraft	src/api/tournaments:generateFixtureDraft	src/api/tournaments.ts:996-1005	1004
-I	src/utils/fixturesSetup:normaliseDraft	src/api/tournaments:getFixtureDraft	src/api/tournaments.ts:1024-1029	1028
-I	src/utils/fixturesSetup:normaliseDraft	src/api/tournaments:shuffleFixtureDraft	src/api/tournaments.ts:1011-1021	1018
+I	src/utils/fixturesSetup:normaliseDraft	src/api/tournaments:generateFixtureDraft	src/api/tournaments.ts:999-1008	1007
+I	src/utils/fixturesSetup:normaliseDraft	src/api/tournaments:getFixtureDraft	src/api/tournaments.ts:1027-1032	1031
+I	src/utils/fixturesSetup:normaliseDraft	src/api/tournaments:shuffleFixtureDraft	src/api/tournaments.ts:1014-1024	1021
 I	src/utils/fixturesSetup:num	src/utils/fixturesSetup:normaliseDraft	src/utils/fixturesSetup.ts:131-203	175,176,189
 I	src/utils/fixturesSetup:publicationPending	src/components/tournament/v2/tabs/FixturesSetup:FixturesSetup	src/components/tournament/v2/tabs/FixturesSetup.tsx:110-417	144
 I	src/utils/fixturesSetup:readUploadRefusal	src/components/tournament/v2/tabs/FixturesSetup:FixturesSetup	src/components/tournament/v2/tabs/FixturesSetup.tsx:110-417	158

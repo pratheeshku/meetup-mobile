@@ -118,8 +118,8 @@ D	type	src/screens/RegisterScreen:Props	src/screens/RegisterScreen.tsx:61-61	Nat
 S	component	src/screens/RegisterScreen:RegisterScreen	src/screens/RegisterScreen.tsx:63-466	({ navigation }: Props): React.JSX.Element	
 S	const	src/screens/ResetPasswordScreen:RESET_PASSWORD_MIN_LENGTH	src/screens/ResetPasswordScreen.tsx:31-31		Same rule as the server (email-auth AD-3) and the sign-up screen.
 S	component	src/screens/ResetPasswordScreen:ResetPasswordScreen	src/screens/ResetPasswordScreen.tsx:33-167	(): React.JSX.Element	
-D	type	src/screens/SettingsScreen:Props	src/screens/SettingsScreen.tsx:62-62	NativeStackScreenProps<ProfileStackParamList, "*">	
-S	component	src/screens/SettingsScreen:SettingsScreen	src/screens/SettingsScreen.tsx:64-369	({ navigation }: Props): React.JSX.Element	
+D	type	src/screens/SettingsScreen:Props	src/screens/SettingsScreen.tsx:64-64	NativeStackScreenProps<ProfileStackParamList, "*">	
+S	component	src/screens/SettingsScreen:SettingsScreen	src/screens/SettingsScreen.tsx:66-405	({ navigation }: Props): React.JSX.Element	
 D	type	src/screens/StatGamesScreen:Props	src/screens/StatGamesScreen.tsx:31-31	NativeStackScreenProps<HomeStackParamList, "*">	
 S	const	src/screens/StatGamesScreen:STAT_TITLE_KEYS	src/screens/StatGamesScreen.tsx:33-37	Record<StatKind, LabelKey>	
 S	component	src/screens/StatGamesScreen:StatRow	src/screens/StatGamesScreen.tsx:42-74	({ item, onPress }: { item: StatItem; onPress: () => void }): React.JSX.Element	
@@ -135,10 +135,10 @@ M	userId	string	120
 M	reload	() => Promise<boolean>	122
 M	onLeft	() => void	124
 S	component	src/screens/TeamDetailScreen:TeamDetailBody	src/screens/TeamDetailScreen.tsx:129-412	({ team, roster, userId, reload, onLeft }: BodyProps): React.JSX.Element	
-D	type	src/screens/TournamentDetailScreen:Props	src/screens/TournamentDetailScreen.tsx:116-116	NativeStackScreenProps<TournamentsStackParamList, "*">	
-S	function	src/screens/TournamentDetailScreen:canWithdrawNow	src/screens/TournamentDetailScreen.tsx:119-121	(status: string, ended: boolean): boolean	The viewer's own registration is active and the tournament is still on: the banner shows "You're registered".
-S	function	src/screens/TournamentDetailScreen:formatDateTime	src/screens/TournamentDetailScreen.tsx:123-131	(isoString: string): string	
-S	component	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	({ navigation, route }: Props): React.JSX.Element	
+D	type	src/screens/TournamentDetailScreen:Props	src/screens/TournamentDetailScreen.tsx:117-117	NativeStackScreenProps<TournamentsStackParamList, "*">	
+S	function	src/screens/TournamentDetailScreen:canWithdrawNow	src/screens/TournamentDetailScreen.tsx:120-122	(status: string, ended: boolean): boolean	The viewer's own registration is active and the tournament is still on: the banner shows "You're registered".
+S	function	src/screens/TournamentDetailScreen:formatDateTime	src/screens/TournamentDetailScreen.tsx:124-132	(isoString: string): string	
+S	component	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	({ navigation, route }: Props): React.JSX.Element	
 D	type	src/screens/TournamentEditScreen:Props	src/screens/TournamentEditScreen.tsx:44-44	NativeStackScreenProps<TournamentsStackParamList, "*">	
 S	component	src/screens/TournamentEditScreen:TournamentEditScreen	src/screens/TournamentEditScreen.tsx:56-413	({ navigation, route }: Props): React.JSX.Element	
 D	type	src/screens/TournamentScoringScreen:Props	src/screens/TournamentScoringScreen.tsx:36-36	NativeStackScreenProps<TournamentsStackParamList, "*">	

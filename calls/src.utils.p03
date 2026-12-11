@@ -3,7 +3,7 @@ I	src/utils/httpsUrl:toHttpsUrl	src/components/tournament/v2/TournamentHeader:To
 I	src/utils/httpsUrl:toHttpsUrl	src/components/tournament/v2/tabs/MediaTab:MediaTab	src/components/tournament/v2/tabs/MediaTab.tsx:27-155	129
 I	src/utils/httpsUrl:toHttpsUrl	src/components/tournament/v2/tabs/ResultsTab:ResultsTab	src/components/tournament/v2/tabs/ResultsTab.tsx:45-181	159
 I	src/utils/httpsUrl:toHttpsUrl	src/screens/RegisterScreen:RegisterScreen	src/screens/RegisterScreen.tsx:63-466	111,115
-I	src/utils/httpsUrl:toHttpsUrl	src/screens/SettingsScreen:SettingsScreen	src/screens/SettingsScreen.tsx:64-369	73,74,75
+I	src/utils/httpsUrl:toHttpsUrl	src/screens/SettingsScreen:SettingsScreen	src/screens/SettingsScreen.tsx:66-405	86,87,88
 I	src/utils/httpsUrl:toHttpsUrl	src/utils/supportLink:toSupportLink	src/utils/supportLink.ts:12-19	14
 I	src/utils/imagePicker:isPickerCancelled	src/components/GameBannerField:GameBannerField	src/components/GameBannerField.tsx:25-111	48
 I	src/utils/imagePicker:isPickerCancelled	src/components/tournament/v2/TournamentDetailV2:TournamentDetailV2	src/components/tournament/v2/TournamentDetailV2.tsx:78-307	149
@@ -46,7 +46,7 @@ I	src/utils/labels:useSportDisplayName	src/hooks/useTournamentRegistration:useTo
 I	src/utils/labels:useSportDisplayName	src/screens/EventDetailScreen:EventDetailScreen	src/screens/EventDetailScreen.tsx:168-2211	368
 I	src/utils/labels:useSportDisplayName	src/screens/ProfileScreen:SkillTileItem	src/screens/ProfileScreen.tsx:132-164	140
 I	src/utils/labels:useSportDisplayName	src/screens/TeamDetailScreen:TeamDetailBody	src/screens/TeamDetailScreen.tsx:129-412	168
-I	src/utils/labels:useSportDisplayName	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	165
+I	src/utils/labels:useSportDisplayName	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	166
 I	src/utils/localDateTime:formatDateOnly	src/components/DateTimePickerField:DateTimePickerField	src/components/DateTimePickerField.tsx:57-235	115,134
 I	src/utils/localDateTime:formatDateOnly	src/utils/localDateTime:formatLocalDateTime	src/utils/localDateTime.ts:63-68	64
 I	src/utils/localDateTime:formatDateOnly	src/utils/localDateTime:quickDate	src/utils/localDateTime.ts:109-122	121
@@ -60,8 +60,8 @@ I	src/utils/logSafeError:describeError	src/api/client:endSession	src/api/client.
 I	src/utils/logSafeError:describeError	src/api/client:refreshAccessTokenForAction	src/api/client.ts:250-261	257
 I	src/utils/logSafeError:describeError	src/api/places:logPlacesFailure	src/api/places.ts:28-34	31
 I	src/utils/logSafeError:describeError	src/api/versionPolicy:fetchVersionPolicy	src/api/versionPolicy.ts:137-155	151
-I	src/utils/logSafeError:describeError	src/auth/AuthContext:AuthProvider	src/auth/AuthContext.tsx:138-525	184,305,332,352
-I	src/utils/logSafeError:describeError	src/auth/googleAuth:signOut	src/auth/googleAuth.ts:189-217	198,203
+I	src/utils/logSafeError:describeError	src/auth/AuthContext:AuthProvider	src/auth/AuthContext.tsx:140-547	186,309,336,356
+I	src/utils/logSafeError:describeError	src/auth/googleAuth:signOut	src/auth/googleAuth.ts:193-221	202,207
 I	src/utils/logSafeError:describeError	src/notifications/pushRegistration:startPushRegistration	src/notifications/pushRegistration.ts:83-149	125
 I	src/utils/logSafeError:describeError	src/utils/openUpdateLink:openUpdateLink	src/utils/openUpdateLink.ts:14-35	24,33
 I	src/utils/mapsUrl:buildGoogleMapsUrl	src/components/venue/VenueRow:VenueRow	src/components/venue/VenueRow.tsx:64-220	90
@@ -131,7 +131,7 @@ I	src/utils/notificationDateUtils:getNotificationGroup	src/utils/notificationDat
 I	src/utils/openLink:openLink	src/components/auth/SocialTermsNotice:SocialTermsNotice	src/components/auth/SocialTermsNotice.tsx:18-85	52
 I	src/utils/openLink:openLink	src/components/court/CourtBookingBlock:CourtProviderRow	src/components/court/CourtBookingBlock.tsx:108-141	129
 I	src/utils/openLink:openLink	src/screens/RegisterScreen:RegisterScreen	src/screens/RegisterScreen.tsx:63-466	395,405,458
-I	src/utils/openLink:openLink	src/screens/SettingsScreen:SettingsScreen	src/screens/SettingsScreen.tsx:64-369	257,274,296,313
+I	src/utils/openLink:openLink	src/screens/SettingsScreen:SettingsScreen	src/screens/SettingsScreen.tsx:66-405	270,287,332,349
 I	src/utils/openUpdateLink:openUpdateLink	src/components/AppUpdatePrompt:AppUpdatePrompt	src/components/AppUpdatePrompt.tsx:16-49	40
 I	src/utils/openUpdateLink:openUpdateLink	src/screens/ForceUpdateScreen:ForceUpdateScreen	src/screens/ForceUpdateScreen.tsx:28-53	48
 I	src/utils/paging:pageLimit	src/hooks/usePagedList:usePagedList	src/hooks/usePagedList.ts:47-147	82,116
@@ -168,7 +168,7 @@ I	src/utils/playStoreUrl:resolveUpdateUrl	src/utils/openUpdateLink:openUpdateLin
 I	src/utils/playStoreUrl:storeFallbackUrl	src/utils/openUpdateLink:openUpdateLink	src/utils/openUpdateLink.ts:14-35	26
 I	src/utils/refusal:classifyRefusal	src/components/tournament/FeeEditSheet:FeeEditSheet	src/components/tournament/FeeEditSheet.tsx:76-209	121
 I	src/utils/refusal:classifyRefusal	src/hooks/useGameFeeJoin:useGameFeeJoin	src/hooks/useGameFeeJoin.tsx:53-157	108
-I	src/utils/refusal:classifyRefusal	src/notifications/pushActions:acceptGame	src/notifications/pushActions.ts:313-349	333
+I	src/utils/refusal:classifyRefusal	src/notifications/pushActions:acceptGame	src/notifications/pushActions.ts:314-355	339
 I	src/utils/refusal:classifyRefusal	src/utils/refusal:refusalText	src/utils/refusal.ts:160-167	165
 I	src/utils/refusal:classifyRefusal	src/utils/registration:classifyRegistrationError	src/utils/registration.ts:32-43	33
 I	src/utils/refusal:classifyRefusal	src/utils/tournamentEdit:editErrorLabel	src/utils/tournamentEdit.ts:233-257	256

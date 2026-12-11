@@ -1,9 +1,9 @@
 #index-core/1	calls	src.hooks.p02
-I	src/hooks/useUnavailableScreen:useUnavailableScreen	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	270
+I	src/hooks/useUnavailableScreen:useUnavailableScreen	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	271
 I	src/hooks/useUnreadCount:readOnce	src/hooks/useUnreadCount:run	src/hooks/useUnreadCount.ts:40-49	44
-I	src/hooks/useUnreadCount:refreshUnreadCount	src/notifications/fcm:onMessage	src/notifications/fcm.ts:274-326	285
+I	src/hooks/useUnreadCount:refreshUnreadCount	src/notifications/fcm:onMessage	src/notifications/fcm.ts:277-338	297
 I	src/hooks/useUnreadCount:refreshUnreadCount	src/screens/HomeScreen:HomeScreen	src/screens/HomeScreen.tsx:108-732	421
-I	src/hooks/useUnreadCount:resetUnreadCount	src/auth/AuthContext:AuthProvider	src/auth/AuthContext.tsx:138-525	156
+I	src/hooks/useUnreadCount:resetUnreadCount	src/auth/AuthContext:AuthProvider	src/auth/AuthContext.tsx:140-547	158
 I	src/hooks/useUnreadCount:run	src/hooks/useUnreadCount:refreshUnreadCount	src/hooks/useUnreadCount.ts:51-58	56
 I	src/hooks/useUnreadCount:useUnreadBadgeCount	src/screens/HomeScreen:HomeScreen	src/screens/HomeScreen.tsx:108-732	161
 I	src/hooks/useUnreadCount:useUnreadBadgeCount	src/screens/NotificationHistoryScreen:NotificationHistoryScreen	src/screens/NotificationHistoryScreen.tsx:128-704	136
@@ -17,5 +17,5 @@ I	src/hooks/useUserMenu:useUserMenu	src/screens/CreateGameScreen:CreateGameScree
 I	src/hooks/useUserMenu:useUserMenu	src/screens/EventDetailScreen:EventDetailScreen	src/screens/EventDetailScreen.tsx:168-2211	354
 I	src/hooks/useUserMenu:useUserMenu	src/screens/GroupDetailScreen:GroupDetailScreen	src/screens/GroupDetailScreen.tsx:94-626	153,159
 I	src/hooks/useUserMenu:useUserMenu	src/screens/InviteMembersScreen:InviteMembersScreen	src/screens/InviteMembersScreen.tsx:46-255	55
-I	src/hooks/useUserMenu:useUserMenu	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:135-1240	144
+I	src/hooks/useUserMenu:useUserMenu	src/screens/TournamentDetailScreen:TournamentDetailScreen	src/screens/TournamentDetailScreen.tsx:136-1243	145
 U	324

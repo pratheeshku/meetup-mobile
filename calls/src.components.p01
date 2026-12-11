@@ -25,7 +25,7 @@ O	src/components/EventCard:EventCard	src/sports/catalog:useSportVisual	src/sport
 O	src/components/EventCard:EventCard	src/sports/style:sportPalette	src/sports/style.ts:55-72	122
 O	src/components/EventCard:EventCard	src/utils/labels:stripIconGlyphs	src/utils/labels.ts:53-62	194
 O	src/components/EventCard:EventCard	src/utils/labels:useSportDisplayName	src/utils/labels.ts:37-40	121
-O	src/components/EventCard:useOptionalUser	src/auth/AuthContext:useAuth	src/auth/AuthContext.tsx:527-533	36
+O	src/components/EventCard:useOptionalUser	src/auth/AuthContext:useAuth	src/auth/AuthContext.tsx:549-555	36
 O	src/components/ForceUpdateGate:ForceUpdateGate	src/hooks/useAppUpdate:useAppUpdate	src/hooks/useAppUpdate.ts:42-110	21
 O	src/components/GameBannerField:GameBannerField	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	37
 O	src/components/GameBannerField:GameBannerField	src/utils/imagePicker:isPickerCancelled	src/utils/imagePicker.ts:54-60	48
@@ -36,8 +36,8 @@ O	src/components/GameFeeFields:GameFeeFields	src/utils/money:formatMoney	src/uti
 O	src/components/GameFeeFields:GameFeeFields	src/utils/money:hasFee	src/utils/money.ts:16-18	79
 O	src/components/GameFeeFields:parseGameFee	src/utils/money:parseAmountToCents	src/utils/money.ts:28-39	29
 O	src/components/GamePaymentsPanel:GamePaymentsPanel	src/api/correlationId:withCorrelationId	src/api/correlationId.ts:27-32	48,79
-O	src/components/GamePaymentsPanel:GamePaymentsPanel	src/api/events:getGamePaymentSummary	src/api/events.ts:619-622	48
-O	src/components/GamePaymentsPanel:GamePaymentsPanel	src/api/events:setGameParticipantPayment	src/api/events.ts:625-637	79
+O	src/components/GamePaymentsPanel:GamePaymentsPanel	src/api/events:getGamePaymentSummary	src/api/events.ts:637-640	48
+O	src/components/GamePaymentsPanel:GamePaymentsPanel	src/api/events:setGameParticipantPayment	src/api/events.ts:643-655	79
 O	src/components/GamePaymentsPanel:GamePaymentsPanel	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	32
 O	src/components/GamePaymentsPanel:GamePaymentsPanel	src/utils/money:formatMoney	src/utils/money.ts:5-13	95
 O	src/components/GamePaymentsPanel:GamePaymentsPanel	src/utils/money:hasFee	src/utils/money.ts:16-18	95
@@ -69,10 +69,11 @@ O	src/components/MobileNumberInput:MobileNumberInput	src/utils/phoneNumber:build
 O	src/components/MobileNumberInput:MobileNumberInput	src/utils/phoneNumber:countryLabel	src/utils/phoneNumber.ts:101-103	64
 O	src/components/MobileNumberInput:MobileNumberInput	src/utils/phoneNumber:nationalDigits	src/utils/phoneNumber.ts:16-18	71
 O	src/components/MobileNumberInput:MobileNumberInput	src/utils/phoneNumber:splitE164	src/utils/phoneNumber.ts:70-98	52
-O	src/components/NotificationBanner:NotificationBanner	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	46
-O	src/components/NotificationBanner:NotificationBanner	src/notifications/notificationBannerStore:dismissBanner	src/notifications/notificationBannerStore.ts:46-52	64,86,108
-O	src/components/NotificationBanner:NotificationBanner	src/notifications/notificationRouting:navigateToNotificationTarget	src/notifications/notificationRouting.ts:202-241	109
-O	src/components/NotificationBanner:NotificationBanner	src/notifications/notificationRouting:resolveNotificationTarget	src/notifications/notificationRouting.ts:47-171	104
+O	src/components/NotificationBanner:NotificationBanner	src/capture/capture:trackNotification	src/capture/capture.ts:199-207	106
+O	src/components/NotificationBanner:NotificationBanner	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	47
+O	src/components/NotificationBanner:NotificationBanner	src/notifications/notificationBannerStore:dismissBanner	src/notifications/notificationBannerStore.ts:46-52	65,87,111
+O	src/components/NotificationBanner:NotificationBanner	src/notifications/notificationRouting:navigateToNotificationTarget	src/notifications/notificationRouting.ts:202-241	112
+O	src/components/NotificationBanner:NotificationBanner	src/notifications/notificationRouting:resolveNotificationTarget	src/notifications/notificationRouting.ts:47-171	107
 O	src/components/NotificationCard:NotificationCard	src/components/NotificationCard:getActionStateLabel	src/components/NotificationCard.tsx:42-48	130
 O	src/components/NotificationCard:NotificationCard	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	69
 O	src/components/NotificationCard:NotificationCard	src/utils/notificationDateUtils:formatNotificationCardTime	src/utils/notificationDateUtils.ts:53-88	129
@@ -146,7 +147,7 @@ O	src/components/court/CourtBookingBlock:ProviderLogo	src/labels/LabelsContext:u
 O	src/components/court/CourtBookingBlock:ProviderLogo	src/utils/httpsUrl:toHttpsUrl	src/utils/httpsUrl.ts:7-10	68
 O	src/components/court/CourtBookingBlock:useCourtProviders	src/api/home:getCourtBooking	src/api/home.ts:497-505	43
 O	src/components/groups/DeleteGroupSheet:DeleteGroupSheet	src/api/correlationId:withCorrelationId	src/api/correlationId.ts:27-32	49
-O	src/components/groups/DeleteGroupSheet:DeleteGroupSheet	src/api/groups:deleteGroup	src/api/groups.ts:507-514	50
+O	src/components/groups/DeleteGroupSheet:DeleteGroupSheet	src/api/groups:deleteGroup	src/api/groups.ts:512-519	50
 O	src/components/groups/DeleteGroupSheet:DeleteGroupSheet	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	37
 O	src/components/groups/DeleteGroupSheet:DeleteGroupSheet	src/utils/apiError:getApiErrorMessage	src/utils/apiError.ts:26-49	59
 O	src/components/groups/DeleteGroupSheet:DeleteGroupSheet	src/utils/apiError:isNotFoundError	src/utils/apiError.ts:57-59	55
@@ -196,4 +197,3 @@ O	src/components/home/UnifiedCard:ItemKindBadge	src/labels/LabelsContext:useT	sr
 O	src/components/home/UnifiedCard:TournamentRegistrationBadge	src/labels/LabelsContext:useT	src/labels/LabelsContext.tsx:167-173	569
 O	src/components/home/UnifiedCard:UnifiedCard	src/hooks/useUserMenu:useUserMenu	src/hooks/useUserMenu.ts:144-357	91
 O	src/components/home/UnifiedCard:UnifiedGameCard	src/components/LifecycleStatusChip:getLifecycleStatusText	src/components/LifecycleStatusChip.tsx:20-38	486
-O	src/components/home/UnifiedCard:UnifiedGameCard	src/hooks/useUserMenu:useUserMenu	src/hooks/useUserMenu.ts:144-357	499

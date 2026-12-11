@@ -1,69 +1,69 @@
 #index-core/1	modules	src.api.p02
-D	interface	src/api/groups:RequestOptions	src/api/groups.ts:46-48		
-M	correlationId	string	47
-D	interface	src/api/groups:GroupApiItem	src/api/groups.ts:61-97		Full-contract-audit fix (2026-09-18, see
-M	id	string	62
-M	name	string	63
-M	description	string | null	64
-M	owner_id	string	65
-M	ownerId	string	66
-M	created_at	string	67
-M	createdAt	string	68
-M	last_activity_at	string | null	69
-M	lastActivityAt	string | null	70
-M	logo_url	string | null	71
-M	logoUrl	string | null	72
-M	owner	{ display_name?: string; displayName?: string; nickname?: string; } | null	73
-M	member_count	number | null	78
-M	memberCount	number | null	79
-M	upcoming_game_count	number | null	80
-M	upcomingGameCount	number | null	81
-M	members_preview	Array<{ display_name?: string; displayName?: string; photo_url?: string | null; photoUrl?: string | null; }>	82
-M	membersPreview	Array<{ display_name?: string; displayName?: string; photo_url?: string | null; photoUrl?: string | null; }>	88
-M	current_user_role	GroupRole	94
-M	currentUserRole	GroupRole	95
-M	role	GroupRole	96
-D	interface	src/api/groups:GroupMembershipApiItem	src/api/groups.ts:106-113		`GET /groups/{group_id}/members` — confirmed to exist (the prior
-M	user_id	string	107
-M	role	string	108
-M	joined_at	string	109
-M	user_display_name	string | null	110
-M	user_nickname	string | null	111
-M	user_photo_url	string | null	112
-S	function	src/api/groups:mapGroupMember	src/api/groups.ts:115-124	(raw: GroupMembershipApiItem): GroupMember	
-S	function	src/api/groups:mapGroupApiItem	src/api/groups.ts:136-178	(raw: GroupApiItem, currentUserRole: GroupRole): Group	Proposed Assumption: `current_user_role` is set per the caller's own
-D	interface	src/api/groups:GetGroupsParams	src/api/groups.ts:180-183		
-M	mine	boolean	181
-M	limit	number	182
-S	const	src/api/groups:LEGACY_HOME_GROUPS_CACHE_KEY	src/api/groups.ts:190-190		Group rows used to be cached here in AsyncStorage (24 h) and served when the live call failed.
-S	function	src/api/groups:clearLegacyHomeGroupsCache	src/api/groups.ts:192-198	async (): Promise<void>	
-S	function	src/api/groups:getGroups	src/api/groups.ts:206-228	async (params?: GetGroupsParams, options?: RequestOptions): Promise<GroupsListResponse>	
-D	interface	src/api/groups:GetMyGroupsOptions	src/api/groups.ts:230-232	RequestOptions	
-M	enrich	boolean	231
-S	function	src/api/groups:getMyGroups	src/api/groups.ts:234-279	async (options?: GetMyGroupsOptions): Promise<GroupsListResponse>	
-S	function	src/api/groups:getGroup	src/api/groups.ts:289-304	async (id: string, options?: RequestOptions): Promise<GroupDetail>	`current_user_role` on the returned `GroupDetail` is always `'none'` —
-S	function	src/api/groups:inviteMember	src/api/groups.ts:316-331	async (groupId: string, userId: string, options?: RequestOptions): Promise<InviteMemberResult>	Proposed Assumption — the invite input. The brief's Step 4 describes
-D	interface	src/api/groups:SuggestedMemberApiItem	src/api/groups.ts:340-345		Suggested-member card as returned by the suggestions endpoint
-M	user_id	string	341
-M	display_name	string | null	342
-M	nickname	string | null	343
-M	image_url	string | null	344
-D	interface	src/api/groups:SuggestedMembersApiResponse	src/api/groups.ts:348-350		Wire shape of `GET /groups/{id}/suggested-members`: an object, not an array.
-M	suggestions	SuggestedMemberApiItem[] | null	349
-S	function	src/api/groups:mapSuggestedMember	src/api/groups.ts:352-359	(raw: SuggestedMemberApiItem): SuggestedMember	
-S	const	src/api/groups:MAX_SUGGESTED_MEMBERS	src/api/groups.ts:362-362		Max cards shown in "Suggested members" (DES-MEETUP-FEEDBACK-001 C4).
-S	function	src/api/groups:getSuggestedMembers	src/api/groups.ts:370-380	async (groupId: string, options?: RequestOptions): Promise<SuggestedMember[]>	Suggested members for a newly created group (DES-MEETUP-FEEDBACK-001 C4):
-S	function	src/api/groups:updateMemberRole	src/api/groups.ts:389-400	async (groupId: string, userId: string, role: GroupMemberRole, options?: RequestOptions): Promise<void>	Full-contract-audit fix: the real endpoint is
-S	function	src/api/groups:getGroupMemberCard	src/api/groups.ts:407-416	async (groupId: string, userId: string, options?: RequestOptions): Promise<UserCardOut>	`GET /groups/{group_id}/members/{user_id}/card` (user details menu, AD-1). Called on every
-S	function	src/api/groups:removeMember	src/api/groups.ts:418-426	async (groupId: string, userId: string, options?: RequestOptions): Promise<void>	
-S	function	src/api/groups:createGroup	src/api/groups.ts:434-446	async (input: CreateGroupInput, options?: RequestOptions): Promise<Group>	`POST /groups` (DES §4.4, §7.3; R-030). Request body is the live
-S	function	src/api/groups:joinGroupByInvitation	src/api/groups.ts:453-463	async (token: string, options?: RequestOptions): Promise<GroupInviteJoinResponse>	`POST /groups/invitations/join` (group-invite-existing-accounts AD-1, AD-2). Signed in; the token goes in the
-S	function	src/api/groups:createGroupInvitation	src/api/groups.ts:470-484	async (groupId: string, options?: RequestOptions & { invitedEmail?: string | null }): Promise<GroupInvitationResponse>	`POST /groups/invitations` (DES-MEETUP-ADDENDUM-shareable-links Decision 15, Decision 24).
-S	function	src/api/groups:updateGroup	src/api/groups.ts:489-502	async (groupId: string, input: UpdateGroupInput, options?: RequestOptions): Promise<Group>	`PATCH /groups/{id}` — update name and description.
-S	function	src/api/groups:deleteGroup	src/api/groups.ts:507-514	async (groupId: string, options?: RequestOptions): Promise<void>	`DELETE /groups/{id}` — soft delete group.
-S	function	src/api/groups:transferGroupOwnership	src/api/groups.ts:519-529	async (groupId: string, newOwnerId: string, options?: RequestOptions): Promise<void>	`POST /groups/{id}/transfer-ownership` — transfer group ownership to another member.
-S	function	src/api/groups:uploadGroupLogo	src/api/groups.ts:534-554	async (groupId: string, fileUri: string, fileName: string, fileType: string, options?: RequestOptions): Promise<void>	`POST /groups/{id}/logo` — multipart file upload for group logo.
-S	function	src/api/groups:deleteGroupLogo	src/api/groups.ts:559-566	async (groupId: string, options?: RequestOptions): Promise<void>	`DELETE /groups/{id}/logo` — remove group logo.
+D	interface	src/api/groups:RequestOptions	src/api/groups.ts:47-49		
+M	correlationId	string	48
+D	interface	src/api/groups:GroupApiItem	src/api/groups.ts:62-98		Full-contract-audit fix (2026-09-18, see
+M	id	string	63
+M	name	string	64
+M	description	string | null	65
+M	owner_id	string	66
+M	ownerId	string	67
+M	created_at	string	68
+M	createdAt	string	69
+M	last_activity_at	string | null	70
+M	lastActivityAt	string | null	71
+M	logo_url	string | null	72
+M	logoUrl	string | null	73
+M	owner	{ display_name?: string; displayName?: string; nickname?: string; } | null	74
+M	member_count	number | null	79
+M	memberCount	number | null	80
+M	upcoming_game_count	number | null	81
+M	upcomingGameCount	number | null	82
+M	members_preview	Array<{ display_name?: string; displayName?: string; photo_url?: string | null; photoUrl?: string | null; }>	83
+M	membersPreview	Array<{ display_name?: string; displayName?: string; photo_url?: string | null; photoUrl?: string | null; }>	89
+M	current_user_role	GroupRole	95
+M	currentUserRole	GroupRole	96
+M	role	GroupRole	97
+D	interface	src/api/groups:GroupMembershipApiItem	src/api/groups.ts:107-114		`GET /groups/{group_id}/members` — confirmed to exist (the prior
+M	user_id	string	108
+M	role	string	109
+M	joined_at	string	110
+M	user_display_name	string | null	111
+M	user_nickname	string | null	112
+M	user_photo_url	string | null	113
+S	function	src/api/groups:mapGroupMember	src/api/groups.ts:116-125	(raw: GroupMembershipApiItem): GroupMember	
+S	function	src/api/groups:mapGroupApiItem	src/api/groups.ts:137-179	(raw: GroupApiItem, currentUserRole: GroupRole): Group	Proposed Assumption: `current_user_role` is set per the caller's own
+D	interface	src/api/groups:GetGroupsParams	src/api/groups.ts:181-184		
+M	mine	boolean	182
+M	limit	number	183
+S	const	src/api/groups:LEGACY_HOME_GROUPS_CACHE_KEY	src/api/groups.ts:191-191		Group rows used to be cached here in AsyncStorage (24 h) and served when the live call failed.
+S	function	src/api/groups:clearLegacyHomeGroupsCache	src/api/groups.ts:193-199	async (): Promise<void>	
+S	function	src/api/groups:getGroups	src/api/groups.ts:207-229	async (params?: GetGroupsParams, options?: RequestOptions): Promise<GroupsListResponse>	
+D	interface	src/api/groups:GetMyGroupsOptions	src/api/groups.ts:231-233	RequestOptions	
+M	enrich	boolean	232
+S	function	src/api/groups:getMyGroups	src/api/groups.ts:235-280	async (options?: GetMyGroupsOptions): Promise<GroupsListResponse>	
+S	function	src/api/groups:getGroup	src/api/groups.ts:290-305	async (id: string, options?: RequestOptions): Promise<GroupDetail>	`current_user_role` on the returned `GroupDetail` is always `'none'` —
+S	function	src/api/groups:inviteMember	src/api/groups.ts:317-332	async (groupId: string, userId: string, options?: RequestOptions): Promise<InviteMemberResult>	Proposed Assumption — the invite input. The brief's Step 4 describes
+D	interface	src/api/groups:SuggestedMemberApiItem	src/api/groups.ts:341-346		Suggested-member card as returned by the suggestions endpoint
+M	user_id	string	342
+M	display_name	string | null	343
+M	nickname	string | null	344
+M	image_url	string | null	345
+D	interface	src/api/groups:SuggestedMembersApiResponse	src/api/groups.ts:349-351		Wire shape of `GET /groups/{id}/suggested-members`: an object, not an array.
+M	suggestions	SuggestedMemberApiItem[] | null	350
+S	function	src/api/groups:mapSuggestedMember	src/api/groups.ts:353-360	(raw: SuggestedMemberApiItem): SuggestedMember	
+S	const	src/api/groups:MAX_SUGGESTED_MEMBERS	src/api/groups.ts:363-363		Max cards shown in "Suggested members" (DES-MEETUP-FEEDBACK-001 C4).
+S	function	src/api/groups:getSuggestedMembers	src/api/groups.ts:371-381	async (groupId: string, options?: RequestOptions): Promise<SuggestedMember[]>	Suggested members for a newly created group (DES-MEETUP-FEEDBACK-001 C4):
+S	function	src/api/groups:updateMemberRole	src/api/groups.ts:390-401	async (groupId: string, userId: string, role: GroupMemberRole, options?: RequestOptions): Promise<void>	Full-contract-audit fix: the real endpoint is
+S	function	src/api/groups:getGroupMemberCard	src/api/groups.ts:408-417	async (groupId: string, userId: string, options?: RequestOptions): Promise<UserCardOut>	`GET /groups/{group_id}/members/{user_id}/card` (user details menu, AD-1). Called on every
+S	function	src/api/groups:removeMember	src/api/groups.ts:419-427	async (groupId: string, userId: string, options?: RequestOptions): Promise<void>	
+S	function	src/api/groups:createGroup	src/api/groups.ts:435-447	async (input: CreateGroupInput, options?: RequestOptions): Promise<Group>	`POST /groups` (DES §4.4, §7.3; R-030). Request body is the live
+S	function	src/api/groups:joinGroupByInvitation	src/api/groups.ts:454-468	async (token: string, options?: RequestOptions): Promise<GroupInviteJoinResponse>	`POST /groups/invitations/join` (group-invite-existing-accounts AD-1, AD-2). Signed in; the token goes in the
+S	function	src/api/groups:createGroupInvitation	src/api/groups.ts:475-489	async (groupId: string, options?: RequestOptions & { invitedEmail?: string | null }): Promise<GroupInvitationResponse>	`POST /groups/invitations` (DES-MEETUP-ADDENDUM-shareable-links Decision 15, Decision 24).
+S	function	src/api/groups:updateGroup	src/api/groups.ts:494-507	async (groupId: string, input: UpdateGroupInput, options?: RequestOptions): Promise<Group>	`PATCH /groups/{id}` — update name and description.
+S	function	src/api/groups:deleteGroup	src/api/groups.ts:512-519	async (groupId: string, options?: RequestOptions): Promise<void>	`DELETE /groups/{id}` — soft delete group.
+S	function	src/api/groups:transferGroupOwnership	src/api/groups.ts:524-534	async (groupId: string, newOwnerId: string, options?: RequestOptions): Promise<void>	`POST /groups/{id}/transfer-ownership` — transfer group ownership to another member.
+S	function	src/api/groups:uploadGroupLogo	src/api/groups.ts:539-559	async (groupId: string, fileUri: string, fileName: string, fileType: string, options?: RequestOptions): Promise<void>	`POST /groups/{id}/logo` — multipart file upload for group logo.
+S	function	src/api/groups:deleteGroupLogo	src/api/groups.ts:564-571	async (groupId: string, options?: RequestOptions): Promise<void>	`DELETE /groups/{id}/logo` — remove group logo.
 D	interface	src/api/home:BannerItem	src/api/home.ts:21-27		
 M	id	string	22
 M	image_url	string	23

@@ -3,18 +3,19 @@ Format 1. Records are tab-separated, one per line; see FORMAT.md in sadhana libs
 ## Start here
 Search this folder with grep or ripgrep: a symbol name finds its record in modules/, its callers in calls/, its routes in routes. STAMP says which commit this index describes; if source_commit is not the commit you are on, the index may be stale. This folder is generated: never edit it by hand.
 ## Index files
-api-calls	187	11379
-calls/src.api	4	236
-calls/src.api.p01	206	24556
-calls/src.api.p02	206	24472
-calls/src.api.p03	101	14441
-calls/src.attribution	9	869
-calls/src.auth	108	11824
-calls/src.components	5	525
-calls/src.components.p01	199	24531
-calls/src.components.p02	183	24555
-calls/src.components.p03	169	24444
-calls/src.components.p04	128	19079
+api-calls	188	11442
+calls/src.api	4	261
+calls/src.api.p01	207	24465
+calls/src.api.p02	206	24514
+calls/src.api.p03	113	15825
+calls/src.attribution	9	871
+calls/src.auth	119	13003
+calls/src.capture	52	5498
+calls/src.components	5	509
+calls/src.components.p01	199	24538
+calls/src.components.p02	183	24524
+calls/src.components.p03	169	24471
+calls/src.components.p04	129	19204
 calls/src.diagnostics	109	12534
 calls/src.greeting	48	5171
 calls/src.hooks	3	216
@@ -23,18 +24,18 @@ calls/src.hooks.p02	21	2549
 calls/src.labels	3	180
 calls/src.labels.p01	183	24523
 calls/src.labels.p02	84	10535
-calls/src.links	93	9864
-calls/src.navigation	81	10648
+calls/src.links	93	9866
+calls/src.navigation	83	10901
 calls/src.notifications	3	283
-calls/src.notifications.p01	164	24426
-calls/src.notifications.p02	72	10738
+calls/src.notifications.p01	165	24426
+calls/src.notifications.p02	74	11092
 calls/src.onboarding	3	166
-calls/src.screens	4	367
+calls/src.screens	4	359
 calls/src.screens.p01	197	24515
-calls/src.screens.p02	205	24527
-calls/src.screens.p03	148	20178
+calls/src.screens.p02	205	24561
+calls/src.screens.p03	152	20624
 calls/src.sports	53	5821
-calls/src.storage	19	1739
+calls/src.storage	19	1740
 calls/src.theme	2	34
 calls/src.types	2	34
 calls/src.utils	6	464
@@ -45,18 +46,19 @@ calls/src.utils.p04	176	24473
 calls/src.utils.p05	108	14649
 config	1	28
 deps	4	84
-deps.p01	389	24552
-deps.p02	400	19582
-deps.p03	180	9276
-files	49	1437
-imports	86	2457
+deps.p01	389	24570
+deps.p02	400	19584
+deps.p03	181	9323
+files	51	1539
+imports	92	2630
 modules/src.api	5	280
-modules/src.api.p01	210	18381
+modules/src.api.p01	213	18809
 modules/src.api.p02	253	20529
 modules/src.api.p03	113	10119
-modules/src.api.p04	193	23620
+modules/src.api.p04	193	23621
 modules/src.attribution	9	1092
-modules/src.auth	74	7093
+modules/src.auth	74	7096
+modules/src.capture	36	3979
 modules/src.components	19	2083
 modules/src.components.auth	27	1280
 modules/src.components.closure	27	1701
@@ -88,7 +90,7 @@ modules/src.hooks	229	17384
 modules/src.labels	17	2371
 modules/src.links	64	7729
 modules/src.navigation	130	13590
-modules/src.notifications	112	19552
+modules/src.notifications	112	19599
 modules/src.onboarding	13	1070
 modules/src.screens	157	20900
 modules/src.sports	26	2250
@@ -106,10 +108,11 @@ modules/src.utils.p04	114	13636
 routes	48	6854
 schema	1	28
 tests/__tests__	4	299
-tests/src	18	1813
+tests/src	19	1922
 tests/src.api	12	1101
 tests/src.attribution	1	36
 tests/src.auth	17	1799
+tests/src.capture	4	371
 tests/src.components	131	16592
 tests/src.greeting	5	429
 tests/src.hooks	18	1951
@@ -129,9 +132,10 @@ tests/src.test-utils	45	4102
 tests/src.theme	3	230
 tests/src.utils	35	3652
 ## Modules
-src.api	typescript	24	360	55	0
+src.api	typescript	25	363	55	0
 src.attribution	typescript	1	6	67	0
 src.auth	typescript	9	40	55	0
+src.capture	typescript	1	22	64	0
 src.components	typescript	167	661	15	0
 src.diagnostics	typescript	1	32	75	0
 src.greeting	typescript	3	36	53	0
@@ -148,14 +152,14 @@ src.theme	typescript	3	21	48	0
 src.types	typescript	12	159	55	0
 src.utils	typescript	53	439	59	0
 ## Totals
-files parsed	677
+files parsed	683
 files failed	0
-symbols	2251
-call edges written	2579
-unresolved calls	5867
+symbols	2276
+call edges written	2635
+unresolved calls	5883
 purpose coverage %	39
-largest index file	calls/src.api.p01	206	24556
-non-Python-TypeScript files	48
+largest index file	deps.p01	389	24570
+non-Python-TypeScript files	51
 max_lines	400
 max_bytes	24576
 signature_limit	200
@@ -166,7 +170,7 @@ fastapi	none recognised
 sqlalchemy	none recognised
 alembic	none recognised
 react-navigation	found 47
-api-calls	found 186
+api-calls	found 187
 ## Parse failures
 none
 ## Outside roots

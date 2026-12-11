@@ -1,4 +1,5 @@
 #index-core/1	deps	deps.p02
+P	npm	third	color-string	1.9.1	package-lock.json
 P	npm	third	colorette	1.4.0	package-lock.json
 P	npm	third	combined-stream	1.0.8	package-lock.json
 P	npm	third	command-exists	1.2.9	package-lock.json
@@ -397,4 +398,3 @@ P	npm	third	re2js	2.8.6	package-lock.json
 P	npm	third	react	19.2.3	package-lock.json
 P	npm	third	react-devtools-core	6.1.5	package-lock.json
 P	npm	third	react-freeze	1.0.4	package-lock.json
-P	npm	third	react-is	16.13.1	package-lock.json

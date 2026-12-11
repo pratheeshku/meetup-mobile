@@ -1,4 +1,4 @@
 #index-core/1	calls	src.api
-X	calls/src.api.p01	src/api/client:endSession	src/api/events:getEvent
-X	calls/src.api.p02	src/api/events:getEventClosure	src/api/teams:removeTeamMember
-X	calls/src.api.p03	src/api/teams:requestToJoinTeam	233
+X	calls/src.api.p01	src/api/captureConfig:getCaptureConfig	src/api/correlationId:withCorrelationId
+X	calls/src.api.p02	src/api/correlationId:withCorrelationId	src/api/teams:getMyTeams
+X	calls/src.api.p03	src/api/teams:getMyTeams	237

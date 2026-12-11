@@ -11,21 +11,21 @@ S	function	src/navigation/CreateTabButton:navigateToCreate	src/navigation/Create
 S	component	src/navigation/CreateTabButton:CreateFab	src/navigation/CreateTabButton.tsx:65-105	({ style, testID, }: { style: BottomTabBarButtonProps["*"]; testID: BottomTabBarButtonProps["*"]; }): React.JSX.Element	
 S	component	src/navigation/CreateTabButton:CreateTabScreen	src/navigation/CreateTabButton.tsx:108-110	(): null	Required by the tab navigator; never rendered because the button never selects the tab.
 S	component	src/navigation/OnboardingOverlay:OnboardingOverlay	src/navigation/OnboardingOverlay.tsx:14-24	({ userId }: { userId: string }): React.JSX.Element | null	
-D	type	src/navigation/RootNavigator:AppRootParamList	src/navigation/RootNavigator.tsx:163-168	{ Tabs: undefined; Completion: undefined; /** Deep-links AD-7: a signed-in device can open the reset screen; it is signed out on success. */ ResetPassword: undefined; }	
-M	Tabs	undefined	164
-M	Completion	undefined	165
-M	ResetPassword	undefined	167
-S	function	src/navigation/RootNavigator:tabScreenOptions	src/navigation/RootNavigator.tsx:194-210	({ route, }: { route: { name: keyof AppTabParamList }; }): BottomTabNavigationOptions	
-S	component	src/navigation/RootNavigator:AuthStack	src/navigation/RootNavigator.tsx:212-260	(): React.JSX.Element	
-S	component	src/navigation/RootNavigator:HomeStack	src/navigation/RootNavigator.tsx:262-314	(): React.JSX.Element	
-S	component	src/navigation/RootNavigator:BookCourtStack	src/navigation/RootNavigator.tsx:317-328	(): React.JSX.Element	priority-changes-nov30 AD-5: the Book court tab.
-S	component	src/navigation/RootNavigator:GroupsStack	src/navigation/RootNavigator.tsx:337-379	(): React.JSX.Element	
-S	component	src/navigation/RootNavigator:TournamentsStack	src/navigation/RootNavigator.tsx:381-407	(): React.JSX.Element	
-S	component	src/navigation/RootNavigator:ProfileStack	src/navigation/RootNavigator.tsx:409-455	(): React.JSX.Element	
-S	function	src/navigation/RootNavigator:homeTabListeners	src/navigation/RootNavigator.tsx:457-465	({ navigation, }: { navigation: { navigate: (route: string, params?: unknown) => void }; })	
-S	component	src/navigation/RootNavigator:AppStack	src/navigation/RootNavigator.tsx:467-500	(): React.JSX.Element	
-S	component	src/navigation/RootNavigator:AppRoot	src/navigation/RootNavigator.tsx:502-519	(): React.JSX.Element	
-S	component	src/navigation/RootNavigator:RootNavigator	src/navigation/RootNavigator.tsx:521-703	(): React.JSX.Element	
+D	type	src/navigation/RootNavigator:AppRootParamList	src/navigation/RootNavigator.tsx:164-169	{ Tabs: undefined; Completion: undefined; /** Deep-links AD-7: a signed-in device can open the reset screen; it is signed out on success. */ ResetPassword: undefined; }	
+M	Tabs	undefined	165
+M	Completion	undefined	166
+M	ResetPassword	undefined	168
+S	function	src/navigation/RootNavigator:tabScreenOptions	src/navigation/RootNavigator.tsx:195-211	({ route, }: { route: { name: keyof AppTabParamList }; }): BottomTabNavigationOptions	
+S	component	src/navigation/RootNavigator:AuthStack	src/navigation/RootNavigator.tsx:213-261	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:HomeStack	src/navigation/RootNavigator.tsx:263-315	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:BookCourtStack	src/navigation/RootNavigator.tsx:318-329	(): React.JSX.Element	priority-changes-nov30 AD-5: the Book court tab.
+S	component	src/navigation/RootNavigator:GroupsStack	src/navigation/RootNavigator.tsx:338-380	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:TournamentsStack	src/navigation/RootNavigator.tsx:382-408	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:ProfileStack	src/navigation/RootNavigator.tsx:410-456	(): React.JSX.Element	
+S	function	src/navigation/RootNavigator:homeTabListeners	src/navigation/RootNavigator.tsx:458-466	({ navigation, }: { navigation: { navigate: (route: string, params?: unknown) => void }; })	
+S	component	src/navigation/RootNavigator:AppStack	src/navigation/RootNavigator.tsx:468-501	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:AppRoot	src/navigation/RootNavigator.tsx:503-520	(): React.JSX.Element	
+S	component	src/navigation/RootNavigator:RootNavigator	src/navigation/RootNavigator.tsx:522-716	(): React.JSX.Element	
 D	type	src/navigation/accessNotice:Listener	src/navigation/accessNotice.ts:15-15	() => void	
 S	function	src/navigation/accessNotice:emit	src/navigation/accessNotice.ts:20-22	(): void	
 S	function	src/navigation/accessNotice:isAccessNoticeShowing	src/navigation/accessNotice.ts:25-27	(): boolean	True while the notice is waiting to be shown or on screen.
