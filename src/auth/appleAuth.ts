@@ -18,6 +18,7 @@ import { getInvitationFields, noteJoinedGroup } from '../links/linkStore';
 import type { InvitationFields } from '../links/linkStore';
 import { isSignupRequired } from './types';
 import type { AuthResponse, SignupRequiredResponse, SocialSignInResult } from './types';
+import { identifyAccount, trackGroupJoinedByInvite } from '../capture/capture';
 
 export class AppleSignInCancelledError extends Error {
   constructor() {
@@ -104,6 +105,9 @@ export async function signIn(): Promise<SocialSignInResult> {
     }
     await saveTokens(data.access_token, data.refresh_token);
     noteJoinedGroup(data.joined_group_id);
+    // capture-onboarding CO-02, CO-03: the session exists; a group joined at account creation is recorded under it.
+    identifyAccount(data.user?.id);
+    trackGroupJoinedByInvite(data.joined_group_id);
     return { kind: 'signed_in', user: data.user };
   } catch {
     // Never expose server detail

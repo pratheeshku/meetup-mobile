@@ -270,13 +270,25 @@ function toStringRecord(data: RemoteMessage['data']): Record<string, string> {
  * Logs only the message id and notification type (a fixed backend enum
  * value, not user content) — never title/body/entity id (R-111, task
  * brief Rules: "No notification content logged").
+ *
+ * `onReceived` (capture-onboarding CO-04) is given the `notification_type` of every foreground
+ * message that carries one, before it is displayed.
  */
-export function onMessage(): () => void {
+export function onMessage(onReceived?: (notificationType: string) => void): () => void {
   return onFcmMessage(messaging, remoteMessage => {
     console.log('[fcm] foreground message received', {
       messageId: remoteMessage.messageId,
       notificationType: remoteMessage.data?.notification_type,
     });
+
+    // capture-onboarding CO-04: the caller records `notification.received` with the type only (never title, body or sender).
+    if (onReceived && typeof remoteMessage.data?.notification_type === 'string') {
+      try {
+        onReceived(remoteMessage.data.notification_type);
+      } catch {
+        // Recording must never stop the message from being shown.
+      }
+    }
 
     // Bell badge (Home header): a foreground push carrying a notification type is a new stored
     // notification, so the count is read back from the server. It is never incremented locally

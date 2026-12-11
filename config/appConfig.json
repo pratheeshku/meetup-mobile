@@ -8,8 +8,8 @@
   "supportContact": "pratheeshknow@gmail.com",
   "reportFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSepcUYvSlC8C6YRJN9-eBVaZTzjMjeJS245kGY_OmQdiyQUcg/viewform",
   "ios": {
-    "marketingVersion": "1.13",
-    "buildNumber": "68",
+    "marketingVersion": "1.14",
+    "buildNumber": "69",
     "apiBaseUrl": "https://gameonsg.alsha.com.sg",
     "avatarBucketBaseUrl": "https://gameonsg.alsha.com.sg/media"
   },

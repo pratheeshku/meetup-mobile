@@ -339,3 +339,24 @@ jest.mock('react-native-share', () => {
   };
   return { __esModule: true, default: api, Social: api.Social };
 });
+
+// @pratheeshku/capture-core-rn (capture-onboarding CO-08): the SDK's native module (TurboModule
+// "CaptureCore") does not exist under Jest, and no test may send events. Mocked centrally per the
+// convention above; tests assert on these jest.fn()s. <CaptureRoot> renders its children only.
+jest.mock('@pratheeshku/capture-core-rn', () => {
+  const React = require('react');
+  return {
+    init: jest.fn(() => Promise.resolve()),
+    track: jest.fn(),
+    screen: jest.fn(),
+    navigationStateChanged: jest.fn(),
+    identify: jest.fn(),
+    reset: jest.fn(),
+    consent: jest.fn(),
+    flush: jest.fn(() => Promise.resolve()),
+    setEnabled: jest.fn(),
+    CaptureRoot: ({ children }) => React.createElement(React.Fragment, null, children),
+    SDK_NAME: 'capture-core-rn',
+    SDK_VERSION: '1.1.1',
+  };
+});

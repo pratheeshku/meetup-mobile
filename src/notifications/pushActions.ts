@@ -38,6 +38,7 @@ import { classifyRegistrationError } from '../utils/registration';
 import { PLAN_CHANNEL_ID } from './channels';
 import { navigateToNotificationTarget, resolveNotificationTarget } from './notificationRouting';
 import { platformNotificationOptions } from './platformOptions';
+import { trackKeyAction } from '../capture/capture';
 
 /**
  * When true, Accept and Leave group require device authentication (Face ID /
@@ -317,6 +318,11 @@ async function acceptGame(eventId: string, ctx: CallContext): Promise<string> {
       { accept: true },
       ctx,
     );
+    // capture-onboarding CO-03 (recorded when the SDK runs in this JS runtime, i.e. the app is open).
+    trackKeyAction('game.joined', {
+      game_id: eventId,
+      status: data?.participation_status === 'waitlisted' ? 'waitlisted' : 'going',
+    });
     if (data?.participation_status === 'going') {
       return currentT('mob.push_action_result.going');
     }
@@ -375,6 +381,7 @@ async function acceptTournament(tournamentId: string, ctx: CallContext): Promise
 async function registerTournamentDirect(tournamentId: string, ctx: CallContext): Promise<string> {
   try {
     await apiClient.post(`/tournaments/${tournamentId}/registrations`, undefined, ctx);
+    trackKeyAction('tournament.registered', { tournament_id: tournamentId });
     return currentT('mob.reg.push.registered_free');
   } catch (error) {
     if (statusOf(error) === 404) {
@@ -434,6 +441,7 @@ async function leaveGroup(groupId: string, ctx: CallContext): Promise<string> {
 async function declineGame(eventId: string, ctx: CallContext): Promise<string> {
   try {
     await apiClient.post(`/events/${eventId}/invitations/respond`, { accept: false }, ctx);
+    trackKeyAction('game.declined', { game_id: eventId });
     return currentT('mob.respond.you_declined');
   } catch (error) {
     const status = statusOf(error);

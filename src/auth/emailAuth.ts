@@ -11,6 +11,7 @@ import { saveTokens } from '../storage/tokens';
 import { getTermsVersion } from './terms';
 import { getInvitationFields, noteJoinedGroup } from '../links/linkStore';
 import type { AuthResponse } from './types';
+import { identifyAccount, trackGroupJoinedByInvite, trackKeyAction } from '../capture/capture';
 import type { UserProfile } from '../types/user';
 
 export interface SignupParams {
@@ -66,6 +67,9 @@ export async function signup(params: SignupParams): Promise<void> {
   });
   clearAttributionCode();
   noteJoinedGroup(data?.joined_group_id);
+  // capture-onboarding CO-03: the account exists once POST /auth/signup answered 2xx (no session yet: verification comes next).
+  trackKeyAction('account.signed_up', { method: 'email' });
+  trackGroupJoinedByInvite(data?.joined_group_id);
 }
 
 /**
@@ -88,6 +92,9 @@ export async function completeSignup(params: {
   await saveTokens(data.access_token, data.refresh_token);
   // The invitation fields travelled in the sign-up ticket (sent on the social callback only).
   noteJoinedGroup(data.joined_group_id);
+  // capture-onboarding CO-02, CO-03: the session exists; a group joined at account creation is recorded under it.
+  identifyAccount(data.user?.id);
+  trackGroupJoinedByInvite(data.joined_group_id);
   return data.user;
 }
 
