@@ -1,0 +1,12 @@
+#index-core/1	file-imports	file-imports
+X	file-imports.p01	App.tsx	src/components/LifecycleStatusChip.tsx
+X	file-imports.p02	src/components/LifecycleStatusChip.tsx	src/components/home/ListItemCard.tsx
+X	file-imports.p03	src/components/home/NextGameCard.tsx	src/components/tournament/FeeEditSheet.tsx
+X	file-imports.p04	src/components/tournament/FeeEditSheet.tsx	src/components/tournament/v2/tabs/ResultsTab.tsx
+X	file-imports.p05	src/components/tournament/v2/tabs/ReviewFixturesSheet.tsx	src/hooks/useMobileNumberSave.ts
+X	file-imports.p06	src/hooks/useMobileNumberSave.ts	src/screens/CreateGameScreen.tsx
+X	file-imports.p07	src/screens/CreateGameScreen.tsx	src/screens/LoginScreen.tsx
+X	file-imports.p08	src/screens/LoginScreen.tsx	src/screens/__tests__/CompletionNotice.test.tsx
+X	file-imports.p09	src/screens/__tests__/CreateGameBannerVenues.test.tsx	src/screens/__tests__/HomeStatsStrip.test.tsx
+X	file-imports.p10	src/screens/__tests__/HomeStatsStrip.test.tsx	src/screens/__tests__/TournamentWizardPolish.test.tsx
+X	file-imports.p11	src/screens/__tests__/TournamentWizardPolish.test.tsx	src/utils/tournamentWizard.ts

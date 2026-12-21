@@ -25,7 +25,6 @@ F	implementation-status-ADDENDUM-MOBILE-SKILL-DELETE-001.md
 F	implementation-status-DES-MEETUP-ADDENDUM-VENUE-CATALOGUE.md
 F	implementation-status-DES-MEETUP-ADDENDUM-email-auth.md
 F	implementation-status-DES-MEETUP-MOBILE-create-game-rebuild-cta-fix.md
-F	index.js
 F	jest.config.js
 F	jest.setup.documents.js
 F	jest.setup.js
@@ -43,7 +42,6 @@ F	scripts/ios-set-environment.rb
 F	scripts/ios-signing.sh
 F	scripts/ios-write-dummy-google-service-plist.rb
 F	scripts/report-release-build.sh
-F	scripts/requirements-play-upload.txt
 F	src/greeting/contract/client-fallback-examples-v1.json
 F	src/greeting/contract/unicode-table-v1.json
 F	tsconfig.json

@@ -1,0 +1,10 @@
+#index-core/1	unmatched	unmatched
+Z	npm	../../../assets/gameonsg-wordmark.png	src/components/home/__tests__/homeComponents.test.tsx
+Z	npm	../../assets/gameonsg-logo-full.png	src/components/home/BannerCarousel.tsx
+Z	npm	../../assets/gameonsg-wordmark.png	src/components/home/DashboardBanner.tsx
+Z	npm	../../assets/gameonsg-wordmark.png	src/components/home/HomeTopBar.tsx
+Z	npm	../assets/gameonsg-logo-full.png	src/components/LoadingView.tsx
+Z	npm	../assets/gameonsg-logo-full.png	src/screens/ForgotPasswordScreen.tsx
+Z	npm	../assets/gameonsg-logo-full.png	src/screens/LoginScreen.tsx
+Z	npm	../assets/gameonsg-logo-full.png	src/screens/RegisterScreen.tsx
+Z	npm	../assets/gameonsg-logo-full.png	src/screens/ResetPasswordScreen.tsx

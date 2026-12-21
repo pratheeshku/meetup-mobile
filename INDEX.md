@@ -45,11 +45,32 @@ calls/src.utils.p03	189	24516
 calls/src.utils.p04	176	24473
 calls/src.utils.p05	108	14649
 config	1	28
-deps	4	84
+dep-chain	9	450
+dep-chain.p01	257	24528
+dep-chain.p02	266	24536
+dep-chain.p03	316	24557
+dep-chain.p04	358	24534
+dep-chain.p05	364	24547
+dep-chain.p06	376	24518
+dep-chain.p07	369	24568
+dep-chain.p08	206	13296
+deps	4	81
 deps.p01	389	24570
 deps.p02	400	19584
-deps.p03	181	9323
-files	51	1539
+deps.p03	178	9088
+file-imports	12	1122
+file-imports.p01	400	23596
+file-imports.p02	347	24560
+file-imports.p03	327	24555
+file-imports.p04	292	24496
+file-imports.p05	317	24541
+file-imports.p06	355	24514
+file-imports.p07	387	24528
+file-imports.p08	352	24542
+file-imports.p09	323	24547
+file-imports.p10	313	24519
+file-imports.p11	224	14645
+files	49	1489
 imports	92	2630
 modules/src.api	5	280
 modules/src.api.p01	213	18809
@@ -105,8 +126,19 @@ modules/src.utils.p01	182	24213
 modules/src.utils.p02	190	23679
 modules/src.utils.p03	194	23127
 modules/src.utils.p04	114	13636
+outside-imports	5	445
+outside-imports.p01	297	24528
+outside-imports.p02	283	24538
+outside-imports.p03	278	24512
+outside-imports.p04	182	16133
+pkg-kinds	4	190
+pkg-kinds.p01	287	24565
+pkg-kinds.p02	356	24514
+pkg-kinds.p03	324	22028
+provides	1	32
 routes	48	6854
 schema	1	28
+startup	83	2405
 tests/__tests__	4	299
 tests/src	19	1922
 tests/src.api	12	1101
@@ -131,6 +163,7 @@ tests/src.storage	2	136
 tests/src.test-utils	45	4102
 tests/src.theme	3	230
 tests/src.utils	35	3652
+unmatched	10	728
 ## Modules
 src.api	typescript	25	363	55	0
 src.attribution	typescript	1	6	67	0
@@ -159,18 +192,33 @@ call edges written	2635
 unresolved calls	5883
 purpose coverage %	39
 largest index file	deps.p01	389	24570
-non-Python-TypeScript files	51
+non-Python-TypeScript files	49
 max_lines	400
 max_bytes	24576
 signature_limit	200
 purpose_limit	120
 list_cap	20
+packages_imported	697
+packages_declared_not_imported	8
+packages_build_only	184
+packages_test_only	3
+packages_unknown_usage	0
+packages_unverified_usage	0
+unmatched_imports	9
+startup_files	81
+unpinned_requirements	0
+test_tools_unmatched	0
+provides_timeout_s	30
+provides_retries	3
+provides_max_bytes	104857600
+provides_max_entries	200000
 ## Conventions
 fastapi	none recognised
 sqlalchemy	none recognised
 alembic	none recognised
 react-navigation	found 47
 api-calls	found 187
+library-impact	found 1
 ## Parse failures
 none
 ## Outside roots

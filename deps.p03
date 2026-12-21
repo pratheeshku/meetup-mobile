@@ -176,6 +176,3 @@ P	npm	third	yargs-parser	21.1.1	package-lock.json
 P	npm	third	yocto-queue	0.1.0	package-lock.json
 P	npm	third	zod	4.6.4	package-lock.json
 P	npm	third	zod-validation-error	4.0.2	package-lock.json
-P	python	third	google-api-python-client	2.202.0	scripts/requirements-play-upload.txt
-P	python	third	google-auth	2.62.1	scripts/requirements-play-upload.txt
-P	python	third	google-auth-httplib2	0.4.4	scripts/requirements-play-upload.txt
