@@ -48,3 +48,5 @@ This repository has a generated index of its code on the `code-index` branch.
 4. Open only the file and line range the index gives. Do not read a source file of more than
    150 lines in full before checking the index.
 5. Never edit `.code-index/` or the `code-index` branch. CI rebuilds it after every merge to main.
+
+Library impact is configured in `.index-core.toml` by `entry_files` (`index.js`, `App.tsx`: start-up files outside `src`) and `test_tools` (jest and its helpers). `sadhana_vendor` is not set: the one sadhana package is recognised by its npm scope.

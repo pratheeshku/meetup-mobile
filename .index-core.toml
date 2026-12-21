@@ -1,8 +1,21 @@
 # index-core configuration (DES-INDEX-CORE-001). Invalid or missing keys fail the index run.
 app = "meetup-mobile"
 
-# React Native app code under src/. App.tsx cannot be a root (roots must be directories); it is a thin entry file.
+# React Native app code under src/.
 typescript_roots = ["src"]
+
+# Start-up files outside the root. Both are read for their imports only. index.js registers background
+# handlers that App.tsx does not import, so both are needed.
+entry_files = ["index.js", "App.tsx"]
+
+# Development packages that only run tests. Packages that also build or bundle (babel, metro) are not listed.
+test_tools = [
+  "jest",
+  "@types/jest",
+  "@react-native/jest-preset",
+  "react-test-renderer",
+  "@types/react-test-renderer",
+]
 
 tests = ["__tests__/**", "src/**/*.test.ts", "src/**/*.test.tsx", "src/test-utils/**"]
 
@@ -16,4 +29,5 @@ exclude = [
   "branding",
   "docs",
   "src/assets",
+  "scripts/requirements-play-upload.txt",
 ]
