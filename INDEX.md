@@ -70,7 +70,7 @@ file-imports.p08	352	24542
 file-imports.p09	323	24547
 file-imports.p10	313	24519
 file-imports.p11	224	14645
-files	49	1489
+files	52	1589
 imports	92	2630
 modules/src.api	5	280
 modules/src.api.p01	213	18809
@@ -192,7 +192,7 @@ call edges written	2635
 unresolved calls	5883
 purpose coverage %	39
 largest index file	deps.p01	389	24570
-non-Python-TypeScript files	49
+non-Python-TypeScript files	52
 max_lines	400
 max_bytes	24576
 signature_limit	200
@@ -232,5 +232,12 @@ config/env.ts
 config/environment.ts
 scripts/play-upload-production.py
 scripts/play-upload-staging.py
+scripts/set-patch-version.py
+scripts/tests/test_gemfile_lock.py
+scripts/tests/test_gradle_locks.py
 scripts/tests/test_play_upload_production.py
+scripts/tests/test_report_store_release.py
+scripts/tests/test_set_patch_version.py
+scripts/tests/test_write_phone_build_result.py
 scripts/verify-android-production-aab.py
+scripts/write-phone-build-result.py

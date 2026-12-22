@@ -9,6 +9,7 @@ F	.github/workflows/code-index.yml
 F	.github/workflows/ios-ci.yml
 F	.github/workflows/ios-testflight.yml
 F	.github/workflows/label-scan.yml
+F	.github/workflows/report-store-release.yml
 F	.github/workflows/staging-release.yml
 F	.gitignore
 F	.index-core.toml
@@ -17,6 +18,7 @@ F	.watchmanconfig
 F	AGENTS.md
 F	CLAUDE.md
 F	Gemfile
+F	Gemfile.lock
 F	README.md
 F	app.json
 F	babel.config.js
@@ -35,6 +37,7 @@ F	scripts/android-prod-version-guard.sh
 F	scripts/build-release-aab.sh
 F	scripts/check-labels.allowlist.json
 F	scripts/check-labels.js
+F	scripts/check-store-release-report.sh
 F	scripts/ios-add-google-service-plist.rb
 F	scripts/ios-project-info.rb
 F	scripts/ios-project-lib.rb
