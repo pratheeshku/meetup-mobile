@@ -91,3 +91,6 @@ yarn-error.log
 
 # index-core local copy (generated; never edit)
 .code-index/
+
+# Scratch files
+.tmp/
