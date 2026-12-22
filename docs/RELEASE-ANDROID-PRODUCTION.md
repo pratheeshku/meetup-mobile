@@ -11,7 +11,7 @@ CI builds and signs the production bundle (AAB) and uploads it to the Play inter
    - `ANDROID_GOOGLE_SERVICES_JSON_B64` (the `google-services.json` that has clients for both `org.duckdns.meetups` and `org.duckdns.meetups.staging`, base64)
 3. Optional: add `ANDROID_KEY_PASSWORD` if the key password differs from the keystore password. If you leave it out, the keystore password is used for both.
 4. For the automatic upload: add `PLAY_SERVICE_ACCOUNT_JSON_B64` (the production Play service account key, base64). Without it the build still works and the upload is skipped.
-5. Check that the `production` environment is limited to the `main` branch and has no required reviewer (the same for `testflight`). With a reviewer set, every run waits for a click.
+5. Check that the `production` environment is limited to the `main` branch (the same for `testflight`). The owner is the required reviewer of both for now (addendum v1.2, decision 3 set aside), so every run waits for his approval in GitHub before it builds; approve it on the run's page.
 
 ## Each release
 1. For a patch build, run `python3 scripts/set-patch-version.py` in the pull request that carries the patch: it sets the next numbers for Android and iOS. For a feature release, the architect assigns the new `versionName` and `versionCode`. In a pull request, set them in `android/version.properties` (and the iOS values in `config/appConfig.json` if the iOS app ships too). The `versionCode` must be higher than the last one released.

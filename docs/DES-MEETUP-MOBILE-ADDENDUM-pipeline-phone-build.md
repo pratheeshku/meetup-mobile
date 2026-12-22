@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Doc ID** | DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build |
-| **Version** | v1.1 |
+| **Version** | v1.2 |
 | **Status** | APPROVED when written, 22-Dec-2026 (the owner agreed the decisions in section 1 in chat; v1.1 agreed in chat the same day). |
 | **Parent** | DES-MEETUP-MOBILE (baseline); DES-MEETUP-ADDENDUM-staging-pipeline AD-9 and A-21 (the production Android workflow and its Play upload, in `pratheeshku/meetup`); DES-MEETUP-ADDENDUM-IOS-App section 5 (the TestFlight workflow) |
 | **Amends** | DES-MEETUP-ADDENDUM-app-update-prompt v1.1 AD-4, in `pratheeshku/meetup` (v1.1 of this addendum, D-3): the latest build is recorded when the store release has gone out, not when the build is made. |
@@ -19,12 +19,13 @@
 |---|---|---|
 | v1.0 | 22-Dec-2026 | First version. |
 | v1.1 | 22-Dec-2026 | OI-1 decided by the owner: a build that only reaches the test track no longer reports itself as the latest build; the report is made when the store release has gone out. Decision 6, PB-07 rewritten, PB-08 added, D-3 added, OI-1 closed; sections 2, 4, 5 and 7 follow. Written after the first build (PR 160) and before any release, so the addendum is edited in place. |
+| v1.2 | 22-Dec-2026 | Decision 3 set aside by the owner for now: he stays the required reviewer of `production` and `testflight`, so every run still waits for his approval. PB-02 and D-1 do not apply until he removes the reviewer; OI-3 rewritten as the condition for unattended phone builds. Written after the first real runs on main (Android run 15, iOS run 88), which he approved by hand. |
 
 ## 1. Decisions (owner, 22-Dec-2026)
 
 1. GameOn's phone builds stay on GitHub Actions. The Workflow app starts the existing workflows and reads their result (DES-WORKFLOW C-4, section 2.5).
 2. The two production workflows gain a run number input and a result file that states the outcome of the build and of the upload separately.
-3. The owner is removed as required reviewer of this repository's GitHub environments `production` and `testflight`, so a run does not wait for a click. The environments stay, limited to `main`.
+3. (Set aside in v1.2.) The owner was to be removed as required reviewer of this repository's GitHub environments `production` and `testflight`, so a run does not wait for a click. On 22-Dec-2026, after the first real runs, he decided to keep his approval for now and to leave its removal out of scope. The environments stay, limited to `main`. His standing rule therefore holds: no iOS build, and no production Android build, runs without his approval of that specific run.
 4. A patch build takes its numbers by rule: Android `versionCode` plus one, iOS `buildNumber` plus one, and the version name gains or raises a third number (1.14 becomes 1.14.1, then 1.14.2) on both platforms. Feature releases keep version names assigned by the Architect.
 5. A build ends at the test track: Play internal testing for Android, TestFlight for iOS. Releasing to store users is not part of this addendum.
 6. (v1.1) A build that only reaches the test track does not report itself as the latest build for the update prompt. The report is made when the store release has gone out to users, not when it is submitted: Apple reviews every submission, so submitted can be days before users can get the build. The delay set in Admin then covers the store's own rollout lag, as it does today.
@@ -58,7 +59,7 @@
 
 PB-01 **Started through GitHub's API.** Both production workflows stay `workflow_dispatch` on `main` only. Each takes an optional input `run_number` (digits only). A run started by hand leaves it empty. No other trigger is added.
 
-PB-02 **No click in between.** A run does not wait for a reviewer (decision 3). Everything else that protects a production build stays: `main` only, the environments and their secrets, one run at a time per workflow, the version guard, the fingerprint check of the signed AAB.
+PB-02 **No click in between (not in force, v1.2).** Once the owner removes the reviewer, a run does not wait for one (decision 3). Until then each run waits for his approval in GitHub, and the Workflow app must treat a run that is waiting for approval as still running, not as failed. Everything else that protects a production build stays: `main` only, the environments and their secrets, one run at a time per workflow, the version guard, the fingerprint check of the signed AAB.
 
 PB-03 **Result file.** Every run that gets past its ref check ends by storing one small result file as a workflow artefact with a fixed name, written by a final job that runs whether the earlier jobs passed, failed or were cancelled. It holds: result version, run number (empty for a hand run), commit, platform, version name, build number, the build's result (`pass` or `fail`), the failed step's name when it failed, the upload's result (`uploaded`, `failed` or `skipped`, with the reason in a few fixed words), for Android the AAB's SHA-256 and the tag created, start and finish times (ISO 8601 UTC). It holds no secret, no token and no store account detail.
 
@@ -74,7 +75,7 @@ PB-08 **(v1.1) The report is its own step, made when the store release has gone 
 
 ## 3.1 Deviations, named
 
-D-1 **A production build without a person's approval (P5 human gates).** Until now the gate was the owner's approval of each run. It moves: a run can only start from a commit already merged to `main`, and what a run produces reaches only the internal testing track and TestFlight. The human gate for anything users receive is the Workflow app's phone flag and approval before "Release to store" (DES-WORKFLOW 4.5), and until that block exists, the owner's own promotion in the stores, as today.
+D-1 **A production build without a person's approval (P5 human gates). Not in force while decision 3 is set aside (v1.2).** Until now the gate was the owner's approval of each run. It moves: a run can only start from a commit already merged to `main`, and what a run produces reaches only the internal testing track and TestFlight. The human gate for anything users receive is the Workflow app's phone flag and approval before "Release to store" (DES-WORKFLOW 4.5), and until that block exists, the owner's own promotion in the stores, as today.
 
 D-2 **`AGENTS.md`: "never choose version numbers".** Amended by PB-05 for patch builds only.
 
@@ -100,7 +101,7 @@ D-3 **(v1.1) DES-MEETUP-ADDENDUM-app-update-prompt AD-4** (owner decision of 24-
 | (v1.1) Both production workflows; a new workflow for PB-08, with tests of its input checks | The report step and the iOS `latest-build` job leave the build workflows (PB-07). The new workflow makes the report (PB-08) with the existing `scripts/report-release-build.sh` route. |
 | `scripts/`, tests | A test of the result file's shape for pass, build failed, upload failed, upload skipped and cancelled. |
 | `AGENTS.md`, `docs/ENVIRONMENTS.md`, `docs/INDEX.md`, `docs/RELEASE-ANDROID-PRODUCTION.md` | The input, the result file, PB-05, D-2; the owner steps lose "approve the run". |
-| GitHub environment settings | Owner step, once: remove the required reviewer from `production` and `testflight` (decision 3). Not a repository file. |
+| GitHub environment settings | No change for now (v1.2). When the owner takes decision 3 up again: remove the required reviewer from `production` and `testflight`. Not a repository file. |
 | App code, signing, store scripts, the staging workflow | No change. |
 
 **What this repository hands to the Workflow app:** two workflows it starts with one input; one artefact per run with a fixed name and the fields of PB-03; PB-04 for which result counts. The result file's version is tracked apart from the app's versions (BP-08); fields are only ever added (P14).
@@ -143,7 +144,7 @@ No scheduled job, no table, no money change is added. The approval that is remov
 |---|---|---|---|
 | OI-1 | Closed 22-Dec-2026 (v1.1): the owner decided no; the report is made when the store release has gone out (decision 6, PB-07, PB-08). | Owner | Nothing |
 | OI-2 | Whether runs on the `xcode-27` runner are billed for this public repository. | Architect | Nothing |
-| OI-3 | The required-reviewer settings of the two environments as they are today (not readable by the Architect). The owner confirms them when he removes the reviewer. | Owner | Decision 3 taking effect |
+| OI-3 | (v1.2) The owner stays the required reviewer. Unattended phone builds by the Workflow app need him to remove it, or the Workflow design to say how his approval in GitHub is asked for and waited on. | Owner | Unattended phone builds (PIP-6); not hand-started builds |
 
 ## 9. Principles check
 
