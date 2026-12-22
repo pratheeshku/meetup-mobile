@@ -75,3 +75,6 @@ Not yet migrated. Amendment narrative still sits in each document's header and r
 - v1.0.2 (2026-11-14): write-back of the Task 3.1 Blocked Report. AD-8 to AD-11 name the verified fields and endpoints; GET /config/client gains link_base_url and app_links_enabled; DL-06 corrected (join at account creation only, OI-8 added). No owner decision changed.
 - v1.0.3 (2026-11-14): write-back of the Task 1.1 report. UI-05 close-action finding withdrawn (architect review error); UI-12 and OI-5 About/Help are admin data; POST /public/link-opened accepted. No owner decision changed.
 - v1.0.4 (2026-11-15): OI-7 closed (owner's phone check passed). OI-8 closed by the group-invite-existing-accounts addendum. No other decision changed.
+
+## DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build.md
+- v1.0 (22-Dec-2026, owner approved on writing): phone builds the Workflow app can start (PB-01 to PB-07), deviations D-1 and D-2, open items OI-1 to OI-3. Tracker GSG-18.
