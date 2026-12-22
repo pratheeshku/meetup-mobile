@@ -23,6 +23,7 @@ Paths, hosts and commands only. No secrets, keys or passwords here. Prefix every
 ## Lock files (how to refresh them: AGENTS.md, "Lock files")
 - `package-lock.json` (npm), `ios/Podfile.lock` (pods), `Gemfile.lock` (Ruby gems of the iOS builds).
 - Gradle: `android/settings-buildscript-gradle.lockfile` and `android/buildscript-gradle.lockfile` (the build's plugins), `android/app/` (the app), `android/locks/<module>/` (each autolinked React Native library). The rules are in `android/gradle/dependency-locking.gradle`.
+- Play upload script (Python): `scripts/requirements-play-upload.txt`, the full lock with hashes, made from the three direct libraries in `scripts/requirements-play-upload.in`. Installed by `android-production-release.yml` and `staging-release.yml`.
 
 ## Backend environments
 - The API runs on the AWS host described in `~/meetup/docs/ENVIRONMENTS.md`. Production mobile builds point at https://meetupaws.duckdns.org. A separate staging server exists at https://meetupstg.duckdns.org (staging env file and release steps: `~/meetup/docs/ENVIRONMENTS.md`); the staging apps point at it.

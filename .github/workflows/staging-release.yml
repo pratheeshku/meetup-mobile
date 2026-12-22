@@ -202,7 +202,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/play-venv"
-          "$RUNNER_TEMP/play-venv/bin/pip" install --disable-pip-version-check -r scripts/requirements-play-upload.txt
+          "$RUNNER_TEMP/play-venv/bin/pip" install --disable-pip-version-check --require-hashes -r scripts/requirements-play-upload.txt
 
       - name: Upload to the Play internal testing track
         if: ${{ inputs.android_upload }}

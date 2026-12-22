@@ -11,6 +11,7 @@ React Native app (bare workflow, TypeScript) for creating and joining sports gam
 - Lock files: refresh in the same pull request as a deliberate version change, never to make a failing build pass. Commit every changed lock file.
   - Gradle (after changing a version in `android/`, or an npm package with Android code; needs `npm ci`, JDK 17 and the Android SDK): `cd android && ./gradlew resolveAllConfigurations --write-locks`. The same command without `--write-locks` checks the committed files. Locking is strict: a build fails on any version the lock files do not hold. A new or removed autolinked library adds or removes a folder in `android/locks/` (delete the folder of a removed one).
   - Ruby gems (after changing `Gemfile`, or for a newer gem): `bundle lock --update <gem>` (`bundle lock` alone after a `Gemfile` change), with the Bundler version named at the end of `Gemfile.lock`. Keep the platforms `arm64-darwin` and `ruby`. The iOS workflows install exactly from it.
+  - Play upload libraries (after changing a version in `scripts/requirements-play-upload.in`; needs `uv`): `uv pip compile --generate-hashes --python-version 3.14 --python-platform linux scripts/requirements-play-upload.in -o scripts/requirements-play-upload.txt`. It keeps every other locked version unless the change needs a newer one. Never edit the `.txt` by hand. Both Android upload workflows install exactly from it, with hash checking.
 - Migrate: not applicable (no local database).
 
 ## Modules under `src/`

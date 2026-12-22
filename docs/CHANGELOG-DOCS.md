@@ -79,3 +79,4 @@ Not yet migrated. Amendment narrative still sits in each document's header and r
 ## DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build.md
 - v1.0 (22-Dec-2026, owner approved on writing): phone builds the Workflow app can start (PB-01 to PB-07), deviations D-1 and D-2, open items OI-1 to OI-3. Tracker GSG-18.
 - v1.1 (22-Dec-2026, owner approved on writing): OI-1 closed. A test-track build no longer reports itself as latest (PB-07); the report is its own workflow, started when the store release has gone out (PB-08); D-3 amends app-update-prompt AD-4 for production.
+- v1.2 (22-Dec-2026, owner decision): decision 3 set aside; the owner stays the required reviewer of `production` and `testflight` for now. PB-02 and D-1 not in force; OI-3 rewritten.

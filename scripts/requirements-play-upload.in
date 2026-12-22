@@ -1,0 +1,5 @@
+# The direct libraries of scripts/play-upload-staging.py and scripts/play-upload-production.py. Change a version here,
+# then refresh the lock, requirements-play-upload.txt, with the command in AGENTS.md ("Lock files").
+google-api-python-client==2.202.0
+google-auth==2.62.1
+google-auth-httplib2==0.4.4
