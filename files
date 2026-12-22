@@ -45,6 +45,7 @@ F	scripts/ios-set-environment.rb
 F	scripts/ios-signing.sh
 F	scripts/ios-write-dummy-google-service-plist.rb
 F	scripts/report-release-build.sh
+F	scripts/requirements-play-upload.in
 F	src/greeting/contract/client-fallback-examples-v1.json
 F	src/greeting/contract/unicode-table-v1.json
 F	tsconfig.json
