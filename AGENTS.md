@@ -8,6 +8,8 @@ React Native app (bare workflow, TypeScript) for creating and joining sports gam
 - Run: `npm run android` (emulator or device) or `npm run ios`.
 - Release AAB: `npm run build:aab`. It bumps `versionCode` on every run; to keep a manually set value use `SKIP_VERSION_BUMP=1 npm run build:aab`.
 - Numbers of a patch build: `python3 scripts/set-patch-version.py`, once, inside the pull request that carries the patch. It sets Android and iOS together (1.14 becomes 1.14.1, then 1.14.2; both build numbers plus one) and refuses when the version files disagree. Never run it from a workflow.
+- Lock files: refresh in the same pull request as a deliberate version change, never to make a failing build pass. Commit every changed lock file.
+  - Gradle (after changing a version in `android/`, or an npm package with Android code; needs `npm ci`, JDK 17 and the Android SDK): `cd android && ./gradlew resolveAllConfigurations --write-locks`. The same command without `--write-locks` checks the committed files. Locking is strict: a build fails on any version the lock files do not hold. A new or removed autolinked library adds or removes a folder in `android/locks/` (delete the folder of a removed one).
 - Migrate: not applicable (no local database).
 
 ## Modules under `src/`

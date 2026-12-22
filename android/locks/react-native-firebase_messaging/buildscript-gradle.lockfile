@@ -1,0 +1,6 @@
+# This is a Gradle generated file for dependency locking.
+# Manual edits can break the build and are not advised.
+# This file is expected to be part of source control.
+gradle.plugin.io.invertase.gradle:react-native:1.5=classpath
+io.invertase.gradle.build:io.invertase.gradle.build.gradle.plugin:1.5=classpath
+empty=

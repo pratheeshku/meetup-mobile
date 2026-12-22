@@ -34,6 +34,9 @@ local.properties
 *.keystore
 !debug.keystore
 .kotlin/
+# Written beside the real lock files by every --write-locks run and always empty: the settings plugins are locked in
+# settings-buildscript-gradle.lockfile
+android/settings-gradle.lockfile
 
 # Signing / secrets — never committed (P10, DES-MEETUP-MOBILE §3.11)
 android/key.properties

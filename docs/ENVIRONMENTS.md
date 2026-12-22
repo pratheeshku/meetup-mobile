@@ -17,6 +17,10 @@ Paths, hosts and commands only. No secrets, keys or passwords here. Prefix every
   - Result: every run that gets past its first job stores the artefact `phone-build-result` (one file, `phone-build-result.json`, kept 30 days) with the build's result and the upload's result stated separately. Read this and not the run's own colour: a failed Play upload does not fail the run. Fields: `scripts/write-phone-build-result.py`. The file is public, like everything a run of this repository stores.
 - `ios-ci.yml`, `label-scan.yml`, `staging-release.yml` (manual; input platform both/android/ios; builds the staging apps `org.duckdns.meetups.staging` for Play internal testing and TestFlight, pointing at the staging API).
 
+## Lock files (how to refresh them: AGENTS.md, "Lock files")
+- `package-lock.json` (npm), `ios/Podfile.lock` (pods).
+- Gradle: `android/settings-buildscript-gradle.lockfile` and `android/buildscript-gradle.lockfile` (the build's plugins), `android/app/` (the app), `android/locks/<module>/` (each autolinked React Native library). The rules are in `android/gradle/dependency-locking.gradle`.
+
 ## Backend environments
 - The API runs on the AWS host described in `~/meetup/docs/ENVIRONMENTS.md`. Production mobile builds point at https://meetupaws.duckdns.org. A separate staging server exists at https://meetupstg.duckdns.org (staging env file and release steps: `~/meetup/docs/ENVIRONMENTS.md`); the staging apps point at it.
 

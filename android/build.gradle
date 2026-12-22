@@ -21,6 +21,11 @@ buildscript {
         // and @react-native-firebase/messaging (FCM) to read android/app/google-services.json.
         classpath("com.google.gms:google-services:4.4.2")
     }
+    // The build's own plugins resolve only from buildscript-gradle.lockfile.
+    configurations.classpath { resolutionStrategy.activateDependencyLocking() }
+    dependencyLocking { lockMode = LockMode.STRICT }
 }
+
+apply from: "gradle/dependency-locking.gradle"
 
 apply plugin: "com.facebook.react.rootproject"
