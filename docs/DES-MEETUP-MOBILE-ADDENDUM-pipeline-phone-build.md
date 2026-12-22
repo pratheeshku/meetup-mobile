@@ -3,9 +3,10 @@
 | | |
 |---|---|
 | **Doc ID** | DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build |
-| **Version** | v1.0 |
-| **Status** | APPROVED when written, 22-Dec-2026 (the owner agreed the decisions in section 1 in chat). |
+| **Version** | v1.1 |
+| **Status** | APPROVED when written, 22-Dec-2026 (the owner agreed the decisions in section 1 in chat; v1.1 agreed in chat the same day). |
 | **Parent** | DES-MEETUP-MOBILE (baseline); DES-MEETUP-ADDENDUM-staging-pipeline AD-9 and A-21 (the production Android workflow and its Play upload, in `pratheeshku/meetup`); DES-MEETUP-ADDENDUM-IOS-App section 5 (the TestFlight workflow) |
+| **Amends** | DES-MEETUP-ADDENDUM-app-update-prompt v1.1 AD-4, in `pratheeshku/meetup` (v1.1 of this addendum, D-3): the latest build is recorded when the store release has gone out, not when the build is made. |
 | **Owner / Author** | Pratheesh / Architect (Claude) |
 | **Scale Tier** | T1 |
 | **Governing documents** | `Enterprise_Design_Principles.md` v1.1, `design-best-practices.md` v1.0 (read in full from sadhana `shared/`) |
@@ -17,6 +18,7 @@
 | Version | Date | Change |
 |---|---|---|
 | v1.0 | 22-Dec-2026 | First version. |
+| v1.1 | 22-Dec-2026 | OI-1 decided by the owner: a build that only reaches the test track no longer reports itself as the latest build; the report is made when the store release has gone out. Decision 6, PB-07 rewritten, PB-08 added, D-3 added, OI-1 closed; sections 2, 4, 5 and 7 follow. Written after the first build (PR 160) and before any release, so the addendum is edited in place. |
 
 ## 1. Decisions (owner, 22-Dec-2026)
 
@@ -25,6 +27,7 @@
 3. The owner is removed as required reviewer of this repository's GitHub environments `production` and `testflight`, so a run does not wait for a click. The environments stay, limited to `main`.
 4. A patch build takes its numbers by rule: Android `versionCode` plus one, iOS `buildNumber` plus one, and the version name gains or raises a third number (1.14 becomes 1.14.1, then 1.14.2) on both platforms. Feature releases keep version names assigned by the Architect.
 5. A build ends at the test track: Play internal testing for Android, TestFlight for iOS. Releasing to store users is not part of this addendum.
+6. (v1.1) A build that only reaches the test track does not report itself as the latest build for the update prompt. The report is made when the store release has gone out to users, not when it is submitted: Apple reviews every submission, so submitted can be days before users can get the build. The delay set in Admin then covers the store's own rollout lag, as it does today.
 
 ## 2. Scope and Constraints
 
@@ -32,10 +35,11 @@
 
 **Not in scope:**
 - The Workflow app's blocks, its GitHub credential, its time limits and its messages (DES-WORKFLOW; PIP-6).
-- The "Release to store" block: promotion in Play, App Store submission and review (DES-WORKFLOW 4.5; a later plan item).
+- The "Release to store" block: promotion in Play, App Store submission and review (DES-WORKFLOW 4.5; a later plan item). PB-08 gives it the one thing it will call here.
+- Finding out from the stores whether a release has gone out (DES-MEETUP-ADDENDUM-app-update-prompt OI-2, still deferred). Whoever starts the report of PB-08 states it.
 - The Workflow app's "update patches" action for this repository, which will call the numbering of PB-05 inside the patch pull request (DES-WORKFLOW 4.5).
 - Lock files for Gradle and Ruby gems and pinning the two actions still on a tag (GSG-21; DES-WORKFLOW RL-33).
-- The staging release workflow (`staging-release.yml`) and the iOS compile check (`ios-ci.yml`): unchanged.
+- The staging release workflow (`staging-release.yml`) and the iOS compile check (`ios-ci.yml`): unchanged. Staging builds keep reporting to the staging API at build time: for staging the test track is where its users get the build.
 - Signing keys, store credentials and the store listings: unchanged.
 
 **Facts this rests on** (repository `main` at `30c0126`, read on 22-Dec-2026):
@@ -46,7 +50,7 @@
 | The Android version guard refuses a `versionCode` that is not higher than the highest `android-prod-v*` tag, and a tag that already exists. Versions come only from `android/version.properties`; the workflow never changes a number. | the workflow file, `scripts/android-prod-version-guard.sh` |
 | `ios-testflight.yml`: started by hand only, one input (`use_frameworks`), environment `testflight`, one run at a time, on the `xcode-27` runner. It archives and uploads to TestFlight in one job; version and build number come from `config/appConfig.json`, and a test keeps the Xcode project defaults in step with it. | the workflow file, `config/__tests__/appConfig.test.ts` |
 | Current numbers: Android `versionName` 1.14, `versionCode` 124; iOS `marketingVersion` 1.14, `buildNumber` 69. | `android/version.properties`, `config/appConfig.json` |
-| Both workflows report the new build number to the production API (`POST /app/release-build`), which makes it the pending latest build for the update prompt after a delay. The API accepts the report only from this repository, branch `main` and the GitHub environment `production`. | `scripts/report-release-build.sh`; DES-MEETUP-ADDENDUM-app-update-prompt AD-4, AD-11 |
+| Before v1.1 both workflows reported the new build number to the production API (`POST /app/release-build`), which makes it the pending latest build for the update prompt after a delay. The API accepts the report only from this repository, branch `main` and the GitHub environment `production`. | `scripts/report-release-build.sh`; DES-MEETUP-ADDENDUM-app-update-prompt AD-4, AD-11 |
 | The production `environment` is documented as having the owner as required reviewer; for `testflight` the workflow says reviewers may be added. The settings themselves could not be read on 22-Dec-2026. | `docs/RELEASE-ANDROID-PRODUCTION.md`, the workflow headers |
 | This repository is public. The last production runs of both workflows were started on 12-Dec-2026 02:20 AM and succeeded. | GitHub, 22-Dec-2026 |
 
@@ -64,13 +68,17 @@ PB-05 **Numbers for a patch build.** One command in this repository sets the num
 
 PB-06 **Both platforms from one commit.** The Android and iOS runs for one Workflow run build the same commit of `main` and carry the same version name. They are started separately and report separately; one failing does not stop the other.
 
-PB-07 **The update prompt report is unchanged here.** Both workflows keep reporting the build number to the production API as they do today. Whether a build that only reaches the test track should do so is OI-1 and is decided before the phone path is switched on.
+PB-07 **(v1.1) A build does not report itself as latest.** The production Android workflow and the TestFlight workflow no longer report the build number to the production API. Nothing else in them changes for this.
+
+PB-08 **(v1.1) The report is its own step, made when the store release has gone out.** One workflow, started by hand or through GitHub's API and by nothing else, records one platform's build number as the pending latest build in production, through the same route as before (`POST /app/release-build`, GitHub's identity token, environment `production`, `main` only). Its inputs are the platform and the build number, each checked before use (platform one of two words, build number digits only), and the optional run number. It refuses a build number for which no production build of this repository exists (Android: no `android-prod-v*` tag ends in that number). Like the old step, it never hides its outcome: accepted, refused by the server or not reached is written to the run summary, and a refusal or no answer fails the run, because here the report is the whole purpose of the run. The server's rules are unchanged: it accepts only a higher number, and the value takes effect after the Admin delay. Until the Workflow app's "Release to store" block exists, the owner starts this workflow after he has promoted a build in the stores, or sets the value in Admin as he can today.
 
 ## 3.1 Deviations, named
 
 D-1 **A production build without a person's approval (P5 human gates).** Until now the gate was the owner's approval of each run. It moves: a run can only start from a commit already merged to `main`, and what a run produces reaches only the internal testing track and TestFlight. The human gate for anything users receive is the Workflow app's phone flag and approval before "Release to store" (DES-WORKFLOW 4.5), and until that block exists, the owner's own promotion in the stores, as today.
 
 D-2 **`AGENTS.md`: "never choose version numbers".** Amended by PB-05 for patch builds only.
+
+D-3 **(v1.1) DES-MEETUP-ADDENDUM-app-update-prompt AD-4** (owner decision of 24-Nov-2026: the pipeline sets Latest build when it builds a release, and it takes effect after a delay). Amended for production: the value is set when the store release has gone out (PB-08), still by a workflow and never by editing code or the database. Reason: once builds are started unattended and stop at the test track, a build-time report would prompt users for a build the store does not offer. What becomes harder: between a store release and the report there is now a step someone must start, until the "Release to store" block does it. The pending value, its delay, Make effective now and Discard in Admin are unchanged. Staging is unchanged.
 
 ## 4. Security and Compliance
 
@@ -79,6 +87,7 @@ D-2 **`AGENTS.md`: "never choose version numbers".** Amended by PB-05 for patch 
 - **The repository is public.** Workflow logs and artefacts of a public repository can be downloaded by anyone. The result file therefore holds nothing that is not already public in the stores or in git (PB-03), and no step prints a secret, a token or the service account's identity. The AAB artefact is already public in this sense today; unchanged.
 - **Input checks (P9).** `run_number` is accepted only as digits and is never put into a command as text.
 - **Pull requests from forks** cannot start these workflows and receive no secrets; unchanged.
+- **The report of PB-08 (v1.1).** It can be started by whoever can start a workflow on `main`, as the builds can. It can only propose a higher latest build for one platform in production; the server decides the effective time. It adds no secret: its identity is GitHub's short-lived token, as before.
 - **Sensitive fields:** none.
 
 ## 5. Component and Integration Design
@@ -88,6 +97,7 @@ D-2 **`AGENTS.md`: "never choose version numbers".** Amended by PB-05 for patch 
 | `.github/workflows/android-production-release.yml` | PB-01, PB-03: the `run_number` input; a final job that writes and stores the result file, with the Play upload's outcome taken from the upload job. |
 | `.github/workflows/ios-testflight.yml` | PB-01, PB-03: the same input and final job. |
 | A new script for PB-05, with tests | Sets the next patch numbers on both platforms. |
+| (v1.1) Both production workflows; a new workflow for PB-08, with tests of its input checks | The report step and the iOS `latest-build` job leave the build workflows (PB-07). The new workflow makes the report (PB-08) with the existing `scripts/report-release-build.sh` route. |
 | `scripts/`, tests | A test of the result file's shape for pass, build failed, upload failed, upload skipped and cancelled. |
 | `AGENTS.md`, `docs/ENVIRONMENTS.md`, `docs/INDEX.md`, `docs/RELEASE-ANDROID-PRODUCTION.md` | The input, the result file, PB-05, D-2; the owner steps lose "approve the run". |
 | GitHub environment settings | Owner step, once: remove the required reviewer from `production` and `testflight` (decision 3). Not a repository file. |
@@ -105,6 +115,8 @@ D-2 **`AGENTS.md`: "never choose version numbers".** Amended by PB-05 for patch 
 | The TestFlight upload fails | Result `fail` at that step. The build number is spent only if Apple accepted the upload. |
 | The run is cancelled or times out | The final job still writes the result with what is known; if even that does not run, PB-04 makes it a failed build. |
 | The version guard refuses (numbers not raised) | Result `fail` at the guard, before any build. |
+| (v1.1) The report of PB-08 is refused by the server or gets no answer | The run fails and says which; nothing is retried by itself. The update prompt keeps its present value, so users are prompted later, never for a build they cannot get. |
+| (v1.1) Nobody starts the report after a store release | Users on older builds are not prompted. The owner sees it in Admin (the latest build is behind the store) and starts the report or sets the value there. |
 
 No scheduled job, no table, no money change is added. The approval that is removed is recorded as D-1.
 
@@ -119,7 +131,8 @@ No scheduled job, no table, no money change is added. The approval that is remov
 | Risk | Mitigation |
 |---|---|
 | With no reviewer, a mistaken run produces a production-signed build. | It can only build `main`, only reaches the test tracks, and spends one build number. D-1. |
-| Users are prompted to update to a build the store does not offer, because an unattended build reported itself as latest. | OI-1, decided before the phone path is switched on. Until then builds are started by hand as today, and Admin can discard a pending value. |
+| Users are prompted to update to a build the store does not offer, because an unattended build reported itself as latest. | Closed by v1.1: PB-07, PB-08. |
+| (v1.1) The report is forgotten after a hand release, so the update prompt goes quiet. | The owner steps in `docs/RELEASE-ANDROID-PRODUCTION.md` end with it; the conservative side of the two failures (no prompt, not a wrong prompt). It becomes automatic with the "Release to store" block. |
 | iOS builds use paid runner minutes. | The repository is public and the last runs succeeded after the account's allowance ran out on 09-Dec-2026, which suggests these runs are not billed; not verified (OI-2). |
 | A patch build's version name (1.14.1) is rejected or shown oddly by a store. | Both stores accept three-part version names; the first patch build is checked on the test tracks before any promotion. |
 | The Android and iOS numbers drift apart. | PB-05 sets both at once and refuses when the files disagree. |
@@ -128,10 +141,10 @@ No scheduled job, no table, no money change is added. The approval that is remov
 
 | ID | Item | Owner | Blocks |
 |---|---|---|---|
-| OI-1 | Should a build that only reaches the test track report itself to the update prompt (PB-07)? The Architect's proposal: no; the report moves to the moment the build is released to store users. | Owner | Switching the phone path on in the Workflow app; not this build |
+| OI-1 | Closed 22-Dec-2026 (v1.1): the owner decided no; the report is made when the store release has gone out (decision 6, PB-07, PB-08). | Owner | Nothing |
 | OI-2 | Whether runs on the `xcode-27` runner are billed for this public repository. | Architect | Nothing |
 | OI-3 | The required-reviewer settings of the two environments as they are today (not readable by the Architect). The owner confirms them when he removes the reviewer. | Owner | Decision 3 taking effect |
 
 ## 9. Principles check
 
-P1 no value is hardcoded beyond what the workflows already hold. P4 section 6. P5 D-1; a run is safe to start again because the guard refuses spent numbers. P7 section 5. P8 a build is of one named commit; lock files are GSG-21. P9, P10 section 4. P13 the result file's shapes and the numbering command are tested. P14 result fields are only added. P2, P3, P6, P11, P12, P15, P16, P17: not touched by this change.
+P1 no value is hardcoded beyond what the workflows already hold. P4 section 6. P5 D-1; a run is safe to start again because the guard refuses spent numbers, and the report of PB-08 is safe to repeat because the server accepts only a higher number. P7 section 5. P8 a build is of one named commit; lock files are GSG-21. P9, P10 section 4. P13 the result file's shapes and the numbering command are tested. P14 result fields are only added. P2, P3, P6, P11, P12, P15, P16, P17: not touched by this change.
