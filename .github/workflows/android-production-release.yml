@@ -1,9 +1,14 @@
 # Production Android release build (Task 3.3; DES-MEETUP-ADDENDUM-staging-pipeline AD-9, A-21).
 #
 # Manual only (workflow_dispatch) and only on main. Builds and signs the PRODUCTION AAB
-# with the upload keystore held in the GitHub Environment "production" (owner is the
-# required reviewer; the environment is limited to main) and keeps it as a workflow
-# artefact.
+# with the upload keystore held in the GitHub Environment "production", limited to main,
+# and keeps it as a workflow artefact. The environment is meant to have no required reviewer,
+# so that a run does not wait for a click (an owner setting in GitHub).
+#
+# Started by hand or by the Workflow app through GitHub's API, with the optional input run_number
+# (DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build PB-01). Every run that gets past the first job ends by storing
+# the artefact phone-build-result (phone-build-result.json; fields in scripts/write-phone-build-result.py): the
+# build's result and the upload's result, stated separately (PB-03).
 #
 # Play upload (A-21): the `play-upload` job then uploads that AAB to the INTERNAL TESTING
 # track of the production app org.duckdns.meetups through the Play Developer API, as a
@@ -39,6 +44,12 @@ name: Android production release
 
 on:
   workflow_dispatch:
+    inputs:
+      run_number:
+        description: "Workflow app run number, digits only (leave empty when you start the run by hand)"
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -52,6 +63,8 @@ jobs:
     name: Only main may run this
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      started_at: ${{ steps.start.outputs.STARTED_AT }}
     steps:
       - name: Refuse any ref other than main
         run: |
@@ -60,6 +73,21 @@ jobs:
             echo "::error::This workflow only runs on main (got '$GITHUB_REF')."
             exit 1
           fi
+
+      # The value reaches the script as an environment variable, never as part of the command.
+      - name: Refuse a run number that is not digits only
+        env:
+          RUN_NUMBER: ${{ inputs.run_number }}
+        run: |
+          set -euo pipefail
+          if [ -n "$RUN_NUMBER" ] && ! [[ "$RUN_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "::error::run_number must be digits only."
+            exit 1
+          fi
+
+      - name: Note the start time
+        id: start
+        run: echo "STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
   build:
     name: Build, sign and verify the production AAB
@@ -74,6 +102,7 @@ jobs:
       version_name: ${{ steps.guard.outputs.VERSION_NAME }}
       version_code: ${{ steps.guard.outputs.VERSION_CODE }}
       tag: ${{ steps.guard.outputs.TAG }}
+      aab_sha256: ${{ steps.verify.outputs.AAB_SHA256 }}
     env:
       AAB_PATH: android/app/build/outputs/bundle/productionRelease/app-production-release.aab
     steps:
@@ -204,6 +233,7 @@ jobs:
           git diff --exit-code -- android/version.properties config/appConfig.json
 
       - name: Verify the AAB
+        id: verify
         env:
           VERSION_NAME: ${{ steps.guard.outputs.VERSION_NAME }}
           VERSION_CODE: ${{ steps.guard.outputs.VERSION_CODE }}
@@ -220,6 +250,7 @@ jobs:
             exit 1
           fi
           file_sha="$(sha256sum "$AAB_PATH" | cut -d' ' -f1)"
+          echo "AAB_SHA256=$file_sha" >> "$GITHUB_OUTPUT"
           {
             echo "- AAB: android-production-${VERSION_NAME}-${VERSION_CODE} (artefact, kept 30 days)"
             echo "- AAB file SHA-256: \`$file_sha\`"
@@ -257,6 +288,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+    outputs:
+      created_tag: ${{ steps.push.outputs.CREATED_TAG }}
     steps:
       - name: Check out the built commit (full history and tags)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -273,6 +306,7 @@ jobs:
           GUARD_OUTPUT="$GITHUB_OUTPUT" bash scripts/android-prod-version-guard.sh
 
       - name: Create and push the tag
+        id: push
         env:
           TAG: ${{ steps.guard.outputs.TAG }}
           BUILT_TAG: ${{ needs.build.outputs.tag }}
@@ -284,6 +318,7 @@ jobs:
           fi
           git tag "$TAG" "$GITHUB_SHA"
           git push origin "refs/tags/$TAG"
+          echo "CREATED_TAG=$TAG" >> "$GITHUB_OUTPUT"
           echo "- Tag **$TAG** created at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
 
   # A-21: upload the production AAB to the Play INTERNAL testing track of org.duckdns.meetups.
@@ -299,6 +334,9 @@ jobs:
     continue-on-error: true
     permissions:
       contents: read
+    outputs:
+      upload_result: ${{ steps.outcome.outputs.UPLOAD_RESULT }}
+      upload_reason: ${{ steps.outcome.outputs.UPLOAD_REASON }}
     env:
       ARTIFACT_NAME: android-production-${{ needs.build.outputs.version_name }}-${{ needs.build.outputs.version_code }}
       VERSION_CODE: ${{ needs.build.outputs.version_code }}
@@ -381,8 +419,10 @@ jobs:
           exit "$status"
 
       - name: Write the upload outcome to the run summary
+        id: outcome
         if: always()
         env:
+          JOB_STATUS: ${{ job.status }}
           SECRET_PRESENT: ${{ steps.secret.outputs.present }}
           CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
           DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
@@ -405,6 +445,35 @@ jobs:
               reason="the service account key could not be decoded or read, or the step ended early ($UPLOAD_OUTCOME); see the job log"
             fi
           fi
+          # The same outcome in fixed words for the result file (the texts scripts/write-phone-build-result.py accepts).
+          # Play's own message stays out of it.
+          result=failed
+          words=""
+          if [ -z "$reason" ]; then
+            result=uploaded
+          elif [ "$UPLOAD_OUTCOME" = "cancelled" ]; then
+            words="cancelled or timed out during upload"
+          elif [ "$UPLOAD_OUTCOME" = "failure" ]; then
+            case "$reason" in
+              "Play already has this versionCode"*) words="version code already used" ;;
+              "Google Play API call failed"*) words="refused by Play" ;;
+              "could not load the service account credentials"*) words="Play credentials not usable" ;;
+              "upload failed before Play answered"*) words="no answer from Play" ;;
+              *) words="reason not known" ;;
+            esac
+          elif [ "$JOB_STATUS" = "cancelled" ]; then
+            result=skipped
+            words="cancelled or timed out before upload"
+          elif [ "$SECRET_PRESENT" = "false" ]; then
+            result=skipped
+            words="no Play credentials"
+          else
+            words="upload preparation failed"
+          fi
+          {
+            echo "UPLOAD_RESULT=$result"
+            echo "UPLOAD_REASON=$words"
+          } >> "$GITHUB_OUTPUT"
           {
             echo "### Play upload (internal testing track, org.duckdns.meetups)"
             if [ -z "$reason" ]; then
@@ -424,3 +493,44 @@ jobs:
         run: |
           set -euo pipefail
           rm -f "${PLAY_CREDENTIALS_PATH:-}" "${PLAY_RESULT_PATH:-}" "${AAB_DIR:-/nonexistent}/app-production-release.aab"
+
+  # PB-03: one result file per run, for the Workflow app. Runs whether the earlier jobs passed, failed or were
+  # cancelled. It has no environment, so it can read no secret; its token can only read this repository and its runs.
+  result:
+    name: Write the result file
+    needs: [ref-check, build, tag, play-upload]
+    if: ${{ always() && needs.ref-check.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read # the failed step's name comes from this run's own job list
+    steps:
+      - name: Check out the built commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Write the result file
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ inputs.run_number }}
+          STARTED_AT: ${{ needs.ref-check.outputs.started_at }}
+          BUILD_JOB_RESULT: ${{ needs.build.result }}
+          AAB_SHA256: ${{ needs.build.outputs.aab_sha256 }}
+          CREATED_TAG: ${{ needs.tag.outputs.created_tag }}
+          UPLOAD_JOB_RESULT: ${{ needs.play-upload.result }}
+          UPLOAD_RESULT: ${{ needs.play-upload.outputs.upload_result }}
+          UPLOAD_REASON: ${{ needs.play-upload.outputs.upload_reason }}
+        run: python3 scripts/write-phone-build-result.py android "$RUNNER_TEMP/phone-build-result.json"
+
+      # overwrite: running the failed jobs of a run again replaces the file of the earlier attempt.
+      - name: Keep the result file as a workflow artefact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: phone-build-result
+          path: ${{ runner.temp }}/phone-build-result.json
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true

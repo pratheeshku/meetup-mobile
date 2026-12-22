@@ -8,8 +8,14 @@ Paths, hosts and commands only. No secrets, keys or passwords here. Prefix every
 - Release signing: `android/key.properties` is local only and never committed.
 - API target: set once in `config/env.ts` (`ENV.API_BASE_URL`). Leave `API_BASE_URL` in `.env` unset unless overriding. Production is https://meetupaws.duckdns.org.
 
+## Hetzner server
+- Checkout for agent work on this repo: `/root/meetup-mobile`. Scratch files go in its git-ignored `.tmp/`.
+
 ## CI (GitHub Actions, `.github/workflows/`)
-- `ios-ci.yml`, `ios-testflight.yml`, `label-scan.yml`, `staging-release.yml` (manual; input platform both/android/ios; builds the staging apps `org.duckdns.meetups.staging` for Play internal testing and TestFlight, pointing at the staging API).
+- `android-production-release.yml` and `ios-testflight.yml`: the production builds (manual start or GitHub's API, `main` only). Android ends at Play internal testing, iOS at TestFlight.
+  - Optional input `run_number`: the Workflow app's run number, digits only. Leave it empty when you start a run by hand; anything but digits stops the run before the build.
+  - Result: every run that gets past its first job stores the artefact `phone-build-result` (one file, `phone-build-result.json`, kept 30 days) with the build's result and the upload's result stated separately. Read this and not the run's own colour: a failed Play upload does not fail the run. Fields: `scripts/write-phone-build-result.py`. The file is public, like everything a run of this repository stores.
+- `ios-ci.yml`, `label-scan.yml`, `staging-release.yml` (manual; input platform both/android/ios; builds the staging apps `org.duckdns.meetups.staging` for Play internal testing and TestFlight, pointing at the staging API).
 
 ## Backend environments
 - The API runs on the AWS host described in `~/meetup/docs/ENVIRONMENTS.md`. Production mobile builds point at https://meetupaws.duckdns.org. A separate staging server exists at https://meetupstg.duckdns.org (staging env file and release steps: `~/meetup/docs/ENVIRONMENTS.md`); the staging apps point at it.
