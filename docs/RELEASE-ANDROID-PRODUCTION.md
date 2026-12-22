@@ -21,6 +21,9 @@ CI builds and signs the production bundle (AAB) and uploads it to the Play inter
 5. Compare the certificate fingerprint in the run summary with the upload key fingerprint in the Play Console (App integrity, App signing, Upload key certificate). If they differ, stop and do not promote or upload anything.
 6. Read `upload_result` in the result file. `uploaded`: the build is on the internal testing track. `failed` or `skipped`: `upload_reason` says why; download the artefact `android-production-<versionName>-<versionCode>` from the run page (kept 30 days), unzip it to get `app-production-release.aab`, and upload that by hand to internal testing in the Play Console.
 7. Promote to production users by hand in the Play Console when you are satisfied.
+8. After you have promoted the build to users, start the report workflow (or set the value in Admin): Actions, `Report store release`, Run workflow, branch `main`, platform `android`, the `versionCode` as `build_number`. Until then users on older builds get no update prompt, because the build itself reports nothing. The run is red when the report was not accepted, and its summary says why.
+
+iOS: building ends at TestFlight, and you submit the build to the App Store yourself. After Apple has approved it and you have released the build to users, start the report workflow (or set the value in Admin), with platform `ios` and the iOS build number.
 
 ## The result file
 Every run that gets past its first job stores the artefact `phone-build-result` (`phone-build-result.json`, kept 30 days), also when the build failed or was cancelled. The run's own green tick is not enough: a failed Play upload does not fail the run.

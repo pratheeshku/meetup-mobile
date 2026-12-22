@@ -15,6 +15,9 @@ Paths, hosts and commands only. No secrets, keys or passwords here. Prefix every
 - `android-production-release.yml` and `ios-testflight.yml`: the production builds (manual start or GitHub's API, `main` only). Android ends at Play internal testing, iOS at TestFlight.
   - Optional input `run_number`: the Workflow app's run number, digits only. Leave it empty when you start a run by hand; anything but digits stops the run before the build.
   - Result: every run that gets past its first job stores the artefact `phone-build-result` (one file, `phone-build-result.json`, kept 30 days) with the build's result and the upload's result stated separately. Read this and not the run's own colour: a failed Play upload does not fail the run. Fields: `scripts/write-phone-build-result.py`. The file is public, like everything a run of this repository stores.
+- `report-store-release.yml` (`Report store release`; manual start or GitHub's API, `main` only, environment `production`, one run at a time): records one platform's build number as the pending latest build in production, for the update prompt. Start it when a store release has gone out to users; the production builds do not report anything themselves. Needs no secret.
+  - Inputs: `platform` (`android` or `ios`), `build_number` (digits only), optional `run_number` (digits only, the Workflow app's). An Android number needs a tag `android-prod-v<versionName>-<build_number>`; an iOS number is not checked against past builds.
+  - The run fails when the server refuses the report or does not answer; the run summary says which.
 - `ios-ci.yml`, `label-scan.yml`, `staging-release.yml` (manual; input platform both/android/ios; builds the staging apps `org.duckdns.meetups.staging` for Play internal testing and TestFlight, pointing at the staging API).
 
 ## Lock files (how to refresh them: AGENTS.md, "Lock files")

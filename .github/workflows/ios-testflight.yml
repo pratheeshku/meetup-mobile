@@ -97,7 +97,6 @@ jobs:
     environment: testflight
     timeout-minutes: 90
     outputs:
-      build_number: ${{ steps.uploaded.outputs.BUILD_NUMBER }}
       upload_outcome: ${{ steps.export.outcome }}
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
@@ -363,10 +362,6 @@ jobs:
             }
           echo "Upload to App Store Connect finished; the build appears in TestFlight after processing."
 
-      - name: Hand the uploaded build number to the latest-build job
-        id: uploaded
-        run: echo "BUILD_NUMBER=$APP_BUILD_NUMBER" >> "$GITHUB_OUTPUT"
-
       - name: Clean up secrets from the runner
         if: always()
         run: |
@@ -378,34 +373,8 @@ jobs:
         if: always()
         run: bash scripts/ios-signing.sh cleanup
 
-  # App update prompt (DES-MEETUP-ADDENDUM-app-update-prompt AD-4, 4.5): record the uploaded build as the pending
-  # latest build for ios in production. The backend accepts only the GitHub Environment "production" on main, so this
-  # small job runs in that Environment. It never fails the release: the outcome is written to the run summary.
-  latest-build:
-    name: Record the latest build for the update prompt
-    needs: testflight
-    if: ${{ github.ref == 'refs/heads/main' && needs.testflight.outputs.build_number != '' }}
-    runs-on: ubuntu-latest
-    environment: production
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      id-token: write # GitHub OIDC identity for POST /app/release-build
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Record the latest build
-        continue-on-error: true
-        env:
-          BUILD_NUMBER: ${{ needs.testflight.outputs.build_number }}
-        run: bash scripts/report-release-build.sh ios "$BUILD_NUMBER" https://meetupaws.duckdns.org
-
   # PB-03: one result file per run, for the Workflow app. Runs whether the earlier jobs passed, failed or were
   # cancelled. It has no environment, so it can read no secret; its token can only read this repository and its runs.
-  # It does not wait for the latest-build job, whose outcome is not part of the result.
   result:
     name: Write the result file
     needs: [ref-check, testflight]
