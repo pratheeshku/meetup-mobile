@@ -7,6 +7,7 @@ React Native app (bare workflow, TypeScript) for creating and joining sports gam
 - Lint: `npm run lint`. Type-check: `npx tsc --noEmit`. Labels: `npm run check:labels`.
 - Run: `npm run android` (emulator or device) or `npm run ios`.
 - Release AAB: `npm run build:aab`. It bumps `versionCode` on every run; to keep a manually set value use `SKIP_VERSION_BUMP=1 npm run build:aab`.
+- Numbers of a patch build: `python3 scripts/set-patch-version.py`, once, inside the pull request that carries the patch. It sets Android and iOS together (1.14 becomes 1.14.1, then 1.14.2; both build numbers plus one) and refuses when the version files disagree. Never run it from a workflow.
 - Migrate: not applicable (no local database).
 
 ## Modules under `src/`
@@ -15,7 +16,7 @@ api (Axios client, correlation IDs, auth event bus) · auth · storage (Keychain
 ## Hard rules
 - The backend contract comes from `~/meetup`. Do not invent endpoints or fields. If one is missing, stop and ask.
 - Never commit secrets: `android/key.properties`, `google-services.json`, any populated `.env`.
-- `docs/` holds the governing baselines. Do not edit it during implementation; report drift in your implementation report. Never choose version numbers.
+- `docs/` holds the governing baselines. Do not edit it during implementation; report drift in your implementation report. Never choose version numbers. One exception, for patch builds only: running `scripts/set-patch-version.py` is not choosing, because its rule sets the numbers (DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build PB-05).
 - The approved design doc is the source of truth. A CRITICAL/HIGH gap means a Blocked Report, not an invented solution.
 - Tokens live in Keychain only, never AsyncStorage or logs.
 - One correlation ID (UUIDv4) per logical user action via `withCorrelationId()`, not per HTTP call.

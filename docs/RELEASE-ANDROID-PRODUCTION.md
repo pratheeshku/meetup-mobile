@@ -14,7 +14,7 @@ CI builds and signs the production bundle (AAB) and uploads it to the Play inter
 5. Check that the `production` environment is limited to the `main` branch and has no required reviewer (the same for `testflight`). With a reviewer set, every run waits for a click.
 
 ## Each release
-1. The architect assigns the new `versionName` and `versionCode`. In a pull request, set them in `android/version.properties` (and the iOS values in `config/appConfig.json` if the iOS app ships too). The `versionCode` must be higher than the last one released.
+1. For a patch build, run `python3 scripts/set-patch-version.py` in the pull request that carries the patch: it sets the next numbers for Android and iOS. For a feature release, the architect assigns the new `versionName` and `versionCode`. In a pull request, set them in `android/version.properties` (and the iOS values in `config/appConfig.json` if the iOS app ships too). The `versionCode` must be higher than the last one released.
 2. Merge the pull request into `main`.
 3. In GitHub, open Actions, `Android production release`, Run workflow, branch `main`. Leave `run_number` empty: it is for the Workflow app.
 4. Wait for it to finish. The run summary shows the version, the guard decision, the signing certificate fingerprint (SHA-256) and, last, the result file.
@@ -32,5 +32,5 @@ Every run that gets past its first job stores the artefact `phone-build-result` 
 
 ## Good to know
 - The workflow creates the git tag `android-prod-v<versionName>-<versionCode>` only after the bundle is built, signed, verified and stored. A failed or cancelled run creates no tag.
-- Running it again for a version that already has a tag fails on purpose. Ask the architect for the next `versionCode` instead of editing or deleting tags.
+- Running it again for a version that already has a tag fails on purpose. Take new numbers (step 1) instead of editing or deleting tags.
 - The workflow never changes a version number by itself.
