@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Doc ID** | DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build |
-| **Version** | v1.2 |
+| **Version** | v1.3 |
 | **Status** | APPROVED when written, 22-Dec-2026 (the owner agreed the decisions in section 1 in chat; v1.1 agreed in chat the same day). |
 | **Parent** | DES-MEETUP-MOBILE (baseline); DES-MEETUP-ADDENDUM-staging-pipeline AD-9 and A-21 (the production Android workflow and its Play upload, in `pratheeshku/meetup`); DES-MEETUP-ADDENDUM-IOS-App section 5 (the TestFlight workflow) |
 | **Amends** | DES-MEETUP-ADDENDUM-app-update-prompt v1.1 AD-4, in `pratheeshku/meetup` (v1.1 of this addendum, D-3): the latest build is recorded when the store release has gone out, not when the build is made. |
@@ -20,6 +20,7 @@
 | v1.0 | 22-Dec-2026 | First version. |
 | v1.1 | 22-Dec-2026 | OI-1 decided by the owner: a build that only reaches the test track no longer reports itself as the latest build; the report is made when the store release has gone out. Decision 6, PB-07 rewritten, PB-08 added, D-3 added, OI-1 closed; sections 2, 4, 5 and 7 follow. Written after the first build (PR 160) and before any release, so the addendum is edited in place. |
 | v1.2 | 22-Dec-2026 | Decision 3 set aside by the owner for now: he stays the required reviewer of `production` and `testflight`, so every run still waits for his approval. PB-02 and D-1 do not apply until he removes the reviewer; OI-3 rewritten as the condition for unattended phone builds. Written after the first real runs on main (Android run 15, iOS run 88), which he approved by hand. |
+| v1.3 | 22-Dec-2026 | The owner confirmed that his approval of each phone run is the intended arrangement for the initial phase, not a gap: OI-3 closed, D-4 added. |
 
 ## 1. Decisions (owner, 22-Dec-2026)
 
@@ -80,6 +81,8 @@ D-1 **A production build without a person's approval (P5 human gates). Not in fo
 D-2 **`AGENTS.md`: "never choose version numbers".** Amended by PB-05 for patch builds only.
 
 D-3 **(v1.1) DES-MEETUP-ADDENDUM-app-update-prompt AD-4** (owner decision of 24-Nov-2026: the pipeline sets Latest build when it builds a release, and it takes effect after a delay). Amended for production: the value is set when the store release has gone out (PB-08), still by a workflow and never by editing code or the database. Reason: once builds are started unattended and stop at the test track, a build-time report would prompt users for a build the store does not offer. What becomes harder: between a store release and the report there is now a step someone must start, until the "Release to store" block does it. The pending value, its delay, Make effective now and Discard in Admin are unchanged. Staging is unchanged.
+
+D-4 **(v1.3) The owner approves each phone build in the initial phase.** DES-WORKFLOW AD-24 treats the test track as the phone apps' staging and makes it automatic; its phone flag governs only the store release. Here the owner also approves every production Android and TestFlight build, through the required reviewer of the two GitHub environments, and he has confirmed this is what he wants for now. Two consequences, accepted by him: a phone build that the Workflow app starts waits in GitHub until he approves it there, so the Workflow app treats such a run as still running and not as failed; and switching the Workflow app's phone flag to automatic later does not remove this approval, which ends only when he removes the reviewer in GitHub.
 
 ## 4. Security and Compliance
 
@@ -144,7 +147,7 @@ No scheduled job, no table, no money change is added. The approval that is remov
 |---|---|---|---|
 | OI-1 | Closed 22-Dec-2026 (v1.1): the owner decided no; the report is made when the store release has gone out (decision 6, PB-07, PB-08). | Owner | Nothing |
 | OI-2 | Whether runs on the `xcode-27` runner are billed for this public repository. | Architect | Nothing |
-| OI-3 | (v1.2) The owner stays the required reviewer. Unattended phone builds by the Workflow app need him to remove it, or the Workflow design to say how his approval in GitHub is asked for and waited on. | Owner | Unattended phone builds (PIP-6); not hand-started builds |
+| OI-3 | Closed 22-Dec-2026 (v1.3). The owner is the approver of every production and TestFlight run in the initial phase, by his decision; see D-4 for what that means for the Workflow app. | Owner | Nothing |
 
 ## 9. Principles check
 
