@@ -7,6 +7,10 @@ React Native app (bare workflow, TypeScript) for creating and joining sports gam
 - Lint: `npm run lint`. Type-check: `npx tsc --noEmit`. Labels: `npm run check:labels`.
 - Run: `npm run android` (emulator or device) or `npm run ios`.
 - Release AAB: `npm run build:aab`. It bumps `versionCode` on every run; to keep a manually set value use `SKIP_VERSION_BUMP=1 npm run build:aab`.
+- Numbers of a patch build: `python3 scripts/set-patch-version.py`, once, inside the pull request that carries the patch. It sets Android and iOS together (1.14 becomes 1.14.1, then 1.14.2; both build numbers plus one) and refuses when the version files disagree. Never run it from a workflow.
+- Lock files: refresh in the same pull request as a deliberate version change, never to make a failing build pass. Commit every changed lock file.
+  - Gradle (after changing a version in `android/`, or an npm package with Android code; needs `npm ci`, JDK 17 and the Android SDK): `cd android && ./gradlew resolveAllConfigurations --write-locks`. The same command without `--write-locks` checks the committed files. Locking is strict: a build fails on any version the lock files do not hold. A new or removed autolinked library adds or removes a folder in `android/locks/` (delete the folder of a removed one).
+  - Ruby gems (after changing `Gemfile`, or for a newer gem): `bundle lock --update <gem>` (`bundle lock` alone after a `Gemfile` change), with the Bundler version named at the end of `Gemfile.lock`. Keep the platforms `arm64-darwin` and `ruby`. The iOS workflows install exactly from it.
 - Migrate: not applicable (no local database).
 
 ## Modules under `src/`
@@ -15,8 +19,9 @@ api (Axios client, correlation IDs, auth event bus) · auth · storage (Keychain
 ## Hard rules
 - The backend contract comes from `~/meetup`. Do not invent endpoints or fields. If one is missing, stop and ask.
 - Never commit secrets: `android/key.properties`, `google-services.json`, any populated `.env`.
-- `docs/` holds the governing baselines. Do not edit it during implementation; report drift in your implementation report. Never choose version numbers.
+- `docs/` holds the governing baselines. Do not edit it during implementation; report drift in your implementation report. Never choose version numbers. One exception, for patch builds only: running `scripts/set-patch-version.py` is not choosing, because its rule sets the numbers (DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build PB-05).
 - The approved design doc is the source of truth. A CRITICAL/HIGH gap means a Blocked Report, not an invented solution.
+- GitHub Actions are pinned by full commit, with the version as a trailing comment (`uses: actions/checkout@<commit> # v7.0.1`), in every workflow file. Never by tag or branch.
 - Tokens live in Keychain only, never AsyncStorage or logs.
 - One correlation ID (UUIDv4) per logical user action via `withCorrelationId()`, not per HTTP call.
 - Role and permission checks in the UI are UX only; the backend is the authority. Never recompute anything the backend returns (for example standings).

@@ -1,7 +1,13 @@
 # Build the iOS app and upload it to TestFlight (DES-MEETUP-ADDENDUM-IOS-App.md section 5).
 #
-# Manual only (workflow_dispatch). The job is bound to the GitHub Environment
-# "testflight"; add required reviewers there if each upload should need approval.
+# Manual only (workflow_dispatch) and only on main. The job is bound to the GitHub Environment
+# "testflight", limited to main. It is meant to have no required reviewer, so that a run
+# does not wait for a click (an owner setting in GitHub).
+#
+# Started by hand or by the Workflow app through GitHub's API, with the optional input run_number
+# (DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build PB-01). Every run that gets past the first job ends by storing
+# the artefact phone-build-result (phone-build-result.json; fields in scripts/write-phone-build-result.py): the
+# build's result and the upload's result, stated separately (PB-03).
 #
 # SECRETS (names are fixed; define them as secrets of the "testflight" Environment):
 #   IOS_GOOGLE_SERVICE_INFO_PLIST_B64  base64 of the real GoogleService-Info.plist
@@ -40,6 +46,11 @@ on:
         type: choice
         options: [none, static, dynamic]
         default: none
+      run_number:
+        description: "Workflow app run number, digits only (leave empty when you start the run by hand)"
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -49,13 +60,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  ref-check:
+    name: Only main may run this
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      started_at: ${{ steps.start.outputs.STARTED_AT }}
+    steps:
+      - name: Refuse any ref other than main
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::This workflow only runs on main (got '$GITHUB_REF')."
+            exit 1
+          fi
+
+      # The value reaches the script as an environment variable, never as part of the command.
+      - name: Refuse a run number that is not digits only
+        env:
+          RUN_NUMBER: ${{ inputs.run_number }}
+        run: |
+          set -euo pipefail
+          if [ -n "$RUN_NUMBER" ] && ! [[ "$RUN_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "::error::run_number must be digits only."
+            exit 1
+          fi
+
+      - name: Note the start time
+        id: start
+        run: echo "STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
   testflight:
     name: Archive and upload to TestFlight
+    needs: ref-check
     runs-on: xcode-27
     environment: testflight
     timeout-minutes: 90
     outputs:
-      build_number: ${{ steps.uploaded.outputs.BUILD_NUMBER }}
+      upload_outcome: ${{ steps.export.outcome }}
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
       USE_FRAMEWORKS_INPUT: ${{ inputs.use_frameworks || 'none' }}
@@ -270,6 +312,7 @@ jobs:
             }
 
       - name: Export and upload to App Store Connect
+        id: export
         env:
           ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
           ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
@@ -319,10 +362,6 @@ jobs:
             }
           echo "Upload to App Store Connect finished; the build appears in TestFlight after processing."
 
-      - name: Hand the uploaded build number to the latest-build job
-        id: uploaded
-        run: echo "BUILD_NUMBER=$APP_BUILD_NUMBER" >> "$GITHUB_OUTPUT"
-
       - name: Clean up secrets from the runner
         if: always()
         run: |
@@ -334,28 +373,39 @@ jobs:
         if: always()
         run: bash scripts/ios-signing.sh cleanup
 
-  # App update prompt (DES-MEETUP-ADDENDUM-app-update-prompt AD-4, 4.5): record the uploaded build as the pending
-  # latest build for ios in production. The backend accepts only the GitHub Environment "production" on main, so this
-  # small job runs in that Environment (its reviewer approves it like the Android production build). It never fails
-  # the release: the outcome is written to the run summary.
-  latest-build:
-    name: Record the latest build for the update prompt
-    needs: testflight
-    if: ${{ github.ref == 'refs/heads/main' && needs.testflight.outputs.build_number != '' }}
+  # PB-03: one result file per run, for the Workflow app. Runs whether the earlier jobs passed, failed or were
+  # cancelled. It has no environment, so it can read no secret; its token can only read this repository and its runs.
+  result:
+    name: Write the result file
+    needs: [ref-check, testflight]
+    if: ${{ always() && needs.ref-check.result == 'success' }}
     runs-on: ubuntu-latest
-    environment: production
     timeout-minutes: 10
     permissions:
       contents: read
-      id-token: write # GitHub OIDC identity for POST /app/release-build
+      actions: read # the failed step's name comes from this run's own job list
     steps:
-      - name: Check out
+      - name: Check out the built commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
 
-      - name: Record the latest build
-        continue-on-error: true
+      - name: Write the result file
         env:
-          BUILD_NUMBER: ${{ needs.testflight.outputs.build_number }}
-        run: bash scripts/report-release-build.sh ios "$BUILD_NUMBER" https://meetupaws.duckdns.org
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ inputs.run_number }}
+          STARTED_AT: ${{ needs.ref-check.outputs.started_at }}
+          BUILD_JOB_RESULT: ${{ needs.testflight.result }}
+          UPLOAD_OUTCOME: ${{ needs.testflight.outputs.upload_outcome }}
+        run: python3 scripts/write-phone-build-result.py ios "$RUNNER_TEMP/phone-build-result.json"
+
+      # overwrite: running the failed jobs of a run again replaces the file of the earlier attempt.
+      - name: Keep the result file as a workflow artefact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: phone-build-result
+          path: ${{ runner.temp }}/phone-build-result.json
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true
