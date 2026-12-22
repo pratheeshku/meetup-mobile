@@ -21,6 +21,7 @@ api (Axios client, correlation IDs, auth event bus) · auth · storage (Keychain
 - Never commit secrets: `android/key.properties`, `google-services.json`, any populated `.env`.
 - `docs/` holds the governing baselines. Do not edit it during implementation; report drift in your implementation report. Never choose version numbers. One exception, for patch builds only: running `scripts/set-patch-version.py` is not choosing, because its rule sets the numbers (DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build PB-05).
 - The approved design doc is the source of truth. A CRITICAL/HIGH gap means a Blocked Report, not an invented solution.
+- GitHub Actions are pinned by full commit, with the version as a trailing comment (`uses: actions/checkout@<commit> # v7.0.1`), in every workflow file. Never by tag or branch.
 - Tokens live in Keychain only, never AsyncStorage or logs.
 - One correlation ID (UUIDv4) per logical user action via `withCorrelationId()`, not per HTTP call.
 - Role and permission checks in the UI are UX only; the backend is the authority. Never recompute anything the backend returns (for example standings).

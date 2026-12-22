@@ -251,11 +251,18 @@ class WorkflowTest(unittest.TestCase):
                     self.assertNotIn("inputs.", step.get("run", ""))
 
     def test_actions_are_pinned_by_commit(self):
-        for flow in self.flows.values():
-            for job in flow["jobs"].values():
-                for step in job["steps"]:
-                    if "uses" in step:
-                        self.assertRegex(step["uses"], r"@[0-9a-f]{40}$")
+        """Every workflow file of the repository: actions by full commit, with the version as a trailing comment."""
+        files = sorted((ROOT / ".github/workflows").glob("*.y*ml"))
+        self.assertGreaterEqual(len(files), 6)
+        for file in files:
+            jobs = yaml.safe_load(file.read_text())["jobs"].values()
+            used = [part["uses"] for job in jobs for part in [job, *job.get("steps", [])] if "uses" in part]
+            for name in used:
+                self.assertRegex(name, r"@[0-9a-f]{40}$", file.name)
+            lines = [line for line in file.read_text().splitlines() if line.lstrip(" -").startswith("uses:")]
+            self.assertEqual(len(lines), len(used), file.name)
+            for line in lines:
+                self.assertRegex(line, r"@[0-9a-f]{40} # v\d+\.\d+\.\d+$", file.name)
 
     def test_the_result_job_always_runs_after_the_ref_check_without_an_environment(self):
         for platform, flow in self.flows.items():
