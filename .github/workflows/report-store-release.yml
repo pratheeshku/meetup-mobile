@@ -1,0 +1,95 @@
+# Report a store release for the update prompt (DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build PB-08).
+#
+# Start it when a store release has gone out to users, not when it is submitted: it records one platform's build
+# number as the pending latest build in production, which takes effect after the delay set in Admin. The production
+# build workflows do not report anything themselves (PB-07).
+#
+# Manual only (workflow_dispatch, by hand or by the Workflow app through GitHub's API) and only on main.
+#
+# Inputs: platform (android or ios), build_number (digits only), run_number (the Workflow app's run number, digits
+# only, empty for a hand run). For Android the build number must belong to a production build of this repository: a
+# tag android-prod-v<versionName>-<build number>. iOS builds leave no tag, so an iOS number is not checked that way.
+#
+# Outcome: accepted, refused by the server or not reached, in the run summary. Anything but accepted fails the run.
+# It is safe to run again: the server takes only a higher number.
+#
+# SECRETS: none. The identity is GitHub's short-lived token for the Environment "production" on main.
+name: Report store release
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Which app has gone out to store users"
+        type: choice
+        options: [android, ios]
+        required: true
+      build_number:
+        description: "Its build number, digits only (Android versionCode, iOS build number)"
+        type: string
+        required: true
+      run_number:
+        description: "Workflow app run number, digits only (leave empty when you start the run by hand)"
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: report-store-release
+  cancel-in-progress: false
+
+jobs:
+  ref-check:
+    name: Only main may run this
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refuse any ref other than main
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::This workflow only runs on main (got '$GITHUB_REF')."
+            exit 1
+          fi
+
+      # The values reach the script as environment variables, never as part of the command.
+      - name: Refuse a run number that is not digits only
+        env:
+          RUN_NUMBER: ${{ inputs.run_number }}
+        run: |
+          set -euo pipefail
+          if [ -n "$RUN_NUMBER" ] && ! [[ "$RUN_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "::error::run_number must be digits only."
+            exit 1
+          fi
+
+  report:
+    name: Record the latest build for the update prompt
+    needs: ref-check
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC identity for POST /app/release-build
+    steps:
+      - name: Check out (full history and tags for the build number check)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the platform and the build number
+        env:
+          PLATFORM: ${{ inputs.platform }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: bash scripts/check-store-release-report.sh
+
+      - name: Report the build to the production API
+        env:
+          PLATFORM: ${{ inputs.platform }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: bash scripts/report-release-build.sh "$PLATFORM" "$BUILD_NUMBER" https://meetupaws.duckdns.org --must-report

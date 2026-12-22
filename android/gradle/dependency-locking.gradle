@@ -1,0 +1,62 @@
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+
+// Dependency locking for every module of the Android build (DES-WORKFLOW RL-33, GSG-34).
+//
+// Each module's libraries and each module's own build plugins resolve only to the versions in a committed lock file.
+// LockMode.STRICT: a version the lock does not hold, or a configuration with no lock, fails the build.
+//
+// Where the files are:
+//   android/settings-buildscript-gradle.lockfile, android/buildscript-gradle.lockfile
+//                             the build's plugins (switched on in settings.gradle and build.gradle, before any plugin
+//                             is loaded)
+//   android/app/              the app module
+//   android/locks/<module>/   the autolinked React Native libraries: their own folders are in node_modules, which is
+//                             not committed
+//
+// Refresh after a deliberate version change: see "Lock files" in AGENTS.md.
+def appModuleDir = rootProject.file("app")
+
+allprojects { module ->
+    def lockDir = module == rootProject || module.projectDir == appModuleDir
+        ? module.projectDir
+        : rootProject.file("locks/${module.name}")
+
+    // Runs before the module's own build file, so its buildscript block is locked as well.
+    if (module != rootProject) {
+        module.buildscript.configurations.configureEach { resolutionStrategy.activateDependencyLocking() }
+        module.buildscript.dependencyLocking {
+            lockMode = LockMode.STRICT
+            lockFile = new File(lockDir, "buildscript-gradle.lockfile")
+        }
+    }
+    module.dependencyLocking {
+        lockAllConfigurations()
+        lockMode = LockMode.STRICT
+        lockFile = new File(lockDir, "gradle.lockfile")
+    }
+
+    // Resolves every configuration of the module: with --write-locks it refreshes the lock files, without it checks
+    // that the committed files are complete.
+    module.tasks.register("resolveAllConfigurations") {
+        group = "help"
+        description = "Resolves every configuration from the lock files (add --write-locks to refresh them)."
+        notCompatibleWithConfigurationCache("It resolves the configurations of the project while it runs.")
+        doLast {
+            def unresolved = [] as TreeSet
+            // The Kotlin plugin's *DependenciesMetadata configurations are for multiplatform code: they cannot be
+            // resolved in an Android module and no Android build uses them.
+            module.configurations.findAll {
+                it.canBeResolved && !it.name.endsWith("DependenciesMetadata")
+            }.each { configuration ->
+                configuration.incoming.resolutionResult.allDependencies.each {
+                    if (it instanceof UnresolvedDependencyResult) {
+                        unresolved << "${configuration.name}: ${it.requested}: ${it.failure.message}".toString()
+                    }
+                }
+            }
+            if (unresolved) {
+                throw new GradleException("Not resolved in ${module.path}:\n" + unresolved.join("\n"))
+            }
+        }
+    }
+}

@@ -1,4 +1,13 @@
 pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
+// The plugins this file loads resolve only from their lock file (gradle/dependency-locking.gradle). It has a name of
+// its own because Gradle writes settings-gradle.lockfile, the default, a second time for something else.
+buildscript {
+    configurations.classpath { resolutionStrategy.activateDependencyLocking() }
+    dependencyLocking {
+        lockMode = LockMode.STRICT
+        lockFile = new File(rootDir, "settings-buildscript-gradle.lockfile")
+    }
+}
 plugins { id("com.facebook.react.settings") }
 extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
 rootProject.name = 'MeetupMobile'
