@@ -18,7 +18,7 @@ Paths, hosts and commands only. No secrets, keys or passwords here. Prefix every
 - `ios-ci.yml`, `label-scan.yml`, `staging-release.yml` (manual; input platform both/android/ios; builds the staging apps `org.duckdns.meetups.staging` for Play internal testing and TestFlight, pointing at the staging API).
 
 ## Lock files (how to refresh them: AGENTS.md, "Lock files")
-- `package-lock.json` (npm), `ios/Podfile.lock` (pods).
+- `package-lock.json` (npm), `ios/Podfile.lock` (pods), `Gemfile.lock` (Ruby gems of the iOS builds).
 - Gradle: `android/settings-buildscript-gradle.lockfile` and `android/buildscript-gradle.lockfile` (the build's plugins), `android/app/` (the app), `android/locks/<module>/` (each autolinked React Native library). The rules are in `android/gradle/dependency-locking.gradle`.
 
 ## Backend environments
