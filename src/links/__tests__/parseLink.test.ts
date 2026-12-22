@@ -3,7 +3,7 @@ import { parseLinkPath, parseLinkUrl } from '../parseLink';
 const ID = '3f2b8c1e-5a4d-4e6f-9b7a-1c2d3e4f5a6b';
 const OTHER = '9a8b7c6d-1e2f-4a3b-8c4d-5e6f7a8b9c0d';
 const RESET = 'Zk3-_abcdefghijklmnopqrstuvwxyz0123456789ABCDE';
-const HOST = 'meetupaws.duckdns.org';
+const HOST = 'gameonsg.alsha.com.sg';
 
 describe('parseLinkPath (AD-2 grammar)', () => {
   it('password reset: token from the fragment', () => {

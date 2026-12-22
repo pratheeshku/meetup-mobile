@@ -242,7 +242,7 @@ jobs:
         continue-on-error: true
         env:
           VERSION_CODE: ${{ steps.guard.outputs.VERSION_CODE }}
-        run: bash scripts/report-release-build.sh android "$VERSION_CODE" https://meetupaws.duckdns.org
+        run: bash scripts/report-release-build.sh android "$VERSION_CODE" https://gameonsg.alsha.com.sg
 
       - name: Delete decoded secret files
         if: always()

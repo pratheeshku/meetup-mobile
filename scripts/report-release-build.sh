@@ -3,7 +3,7 @@
 # (DES-MEETUP-ADDENDUM-app-update-prompt AD-4, AD-11, section 4.5; backend contract POST /app/release-build).
 #
 # Usage (GitHub Actions only): scripts/report-release-build.sh <android|ios> <build number> <base URL>
-#   base URL: https://meetupstg.duckdns.org (staging) or https://meetupaws.duckdns.org (production).
+#   base URL: https://meetupstg.duckdns.org (staging) or https://gameonsg.alsha.com.sg (production).
 #
 # Identity: the run's GitHub OIDC ID token with audience exactly <base URL>. The job needs
 # `permissions: id-token: write` and `environment: staging` or `production`; the server checks the repository,
@@ -39,7 +39,7 @@ if ! [[ "$build" =~ ^[1-9][0-9]*$ ]]; then
   exit 0
 fi
 case "$base_url" in
-  https://meetupstg.duckdns.org | https://meetupaws.duckdns.org) ;;
+  https://meetupstg.duckdns.org | https://gameonsg.alsha.com.sg) ;;
   *)
     report "Not written: '$base_url' is not a known environment. Enter the value in Admin."
     exit 0

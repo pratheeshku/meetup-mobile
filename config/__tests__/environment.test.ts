@@ -16,14 +16,14 @@ describe('selectEnvironment', () => {
   it.each([undefined, null, '', 'production'])('%p selects production with the existing values', value => {
     expect(selectEnvironment(value)).toEqual({
       appEnv: 'production',
-      apiBaseUrl: 'https://meetupaws.duckdns.org',
-      avatarBucketBaseUrl: 'https://meetup.hel1.your-objectstorage.com',
-      privacyPolicyUrl: 'https://meetupaws.duckdns.org/privacy',
-      termsOfUseUrl: 'https://meetupaws.duckdns.org/terms',
-      linkHost: 'meetupaws.duckdns.org',
+      apiBaseUrl: 'https://gameonsg.alsha.com.sg',
+      avatarBucketBaseUrl: 'https://gameonsg.alsha.com.sg/media',
+      privacyPolicyUrl: 'https://gameonsg.alsha.com.sg/privacy',
+      termsOfUseUrl: 'https://gameonsg.alsha.com.sg/terms',
+      linkHost: 'gameonsg.alsha.com.sg',
     });
-    expect(PRODUCTION_API_BASE_URL).toBe('https://meetupaws.duckdns.org');
-    expect(PRODUCTION_AVATAR_BUCKET_BASE_URL).toBe('https://meetup.hel1.your-objectstorage.com');
+    expect(PRODUCTION_API_BASE_URL).toBe('https://gameonsg.alsha.com.sg');
+    expect(PRODUCTION_AVATAR_BUCKET_BASE_URL).toBe('https://gameonsg.alsha.com.sg/media');
   });
 
   it('production keeps the optional .env overrides, including an explicit empty value', () => {
@@ -45,7 +45,7 @@ describe('selectEnvironment', () => {
 
   it('staging ignores production URL overrides from .env', () => {
     const selected = selectEnvironment('staging', {
-      apiBaseUrl: 'https://meetupaws.duckdns.org',
+      apiBaseUrl: 'https://gameonsg.alsha.com.sg',
       avatarBucketBaseUrl: 'https://bucket.prod.test',
     });
     expect(selected.apiBaseUrl).toBe('https://meetupstg.duckdns.org');
@@ -93,16 +93,15 @@ describe('environments.staging in appConfig.json', () => {
 });
 
 describe('getAllowedLinkHosts', () => {
-  it.each([undefined, '', 'production'])('%p: API host plus both production hosts', value => {
-    const hosts = getAllowedLinkHosts(value, 'https://meetupaws.duckdns.org');
-    expect(hosts).toContain('meetups.duckdns.org');
-    expect(hosts).toContain('meetupaws.duckdns.org');
+  it.each([undefined, '', 'production'])('%p: the API host only, no old duckdns host', value => {
+    const hosts = getAllowedLinkHosts(value, 'https://gameonsg.alsha.com.sg');
+    expect(hosts).toEqual(['gameonsg.alsha.com.sg']);
     expect(hosts).not.toContain('meetupstg.duckdns.org');
   });
 
-  it('production with an overridden API host still accepts the legacy hosts', () => {
+  it('production with an overridden API host accepts that host and no old duckdns host', () => {
     const hosts = getAllowedLinkHosts('production', 'https://other.test');
-    expect(hosts).toEqual(expect.arrayContaining(['other.test', 'meetups.duckdns.org', 'meetupaws.duckdns.org']));
+    expect(hosts).toEqual(['other.test']);
   });
 
   it('staging accepts only the staging API host (meetups link rejected, meetupstg accepted)', () => {

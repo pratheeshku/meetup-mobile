@@ -10,9 +10,9 @@ const read = (rel: string): string => fs.readFileSync(rel, 'utf8');
 
 describe('link hosts', () => {
   it('production and staging each have their own host', () => {
-    expect(appConfig.linkHost).toBe('meetupaws.duckdns.org');
+    expect(appConfig.linkHost).toBe('gameonsg.alsha.com.sg');
     expect(appConfig.environments.staging.linkHost).toBe('meetupstg.duckdns.org');
-    expect(selectEnvironment('production').linkHost).toBe('meetupaws.duckdns.org');
+    expect(selectEnvironment('production').linkHost).toBe('gameonsg.alsha.com.sg');
     expect(selectEnvironment('staging').linkHost).toBe('meetupstg.duckdns.org');
   });
 });
@@ -61,5 +61,35 @@ describe('iOS', () => {
 
   it('the scene delegate forwards universal links to React Native', () => {
     expect(read('ios/MeetupMobile/SceneDelegate.swift')).toContain('continue: userActivity');
+  });
+});
+
+describe('production hosting (HOME-HOSTING HH-12, AD-8)', () => {
+  const NEW_HOST = 'gameonsg.alsha.com.sg';
+  const ios = appConfig.ios as { apiBaseUrl: string; avatarBucketBaseUrl: string };
+
+  it('every production value is https on the new host, with no duckdns host left', () => {
+    const production = [
+      appConfig.privacyPolicyUrl,
+      appConfig.termsOfUseUrl,
+      ios.apiBaseUrl,
+      ios.avatarBucketBaseUrl,
+      `https://${appConfig.linkHost}`,
+    ];
+    for (const value of production) {
+      expect(new URL(value).protocol).toBe('https:');
+      expect(new URL(value).hostname).toBe(NEW_HOST);
+    }
+    expect(ios.avatarBucketBaseUrl).toBe(`https://${NEW_HOST}/media`);
+    // Everything outside environments.staging.
+    const { environments, ...productionOnly } = appConfig;
+    expect(environments).toBeDefined();
+    expect(JSON.stringify(productionOnly)).not.toContain('duckdns');
+  });
+
+  it('the Android code defaults equal the iOS .env values from appConfig', () => {
+    const selected = selectEnvironment('production');
+    expect(selected.apiBaseUrl).toBe(ios.apiBaseUrl);
+    expect(selected.avatarBucketBaseUrl).toBe(ios.avatarBucketBaseUrl);
   });
 });

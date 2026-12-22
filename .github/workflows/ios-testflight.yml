@@ -358,4 +358,4 @@ jobs:
         continue-on-error: true
         env:
           BUILD_NUMBER: ${{ needs.testflight.outputs.build_number }}
-        run: bash scripts/report-release-build.sh ios "$BUILD_NUMBER" https://meetupaws.duckdns.org
+        run: bash scripts/report-release-build.sh ios "$BUILD_NUMBER" https://gameonsg.alsha.com.sg
