@@ -233,6 +233,7 @@ config/environment.ts
 scripts/play-upload-production.py
 scripts/play-upload-staging.py
 scripts/set-patch-version.py
+scripts/tests/test_build_release_aab.py
 scripts/tests/test_gemfile_lock.py
 scripts/tests/test_gradle_locks.py
 scripts/tests/test_play_upload_lock.py
