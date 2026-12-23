@@ -18,6 +18,7 @@ React Native app (bare workflow, TypeScript) for creating and joining sports gam
 api (Axios client, correlation IDs, auth event bus) · auth · storage (Keychain tokens) · navigation (Auth/App stacks, tabs) · screens · components · hooks · notifications (FCM) · onboarding · sports · labels · theme · diagnostics · types · utils · test-utils. `config/` holds environment config (no secrets). Zero sibling imports between `src/api`, `src/storage` and `src/notifications` beyond documented dependencies.
 
 ## Hard rules
+- Main holds only released or release-ready work. A release is built on its own branch (`release/<name>`): task PRs go into that branch, never into main, and it merges to main once, at release close. Design documents and addenda go straight to main.
 - The backend contract comes from `~/meetup`. Do not invent endpoints or fields. If one is missing, stop and ask.
 - Never commit secrets: `android/key.properties`, `google-services.json`, any populated `.env`.
 - `docs/` holds the governing baselines. Do not edit it during implementation; report drift in your implementation report. Never choose version numbers. One exception, for patch builds only: running `scripts/set-patch-version.py` is not choosing, because its rule sets the numbers (DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build PB-05).
