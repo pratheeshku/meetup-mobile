@@ -40,7 +40,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 # Signing credentials live outside the repo (see README "Release build").
-export KEY_PROPERTIES_FILE="${KEY_PROPERTIES_FILE:-$HOME/keys/shuttlr/key.properties}"
+export KEY_PROPERTIES_FILE="${KEY_PROPERTIES_FILE:-$HOME/secure/meetup/android-upload/key.properties}"
 VERSION_FILE="android/version.properties"
 GRADLE_FILE="android/app/build.gradle"
 GOOGLE_SERVICES="android/app/google-services.json"
@@ -54,7 +54,7 @@ if [ "$FLAVOR" = "production" ] && [ -n "${STAGING_VERSION_CODE:-}" ]; then
   fail "STAGING_VERSION_CODE is set but this is a production build; production versionCode comes only from $VERSION_FILE. Unset it or use build:aab:staging."
 fi
 
-[ -f "$KEY_PROPERTIES_FILE" ] || fail "signing file not found: $KEY_PROPERTIES_FILE (set KEY_PROPERTIES_FILE or create ~/keys/shuttlr/key.properties)"
+[ -f "$KEY_PROPERTIES_FILE" ] || fail "signing file not found: $KEY_PROPERTIES_FILE (set KEY_PROPERTIES_FILE or create ~/secure/meetup/android-upload/key.properties)"
 
 if [ -z "${JAVA_HOME:-}" ]; then
   JAVA_HOME="$(/usr/libexec/java_home -v 17 2>/dev/null)" || fail "JDK 17 not found and JAVA_HOME unset"
