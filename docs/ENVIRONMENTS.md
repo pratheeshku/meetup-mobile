@@ -5,7 +5,7 @@ Paths, hosts and commands only. No secrets, keys or passwords here. Prefix every
 - Repo: `~/Developer/meetup-mobile`. Backend repo is separate: `~/meetup` (on the AWS host, not on the Mac).
 - Needs Node `^20.19.4 || ^22.13.0 || ^24.3.0 || >=25` (react-native 0.86.3), Android SDK for Android runs, Xcode for iOS.
 - Disk is nearly full: do not create clones or folders unless essential.
-- Release signing: `android/key.properties` is local only and never committed.
+- Release signing: `android/key.properties` is local only and never committed. The upload key and its `key.properties` are in `~/secure/meetup/android-upload/`, outside the repo; `scripts/build-release-aab.sh` reads them there, and an exported `KEY_PROPERTIES_FILE` overrides the path.
 - API target: set once in `config/env.ts` (`ENV.API_BASE_URL`). Leave `API_BASE_URL` in `.env` unset unless overriding. Production is https://meetupaws.duckdns.org.
 
 ## Hetzner server

@@ -43,11 +43,11 @@ The script (`scripts/build-release-aab.sh`):
 4. verifies the AAB is signed by the Shuttlr upload key.
 
 **Signing.** The upload keystore lives outside the repo at
-`~/keys/shuttlr/upload-keystore.jks` (alias `shuttlr-upload`), with its
-credentials in `~/keys/shuttlr/key.properties` (mode 600). Gradle finds it
+`~/secure/meetup/android-upload/upload-keystore.jks` (alias `shuttlr-upload`), with its
+credentials in `~/secure/meetup/android-upload/key.properties` (mode 600). Gradle finds it
 through the `KEY_PROPERTIES_FILE` environment variable, which the script sets
 to that path by default (override by exporting `KEY_PROPERTIES_FILE`). CI can
-supply the same file contents from secrets. Back up `~/keys/shuttlr/`; keystore
+supply the same file contents from secrets. Back up `~/secure/meetup/android-upload/`; keystore
 patterns (`*.jks`, `*.keystore`, `*.p12`, `key.properties`) are gitignored.
 Do not run `./gradlew bundleProductionRelease` / `bundleStagingRelease` directly without `KEY_PROPERTIES_FILE`
 set — it would fall back to `android/key.properties`, which may hold another
@@ -55,7 +55,7 @@ app's key.
 
 **Firebase.** `android/app/google-services.json` (gitignored) must contain a
 client for `org.duckdns.meetups` and `org.duckdns.meetups.staging`: register those packages (plus the upload-key
-SHA-1/SHA-256 from `keytool -list -v -keystore ~/keys/shuttlr/upload-keystore.jks`,
+SHA-1/SHA-256 from `keytool -list -v -keystore ~/secure/meetup/android-upload/upload-keystore.jks`,
 and later the Play App Signing key's) in the Firebase console, download the new
 file and place it there.
 
