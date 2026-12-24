@@ -3,7 +3,7 @@
 React Native app (bare workflow, TypeScript) for creating and joining sports games, groups and tournaments. It consumes the Meetup backend API, which lives in a separate repo: `~/meetup` (backend + web). Android is the main target; iOS is covered by docs/DES-MEETUP-ADDENDUM-IOS-App.md.
 
 ## Commands (state the machine, then `cd ~/Developer/meetup-mobile && pwd`, in every command you give; see docs/ENVIRONMENTS.md)
-- Test: `npx jest`, run ONCE (never repeatedly).
+- Test: while working, only the test files of the modules you changed, once: `npx jest <test files>`. Never the full suite while working; the full suite (`npx jest`) runs once, at release close, when the brief has a release-close task.
 - Lint: `npm run lint`. Type-check: `npx tsc --noEmit`. Labels: `npm run check:labels`.
 - Run: `npm run android` (emulator or device) or `npm run ios`.
 - Release AAB: `npm run build:aab`. It bumps `versionCode` on every run; to keep a manually set value use `SKIP_VERSION_BUMP=1 npm run build:aab`.
