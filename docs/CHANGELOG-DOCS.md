@@ -3,6 +3,7 @@ One section per document. Version and amendment narrative belongs here; document
 
 ## DES-MEETUP-MOBILE.md and addenda
 Not yet migrated. Amendment narrative still sits in each document's header and review log and moves here in a separate architect edit.
+- 24-Dec-2026: DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build v1.3 folded in as chapter 11 at the close of the release "Automated build and deploy: Stage 3" (GSG-18). No rule changed.
 
 ## DES-MEETUP-MOBILE-ADDENDUM-shareable-links.md
 - v1.2 (2026-11-15): architect note after the mobile test cleanup (PR 118): Decisions 2, 5 and 7 (per-event link, per-event Copy link, "Shuttlr" message) are superseded by DES-MEETUP-FEEDBACK-001 AD-6 and deep-links AD-11; Decision 1 (no native link interception) is replaced by the deep-links addendum. No requirement changed.

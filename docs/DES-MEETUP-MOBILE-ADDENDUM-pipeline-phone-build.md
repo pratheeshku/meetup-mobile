@@ -4,7 +4,7 @@
 |---|---|
 | **Doc ID** | DES-MEETUP-MOBILE-ADDENDUM-pipeline-phone-build |
 | **Version** | v1.3 |
-| **Status** | APPROVED when written, 22-Dec-2026 (the owner agreed the decisions in section 1 in chat; v1.1 agreed in chat the same day). |
+| **Status** | **FOLDED 24-Dec-2026 into DES-MEETUP-MOBILE.md chapter 11, which governs.** This file is kept for its history. Before that: APPROVED when written, 22-Dec-2026 (the owner agreed the decisions in section 1 in chat; v1.1 agreed in chat the same day). |
 | **Parent** | DES-MEETUP-MOBILE (baseline); DES-MEETUP-ADDENDUM-staging-pipeline AD-9 and A-21 (the production Android workflow and its Play upload, in `pratheeshku/meetup`); DES-MEETUP-ADDENDUM-IOS-App section 5 (the TestFlight workflow) |
 | **Amends** | DES-MEETUP-ADDENDUM-app-update-prompt v1.1 AD-4, in `pratheeshku/meetup` (v1.1 of this addendum, D-3): the latest build is recorded when the store release has gone out, not when the build is made. |
 | **Owner / Author** | Pratheesh / Architect (Claude) |
