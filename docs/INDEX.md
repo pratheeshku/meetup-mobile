@@ -63,6 +63,7 @@ Per-module files, one folder per kind so no folder is flooded. They describe wha
 - Boards labelled "Phase 2" are not built. If no board exists for a screen, build it minimal with existing components and tokens, then ask the owner to review.
 
 ## Reference (search, do not read in full)
+- user-manual/: how a person does each thing in the Android and iOS app, one file per area (start at user-manual/README.md). Read it before giving anyone steps on a screen; update it in the release that changes a screen. `__tests__/userManual.test.ts` fails when a name written bold there no longer stands on a screen.
 - reports/: implementation, audit and diagnostic reports (about 110). rca/: root-cause analyses.
 - reports/release-auto-build-stage-3-full-suite.md: the full suite run at the close of release/auto-build-stage-3 (commit tested, exit codes, counts, raw output).
 - glossary.json, label-inventory-mobile.json: UI labels (`npm run check:labels` checks them).
