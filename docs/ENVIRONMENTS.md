@@ -20,6 +20,11 @@ Paths, hosts and commands only. No secrets, keys or passwords here. Prefix every
   - The run fails when the server refuses the report or does not answer; the run summary says which.
 - `ios-ci.yml`, `label-scan.yml`, `staging-release.yml` (manual; input platform both/android/ios; builds the staging apps `org.duckdns.meetups.staging` for Play internal testing and TestFlight, pointing at the staging API).
 
+## Opening the built app for the user manual (`docs/user-manual/`)
+- Confirm a page of the manual on the staging app `org.duckdns.meetups.staging`, installed from Play internal testing (Android) or TestFlight (iOS) after a `staging-release.yml` run, with made-up accounts on the staging server. Or run the app on the MacBook: `npm run android` / `npm run ios`, with `API_BASE_URL` in `.env` set to the staging server. Never use production data.
+- The staging server can hold changed labels. The manual uses the default words, so compare a name that differs with `src/labels/defaultLabels.ts`.
+- A cloud container cannot open the built app: it has no `/dev/kvm` for an emulator and no macOS. A page written there keeps the line `> Not confirmed on the screen.` until someone opens it as above and removes the line.
+
 ## Lock files (how to refresh them: AGENTS.md, "Lock files")
 - `package-lock.json` (npm), `ios/Podfile.lock` (pods), `Gemfile.lock` (Ruby gems of the iOS builds).
 - Gradle: `android/settings-buildscript-gradle.lockfile` and `android/buildscript-gradle.lockfile` (the build's plugins), `android/app/` (the app), `android/locks/<module>/` (each autolinked React Native library). The rules are in `android/gradle/dependency-locking.gradle`.
