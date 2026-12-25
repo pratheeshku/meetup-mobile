@@ -1,4 +1,5 @@
 #index-core/1	file-imports	file-imports.p10
+W	src/screens/__tests__/HomeStatsStrip.test.tsx	src/api/home.ts
 W	src/screens/__tests__/HomeStatsStrip.test.tsx	src/api/profile.ts
 W	src/screens/__tests__/HomeStatsStrip.test.tsx	src/api/sports.ts
 W	src/screens/__tests__/HomeStatsStrip.test.tsx	src/auth/AuthContext.tsx
@@ -310,4 +311,3 @@ W	src/screens/__tests__/TournamentTabBodies.test.tsx	src/screens/TournamentDetai
 W	src/screens/__tests__/TournamentTabBodies.test.tsx	src/test-utils/render.ts
 W	src/screens/__tests__/TournamentTabBodies.test.tsx	src/utils/imagePicker.ts
 W	src/screens/__tests__/TournamentWizardPolish.test.tsx	src/api/config.ts
-W	src/screens/__tests__/TournamentWizardPolish.test.tsx	src/api/groups.ts

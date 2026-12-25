@@ -1,4 +1,5 @@
 #index-core/1	file-imports	file-imports.p11
+W	src/screens/__tests__/TournamentWizardPolish.test.tsx	src/api/groups.ts
 W	src/screens/__tests__/TournamentWizardPolish.test.tsx	src/api/sports.ts
 W	src/screens/__tests__/TournamentWizardPolish.test.tsx	src/api/tournaments.ts
 W	src/screens/__tests__/TournamentWizardPolish.test.tsx	src/api/users.ts

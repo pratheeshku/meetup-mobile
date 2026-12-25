@@ -11,6 +11,7 @@ W	__tests__/AppForceUpdate.test.tsx	App.tsx
 W	__tests__/AppForceUpdate.test.tsx	src/test-utils/apiHarness.ts
 W	__tests__/AppForceUpdate.test.tsx	src/test-utils/render.ts
 W	__tests__/index.test.ts	index.js
+W	__tests__/userManual.test.ts	src/labels/fallbackLabels.ts
 W	index.js	App.tsx
 W	index.js	src/diagnostics/perfLog.ts
 W	index.js	src/notifications/channels.ts
@@ -397,4 +398,3 @@ W	src/components/InlineError.tsx	src/theme/tokens.ts
 W	src/components/KeyboardAwareScreen.tsx	src/hooks/useKeyboardOverlap.ts
 W	src/components/KeyboardAwareScreen.tsx	src/theme/tokens.ts
 W	src/components/LifecycleStatusChip.tsx	src/labels/LabelsContext.tsx
-W	src/components/LifecycleStatusChip.tsx	src/theme/tokens.ts

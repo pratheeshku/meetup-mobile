@@ -1,4 +1,5 @@
 #index-core/1	outside-imports	outside-imports.p04
+Q	src/screens/__tests__/EventSeries.test.tsx	npm	react-native	package-lock.json	test
 Q	src/screens/__tests__/ForgotPasswordScreen.test.tsx	npm	react	package-lock.json	test
 Q	src/screens/__tests__/ForgotPasswordScreen.test.tsx	npm	react-native	package-lock.json	test
 Q	src/screens/__tests__/GameFeeJoin.test.tsx	npm	react	package-lock.json	test

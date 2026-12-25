@@ -1,4 +1,5 @@
 #index-core/1	file-imports	file-imports.p06
+W	src/hooks/useMobileNumberSave.ts	src/hooks/useMobileNumberConfig.ts
 W	src/hooks/useMobileNumberSave.ts	src/labels/LabelsContext.tsx
 W	src/hooks/useOnboardingRequired.ts	src/api/correlationId.ts
 W	src/hooks/useOnboardingRequired.ts	src/api/onboarding.ts
@@ -352,4 +353,3 @@ W	src/screens/CreateGameScreen.tsx	src/components/RepeatWeeklyControl.tsx
 W	src/screens/CreateGameScreen.tsx	src/components/SelectableCard.tsx
 W	src/screens/CreateGameScreen.tsx	src/components/SkillRequirementPicker.tsx
 W	src/screens/CreateGameScreen.tsx	src/components/TextField.tsx
-W	src/screens/CreateGameScreen.tsx	src/components/UserAvatar.tsx

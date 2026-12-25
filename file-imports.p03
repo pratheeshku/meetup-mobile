@@ -1,4 +1,5 @@
 #index-core/1	file-imports	file-imports.p03
+W	src/components/home/ListItemCard.tsx	src/utils/gameLists.ts
 W	src/components/home/NextGameCard.tsx	src/components/icons/DashboardIcons.tsx
 W	src/components/home/NextGameCard.tsx	src/labels/LabelsContext.tsx
 W	src/components/home/NextGameCard.tsx	src/sports/catalog.ts
@@ -324,4 +325,3 @@ W	src/components/tournament/FeeEditSheet.tsx	src/components/Button.tsx
 W	src/components/tournament/FeeEditSheet.tsx	src/components/PayeeNumberField.tsx
 W	src/components/tournament/FeeEditSheet.tsx	src/components/TextField.tsx
 W	src/components/tournament/FeeEditSheet.tsx	src/components/icons/ActionIcons.tsx
-W	src/components/tournament/FeeEditSheet.tsx	src/components/skills/BottomSheet.tsx

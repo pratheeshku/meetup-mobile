@@ -1,4 +1,5 @@
 #index-core/1	file-imports	file-imports.p02
+W	src/components/LifecycleStatusChip.tsx	src/theme/tokens.ts
 W	src/components/LifecycleStatusChip.tsx	src/types/event.ts
 W	src/components/LoadingView.tsx	src/labels/LabelsContext.tsx
 W	src/components/LoadingView.tsx	src/theme/tokens.ts
@@ -344,4 +345,3 @@ W	src/components/home/HomeTopBar.tsx	src/utils/badgeCount.ts
 W	src/components/home/HomeTopBar.tsx	src/utils/gameLists.ts
 W	src/components/home/ListItemCard.tsx	src/api/home.ts
 W	src/components/home/ListItemCard.tsx	src/components/home/UnifiedCard.tsx
-W	src/components/home/ListItemCard.tsx	src/utils/gameLists.ts

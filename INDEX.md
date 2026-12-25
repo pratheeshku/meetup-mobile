@@ -58,18 +58,18 @@ deps	4	81
 deps.p01	389	24570
 deps.p02	400	19584
 deps.p03	178	9088
-file-imports	12	1122
-file-imports.p01	400	23596
-file-imports.p02	347	24560
-file-imports.p03	327	24555
-file-imports.p04	292	24496
-file-imports.p05	317	24541
-file-imports.p06	355	24514
-file-imports.p07	387	24528
-file-imports.p08	352	24542
-file-imports.p09	323	24547
-file-imports.p10	313	24519
-file-imports.p11	224	14645
+file-imports	12	1107
+file-imports.p01	400	23595
+file-imports.p02	347	24559
+file-imports.p03	327	24534
+file-imports.p04	292	24500
+file-imports.p05	317	24550
+file-imports.p06	355	24519
+file-imports.p07	387	24534
+file-imports.p08	352	24526
+file-imports.p09	323	24558
+file-imports.p10	313	24509
+file-imports.p11	225	14719
 files	53	1627
 imports	92	2630
 modules/src.api	5	280
@@ -126,11 +126,11 @@ modules/src.utils.p01	182	24213
 modules/src.utils.p02	190	23679
 modules/src.utils.p03	194	23127
 modules/src.utils.p04	114	13636
-outside-imports	5	445
-outside-imports.p01	297	24528
-outside-imports.p02	283	24538
-outside-imports.p03	278	24512
-outside-imports.p04	182	16133
+outside-imports	5	402
+outside-imports.p01	297	24507
+outside-imports.p02	283	24554
+outside-imports.p03	278	24501
+outside-imports.p04	183	16218
 pkg-kinds	4	190
 pkg-kinds.p01	287	24565
 pkg-kinds.p02	356	24514
@@ -139,7 +139,7 @@ provides	1	32
 routes	48	6854
 schema	1	28
 startup	83	2405
-tests/__tests__	4	299
+tests/__tests__	11	881
 tests/src	19	1922
 tests/src.api	12	1101
 tests/src.attribution	1	36
@@ -185,7 +185,7 @@ src.theme	typescript	3	21	48	0
 src.types	typescript	12	159	55	0
 src.utils	typescript	53	439	59	0
 ## Totals
-files parsed	683
+files parsed	684
 files failed	0
 symbols	2276
 call edges written	2635

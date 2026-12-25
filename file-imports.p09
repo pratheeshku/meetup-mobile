@@ -1,4 +1,5 @@
 #index-core/1	file-imports	file-imports.p09
+W	src/screens/__tests__/CompletionNotice.test.tsx	src/test-utils/render.ts
 W	src/screens/__tests__/CreateGameBannerVenues.test.tsx	src/api/config.ts
 W	src/screens/__tests__/CreateGameBannerVenues.test.tsx	src/api/events.ts
 W	src/screens/__tests__/CreateGameBannerVenues.test.tsx	src/api/groups.ts
@@ -320,4 +321,3 @@ W	src/screens/__tests__/HomeScreen.test.tsx	src/types/user.ts
 W	src/screens/__tests__/HomeStatsStrip.test.tsx	src/api/config.ts
 W	src/screens/__tests__/HomeStatsStrip.test.tsx	src/api/events.ts
 W	src/screens/__tests__/HomeStatsStrip.test.tsx	src/api/groups.ts
-W	src/screens/__tests__/HomeStatsStrip.test.tsx	src/api/home.ts

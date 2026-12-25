@@ -1,4 +1,5 @@
 #index-core/1	file-imports	file-imports.p07
+W	src/screens/CreateGameScreen.tsx	src/components/UserAvatar.tsx
 W	src/screens/CreateGameScreen.tsx	src/components/UserSearchPicker.tsx
 W	src/screens/CreateGameScreen.tsx	src/components/WizardFooter.tsx
 W	src/screens/CreateGameScreen.tsx	src/components/WizardHeader.tsx
@@ -384,4 +385,3 @@ W	src/screens/LoginScreen.tsx	src/components/Button.tsx
 W	src/screens/LoginScreen.tsx	src/components/InlineError.tsx
 W	src/screens/LoginScreen.tsx	src/components/KeyboardAwareScreen.tsx
 W	src/screens/LoginScreen.tsx	src/components/ScreenContainer.tsx
-W	src/screens/LoginScreen.tsx	src/components/TextField.tsx

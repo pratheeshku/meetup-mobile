@@ -1,4 +1,5 @@
 #index-core/1	outside-imports	outside-imports.p02
+Q	src/components/home/__tests__/HomeTopBarBadge.test.tsx	npm	react	package-lock.json	test
 Q	src/components/home/__tests__/HomeTopBarBadge.test.tsx	npm	react-native-safe-area-context	package-lock.json	test
 Q	src/components/home/__tests__/HomeTopBarGreeting.test.tsx	npm	react	package-lock.json	test
 Q	src/components/home/__tests__/HomeTopBarGreeting.test.tsx	npm	react-native	package-lock.json	test
@@ -280,4 +281,3 @@ Q	src/hooks/useUnreadCount.ts	npm	react	package-lock.json	product
 Q	src/hooks/useUserMenu.ts	npm	react	package-lock.json	product
 Q	src/labels/LabelsContext.tsx	npm	@react-native-async-storage/async-storage	package-lock.json	product
 Q	src/labels/LabelsContext.tsx	npm	react	package-lock.json	product
-Q	src/labels/LabelsContext.tsx	npm	react-native	package-lock.json	product

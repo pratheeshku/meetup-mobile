@@ -1,4 +1,5 @@
 #index-core/1	file-imports	file-imports.p04
+W	src/components/tournament/FeeEditSheet.tsx	src/components/skills/BottomSheet.tsx
 W	src/components/tournament/FeeEditSheet.tsx	src/labels/LabelsContext.tsx
 W	src/components/tournament/FeeEditSheet.tsx	src/theme/tokens.ts
 W	src/components/tournament/FeeEditSheet.tsx	src/utils/money.ts
@@ -289,4 +290,3 @@ W	src/components/tournament/v2/tabs/ResultsTab.tsx	src/types/tournament.ts
 W	src/components/tournament/v2/tabs/ResultsTab.tsx	src/types/tournamentTabs.ts
 W	src/components/tournament/v2/tabs/ResultsTab.tsx	src/utils/httpsUrl.ts
 W	src/components/tournament/v2/tabs/ResultsTab.tsx	src/utils/tournamentExperience.ts
-W	src/components/tournament/v2/tabs/ResultsTab.tsx	src/utils/tournamentTabs.ts

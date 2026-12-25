@@ -13,6 +13,7 @@ Q	__tests__/AppForceUpdate.test.tsx	npm	react-native-safe-area-context	package-l
 Q	__tests__/AppForceUpdate.test.tsx	npm	react-test-renderer	package-lock.json	test
 Q	__tests__/index.test.ts	npm	@react-native-firebase/messaging	package-lock.json	test
 Q	__tests__/index.test.ts	npm	react-native	package-lock.json	test
+Q	__tests__/userManual.test.ts	npm	typescript	package-lock.json	test
 Q	index.js	npm	react-native	package-lock.json	product
 Q	src/api/__tests__/cookies.test.ts	npm	react-native	package-lock.json	test
 Q	src/api/__tests__/groupsNoCache.test.ts	npm	@react-native-async-storage/async-storage	package-lock.json	test
@@ -294,4 +295,3 @@ Q	src/components/home/SportChipsRow.tsx	npm	react	package-lock.json	product
 Q	src/components/home/SportChipsRow.tsx	npm	react-native	package-lock.json	product
 Q	src/components/home/UnifiedCard.tsx	npm	react	package-lock.json	product
 Q	src/components/home/UnifiedCard.tsx	npm	react-native	package-lock.json	product
-Q	src/components/home/__tests__/HomeTopBarBadge.test.tsx	npm	react	package-lock.json	test
